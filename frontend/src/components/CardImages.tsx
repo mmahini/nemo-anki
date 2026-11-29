@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { addCardImage, deleteCardImage, findCardImage, type Card } from "../auth/api";
-import { CARD_IMAGE_SEARCH_ENABLED } from "../lib/features";
+import { CARD_IMAGE_SEARCH_ENABLED, CARD_PHOTO_UPLOAD_ENABLED } from "../lib/features";
 
 /** Manage a card's photos (shown on the answer side during review). `onChange`
  * is called after any change so the parent can refresh the card. */
@@ -51,6 +51,9 @@ export default function CardImages({ card, onChange }: { card: Card; onChange: (
     }
   }
 
+  // Both ways of adding a photo are switched off — hide the whole section.
+  if (!CARD_PHOTO_UPLOAD_ENABLED && !CARD_IMAGE_SEARCH_ENABLED) return null;
+
   return (
     <div className="cardimages">
       <span className="cardimages__label">
@@ -68,10 +71,12 @@ export default function CardImages({ card, onChange }: { card: Card; onChange: (
             <button type="button" className="cardimages__del" disabled={busy} onClick={() => remove(im.id)}>✕</button>
           </div>
         ))}
-        <label className={`cardimages__add ${busy ? "is-busy" : ""}`}>
-          {busy ? "…" : "+ Photo"}
-          <input type="file" accept="image/*" multiple hidden onChange={onPick} disabled={busy} />
-        </label>
+        {CARD_PHOTO_UPLOAD_ENABLED && (
+          <label className={`cardimages__add ${busy ? "is-busy" : ""}`}>
+            {busy ? "…" : "+ Photo"}
+            <input type="file" accept="image/*" multiple hidden onChange={onPick} disabled={busy} />
+          </label>
+        )}
       </div>
       {err && <p className="auth__error">{err}</p>}
     </div>
