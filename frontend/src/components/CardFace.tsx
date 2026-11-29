@@ -31,7 +31,7 @@ function Synonyms({ card, lang }: { card: AnyCard; lang: string }) {
   const syns = card.synonyms ?? [];
   if (syns.length === 0) return null;
   return (
-    <div className="face__synonyms" aria-label={t("cardEditor.synonymsLabel")}>
+    <div className="face__synonyms" dir="auto" aria-label={t("cardEditor.synonymsLabel")}>
       <span className="face__synsign" title={t("cardEditor.synonymsLabel")}>=</span>
       {syns.map((s) => (
         <span key={s} className="face__syn">
