@@ -13,6 +13,8 @@ from .views import (
     DecksSharedView,
     DeckSharesView,
     DeckStatsView,
+    LanguageLimitDetailView,
+    LanguageLimitListView,
 )
 
 urlpatterns = [
@@ -27,5 +29,9 @@ urlpatterns = [
     path("decks/<int:pk>/profile/", DeckProfileView.as_view(), name="deck-profile"),
     path("decks/<int:pk>/limits/", DeckLimitsView.as_view(), name="deck-limits"),
     path("decks/<int:pk>/import/", DeckImportView.as_view(), name="deck-import"),
+    path("language-limits/", LanguageLimitListView.as_view(), name="language-limit-list"),
+    path(
+        "language-limits/<str:lang>/", LanguageLimitDetailView.as_view(), name="language-limit-detail"
+    ),
     path("deck-configs/<int:pk>/", DeckConfigDetailView.as_view(), name="deck-config-detail"),
 ]
