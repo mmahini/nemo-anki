@@ -480,6 +480,28 @@ export function updateDeckLimits(id: number, limits: DeckLimits): Promise<Deck> 
   return jsonRequest<Deck>(`/api/decks/${id}/limits/`, { method: "PUT", body: JSON.stringify(limits) });
 }
 
+/** One front language the user has cards in; `limits` null = no limit. */
+export type LanguageLimitRow = { language: string; card_count: number; limits: DeckLimits | null };
+
+export function fetchLanguageLimits(): Promise<LanguageLimitRow[]> {
+  return jsonRequest<LanguageLimitRow[]>("/api/language-limits/", { method: "GET" });
+}
+
+/** Daily limits shared by every deck's cards in this front language. */
+export function updateLanguageLimits(
+  language: string,
+  limits: DeckLimits,
+): Promise<{ language: string; limits: DeckLimits }> {
+  return jsonRequest(`/api/language-limits/${encodeURIComponent(language)}/`, {
+    method: "PUT",
+    body: JSON.stringify(limits),
+  });
+}
+
+export function clearLanguageLimits(language: string): Promise<void> {
+  return jsonRequest<void>(`/api/language-limits/${encodeURIComponent(language)}/`, { method: "DELETE" });
+}
+
 export function deleteDeck(id: number): Promise<void> {
   return jsonRequest<void>(`/api/decks/${id}/`, { method: "DELETE" });
 }

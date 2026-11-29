@@ -102,6 +102,30 @@ class Deck(models.Model):
         return self.full_name
 
 
+class LanguageLimit(models.Model):
+    """A user's daily limits for every card whose front is in one language
+    (the card's `language`, else its deck's), shared across all their decks.
+    Same three numbers and meaning as on DeckConfig; the deck's own limits
+    still apply inside it, so whichever is stricter wins. No row = no
+    language-level limit. See apps.cards.queue.combined_allowance."""
+
+    user = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="language_limits")
+    language = models.CharField(max_length=4)
+    reviews_per_day = models.PositiveIntegerField(default=200)
+    new_min_per_day = models.PositiveIntegerField(default=0)
+    new_per_day = models.PositiveIntegerField(default=20)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["language"]
+        constraints = [
+            models.UniqueConstraint(fields=["user", "language"], name="unique_language_limit"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user_id}:{self.language}"
+
+
 class DeckShare(models.Model):
     """A deck the owner has shared with another user — grants that user the
     ability to Import a copy (see apps.decks.sharing), not live access."""

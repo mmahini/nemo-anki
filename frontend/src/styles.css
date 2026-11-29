@@ -2912,3 +2912,10 @@ body.reels-immersive .reels-feed__pill {
   /* A disabled full-width button under every deck is just noise on a phone. */
   .limits__save--idle { display: none; }
 }
+
+/* Per-language limits: name + card count on one side, the on/off toggle on the other. */
+.limits__deck--lang { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.limits__count { margin-inline-start: 8px; font-size: 0.78rem; font-weight: 400; color: var(--ink-faint); }
+.limits__toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--ink-soft); cursor: pointer; }
+.limits__toggle input { width: 16px; height: 16px; accent-color: var(--brand); margin: 0; }
+.limits__fields--off { grid-template-columns: auto; justify-content: end; }

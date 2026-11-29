@@ -229,8 +229,8 @@ class DeckListPerformanceTests(APITestCase):
         cfg = _config(self.user)
         for i in range(15):
             Deck.objects.create(user=self.user, name=f"Extra {i}", parent=self.decks[2], config=cfg)
-        # decks + shares prefetch + card counts + review-log counts
-        with self.assertNumQueries(4):
+        # decks + shares prefetch + card counts + review-log counts + language limits
+        with self.assertNumQueries(5):
             res = self.client.get(reverse("deck-list"))
         self.assertEqual(len(res.data), 19)
 
@@ -355,3 +355,58 @@ class DeckLimitsViewTests(APITestCase):
     def test_deck_list_exposes_limits(self):
         res = self.client.get(reverse("deck-list"))
         self.assertEqual(res.data[0]["limits"]["reviews_per_day"], 200)
+
+
+class LanguageLimitViewTests(APITestCase):
+    """/api/language-limits/ — the Settings page's per-language limits."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(email="lang@example.com")
+        self.client.force_authenticate(self.user)
+        cfg = _config(self.user)
+        de = Deck.objects.create(user=self.user, name="DE", config=cfg, language="de")
+        other = Deck.objects.create(user=self.user, name="Mixed", config=cfg)
+        Card.objects.create(deck=de, front="Haus", back="house")
+        Card.objects.create(deck=de, front="Tisch", back="table")
+        Card.objects.create(deck=other, front="cat", back="گربه", language="en")
+        Card.objects.create(deck=other, front="?", back="?")  # no language at all
+
+    def test_lists_front_languages_with_no_limit_by_default(self):
+        res = self.client.get(reverse("language-limit-list"))
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(
+            res.data,
+            [
+                {"language": "de", "card_count": 2, "limits": None},
+                {"language": "en", "card_count": 1, "limits": None},
+            ],
+        )
+
+    def test_put_then_delete(self):
+        url = reverse("language-limit-detail", args=["de"])
+        res = self.client.put(url, {"reviews_per_day": 50, "new_min_per_day": 5, "new_per_day": 10}, format="json")
+        self.assertEqual(res.status_code, 200, res.content)
+        self.assertEqual(res.data["limits"], {"reviews_per_day": 50, "new_min_per_day": 5, "new_per_day": 10})
+        listed = self.client.get(reverse("language-limit-list")).data
+        self.assertEqual(listed[0]["limits"]["reviews_per_day"], 50)
+
+        self.assertEqual(self.client.delete(url).status_code, 204)
+        listed = self.client.get(reverse("language-limit-list")).data
+        self.assertIsNone(listed[0]["limits"])
+
+    def test_validates_like_deck_limits(self):
+        url = reverse("language-limit-detail", args=["de"])
+        self.assertEqual(self.client.put(url, {"reviews_per_day": 120}, format="json").status_code, 400)
+        res = self.client.put(url, {"new_min_per_day": 30, "new_per_day": 10}, format="json")
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("new_min_per_day", res.data)
+
+    def test_rejects_a_bad_language_code(self):
+        url = reverse("language-limit-detail", args=["german!"])
+        self.assertEqual(self.client.put(url, {"reviews_per_day": 50}, format="json").status_code, 400)
+
+    def test_limits_are_per_user(self):
+        other = User.objects.create_user(email="other-lang@example.com")
+        self.client.put(reverse("language-limit-detail", args=["de"]), {"reviews_per_day": 50}, format="json")
+        self.client.force_authenticate(other)
+        self.assertEqual(self.client.get(reverse("language-limit-list")).data, [])

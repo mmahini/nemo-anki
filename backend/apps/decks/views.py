@@ -1,3 +1,5 @@
+import re
+
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
@@ -9,7 +11,7 @@ from rest_framework.views import APIView
 from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
 
-from .models import Deck, DeckConfig, DeckShare
+from .models import Deck, DeckConfig, DeckShare, LanguageLimit
 from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
 
 
@@ -369,6 +371,73 @@ class DeckLimitsView(APIView):
         return Response(DeckSerializer(deck, context={"request": request}).data)
 
     patch = put
+
+
+def _limits_dict(obj) -> dict:
+    return {
+        "reviews_per_day": obj.reviews_per_day,
+        "new_min_per_day": obj.new_min_per_day,
+        "new_per_day": obj.new_per_day,
+    }
+
+
+class LanguageLimitListView(APIView):
+    """GET /api/language-limits/ — one row per front language the user has
+    cards in (card `language`, else the deck's), plus any language that still
+    has a stored limit: {language, card_count, limits | null}. `limits` null
+    means no language-level limit."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        from django.db.models import Count
+
+        from apps.cards.models import Card, CardDirection
+        from apps.cards.queue import card_language
+
+        counts = {
+            row["lang"]: row["n"]
+            for row in Card.objects.filter(deck__user=request.user, direction=CardDirection.FORWARD)
+            .annotate(lang=card_language())
+            .values("lang")
+            .annotate(n=Count("id"))
+            if row["lang"]
+        }
+        stored = {ll.language: ll for ll in LanguageLimit.objects.filter(user=request.user)}
+        rows = [
+            {
+                "language": lang,
+                "card_count": counts.get(lang, 0),
+                "limits": _limits_dict(stored[lang]) if lang in stored else None,
+            }
+            for lang in sorted(set(counts) | set(stored), key=lambda k: (-counts.get(k, 0), k))
+        ]
+        return Response(rows)
+
+
+class LanguageLimitDetailView(APIView):
+    """PUT /api/language-limits/<lang>/ sets that language's daily limits
+    (same three numbers and validation as a deck's); DELETE removes them
+    ("no limit")."""
+
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request, lang):
+        lang = lang.lower()
+        if not re.fullmatch(r"[a-z]{2,4}", lang):
+            return Response({"detail": "Unknown language."}, status=status.HTTP_400_BAD_REQUEST)
+        existing = LanguageLimit.objects.filter(user=request.user, language=lang).first()
+        base = _limits_dict(existing) if existing else _limits_dict(LanguageLimit())
+        serializer = DeckLimitsSerializer(data={**base, **request.data})
+        serializer.is_valid(raise_exception=True)
+        obj, _ = LanguageLimit.objects.update_or_create(
+            user=request.user, language=lang, defaults=serializer.validated_data
+        )
+        return Response({"language": lang, "limits": _limits_dict(obj)})
+
+    def delete(self, request, lang):
+        LanguageLimit.objects.filter(user=request.user, language=lang.lower()).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class DeckConfigDetailView(APIView):

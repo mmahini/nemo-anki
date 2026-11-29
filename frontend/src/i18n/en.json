@@ -794,7 +794,9 @@
       "reviews": "Daily reviews: how many cards one day's study round holds. New cards count toward it too.",
       "newMax": "New cards — max: at most this many new cards are introduced per day.",
       "newMin": "New cards — min: this many slots are kept for new cards first, so they always make it into the day's round even when lots of reviews are due.",
-      "subdecks": "When you study a deck, its limits cover its sub-decks too."
+      "subdecks": "When you study a deck, its limits cover its sub-decks too.",
+      "language": "These limits are one shared budget for all your decks whose cards are in that language (the language on the front of the card).",
+      "languageStricter": "Each deck's own limits still apply inside it, so whichever is stricter wins. The minimum new cards for a language are always kept a place in the day's round."
     },
     "reviewsPerDay": "Daily reviews",
     "newMin": "New cards (min)",
@@ -807,6 +809,11 @@
       "minOverMax": "The minimum can't be more than the maximum.",
       "minOverReviews": "The minimum can't be more than the daily reviews.",
       "range": "Enter whole numbers from 0 to {{max}}."
-    }
+    },
+    "languageLimitsTitle": "Daily limits per language",
+    "noLimit": "No limit",
+    "languageLimited": "Limited",
+    "cardCount_one": "{{count}} card",
+    "cardCount_other": "{{count}} cards"
   }
 }
