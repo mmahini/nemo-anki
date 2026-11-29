@@ -27,7 +27,13 @@ class DeckConfig(models.Model):
     minimum_interval = models.PositiveIntegerField(default=1)      # days
     maximum_interval = models.PositiveIntegerField(default=36500)  # days
 
+    # Daily limits. `reviews_per_day` is the size of the whole daily round —
+    # new cards count against it too (as in Anki's v3 scheduler), so due
+    # reviews normally crowd new cards out. `new_min_per_day` reserves that
+    # many of the round's slots for new cards anyway; `new_per_day` is the
+    # most new cards introduced in a day. See apps.cards.queue.daily_allowance.
     new_per_day = models.PositiveIntegerField(default=20)
+    new_min_per_day = models.PositiveIntegerField(default=0)
     reviews_per_day = models.PositiveIntegerField(default=200)
 
     leech_threshold = models.PositiveIntegerField(default=8)

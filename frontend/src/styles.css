@@ -2860,3 +2860,55 @@ body.reels-immersive .reels-feed__pill {
   .ipreview__nav .btn { padding-inline: 12px; }
   .ipreview__nav kbd { display: none; }
 }
+
+/* ---------- Settings: per-deck daily limits ---------- */
+.settings { display: grid; gap: 16px; max-width: 860px; }
+.settings__section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.settings__section h2 { font-size: 1.1rem; }
+.settings__help {
+  margin: 0 0 16px;
+  padding-inline-start: 18px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.limits { list-style: none; margin: 0; padding: 0; display: grid; }
+.limits__row {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  /* Sub-decks step in under their parent (logical: right in RTL). */
+  padding-inline-start: calc(var(--depth, 0) * 16px);
+  border-top: 1px solid var(--line-soft);
+}
+.limits__row:first-child { border-top: 0; }
+.limits__deck { display: flex; flex-direction: column; min-width: 0; }
+.limits__name { font-weight: 600; overflow-wrap: anywhere; }
+.limits__path { font-size: 0.75rem; color: var(--ink-faint); overflow-wrap: anywhere; }
+.limits__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+.limits__field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.limits__field .input { width: 100%; }
+.limits__field .input[aria-invalid="true"] { border-color: var(--again); }
+.limits__label { font-size: 0.75rem; color: var(--ink-faint); font-weight: 600; }
+.limits__msg { margin: 0; font-size: 0.8rem; color: var(--good); }
+.limits__msg--error { color: var(--again); }
+
+@media (max-width: 560px) {
+  .settings__section { padding: 16px 14px; }
+  .limits__row { padding-inline-start: calc(var(--depth, 0) * 10px); }
+  .limits__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .limits__save { grid-column: 1 / -1; justify-content: center; }
+  /* A disabled full-width button under every deck is just noise on a phone. */
+  .limits__save--idle { display: none; }
+}

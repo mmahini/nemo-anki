@@ -16,7 +16,8 @@
     "howItWorks": "How it works",
     "invite": "Invite friends",
     "classroom": "Classroom",
-    "reels": "Reels"
+    "reels": "Reels",
+    "settings": "Settings"
   },
   "studyReminder": {
     "label": "Daily reminder",
@@ -785,5 +786,27 @@
     "iosStep3": "Tap “Add” at the top — the app appears on your home screen.",
     "androidStep1": "Open the browser menu (⋮ at the top).",
     "androidStep2": "Tap “Add to Home screen”, then confirm."
+  },
+  "settings": {
+    "title": "Settings",
+    "dailyLimitsTitle": "Daily study limits per deck",
+    "help": {
+      "reviews": "Daily reviews: how many cards one day's study round holds. New cards count toward it too.",
+      "newMax": "New cards — max: at most this many new cards are introduced per day.",
+      "newMin": "New cards — min: this many slots are kept for new cards first, so they always make it into the day's round even when lots of reviews are due.",
+      "subdecks": "When you study a deck, its limits cover its sub-decks too."
+    },
+    "reviewsPerDay": "Daily reviews",
+    "newMin": "New cards (min)",
+    "newMax": "New cards (max)",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "saveFailed": "Couldn't save — try again.",
+    "noDecks": "You don't have any decks yet.",
+    "error": {
+      "minOverMax": "The minimum can't be more than the maximum.",
+      "minOverReviews": "The minimum can't be more than the daily reviews.",
+      "range": "Enter whole numbers from 0 to {{max}}."
+    }
   }
 }

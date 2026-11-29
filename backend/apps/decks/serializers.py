@@ -10,6 +10,30 @@ class DeckConfigSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "created_at"]
 
 
+REVIEWS_PER_DAY_CHOICES = [25, 50, 75, 100, 150, 200, 350, 500]
+MAX_NEW_PER_DAY = 500
+
+
+class DeckLimitsSerializer(serializers.Serializer):
+    """A deck's daily study limits (stored on its DeckConfig)."""
+
+    reviews_per_day = serializers.ChoiceField(choices=REVIEWS_PER_DAY_CHOICES)
+    new_min_per_day = serializers.IntegerField(min_value=0, max_value=MAX_NEW_PER_DAY)
+    new_per_day = serializers.IntegerField(min_value=0, max_value=MAX_NEW_PER_DAY)
+
+    def validate(self, attrs):
+        lo, hi = attrs["new_min_per_day"], attrs["new_per_day"]
+        if lo > hi:
+            raise serializers.ValidationError(
+                {"new_min_per_day": "The minimum can't be more than the maximum."}
+            )
+        if lo > attrs["reviews_per_day"]:
+            raise serializers.ValidationError(
+                {"new_min_per_day": "The minimum can't be more than the daily review limit."}
+            )
+        return attrs
+
+
 class DeckSerializer(serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
     # Study counts injected by the view (avoids N+1 in the serializer).
@@ -18,6 +42,7 @@ class DeckSerializer(serializers.ModelSerializer):
     owner_email = serializers.CharField(source="user.email", read_only=True)
     shared_with = serializers.SerializerMethodField()
     card_count = serializers.SerializerMethodField()
+    limits = serializers.SerializerMethodField()
 
     class Meta:
         model = Deck
@@ -34,6 +59,7 @@ class DeckSerializer(serializers.ModelSerializer):
             "owner_email",
             "shared_with",
             "card_count",
+            "limits",
             "created_at",
         ]
         read_only_fields = ["id", "full_name", "created_at"]
@@ -64,6 +90,14 @@ class DeckSerializer(serializers.ModelSerializer):
                 shares = obj.shares.select_related("user")
             return [s.user.email for s in shares]
         return []
+
+    def get_limits(self, obj) -> dict:
+        cfg = obj.config
+        return {
+            "reviews_per_day": cfg.reviews_per_day,
+            "new_min_per_day": cfg.new_min_per_day,
+            "new_per_day": cfg.new_per_day,
+        }
 
     def get_card_count(self, obj) -> int:
         if hasattr(obj, "_card_count"):

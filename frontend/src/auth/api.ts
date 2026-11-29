@@ -286,6 +286,14 @@ export type NounGender = {
 
 export type DeckCounts = { new: number; learning: number; due: number; total: number };
 
+/** A deck's daily study limits (Settings page). `reviews_per_day` is the whole
+ * daily round, new cards included; `new_min_per_day` of its slots are kept for
+ * new cards; `new_per_day` caps new cards per day. */
+export type DeckLimits = { reviews_per_day: number; new_min_per_day: number; new_per_day: number };
+
+export const REVIEWS_PER_DAY_CHOICES = [25, 50, 75, 100, 150, 200, 350, 500] as const;
+export const MAX_NEW_PER_DAY = 500;
+
 export type Deck = {
   id: number;
   name: string;
@@ -303,6 +311,7 @@ export type Deck = {
   shared_with: string[];
   /** Total (forward) cards in this deck + its subtree. */
   card_count: number;
+  limits: DeckLimits;
   created_at: string;
 };
 
@@ -463,6 +472,12 @@ export function updateDeck(
   payload: Partial<{ name: string; parent: number | null; language: "de" | "en" | "" }>,
 ): Promise<Deck> {
   return jsonRequest<Deck>(`/api/decks/${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
+}
+
+/** Save a deck's daily limits. The backend gives the deck its own options
+ * preset first if it shares one, so other decks never change with it. */
+export function updateDeckLimits(id: number, limits: DeckLimits): Promise<Deck> {
+  return jsonRequest<Deck>(`/api/decks/${id}/limits/`, { method: "PUT", body: JSON.stringify(limits) });
 }
 
 export function deleteDeck(id: number): Promise<void> {

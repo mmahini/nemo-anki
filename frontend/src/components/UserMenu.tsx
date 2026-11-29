@@ -247,6 +247,15 @@ export default function UserMenu() {
             </Link>
 
             <Link
+              to="/app/settings"
+              className="usermenu__item"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+            >
+              {t("nav.settings")}
+            </Link>
+
+            <Link
               to="/welcome"
               className="usermenu__item"
               role="menuitem"
