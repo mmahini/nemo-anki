@@ -406,10 +406,22 @@ class DeckProfileView(APIView):
             .order_by("-id")
             .values("front", "back", "synonyms", "article", "card_type")[:40]
         )
+        # A deck saved as "Other" still has per-card languages — use the most
+        # common one so the import doesn't fall back to guessing.
+        front_language = deck.language
+        if not front_language:
+            from django.db.models import Count
+
+            top = (
+                Card.objects.filter(deck=deck, reverse_of__isnull=True, language__in=["de", "en"])
+                .values("language").annotate(n=Count("id")).order_by("-n").first()
+            )
+            front_language = top["language"] if top else ""
         return Response(
             {
                 "id": deck.id,
                 "language": deck.language,
+                "front_language": front_language,
                 "back_language": guess_back_language([c["back"] for c in cards], deck.language),
                 "card_count": Card.objects.filter(deck=deck, reverse_of__isnull=True).count(),
                 "samples": cards[:3],

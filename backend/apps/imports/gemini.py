@@ -53,23 +53,17 @@ below (a section of a {language_name} coursebook or a word list) into \
 spaced-repetition cards.
 
 Return ONLY a JSON array. Each element has these keys:
-- "card_type": one of "vocab", "sentence", "grammar", "verb", "adjective", \
+{language_key}- "card_type": one of "vocab", "sentence", "grammar", "verb", "adjective", \
 "adverb", "preposition". {type_rules}
 - "front": the prompt shown first (the {language_name} term/sentence, or for \
-grammar a cloze prompt using ___ for the gap). For nouns, WITHOUT the article \
-and without dictionary plural notation like ",-en" (that goes in "plural").
-- "plural": for a noun, its plural form WITH the plural article (e.g. "die \
-Besprechungen"). The text may give it in dictionary notation after a comma: \
-"Besprechung,-en" -> "die Besprechungen", "Tisch, -e" -> "die Tische", \
-"Haus, ¨-er" -> "die Häuser". "" if not a noun.
+grammar a cloze prompt using ___ for the gap). Copy it from the text in the \
+language it is written in — NEVER translate the front into another language. \
+{front_rule}
 - "synonyms": array of {language_name} synonyms of the front term. In the text, \
-"=" joins synonyms: "anfangen = beginnen = starten" is ONE card with front \
-"anfangen" and synonyms ["beginnen", "starten"]. Nouns keep their OWN article \
-(it may differ from the front's gender) and drop plural notation: \
-"die Besprechung,-en = die Sitzung,-en = das Meeting" -> front "Besprechung", \
-synonyms ["die Sitzung", "das Meeting"]. If a noun synonym has no article in \
-the text, add the correct one. Never put a synonym in "back" and never split \
-synonyms into separate cards. Empty array when there are none.
+"=" joins synonyms: "start = begin = commence" is ONE card with front "start" \
+and synonyms ["begin", "commence"]. Never put a synonym in "back" and never \
+split synonyms into separate cards. Empty array when there are none. \
+{synonym_rule}
 - "back": the answer, written in {back_language}: a concise translation of the \
 front (or the form that fills the grammar gap). ALWAYS fill it — when the text \
 gives only the word, translate it yourself; never leave "back" empty. If the \
@@ -78,20 +72,10 @@ text already gives a meaning after ":" or a dash, use it (translated into \
 separated by " / " or "=" together in "back", joined by ", ".
 - "reading": phonetic transcription / pronunciation of the front (IPA-ish or \
 simple), or "" if not applicable.
-- "article": for {language_name} nouns one of "der","die","das","plural"; \
-otherwise "none".
-- "example": a short example sentence using the item, or "".
+{noun_rules}
+- "example": a short {language_name} example sentence using the item, or "".
 - "notes": for grammar cards, a one-line rule explanation; else "".
 - "tags": array of short topic tags (lowercase), may be empty.
-- "genders": ONLY for German "sentence" and "grammar" cards (else []): one \
-object per noun in the front, in order of appearance, with "noun" (exactly as \
-written), "gender" (its TRUE dictionary gender — one of "der","die","das",\
-"plural" — NOT the case-inflected article; e.g. in "Ich gebe der Frau das \
-Buch", Frau is "die"), "article" (the article/determiner as written before \
-it, or ""), "case" ("Nominativ","Akkusativ","Dativ" or "Genitiv"), "reason" \
-(a short beginner-friendly English explanation of why that case is used) and \
-"trigger" (the exact word that forces the case — the preposition or governing \
-verb — or "" for a plain subject).
 
 In a word list every non-empty line is exactly one card, in the same order. \
 "Programmierer/in" is one card (masculine/feminine forms), not two. Do not add \
@@ -101,6 +85,62 @@ markdown fences, no commentary.
 TEXT:
 {text}
 """
+
+# German-only noun handling (articles, plurals, sentence genders). Used as-is
+# for German decks, gated per card when the language is unknown, and replaced
+# by _NOUN_RULES_PLAIN for every other language — an English deck must never
+# get der/die/das.
+_NOUN_RULES_DE = """- "article": for a German noun one of "der","die","das","plural"; \
+otherwise "none".
+- "plural": for a German noun, its plural WITH the plural article (e.g. "die \
+Besprechungen"). The text may give it in dictionary notation after a comma: \
+"Besprechung,-en" -> "die Besprechungen", "Tisch, -e" -> "die Tische", \
+"Haus, ¨-er" -> "die Häuser". "" if not a noun.
+- "genders": ONLY for German "sentence" and "grammar" cards (else []): one \
+object per noun in the front, in order of appearance, with "noun" (exactly as \
+written), "gender" (its TRUE dictionary gender — one of "der","die","das",\
+"plural" — NOT the case-inflected article; e.g. in "Ich gebe der Frau das \
+Buch", Frau is "die"), "article" (the article/determiner as written before \
+it, or ""), "case" ("Nominativ","Akkusativ","Dativ" or "Genitiv"), "reason" \
+(a short beginner-friendly English explanation of why that case is used) and \
+"trigger" (the exact word that forces the case — the preposition or governing \
+verb — or "" for a plain subject)."""
+
+_NOUN_RULES_PLAIN = """- "article": always "none" ({language_name} has no grammatical gender \
+articles to learn here).
+- "plural": "" (leave empty).
+- "genders": [] (always empty)."""
+
+_FRONT_RULE_DE = """For German nouns, WITHOUT the article and without \
+dictionary plural notation like ",-en" (that goes in "plural")."""
+
+_SYNONYM_RULE_DE = """German noun synonyms keep their OWN article (it may \
+differ from the front's gender) and drop plural notation: "die Besprechung,-en \
+= die Sitzung,-en = das Meeting" -> front "Besprechung", synonyms ["die \
+Sitzung", "das Meeting"]. If a German noun synonym has no article, add it."""
+
+_LANGUAGE_KEY_AUTO = """- "language": the language of the front: "de" for German, "en" for \
+English, "" for anything else. Apply the German-only rules below ONLY to \
+cards whose language is "de".
+"""
+
+
+def _parse_prompt(text: str, language: str, back_language: str) -> str:
+    german = language == "de"
+    unknown = language not in ("de", "en")
+    rich = german or unknown  # German rules apply (gated per card if unknown)
+    return _PROMPT.format(
+        language_name=_LANG_NAMES.get(language, "the target language"),
+        language_key=_LANGUAGE_KEY_AUTO if unknown else "",
+        back_language=back_language,
+        type_rules=_TYPE_RULES,
+        front_rule=_FRONT_RULE_DE if rich else "",
+        synonym_rule=_SYNONYM_RULE_DE if rich else "",
+        noun_rules=_NOUN_RULES_DE if rich else _NOUN_RULES_PLAIN.replace(
+            "{language_name}", _LANG_NAMES.get(language, "this language")
+        ),
+        text=text[:12000],
+    )
 
 _LANG_NAMES = {"de": "German", "en": "English", "": "the target language"}
 
@@ -1192,12 +1232,7 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
 
 
 def _parse_with_gemini(text: str, language: str, back_language: str) -> list[dict]:
-    prompt = _PROMPT.format(
-        language_name=_LANG_NAMES.get(language, "the target language"),
-        back_language=back_language,
-        type_rules=_TYPE_RULES,
-        text=text[:12000],
-    )
+    prompt = _parse_prompt(text, language, back_language)
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
         f"{settings.GEMINI_MODEL}:generateContent?key={settings.GEMINI_API_KEY}"
@@ -1293,16 +1328,21 @@ def _clean_synonyms(raw, front: str, language: str) -> list[str]:
 
 
 def _normalise(item: dict, language: str) -> dict:
+    # The deck's language wins; when it's unknown the model reports one per card.
+    if language not in ("de", "en"):
+        language = item.get("language") if item.get("language") in ("de", "en") else ""
     card_type = item.get("card_type") if item.get("card_type") in ALLOWED_TYPES else "vocab"
-    article = item.get("article") if item.get("article") in ALLOWED_ARTICLES else "none"
+    # Articles / plurals / noun genders are German-only — never on other languages.
+    german = language == "de"
+    article = item.get("article") if german and item.get("article") in ALLOWED_ARTICLES else "none"
     tags = item.get("tags")
     if not isinstance(tags, list):
         tags = []
     # Safety net: if the model left "a = b" in the front, split it here.
     front_parts = split_synonyms(str(item.get("front", "")))
     front = front_parts[0] if front_parts else ""
-    plural = str(item.get("plural", "")).strip()
-    if language == "de":
+    plural = str(item.get("plural", "")).strip() if german else ""
+    if german:
         m = _ARTICLE_PREFIX.match(front)
         if m and article == "none":
             article = m.group(1).lower()

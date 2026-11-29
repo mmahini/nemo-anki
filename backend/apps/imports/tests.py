@@ -837,3 +837,41 @@ class SentenceGendersParseTests(TestCase):
         self.assertEqual(vocab["genders"], [])
         english = _normalise({"card_type": "sentence", "front": "I go home.", "genders": nouns}, "en")
         self.assertEqual(english["genders"], [])
+
+
+class ParseLanguageAwareTests(TestCase):
+    """An English deck must never get German articles / plurals / genders."""
+
+    def test_english_cards_drop_german_fields_even_if_model_returns_them(self):
+        from .gemini import _normalise
+
+        card = _normalise(
+            {"front": "table", "back": "میز", "article": "der", "plural": "die Tische",
+             "synonyms": ["der desk"], "genders": [{"noun": "table", "gender": "der"}]},
+            "en",
+        )
+        self.assertEqual(card["language"], "en")
+        self.assertEqual(card["article"], "none")
+        self.assertEqual(card["plural"], "")
+        self.assertEqual(card["genders"], [])
+        self.assertEqual(card["front"], "table")
+
+    def test_unknown_deck_language_uses_per_card_language(self):
+        from .gemini import _normalise
+
+        de = _normalise({"language": "de", "front": "Tisch", "article": "der"}, "")
+        en = _normalise({"language": "en", "front": "table", "article": "der"}, "")
+        self.assertEqual((de["language"], de["article"]), ("de", "der"))
+        self.assertEqual((en["language"], en["article"]), ("en", "none"))
+
+    def test_english_prompt_has_no_german_noun_rules(self):
+        from .gemini import _parse_prompt
+
+        en = _parse_prompt("table", "en", "Persian")
+        self.assertIn('"article": always "none"', en)
+        self.assertNotIn("Besprechung", en)
+        self.assertNotIn('"language":', en)
+        de = _parse_prompt("Tisch", "de", "Persian")
+        self.assertIn('"der","die","das","plural"', de)
+        auto = _parse_prompt("Tisch", "", "Persian")
+        self.assertIn('"language": the language of the front', auto)
