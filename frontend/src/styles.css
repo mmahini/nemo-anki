@@ -696,6 +696,15 @@ kbd {
 .face__termrow { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .face__term { font-size: 2.2rem; font-weight: 700; line-height: 1.1; white-space: pre-wrap; }
 .face__term--meaning { font-weight: 600; color: var(--ink-soft); }
+/* Longer prompts (sentences) step down in size so they fit the card; the
+   speak/mic buttons then drop onto their own line under the text. */
+.face__term--m { font-size: clamp(1.4rem, 5.6vw, 1.75rem); line-height: 1.25; }
+.face__term--l { font-size: clamp(1.2rem, 4.8vw, 1.45rem); line-height: 1.35; font-weight: 600; }
+.face__term--xl { font-size: clamp(1.05rem, 4.2vw, 1.25rem); line-height: 1.45; font-weight: 600; }
+.face__term--m, .face__term--l, .face__term--xl { text-wrap: balance; overflow-wrap: anywhere; }
+.face__term--l, .face__term--xl { flex-basis: 100%; }
+.face__answer--m { font-size: 1.25rem; line-height: 1.4; }
+.face__answer--l { font-size: 1.08rem; line-height: 1.5; font-weight: 500; }
 .face__dirbadge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; color: var(--ink-faint); text-transform: uppercase; }
 .face__hint { font-size: 0.8rem; color: var(--ink-faint); }
 .face__answer { font-size: 1.5rem; font-weight: 600; white-space: pre-wrap; }
