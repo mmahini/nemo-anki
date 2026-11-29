@@ -208,6 +208,10 @@ CDP_WRITE_KEY = os.getenv("CDP_WRITE_KEY", "")
 # are free). At 5, a Basic day (80) buys 16 reels. Env-tunable so pricing can
 # move without a deploy.
 REELS_VIEW_QUOTA_UNITS = int(os.getenv("REELS_VIEW_QUOTA_UNITS", "5"))
+# "Make cards from this reel" (Gemini on the caption). Off by default: hidden
+# for everyone and the endpoint refuses. Set REELS_MAKE_CARDS_ENABLED=1 to
+# bring it back.
+REELS_MAKE_CARDS_ENABLED = os.getenv("REELS_MAKE_CARDS_ENABLED", "0") == "1"
 GEMINI_VERIFY_SSL = os.getenv("GEMINI_VERIFY_SSL", "1") != "0"
 
 # Auto image lookup (Gemini picks a search phrase, Openverse supplies the

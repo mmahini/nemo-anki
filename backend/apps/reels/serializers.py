@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import serializers
 
 from apps.accounts.languages import label as language_label
@@ -72,7 +73,9 @@ class ReelSerializer(serializers.ModelSerializer):
     def get_make_cards(self, obj) -> str | None:
         """How "make cards from this reel" would run: "linked" (curated deck,
         free), "ai" (caption-derived, costs quota), or None (nothing to work
-        with — the client hides the button)."""
+        with, or the feature is switched off — the client hides the button)."""
+        if not settings.REELS_MAKE_CARDS_ENABLED:
+            return None
         if obj.linked_deck_id:
             return "linked"
         if obj.title or obj.caption:

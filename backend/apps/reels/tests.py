@@ -715,6 +715,7 @@ class UnseenCountTests(TestCase):
         self.assertEqual(self.client.get(self.url).data["count"], 0)
 
 
+@override_settings(REELS_MAKE_CARDS_ENABLED=True)
 class MakeCardsTests(TestCase):
     """"Make cards from this reel." The invariants that matter:
 
@@ -1011,3 +1012,29 @@ class ReelViewQuotaTests(TestCase):
         self.assertEqual(self._usage(), 80)
         with self.assertRaises(Throttled):
             consume_ai_quota(self.user)
+
+
+class MakeCardsDisabledTests(TestCase):
+    """Off by default: no button for anyone, and the endpoint never reaches
+    Gemini or the quota."""
+
+    def setUp(self):
+        self.source = make_source()
+        self.reel = make_reel(self.source, key="OFF1", days_old=1, caption="Guten Morgen")
+        from rest_framework.test import APIClient
+
+        self.user = User.objects.create_user(email="reel-off@example.com")
+        self.api = APIClient()
+        self.api.force_authenticate(self.user)
+
+    @patch("apps.reels.cards.ensure_drafts")
+    def test_hidden_and_refused_by_default(self, ensure_drafts):
+        from apps.subscriptions.models import AiUsage
+
+        from .serializers import ReelSerializer
+
+        self.assertIsNone(ReelSerializer(self.reel).data["make_cards"])
+        res = self.api.post(reverse("reel-make-cards", args=[self.reel.pk]))
+        self.assertEqual(res.status_code, 404)
+        ensure_drafts.assert_not_called()
+        self.assertFalse(AiUsage.objects.filter(user=self.user).exists())
