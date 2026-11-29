@@ -2832,6 +2832,8 @@ body.reels-immersive .reels-feed__pill {
 .ipreview__del { color: var(--again); }
 .ipreview__editor { width: 100%; max-width: 640px; }
 
+.import__aiwarn { background: #fff8e6; border-color: #f3d48b; color: #7a5400; font-size: 0.9rem; margin-bottom: 14px; }
+
 /* Final confirmation — pinned so it's always reachable while reviewing. */
 .import__confirmbar {
   position: sticky; bottom: 0; z-index: 5;

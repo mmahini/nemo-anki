@@ -250,7 +250,8 @@
     "previewRemove": "✕ Remove",
     "previewReverse": "reverse card too",
     "previewEmpty": "No cards left.",
-    "confirmBtn": "✓ Confirm — add {{count}} cards to {{deck}}"
+    "confirmBtn": "✓ Confirm — add {{count}} cards to {{deck}}",
+    "aiFallback": "⚠️ The AI translator isn't available right now, so cards were made without it: only lines where you wrote a meaning got a back ({{missing}} cards have an empty back). You can fill them with Translate on each card, or try again later."
   },
   "study": {
     "backToDecks": "← Decks",

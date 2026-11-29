@@ -343,6 +343,14 @@ export default function ImportPage() {
               </div>
             </div>
 
+            {source.startsWith("fallback") && (
+              <div className="panel import__aiwarn" role="status">
+                {t("import.aiFallback", {
+                  missing: drafts.filter((d) => !d.back.trim()).length,
+                })}
+              </div>
+            )}
+
             {reviewView === "cards" ? (
               <ImportPreview drafts={drafts} backLanguage={backLang} onChange={updateDraft} onRemove={removeDraft} />
             ) : (
