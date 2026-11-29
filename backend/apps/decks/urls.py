@@ -6,6 +6,7 @@ from .views import (
     DeckConfigDetailView,
     DeckDetailView,
     DeckImportView,
+    DeckLimitsView,
     DeckListView,
     DeckProfileView,
     DeckSeedView,
@@ -24,6 +25,7 @@ urlpatterns = [
     path("decks/<int:pk>/autotype/", DeckAutotypeView.as_view(), name="deck-autotype"),
     path("decks/<int:pk>/shares/", DeckSharesView.as_view(), name="deck-shares"),
     path("decks/<int:pk>/profile/", DeckProfileView.as_view(), name="deck-profile"),
+    path("decks/<int:pk>/limits/", DeckLimitsView.as_view(), name="deck-limits"),
     path("decks/<int:pk>/import/", DeckImportView.as_view(), name="deck-import"),
     path("deck-configs/<int:pk>/", DeckConfigDetailView.as_view(), name="deck-config-detail"),
 ]

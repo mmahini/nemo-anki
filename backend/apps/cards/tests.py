@@ -520,3 +520,126 @@ class BulkCreateSynonymsTests(APITestCase):
         self.assertEqual(cards.count(), 2)  # forward + reverse
         for c in cards:
             self.assertEqual(c.synonyms, ["beginnen", "starten"])
+
+
+class DailyLimitQueueTests(TestCase):
+    """The study queue honours a deck's daily limits: `reviews_per_day` is the
+    whole round (new cards included), `new_per_day` caps new cards and
+    `new_min_per_day` keeps slots for new cards even with a review backlog."""
+
+    def setUp(self):
+        from .models import CardState
+
+        self.S = CardState
+        self.user = User.objects.create_user(email="limits@example.com")
+        self.cfg = DeckConfig.objects.create(
+            user=self.user, name="Default", reviews_per_day=25, new_per_day=10, new_min_per_day=0
+        )
+        self.root = Deck.objects.create(user=self.user, name="Book", config=self.cfg)
+        self.child = Deck.objects.create(user=self.user, name="Ch1", parent=self.root, config=self.cfg)
+        self.now = timezone.now()
+
+    def _cards(self, deck, state, n):
+        due = self.now - timedelta(hours=1)
+        return [
+            Card.objects.create(deck=deck, front=f"{state}{deck.id}-{i}", back="b", state=state, due=due, position=i)
+            for i in range(n)
+        ]
+
+    def _queue(self, deck=None):
+        from .queue import study_queue
+
+        q = study_queue(deck or self.root, self.now, limit=0)
+        return (
+            sum(c.state == self.S.NEW for c in q),
+            sum(c.state == self.S.REVIEW for c in q),
+        )
+
+    def _set(self, **kw):
+        for k, v in kw.items():
+            setattr(self.cfg, k, v)
+        self.cfg.save()
+        self.root.refresh_from_db()
+
+    def test_reviews_fill_the_round_and_crowd_out_new_without_a_minimum(self):
+        self._cards(self.root, self.S.REVIEW, 40)
+        self._cards(self.root, self.S.NEW, 30)
+        self.assertEqual(self._queue(), (0, 25))
+
+    def test_minimum_new_cards_are_guaranteed_inside_the_round(self):
+        self._cards(self.root, self.S.REVIEW, 40)
+        self._cards(self.root, self.S.NEW, 30)
+        self._set(new_min_per_day=5)
+        self.assertEqual(self._queue(), (5, 20))
+
+    def test_new_cards_fill_free_slots_up_to_the_maximum(self):
+        self._cards(self.root, self.S.REVIEW, 3)
+        self._cards(self.root, self.S.NEW, 30)
+        self._set(new_min_per_day=2)
+        self.assertEqual(self._queue(), (10, 3))
+
+    def test_minimum_is_capped_by_the_maximum_and_by_what_exists(self):
+        self._cards(self.root, self.S.REVIEW, 40)
+        self._cards(self.root, self.S.NEW, 2)
+        self._set(new_min_per_day=8)
+        self.assertEqual(self._queue(), (2, 23))
+
+    def test_answers_today_use_up_the_round_and_the_minimum(self):
+        reviews = self._cards(self.root, self.S.REVIEW, 40)
+        new = self._cards(self.root, self.S.NEW, 30)
+        self._set(new_min_per_day=5)
+        for c in new[:3]:
+            ReviewLog.objects.create(card=c, user=self.user, rating=3, state_before=self.S.NEW,
+                                     state_after=self.S.LEARNING, prev_snapshot={})
+            c.state = self.S.LEARNING
+            c.due = self.now + timedelta(minutes=10)
+            c.save()
+        for c in reviews[:10]:
+            ReviewLog.objects.create(card=c, user=self.user, rating=3, state_before=self.S.REVIEW,
+                                     state_after=self.S.REVIEW, prev_snapshot={})
+            c.due = self.now + timedelta(days=3)
+            c.save()
+        # 25 - 13 done = 12 left; 2 of the 5 guaranteed new cards remain.
+        self.assertEqual(self._queue(), (2, 10))
+
+    def test_relearning_steps_do_not_use_up_the_round(self):
+        card = self._cards(self.root, self.S.REVIEW, 1)[0]
+        self._cards(self.root, self.S.REVIEW, 40)
+        for before in (self.S.REVIEW, self.S.RELEARNING, self.S.RELEARNING):
+            ReviewLog.objects.create(card=card, user=self.user, rating=1, state_before=before,
+                                     state_after=self.S.RELEARNING, prev_snapshot={})
+        card.state = self.S.RELEARNING
+        card.due = self.now + timedelta(minutes=10)
+        card.save()
+        self.assertEqual(self._queue(), (0, 24))
+
+    def test_parent_deck_pools_its_subtree_under_its_own_limits(self):
+        self._cards(self.root, self.S.REVIEW, 15)
+        self._cards(self.child, self.S.REVIEW, 15)
+        self._cards(self.child, self.S.NEW, 10)
+        self._set(new_min_per_day=4)
+        self.assertEqual(self._queue(), (4, 21))
+        # Studying the child alone: only its own 15 reviews, so new fills to max.
+        self.assertEqual(self._queue(self.child), (10, 15))
+
+    def test_new_cards_are_spread_through_the_reviews(self):
+        from .queue import study_queue
+
+        self._cards(self.root, self.S.REVIEW, 40)
+        self._cards(self.root, self.S.NEW, 30)
+        self._set(new_min_per_day=5)
+        q = study_queue(self.root, self.now, limit=0)
+        first_half = q[: len(q) // 2]
+        self.assertGreaterEqual(sum(c.state == self.S.NEW for c in first_half), 2)
+
+    def test_deck_list_counts_match_the_queue(self):
+        from .queue import bulk_deck_counts, deck_counts
+
+        self._cards(self.root, self.S.REVIEW, 40)
+        self._cards(self.child, self.S.NEW, 30)
+        self._set(new_min_per_day=5)
+        counts = deck_counts(self.root, self.now)
+        self.assertEqual((counts["new"], counts["due"]), self._queue())
+        decks = list(Deck.objects.filter(user=self.user).select_related("config"))
+        bulk = bulk_deck_counts(decks, self.now)[self.root.id]
+        self.assertEqual((bulk["new"], bulk["due"]), self._queue())

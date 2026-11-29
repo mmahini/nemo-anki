@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework import status
@@ -9,7 +10,7 @@ from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
 
 from .models import Deck, DeckConfig, DeckShare
-from .serializers import DeckConfigSerializer, DeckSerializer
+from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
 
 
 def _default_config(user) -> DeckConfig:
@@ -101,7 +102,7 @@ class DecksSharedView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        decks = Deck.objects.filter(shares__user=request.user).distinct()
+        decks = Deck.objects.filter(shares__user=request.user).select_related("config").distinct()
         return Response(DeckSerializer(decks, many=True, context={"request": request}).data)
 
 
@@ -330,6 +331,44 @@ class DeckAutotypeView(APIView):
                 sync_card_group(card)
                 changed += 1
         return Response({"changed": changed, "total": cards.count(), "counts": counts})
+
+
+class DeckLimitsView(APIView):
+    """PUT/PATCH /api/decks/<id>/limits/ — the Settings page's per-deck daily
+    limits. Every deck starts on the user's shared "Default" config, so when
+    the deck's config is used by any other deck it is first copied and the
+    copy given to this deck alone: changing one deck never moves another."""
+
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request, pk):
+        deck = Deck.objects.filter(id=pk, user=request.user).select_related("config").first()
+        if not deck:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        cfg = deck.config
+        current = {
+            "reviews_per_day": cfg.reviews_per_day,
+            "new_min_per_day": cfg.new_min_per_day,
+            "new_per_day": cfg.new_per_day,
+        }
+        serializer = DeckLimitsSerializer(data={**current, **request.data})
+        serializer.is_valid(raise_exception=True)
+        with transaction.atomic():
+            if Deck.objects.filter(config=cfg).exclude(id=deck.id).exists():
+                cfg.pk = None
+                cfg._state.adding = True
+                # Never "Default": that name is looked up with get_or_create.
+                cfg.name = f"{deck.name[:60]} #{deck.id}"
+                cfg.save()
+                deck.config = cfg
+                deck.save(update_fields=["config"])
+            for field, value in serializer.validated_data.items():
+                setattr(cfg, field, value)
+            cfg.save()
+        _with_counts(deck, timezone.now())
+        return Response(DeckSerializer(deck, context={"request": request}).data)
+
+    patch = put
 
 
 class DeckConfigDetailView(APIView):

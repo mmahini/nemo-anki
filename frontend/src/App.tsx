@@ -29,6 +29,7 @@ import Support from "./pages/Support";
 import Subscribe from "./pages/Subscribe";
 import Classroom from "./pages/Classroom";
 import Reels from "./pages/Reels";
+import Settings from "./pages/Settings";
 import BackendStatus from "./components/BackendStatus";
 import UpdateToast from "./components/UpdateToast";
 import SpeechHelp from "./components/SpeechHelp";
@@ -79,6 +80,7 @@ export default function App() {
               <Route path="/app/placement-test" element={<PlacementTest />} />
               <Route path="/app/decks" element={<Decks />} />
               <Route path="/app/stats" element={<Stats />} />
+              <Route path="/app/settings" element={<Settings />} />
               <Route path="/app/decks/:deckId" element={<DeckCards />} />
               <Route path="/app/decks/:deckId/add" element={<AddCard />} />
               <Route path="/app/books" element={<Books />} />

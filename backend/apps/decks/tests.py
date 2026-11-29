@@ -287,3 +287,71 @@ class DeckProfileFrontLanguageTests(APITestCase):
         res = self.client.get(reverse("deck-profile", args=[deck.id]))
         self.assertEqual(res.data["front_language"], "en")
         self.assertEqual(res.data["language"], "")
+
+
+class DeckLimitsViewTests(APITestCase):
+    """PUT /api/decks/<id>/limits/ — the Settings page's per-deck limits."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(email="limits@example.com")
+        self.client.force_authenticate(self.user)
+        self.cfg = _config(self.user)
+        self.a = Deck.objects.create(user=self.user, name="A", config=self.cfg)
+        self.b = Deck.objects.create(user=self.user, name="B", config=self.cfg)
+
+    def _put(self, deck, **data):
+        return self.client.put(reverse("deck-limits", args=[deck.id]), data, format="json")
+
+    def test_updates_only_this_deck_even_when_the_config_is_shared(self):
+        res = self._put(self.a, reviews_per_day=50, new_min_per_day=5, new_per_day=15)
+        self.assertEqual(res.status_code, 200, res.content)
+        self.assertEqual(
+            res.data["limits"], {"reviews_per_day": 50, "new_min_per_day": 5, "new_per_day": 15}
+        )
+        self.a.refresh_from_db()
+        self.b.refresh_from_db()
+        self.assertNotEqual(self.a.config_id, self.cfg.id)
+        self.assertEqual(self.b.config_id, self.cfg.id)
+        self.cfg.refresh_from_db()
+        self.assertEqual((self.cfg.reviews_per_day, self.cfg.new_per_day, self.cfg.new_min_per_day), (200, 20, 0))
+        # The "Default" config is still the only one by that name.
+        self.assertEqual(DeckConfig.objects.filter(user=self.user, name="Default").count(), 1)
+
+    def test_a_deck_with_its_own_config_keeps_it(self):
+        self._put(self.a, reviews_per_day=50)
+        self.a.refresh_from_db()
+        own = self.a.config_id
+        self._put(self.a, reviews_per_day=100)
+        self.a.refresh_from_db()
+        self.assertEqual(self.a.config_id, own)
+        self.assertEqual(self.a.config.reviews_per_day, 100)
+
+    def test_partial_update_keeps_the_other_limits(self):
+        res = self._put(self.a, new_min_per_day=3)
+        self.assertEqual(res.status_code, 200, res.content)
+        self.assertEqual(
+            res.data["limits"], {"reviews_per_day": 200, "new_min_per_day": 3, "new_per_day": 20}
+        )
+
+    def test_rejects_review_limit_outside_the_choices(self):
+        res = self._put(self.a, reviews_per_day=120)
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("reviews_per_day", res.data)
+
+    def test_rejects_min_above_max(self):
+        res = self._put(self.a, new_min_per_day=30, new_per_day=10)
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("new_min_per_day", res.data)
+
+    def test_rejects_min_above_the_review_limit(self):
+        res = self._put(self.a, reviews_per_day=25, new_min_per_day=30, new_per_day=40)
+        self.assertEqual(res.status_code, 400)
+
+    def test_other_users_deck_is_404(self):
+        other = User.objects.create_user(email="other@example.com")
+        deck = Deck.objects.create(user=other, name="X", config=_config(other))
+        self.assertEqual(self._put(deck, reviews_per_day=50).status_code, 404)
+
+    def test_deck_list_exposes_limits(self):
+        res = self.client.get(reverse("deck-list"))
+        self.assertEqual(res.data[0]["limits"]["reviews_per_day"], 200)
