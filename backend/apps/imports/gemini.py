@@ -56,12 +56,20 @@ Return ONLY a JSON array. Each element has these keys:
 - "card_type": one of "vocab", "sentence", "grammar", "verb", "adjective", \
 "adverb", "preposition". {type_rules}
 - "front": the prompt shown first (the {language_name} term/sentence, or for \
-grammar a cloze prompt using ___ for the gap). For nouns, WITHOUT the article.
+grammar a cloze prompt using ___ for the gap). For nouns, WITHOUT the article \
+and without dictionary plural notation like ",-en" (that goes in "plural").
+- "plural": for a noun, its plural form WITH the plural article (e.g. "die \
+Besprechungen"). The text may give it in dictionary notation after a comma: \
+"Besprechung,-en" -> "die Besprechungen", "Tisch, -e" -> "die Tische", \
+"Haus, ¨-er" -> "die Häuser". "" if not a noun.
 - "synonyms": array of {language_name} synonyms of the front term. In the text, \
 "=" joins synonyms: "anfangen = beginnen = starten" is ONE card with front \
-"anfangen" and synonyms ["beginnen", "starten"] (strip their articles too). \
-Never put a synonym in "back" and never split synonyms into separate cards. \
-Empty array when there are none.
+"anfangen" and synonyms ["beginnen", "starten"]. Nouns keep their OWN article \
+(it may differ from the front's gender) and drop plural notation: \
+"die Besprechung,-en = die Sitzung,-en = das Meeting" -> front "Besprechung", \
+synonyms ["die Sitzung", "das Meeting"]. If a noun synonym has no article in \
+the text, add the correct one. Never put a synonym in "back" and never split \
+synonyms into separate cards. Empty array when there are none.
 - "back": the answer, written in {back_language}: a concise translation of the \
 front (or the form that fills the grammar gap). ALWAYS fill it — when the text \
 gives only the word, translate it yourself; never leave "back" empty. If the \
@@ -1209,6 +1217,43 @@ def _extract_json_array(raw: str) -> list:
 
 
 _ARTICLE_PREFIX = re.compile(r"^(der|die|das)\s+", re.IGNORECASE)
+# Dictionary plural notation after a noun: "Besprechung,-en", "Tisch, -e",
+# "Haus, ¨-er", "Lehrer,-" (no change).
+_PLURAL_NOTATION = re.compile(r"\s*,\s*(¨?-[a-zäöüß]*|¨)\s*$", re.IGNORECASE)
+_UMLAUT = {"a": "ä", "o": "ö", "u": "ü", "A": "Ä", "O": "Ö", "U": "Ü"}
+
+
+def split_plural_notation(term: str) -> tuple[str, str]:
+    """"Besprechung,-en" -> ("Besprechung", "Besprechungen"); "Haus,¨-er" ->
+    ("Haus", "Häuser"). Returns (term, "") when there's no notation."""
+    m = _PLURAL_NOTATION.search(term or "")
+    if not m:
+        return (term or "").strip(), ""
+    word = term[: m.start()].strip()
+    note = m.group(1)
+    stem = word
+    if note.startswith("¨"):
+        # Umlaut the last a/o/u (au -> äu).
+        for i in range(len(stem) - 1, -1, -1):
+            if stem[i] in _UMLAUT:
+                if stem[i] in "uU" and i > 0 and stem[i - 1] in "aA":
+                    i -= 1  # "au" umlauts as "äu" (Haus -> Häuser)
+                stem = stem[:i] + _UMLAUT[stem[i]] + stem[i + 1:]
+                break
+    suffix = note.lstrip("¨").lstrip("-")
+    return word, stem + suffix
+
+
+def _normalise_synonym(syn: str, language: str) -> str:
+    """Keep a German noun synonym's own article (lower-cased: "Die Sitzung"
+    -> "die Sitzung") and drop plural notation ("die Sitzung,-en")."""
+    syn = syn.strip()
+    if language != "de":
+        return syn
+    m = _ARTICLE_PREFIX.match(syn)
+    article, rest = (m.group(1).lower(), syn[m.end():]) if m else ("", syn)
+    rest, _ = split_plural_notation(rest)
+    return f"{article} {rest}".strip() if article else rest
 
 
 def split_synonyms(text: str) -> list[str]:
@@ -1224,11 +1269,11 @@ def split_synonyms(text: str) -> list[str]:
 def _clean_synonyms(raw, front: str, language: str) -> list[str]:
     items = raw if isinstance(raw, list) else []
     out: list[str] = []
+    bare = lambda v: _ARTICLE_PREFIX.sub("", v).lower()  # noqa: E731
     for it in items:
         for syn in split_synonyms(str(it)):
-            if language == "de":
-                syn = _ARTICLE_PREFIX.sub("", syn)
-            if syn and syn != front and syn not in out:
+            syn = _normalise_synonym(syn, language)
+            if syn and bare(syn) != bare(front) and all(bare(syn) != bare(o) for o in out):
                 out.append(syn[:120])
     return out[:10]
 
@@ -1242,6 +1287,16 @@ def _normalise(item: dict, language: str) -> dict:
     # Safety net: if the model left "a = b" in the front, split it here.
     front_parts = split_synonyms(str(item.get("front", "")))
     front = front_parts[0] if front_parts else ""
+    plural = str(item.get("plural", "")).strip()
+    if language == "de":
+        m = _ARTICLE_PREFIX.match(front)
+        if m and article == "none":
+            article = m.group(1).lower()
+        if m:
+            front = front[m.end():].strip()
+        front, derived = split_plural_notation(front)
+        if derived and not plural:
+            plural = f"die {derived}"
     synonyms = _clean_synonyms(
         [*front_parts[1:], *(item.get("synonyms") or [] if isinstance(item.get("synonyms"), list) else [])],
         front, language,
@@ -1255,7 +1310,7 @@ def _normalise(item: dict, language: str) -> dict:
         "back": ", ".join(back_parts),
         "reading": str(item.get("reading", "")).strip(),
         "article": article,
-        "plural": str(item.get("plural", "")).strip(),
+        "plural": plural,
         "example": str(item.get("example", "")).strip(),
         "notes": str(item.get("notes", "")).strip(),
         "table": item.get("table") if isinstance(item.get("table"), dict) else None,
@@ -1286,10 +1341,13 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
             continue
         front = front_parts[0]
         card_type = "sentence" if len(front.split()) > 4 else "vocab"
-        article = "none"
+        article, plural = "none", ""
         m = _ARTICLE_PREFIX.match(front) if language == "de" and card_type == "vocab" else None
         if m:
             article, front = m.group(1).lower(), front[m.end():].strip()
+        if language == "de" and card_type == "vocab":
+            front, derived = split_plural_notation(front)
+            plural = f"die {derived}" if derived else ""
         cards.append(
             {
                 "card_type": card_type,
@@ -1299,7 +1357,7 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
                 "back": ", ".join(split_synonyms(back)),
                 "reading": "",
                 "article": article,
-                "plural": "",
+                "plural": plural,
                 "example": "",
                 "notes": "",
                 "table": None,

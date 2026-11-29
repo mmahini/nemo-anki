@@ -23,6 +23,7 @@ import CardEditor from "../components/CardEditor";
 import CardImages from "../components/CardImages";
 import DeckTree from "../components/DeckTree";
 import GermanText from "../components/GermanText";
+import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
 import { CARD_TYPES } from "../lib/cardTypes";
 import { CARD_IMAGE_SEARCH_ENABLED } from "../lib/features";
@@ -49,8 +50,7 @@ function FrontText({ card }: { card: Card }) {
 }
 
 function SynonymsSuffix({ card }: { card: Card }) {
-  if (!card.synonyms?.length) return null;
-  return <span className="cardrow__syn"> = {card.synonyms.join(" = ")}</span>;
+  return <SynonymList items={card.synonyms ?? []} />;
 }
 
 function toDraft(c: Card): DraftCard {
