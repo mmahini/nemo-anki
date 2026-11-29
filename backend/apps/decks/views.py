@@ -349,3 +349,69 @@ class DeckConfigDetailView(APIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(serializer.data)
+
+
+# ---- Import target: what the deck's cards look like -------------------------
+
+def guess_back_language(backs: list[str], deck_language: str = "") -> str:
+    """Best guess of the language a deck's card *backs* are written in, from
+    their script. Persian-only letters separate Persian from Arabic; plain
+    Latin text is English unless the deck itself is English (then German if
+    it shows umlauts). Returns "" when there's nothing to go on."""
+    counts: dict[str, int] = {}
+    for text in backs:
+        lang = _script_language(text, deck_language)
+        if lang:
+            counts[lang] = counts.get(lang, 0) + 1
+    if not counts:
+        return ""
+    best = max(counts.items(), key=lambda kv: kv[1])[0]
+    if best == "Latin":
+        # A single umlaut anywhere is a strong German signal; plain ASCII words
+        # ("Tisch") look the same in both.
+        german = deck_language == "en" and any(ch in "äöüÄÖÜß" for b in backs for ch in (b or ""))
+        return "German" if german else "English"
+    return best
+
+
+def _script_language(text: str, deck_language: str) -> str:
+    text = text or ""
+    if any("؀" <= ch <= "ۿ" for ch in text):
+        return "Persian" if any(ch in "پچژگکی" for ch in text) else "Arabic"
+    if any("Ѐ" <= ch <= "ӿ" for ch in text):
+        return "Russian"
+    if any("一" <= ch <= "鿿" for ch in text):
+        return "Chinese"
+    if any(ch.isalpha() for ch in text):
+        return "Latin"
+    return ""
+
+
+class DeckProfileView(APIView):
+    """For the import page's target-deck picker: the deck's language, the
+    (inferred) language of its card backs and a few sample cards, so imported
+    cards can be generated to match the deck."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, pk):
+        from apps.cards.models import Card
+
+        deck = _deck_for(request, pk, owner_only=True)
+        if not deck:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        cards = list(
+            Card.objects.filter(deck=deck, reverse_of__isnull=True)
+            .exclude(back="")
+            .order_by("-id")
+            .values("front", "back", "synonyms", "article", "card_type")[:40]
+        )
+        return Response(
+            {
+                "id": deck.id,
+                "language": deck.language,
+                "back_language": guess_back_language([c["back"] for c in cards], deck.language),
+                "card_count": Card.objects.filter(deck=deck, reverse_of__isnull=True).count(),
+                "samples": cards[:3],
+            }
+        )

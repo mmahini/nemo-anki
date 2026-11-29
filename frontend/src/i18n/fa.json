@@ -200,10 +200,8 @@
       "books": "از کتاب‌ها",
       "anki": "از انکی"
     },
-    "languageLabel": "زبان",
     "languageAuto": "خودکار / سایر",
-    "defaultType": "نوع پیش‌فرض",
-    "textPlaceholder": "لیست کلمات یا متن را اینجا بچسبان، مثلاً:\nder Tisch — میز\ndie Lampe — چراغ",
+    "textPlaceholder": "لیست کلمات یا متن را اینجا بچسبان، مثلاً:\nder Tisch — میز\nanfangen = beginnen — شروع کردن",
     "generateBtn": "ساخت کارت‌ها ←",
     "generating": "در حال پردازش…",
     "draftCards": "{{count}} کارت پیش‌نویس",
@@ -228,7 +226,17 @@
     "processing": "در حال پردازش…",
     "add": "+ افزودن",
     "adding": "در حال افزودن…",
-    "addedCards": "✓ {{count}} کارت اضافه شد"
+    "addedCards": "✓ {{count}} کارت اضافه شد",
+    "targetDeck": "اضافه شود به دستهٔ",
+    "frontLang": "رو",
+    "backLang": "پشت",
+    "backLangGuessed": "از کارت‌های همین دسته تشخیص داده شد",
+    "deckEmpty": "این دسته هنوز کارتی ندارد — زبان پشت کارت‌ها را انتخاب کن.",
+    "deckSamples": "کارت‌های این دسته این شکلی‌اند:",
+    "deckCount": "{{count}} کارت",
+    "chooseDeckFirst": "اول یک دسته انتخاب کن",
+    "synonymHint": "نکته: بین هم‌معنی‌ها = بگذار — یک کارت ساخته می‌شود و بقیه به‌عنوان هم‌معنی نشان داده می‌شوند.",
+    "into": "← {{deck}}"
   },
   "study": {
     "backToDecks": "→ دسته‌ها",
@@ -695,7 +703,9 @@
     "deleteCard": "🗑 حذف کارت",
     "deleting": "در حال حذف…",
     "confirmDeleteCard": "این کارت حذف شود؟ این عمل قابل بازگشت نیست.",
-    "errDelete": "حذف کارت انجام نشد."
+    "errDelete": "حذف کارت انجام نشد.",
+    "synonymsLabel": "هم‌معنی‌ها",
+    "synonymsPlaceholder": "مثلاً beginnen = starten"
   },
   "review": {
     "colourise": "رنگ‌کردن (حرف تعریف / جنسیت آلمانی)",

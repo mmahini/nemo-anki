@@ -697,3 +697,48 @@ class EnrichCardTypeDetectionTests(TestCase):
         result = enrich_card("kompliziert", "de", "sentence")
 
         self.assertEqual(result["card_type"], "sentence")
+
+
+class ParseSynonymsTests(APITestCase):
+    """"=" in pasted import text joins synonyms of one term."""
+
+    def test_fallback_splits_synonyms_and_back(self):
+        from .gemini import _parse_fallback
+
+        cards = _parse_fallback(
+            "anfangen = beginnen = starten : شروع کردن\nder Tisch - table = desk\nHaus",
+            "de",
+        )
+        self.assertEqual(len(cards), 3)
+        self.assertEqual(cards[0]["front"], "anfangen")
+        self.assertEqual(cards[0]["synonyms"], ["beginnen", "starten"])
+        self.assertEqual(cards[0]["back"], "شروع کردن")
+        self.assertEqual(cards[0]["language"], "de")
+        self.assertEqual(cards[1]["back"], "table, desk")
+        self.assertEqual((cards[1]["front"], cards[1]["article"]), ("Tisch", "der"))
+        self.assertEqual(cards[1]["synonyms"], [])
+        self.assertEqual(cards[2]["front"], "Haus")
+
+    def test_normalise_splits_leftover_equals_and_strips_articles(self):
+        from .gemini import _normalise
+
+        card = _normalise(
+            {"front": "Anfang = der Beginn", "synonyms": ["der Start", "Anfang"], "back": "start = beginning"},
+            "de",
+        )
+        self.assertEqual(card["front"], "Anfang")
+        self.assertEqual(card["synonyms"], ["Beginn", "Start"])
+        self.assertEqual(card["back"], "start, beginning")
+        self.assertEqual(card["card_type"], "vocab")
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_view_passes_back_language_and_returns_synonyms(self):
+        user = User.objects.create_user(email="parse-syn@example.com")
+        self.client.force_authenticate(user)
+        res = self.client.post(
+            "/api/import/parse/",
+            {"text": "schnell = rasch : تند", "language": "de", "back_language": "Persian"},
+            format="json",
+        )
+        self.assertEqual(res.status_code, 200, res.content)
+        self.assertEqual(res.data["cards"][0]["synonyms"], ["rasch"])

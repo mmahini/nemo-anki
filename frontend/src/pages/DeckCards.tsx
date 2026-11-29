@@ -30,12 +30,27 @@ import { CARD_IMAGE_SEARCH_ENABLED } from "../lib/features";
 /** The card's front, coloured by gender where it makes sense, on one line. */
 function FrontText({ card }: { card: Card }) {
   if (card.card_type === "vocab") {
-    return <span className={articleClass(card.article)}>{card.front}</span>;
+    return (
+      <>
+        <span className={articleClass(card.article)}>{card.front}</span>
+        <SynonymsSuffix card={card} />
+      </>
+    );
   }
   if (card.card_type === "sentence") {
     return <GermanText text={card.front} lang={card.language} genders={card.genders} />;
   }
-  return <>{card.front}</>;
+  return (
+    <>
+      {card.front}
+      <SynonymsSuffix card={card} />
+    </>
+  );
+}
+
+function SynonymsSuffix({ card }: { card: Card }) {
+  if (!card.synonyms?.length) return null;
+  return <span className="cardrow__syn"> = {card.synonyms.join(" = ")}</span>;
 }
 
 function toDraft(c: Card): DraftCard {
@@ -53,6 +68,7 @@ function toDraft(c: Card): DraftCard {
     genders: c.genders,
     conjugations: c.conjugations ?? [],
     tags: c.tags,
+    synonyms: c.synonyms ?? [],
   };
 }
 

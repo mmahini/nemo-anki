@@ -6,6 +6,7 @@ import {
   bulkCreateCards,
   fetchBooks,
   fetchSharedBooks,
+  fetchDeckProfile,
   fetchDecks,
   importAnki,
   type AnkiImportResult,
@@ -14,11 +15,32 @@ import {
   processBookLesson,
   type Book,
   type BookLesson,
-  type CardType,
   type Deck,
+  type DeckProfile,
   type DraftCard,
 } from "../auth/api";
 import CardEditor from "../components/CardEditor";
+import { articleClass } from "../lib/article";
+import { getTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
+
+const LAST_DECK_KEY = "nemo-anki.importDeck";
+
+function readLastDeck(): number | "" {
+  try {
+    const v = Number(localStorage.getItem(LAST_DECK_KEY));
+    return v > 0 ? v : "";
+  } catch {
+    return "";
+  }
+}
+
+function saveLastDeck(id: number) {
+  try {
+    localStorage.setItem(LAST_DECK_KEY, String(id));
+  } catch {
+    /* ignore */
+  }
+}
 
 type Stage = "input" | "review";
 type Tab = "paste" | "books" | "anki";
@@ -30,10 +52,12 @@ export default function ImportPage() {
   const [decks, setDecks] = useState<Deck[]>([]);
 
   const [stage, setStage] = useState<Stage>("input");
-  const [deckId, setDeckId] = useState<number | "">("");
+  const [deckId, setDeckId] = useState<number | "">(readLastDeck);
+  // What the target deck's cards look like: its language decides the front,
+  // its existing backs decide the language new backs are written in.
+  const [profile, setProfile] = useState<DeckProfile | null>(null);
+  const [backLang, setBackLang] = useState(getTranslateLang);
   const [text, setText] = useState("");
-  const [language, setLanguage] = useState<"de" | "en" | "">("");
-  const [defaultType, setDefaultType] = useState<CardType>("vocab");
   const [drafts, setDrafts] = useState<DraftCard[]>([]);
   const [source, setSource] = useState("");
   const [busy, setBusy] = useState(false);
@@ -65,14 +89,38 @@ export default function ImportPage() {
     return decks.filter((d) => !parents.has(d.id));
   }, [decks]);
 
-  const selectedDeck = decks.find((d) => d.id === deckId);
+  const selectedDeck = leafDecks.find((d) => d.id === deckId);
+
+  // Drop a remembered deck that no longer exists (or became a parent).
+  useEffect(() => {
+    if (decks.length && deckId !== "" && !selectedDeck) setDeckId("");
+  }, [decks, deckId, selectedDeck]);
+
+  useEffect(() => {
+    setProfile(null);
+    if (deckId === "") return;
+    let live = true;
+    fetchDeckProfile(Number(deckId))
+      .then((p) => {
+        if (!live) return;
+        setProfile(p);
+        if (p.back_language) setBackLang(p.back_language);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [deckId]);
+
+  const frontLangName = (lang: string) =>
+    lang === "de" ? t("common.german") : lang === "en" ? t("common.english") : t("import.languageAuto");
 
   async function onParse() {
-    if (!text.trim()) return;
+    if (!text.trim() || !selectedDeck) return;
     setBusy(true);
     setError(null);
     try {
-      const res = await parseImport({ text, language, default_type: defaultType });
+      const res = await parseImport({ text, language: selectedDeck.language, back_language: backLang });
       setDrafts(res.cards);
       setSource(res.source);
       setStage("review");
@@ -185,24 +233,74 @@ export default function ImportPage() {
       {tab === "paste" ? (
         stage === "input" ? (
           <div className="import__input">
-            <div className="import__controls">
-              <label>
-                {t("import.languageLabel")}
-                <select className="input" value={language} onChange={(e) => setLanguage(e.target.value as any)}>
-                  <option value="">{t("import.languageAuto")}</option>
-                  <option value="de">{t("common.german")}</option>
-                  <option value="en">{t("common.english")}</option>
+            <div className="import__target">
+              <label className="import__deckpick">
+                {t("import.targetDeck")}
+                <select
+                  className="input"
+                  value={deckId}
+                  onChange={(e) => {
+                    const id = e.target.value ? Number(e.target.value) : "";
+                    setDeckId(id);
+                    if (id !== "") saveLastDeck(id);
+                  }}
+                >
+                  <option value="">{t("import.chooseDeck")}</option>
+                  {[...leafDecks].sort((a, b) => a.full_name.localeCompare(b.full_name)).map((d) => (
+                    <option key={d.id} value={d.id}>{d.full_name}</option>
+                  ))}
                 </select>
               </label>
-              <label>
-                {t("import.defaultType")}
-                <select className="input" value={defaultType} onChange={(e) => setDefaultType(e.target.value as CardType)}>
-                  <option value="vocab">vocab</option>
-                  <option value="sentence">sentence</option>
-                  <option value="grammar">grammar</option>
-                  <option value="verb">verb</option>
-                </select>
-              </label>
+
+              {selectedDeck && (
+                <div className="import__deckinfo">
+                  <div className="import__langs">
+                    <span className="import__lang">
+                      <span className="import__langkey">{t("import.frontLang")}</span>
+                      {frontLangName(selectedDeck.language)}
+                    </span>
+                    <span className="import__langarrow" aria-hidden>→</span>
+                    <label className="import__lang">
+                      <span className="import__langkey">{t("import.backLang")}</span>
+                      <select
+                        className="input input--sm"
+                        value={backLang}
+                        onChange={(e) => setBackLang(e.target.value)}
+                      >
+                        {[...new Set([backLang, ...TRANSLATE_LANGS])].map((l) => (
+                          <option key={l} value={l}>{l}</option>
+                        ))}
+                      </select>
+                    </label>
+                    {profile && (
+                      <span className="import__langnote">
+                        {profile.back_language ? t("import.backLangGuessed") : t("import.deckEmpty")}
+                      </span>
+                    )}
+                  </div>
+                  {profile && profile.samples.length > 0 && (
+                    <div className="import__samples">
+                      <span className="import__samplehead">
+                        {t("import.deckSamples")} <span className="import__samplecount">({t("import.deckCount", { count: profile.card_count })})</span>
+                      </span>
+                      <ul>
+                        {profile.samples.map((c, i) => (
+                          <li key={i} className="import__sample">
+                            <span className={`import__samplefront ${c.article !== "none" ? articleClass(c.article) : ""}`}>
+                              {c.front}
+                            </span>
+                            {c.synonyms?.length > 0 && (
+                              <span className="cardrow__syn"> = {c.synonyms.join(" = ")}</span>
+                            )}
+                            <span className="import__samplesep" aria-hidden>│</span>
+                            <span className="import__sampleback" dir="auto">{c.back}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             <textarea
               className="import__textarea"
@@ -211,26 +309,22 @@ export default function ImportPage() {
               onChange={(e) => setText(e.target.value)}
               rows={14}
             />
-            <button className="btn btn--primary btn--lg" disabled={busy || !text.trim()} onClick={onParse}>
-              {busy ? t("import.generating") : t("import.generateBtn")}
+            <p className="import__hint">{t("import.synonymHint")}</p>
+            <button className="btn btn--primary btn--lg" disabled={busy || !text.trim() || !selectedDeck} onClick={onParse}>
+              {busy ? t("import.generating") : selectedDeck ? t("import.generateBtn") : t("import.chooseDeckFirst")}
             </button>
           </div>
         ) : (
           <div className="import__review">
             <div className="import__reviewbar">
               <div>
-                <strong>{drafts.length}</strong> {t("import.draftCards", { count: drafts.length })}
+                <strong>{drafts.length}</strong> {t("import.draftCards", { count: drafts.length })}{" "}
+                <span className="import__intodeck">{t("import.into", { deck: selectedDeck?.full_name ?? "" })}</span>
                 <span className="import__source"> {t("import.via", { source })}</span>
               </div>
               <div className="import__commit">
-                <select className="input" value={deckId} onChange={(e) => setDeckId(e.target.value ? Number(e.target.value) : "")}>
-                  <option value="">{t("import.chooseDeck")}</option>
-                  {leafDecks.map((d) => (
-                    <option key={d.id} value={d.id}>{d.full_name}</option>
-                  ))}
-                </select>
                 <button className="btn btn--ghost" onClick={() => setStage("input")}>{t("import.backBtn")}</button>
-                <button className="btn btn--primary" disabled={busy || !deckId || drafts.length === 0} onClick={onProceed}>
+                <button className="btn btn--primary" disabled={busy || !selectedDeck || drafts.length === 0} onClick={onProceed}>
                   {t("import.proceedBtn", { count: drafts.length, deck: selectedDeck?.name ?? "deck" })}
                 </button>
               </div>
@@ -238,7 +332,7 @@ export default function ImportPage() {
             <ul className="import__list">
               {drafts.map((d, i) => (
                 <li key={i} className="import__item">
-                  <CardEditor value={d} onChange={(next) => updateDraft(i, next)} compact />
+                  <CardEditor value={d} onChange={(next) => updateDraft(i, next)} compact backLanguage={backLang} />
                   <button className="cardrow__del" onClick={() => removeDraft(i)}>✕</button>
                 </li>
               ))}

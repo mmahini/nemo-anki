@@ -69,7 +69,7 @@ class CardDirection(models.TextChoices):
 CONTENT_FIELDS = [
     "card_type", "language", "front", "back", "reading", "article",
     "plural", "example", "notes", "table", "genders", "conjugations", "tags",
-    "mnemonic",
+    "mnemonic", "synonyms",
 ]
 
 
@@ -97,6 +97,10 @@ class Card(models.Model):
     # "he has made"}]. Filled in the editor (manually or via the AI button).
     conjugations = models.JSONField(default=list, blank=True)
     tags = models.JSONField(default=list, blank=True)
+    # Same-language synonyms of the term on the front, e.g. front "anfangen",
+    # synonyms ["beginnen", "starten"]. Written as "anfangen = beginnen" in the
+    # import text. Shown alongside the term (front on forward, answer on reverse).
+    synonyms = models.JSONField(default=list, blank=True)
     # AI-generated memory aid ("🧠" button) — generated once via Gemini and
     # cached here so repeat clicks never re-ask (see CardMnemonicView).
     mnemonic = models.TextField(blank=True, default="")

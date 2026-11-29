@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -34,6 +34,7 @@ export function emptyDraft(language: "de" | "en" | "" = "", card_type: CardType 
     genders: [],
     conjugations: [],
     tags: [],
+    synonyms: [],
   };
 }
 
@@ -53,6 +54,7 @@ export function cardToDraft(c: Card): DraftCard {
     genders: c.genders,
     conjugations: c.conjugations ?? [],
     tags: c.tags,
+    synonyms: c.synonyms ?? [],
   };
 }
 
@@ -60,16 +62,57 @@ type Props = {
   value: DraftCard;
   onChange: (next: DraftCard) => void;
   compact?: boolean;
+  /** Language the back is written in (e.g. the target deck's) — overrides the
+   * user's last-used translate language. */
+  backLanguage?: string;
 };
 
-export default function CardEditor({ value, onChange, compact }: Props) {
+/** "a = b, c" -> ["a", "b", "c"]. Synonyms are typed separated by "=" (as in
+ * the import text) or commas. */
+function parseSynonyms(text: string): string[] {
+  const out: string[] = [];
+  for (const part of text.split(/[=,،]/)) {
+    const v = part.trim();
+    if (v && !out.includes(v)) out.push(v);
+  }
+  return out;
+}
+
+/** Keeps the raw text locally so typing a trailing " = " isn't eaten. */
+function SynonymsInput({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const { t } = useTranslation();
+  const [text, setText] = useState(value.join(" = "));
+  useEffect(() => {
+    if (parseSynonyms(text).join("\u0000") !== value.join("\u0000")) setText(value.join(" = "));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+  return (
+    <label className="cardeditor__field">
+      <span>{t("cardEditor.synonymsLabel")}</span>
+      <input
+        className="input"
+        value={text}
+        placeholder={t("cardEditor.synonymsPlaceholder")}
+        onChange={(e) => {
+          setText(e.target.value);
+          onChange(parseSynonyms(e.target.value));
+        }}
+      />
+    </label>
+  );
+}
+
+export default function CardEditor({ value, onChange, compact, backLanguage }: Props) {
   const { t } = useTranslation();
   const [translating, setTranslating] = useState(false);
   const [translateErr, setTranslateErr] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [conjugating, setConjugating] = useState(false);
   // Language the translation (back) is written in — defaults to the last used.
-  const [backLang, setBackLang] = useState(getTranslateLang);
+  const [backLang, setBackLang] = useState(() => backLanguage || getTranslateLang());
+  useEffect(() => {
+    if (backLanguage) setBackLang(backLanguage);
+  }, [backLanguage]);
 
   const set = <K extends keyof DraftCard>(key: K, v: DraftCard[K]) =>
     onChange({ ...value, [key]: v });
@@ -256,6 +299,10 @@ export default function CardEditor({ value, onChange, compact }: Props) {
           </div>
         )}
       </label>
+
+      {(isWord || (value.synonyms?.length ?? 0) > 0) && (
+        <SynonymsInput value={value.synonyms ?? []} onChange={(v) => set("synonyms", v)} />
+      )}
 
       <label className="cardeditor__field">
         <span>{t(value.card_type === "grammar" ? "cardEditor.answerLabel" : "cardEditor.backLabel")}</span>

@@ -200,10 +200,8 @@
       "books": "From books",
       "anki": "From Anki"
     },
-    "languageLabel": "Language",
     "languageAuto": "Auto / other",
-    "defaultType": "Default type",
-    "textPlaceholder": "Paste a word list or passage, e.g.\nder Tisch — table\ndie Lampe — lamp",
+    "textPlaceholder": "Paste a word list or passage, e.g.\nder Tisch — table\nanfangen = beginnen — to begin",
     "generateBtn": "Generate cards →",
     "generating": "Parsing…",
     "draftCards": "{{count}} draft cards",
@@ -228,7 +226,17 @@
     "processing": "Processing…",
     "add": "+ Add",
     "adding": "Adding…",
-    "addedCards": "✓ Added {{count}} cards"
+    "addedCards": "✓ Added {{count}} cards",
+    "targetDeck": "Add to deck",
+    "frontLang": "Front",
+    "backLang": "Back",
+    "backLangGuessed": "detected from the deck's cards",
+    "deckEmpty": "This deck has no cards yet — pick the language for the backs.",
+    "deckSamples": "Cards in this deck look like:",
+    "deckCount": "{{count}} cards",
+    "chooseDeckFirst": "Choose a deck first",
+    "synonymHint": "Tip: put = between synonyms — one card is made with the rest shown as synonyms.",
+    "into": "→ {{deck}}"
   },
   "study": {
     "backToDecks": "← Decks",
@@ -695,7 +703,9 @@
     "deleteCard": "🗑 Delete card",
     "deleting": "Deleting…",
     "confirmDeleteCard": "Delete this card? This can't be undone.",
-    "errDelete": "Couldn't delete the card."
+    "errDelete": "Couldn't delete the card.",
+    "synonymsLabel": "Synonyms",
+    "synonymsPlaceholder": "e.g. beginnen = starten"
   },
   "review": {
     "colourise": "Colourise (German article / genders)",

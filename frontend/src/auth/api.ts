@@ -333,6 +333,8 @@ export type Card = {
   genders: NounGender[];
   conjugations: Conjugation[];
   tags: string[];
+  /** Same-language synonyms of the front term ("anfangen = beginnen"). */
+  synonyms: string[];
   state: CardState;
   due: string;
   interval_days: number;
@@ -360,6 +362,7 @@ export type DraftCard = {
   genders: NounGender[];
   conjugations: Conjugation[];
   tags: string[];
+  synonyms: string[];
 };
 
 // ====== Auth ======
@@ -588,6 +591,20 @@ export function deleteCardImage(cardId: number, imageId: number): Promise<void> 
   return jsonRequest<void>(`/api/cards/${cardId}/images/${imageId}/`, { method: "DELETE" });
 }
 
+/** What a deck's cards look like — for the import page's target-deck picker. */
+export type DeckProfile = {
+  id: number;
+  language: "de" | "en" | "";
+  /** Inferred from the script of existing card backs; "" for an empty deck. */
+  back_language: string;
+  card_count: number;
+  samples: { front: string; back: string; synonyms: string[]; article: Article; card_type: CardType }[];
+};
+
+export function fetchDeckProfile(id: number): Promise<DeckProfile> {
+  return jsonRequest<DeckProfile>(`/api/decks/${id}/profile/`, { method: "GET" });
+}
+
 export function bulkCreateCards(deck: number, cards: DraftCard[]): Promise<{ created: number; deck: number }> {
   return jsonRequest<{ created: number; deck: number }>("/api/cards/bulk/", {
     method: "POST",
@@ -720,7 +737,8 @@ export function fetchStatsOverview(days: StatsRange): Promise<StatsOverview> {
 export function parseImport(payload: {
   text: string;
   language?: "de" | "en" | "";
-  default_type?: CardType;
+  /** Language the card backs should be written in (the target deck's). */
+  back_language?: string;
 }): Promise<{ cards: DraftCard[]; source: string }> {
   return jsonRequest("/api/import/parse/", {
     method: "POST",

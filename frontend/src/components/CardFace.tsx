@@ -24,6 +24,25 @@ function cardLang(card: AnyCard, fallback = ""): string {
   return card.language || ("deck_language" in card ? card.deck_language ?? "" : "") || fallback;
 }
 
+/** Same-language synonyms of the term, as tappable-to-hear chips under it:
+ *  "= beginnen · starten". Shown wherever the term itself is shown. */
+function Synonyms({ card, lang }: { card: AnyCard; lang: string }) {
+  const { t } = useTranslation();
+  const syns = card.synonyms ?? [];
+  if (syns.length === 0) return null;
+  return (
+    <div className="face__synonyms" aria-label={t("cardEditor.synonymsLabel")}>
+      <span className="face__synsign" title={t("cardEditor.synonymsLabel")}>=</span>
+      {syns.map((s) => (
+        <span key={s} className="face__syn">
+          {s}
+          <SpeakButton text={s} lang={lang} small title={t("cardEditor.hearWord")} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** The article-tinted term (German word) with its gender pill + audio. Used as
  * the prompt on forward vocab and as the answer on reverse vocab. */
 function TermReveal({ card }: { card: AnyCard }) {
@@ -41,6 +60,7 @@ function TermReveal({ card }: { card: AnyCard }) {
         <SpeakButton text={card.front} lang={lang} title={t("cardEditor.hearWord")} />
         <PronunciationCheck text={card.front} lang={lang} />
       </div>
+      <Synonyms card={card} lang={lang} />
     </>
   );
 }
@@ -84,6 +104,7 @@ export function CardFront({ card }: { card: AnyCard }) {
         <SpeakButton text={card.front} lang={lang} title={t("cardEditor.hearWord")} />
         <PronunciationCheck text={card.front} lang={lang} />
       </div>
+      <Synonyms card={card} lang={lang} />
       {card.card_type === "grammar" && card.notes && (
         <div className="face__hint">complete the sentence</div>
       )}

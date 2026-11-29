@@ -233,3 +233,44 @@ class DeckListPerformanceTests(APITestCase):
         with self.assertNumQueries(4):
             res = self.client.get(reverse("deck-list"))
         self.assertEqual(len(res.data), 19)
+
+
+class DeckProfileViewTests(APITestCase):
+    """GET /api/decks/<id>/profile/ — the import page's target-deck summary."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(email="profile@example.com")
+        self.client.force_authenticate(self.user)
+        self.deck = Deck.objects.create(user=self.user, name="Wörter", config=_config(self.user), language="de")
+
+    def test_infers_persian_backs_and_returns_samples(self):
+        for front, back in [("Tisch", "میز"), ("Stuhl", "صندلی"), ("Haus", "خانه")]:
+            Card.objects.create(deck=self.deck, front=front, back=back, language="de")
+        res = self.client.get(reverse("deck-profile", args=[self.deck.id]))
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data["language"], "de")
+        self.assertEqual(res.data["back_language"], "Persian")
+        self.assertEqual(res.data["card_count"], 3)
+        self.assertEqual(len(res.data["samples"]), 3)
+
+    def test_empty_deck_has_no_guess(self):
+        res = self.client.get(reverse("deck-profile", args=[self.deck.id]))
+        self.assertEqual(res.data["back_language"], "")
+        self.assertEqual(res.data["samples"], [])
+
+    def test_other_users_deck_is_404(self):
+        other = User.objects.create_user(email="other-profile@example.com")
+        deck = Deck.objects.create(user=other, name="X", config=_config(other))
+        res = self.client.get(reverse("deck-profile", args=[deck.id]))
+        self.assertEqual(res.status_code, 404)
+
+
+class GuessBackLanguageTests(APITestCase):
+    def test_scripts(self):
+        from .views import guess_back_language
+
+        self.assertEqual(guess_back_language(["to begin", "table"]), "English")
+        self.assertEqual(guess_back_language(["كتاب", "قلم"]), "Arabic")
+        self.assertEqual(guess_back_language(["Tisch", "Stühle"], "en"), "German")
+        self.assertEqual(guess_back_language(["стол"]), "Russian")
+        self.assertEqual(guess_back_language(["", "123"]), "")
