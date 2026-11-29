@@ -727,7 +727,7 @@ class ParseSynonymsTests(APITestCase):
             "de",
         )
         self.assertEqual(card["front"], "Anfang")
-        self.assertEqual(card["synonyms"], ["Beginn", "Start"])
+        self.assertEqual(card["synonyms"], ["der Beginn", "der Start"])
         self.assertEqual(card["back"], "start, beginning")
         self.assertEqual(card["card_type"], "vocab")
 
@@ -775,3 +775,37 @@ class ParseGeminiFailureTests(TestCase):
         self.assertEqual(cards[2]["synonyms"], ["auf keinen Fall"])
         self.assertEqual(cards[2]["back"], "به هیچ وجه / هرگز")
         self.assertEqual((cards[9]["front"], cards[9]["article"]), ("Werkstatt", "die"))
+
+
+class SynonymGenderTests(TestCase):
+    """Noun synonyms keep their own article; ",-en" is plural notation."""
+
+    LINE = "die Besprechung,-en = die Sitzung,-en = das meeting"
+
+    def test_fallback_keeps_each_synonyms_article(self):
+        from .gemini import _parse_fallback
+
+        card = _parse_fallback(self.LINE, "de")[0]
+        self.assertEqual((card["article"], card["front"]), ("die", "Besprechung"))
+        self.assertEqual(card["plural"], "die Besprechungen")
+        self.assertEqual(card["synonyms"], ["die Sitzung", "das meeting"])
+
+    def test_normalise_strips_notation_and_lowercases_articles(self):
+        from .gemini import _normalise
+
+        card = _normalise(
+            {"front": "die Besprechung,-en", "synonyms": ["Die Sitzung,-en", "das Meeting", "Besprechung"]},
+            "de",
+        )
+        self.assertEqual((card["article"], card["front"]), ("die", "Besprechung"))
+        self.assertEqual(card["plural"], "die Besprechungen")
+        self.assertEqual(card["synonyms"], ["die Sitzung", "das Meeting"])
+
+    def test_plural_notation(self):
+        from .gemini import split_plural_notation
+
+        self.assertEqual(split_plural_notation("Tisch, -e"), ("Tisch", "Tische"))
+        self.assertEqual(split_plural_notation("Haus, ¨-er"), ("Haus", "Häuser"))
+        self.assertEqual(split_plural_notation("Lehrer,-"), ("Lehrer", "Lehrer"))
+        self.assertEqual(split_plural_notation("Mutter,¨"), ("Mutter", "Mütter"))
+        self.assertEqual(split_plural_notation("Werkstatt"), ("Werkstatt", ""))

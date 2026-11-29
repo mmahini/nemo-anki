@@ -9,6 +9,7 @@ import GermanText from "./GermanText";
 import GrammarTable from "./GrammarTable";
 import PronunciationCheck from "./PronunciationCheck";
 import SpeakButton from "./SpeakButton";
+import SynonymWord from "./SynonymWord";
 
 type AnyCard = Card | DraftCard;
 
@@ -35,7 +36,7 @@ function Synonyms({ card, lang }: { card: AnyCard; lang: string }) {
       <span className="face__synsign" title={t("cardEditor.synonymsLabel")}>=</span>
       {syns.map((s) => (
         <span key={s} className="face__syn">
-          {s}
+          <SynonymWord text={s} />
           <SpeakButton text={s} lang={lang} small title={t("cardEditor.hearWord")} />
         </span>
       ))}

@@ -21,6 +21,7 @@ import {
 } from "../auth/api";
 import CardEditor from "../components/CardEditor";
 import ImportPreview from "../components/ImportPreview";
+import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
 import { getTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
 
@@ -294,9 +295,7 @@ export default function ImportPage() {
                               <span className={`import__samplefront ${c.article !== "none" ? articleClass(c.article) : ""}`}>
                                 {c.front}
                               </span>
-                              {c.synonyms?.length > 0 && (
-                                <span className="cardrow__syn"> = {c.synonyms.join(" = ")}</span>
-                              )}
+                              <SynonymList items={c.synonyms ?? []} />
                             </span>
                             <span className="import__samplesep" aria-hidden>│</span>
                             <span className="import__sampleback" dir="auto">{c.back}</span>

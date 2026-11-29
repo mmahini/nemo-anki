@@ -781,6 +781,10 @@ kbd {
 .face__syn:has(.speak) { padding-inline-end: 4px; }
 .face__syn .speak { opacity: 0.7; }
 .cardrow__syn { color: var(--ink-faint); font-weight: 500; }
+/* A synonym coloured by its own article ("die Sitzung" red, "das Meeting" green). */
+.synword__art { font-weight: 500; opacity: 0.85; }
+.synword__noun { font-weight: 600; }
+.cardrow__syn .synword__noun { font-weight: 500; }
 .face__tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .tag { font-size: 0.72rem; background: var(--line-soft); color: var(--ink-soft); padding: 2px 8px; border-radius: 999px; }
 
