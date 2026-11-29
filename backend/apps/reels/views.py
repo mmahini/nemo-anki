@@ -150,6 +150,10 @@ class ReelMakeCardsView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
+        from django.conf import settings
+
+        if not settings.REELS_MAKE_CARDS_ENABLED:
+            return Response(status=status.HTTP_404_NOT_FOUND)
         reel = (
             Reel.objects.filter(pk=pk, is_published=True)
             .select_related("source", "linked_deck")
