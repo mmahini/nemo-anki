@@ -742,3 +742,36 @@ class ParseSynonymsTests(APITestCase):
         )
         self.assertEqual(res.status_code, 200, res.content)
         self.assertEqual(res.data["cards"][0]["synonyms"], ["rasch"])
+
+
+class ParseGeminiFailureTests(TestCase):
+    """A rejected key (403) must fall back visibly: logged, and flagged in
+    `source` so the import page can warn instead of silently leaving backs empty."""
+
+    WORDS = (
+        "programmieren\nProgrammierer/in\n"
+        "überhaupt nicht = auf keinen Fall : به هیچ وجه / هرگز\n"
+        "wir versuchen : we try\nGartenarbeit\nHolzschnitzerei\nSchnitzen \n"
+        "Tischler/in\nHolzhandwerk\ndie Werkstatt\n"
+    )
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("apps.imports.gemini.requests.post")
+    def test_forbidden_key_falls_back_and_logs(self, mock_post):
+        from .gemini import parse_text
+
+        resp = Mock(status_code=403)
+        resp.json.return_value = {"error": {"status": "PERMISSION_DENIED", "message": "Permission denied on the service."}}
+        resp.raise_for_status.side_effect = requests.HTTPError("403", response=resp)
+        mock_post.return_value = resp
+
+        with self.assertLogs("apps.imports.gemini", level="WARNING") as logs:
+            result = parse_text(self.WORDS, "de", "Persian")
+        self.assertEqual(result["source"], "fallback:HTTPError")
+        self.assertIn("PERMISSION_DENIED", logs.output[0])
+        cards = result["cards"]
+        self.assertEqual(len(cards), 10)
+        self.assertEqual(cards[2]["front"], "überhaupt nicht")
+        self.assertEqual(cards[2]["synonyms"], ["auf keinen Fall"])
+        self.assertEqual(cards[2]["back"], "به هیچ وجه / هرگز")
+        self.assertEqual((cards[9]["front"], cards[9]["article"]), ("Werkstatt", "die"))

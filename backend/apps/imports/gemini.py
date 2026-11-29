@@ -18,6 +18,20 @@ from django.conf import settings
 
 logger = logging.getLogger(__name__)
 
+
+def _log_gemini_failure(where: str, exc: Exception) -> None:
+    """Gemini failures degrade silently to fallbacks, so at least leave a trace
+    in the server log (e.g. a revoked key returns 403 on every call)."""
+    detail = ""
+    resp = getattr(exc, "response", None)
+    if resp is not None:
+        try:
+            err = resp.json().get("error", {})
+            detail = f"{resp.status_code} {err.get('status', '')}: {str(err.get('message', ''))[:200]}"
+        except Exception:  # noqa: BLE001
+            detail = f"{resp.status_code}"
+    logger.warning("Gemini %s failed: %s %s", where, exc.__class__.__name__, detail)
+
 ALLOWED_TYPES = {"vocab", "sentence", "grammar", "verb", "adjective", "adverb", "preposition"}
 
 # The part-of-speech rules, shared by every prompt that has to classify a word,
@@ -48,10 +62,12 @@ grammar a cloze prompt using ___ for the gap). For nouns, WITHOUT the article.
 "anfangen" and synonyms ["beginnen", "starten"] (strip their articles too). \
 Never put a synonym in "back" and never split synonyms into separate cards. \
 Empty array when there are none.
-- "back": the answer, written in {back_language} (a concise translation of the \
-front, or the form that fills the grammar gap). If the text already gives a \
-{back_language} meaning, use it. If "=" joins several {back_language} meanings, \
-keep them all in "back" separated by ", ".
+- "back": the answer, written in {back_language}: a concise translation of the \
+front (or the form that fills the grammar gap). ALWAYS fill it — when the text \
+gives only the word, translate it yourself; never leave "back" empty. If the \
+text already gives a meaning after ":" or a dash, use it (translated into \
+{back_language} if it is in another language). Keep alternative meanings \
+separated by " / " or "=" together in "back", joined by ", ".
 - "reading": phonetic transcription / pronunciation of the front (IPA-ish or \
 simple), or "" if not applicable.
 - "article": for {language_name} nouns one of "der","die","das","plural"; \
@@ -60,8 +76,10 @@ otherwise "none".
 - "notes": for grammar cards, a one-line rule explanation; else "".
 - "tags": array of short topic tags (lowercase), may be empty.
 
-Be accurate; do not invent words that are not derivable from the text. Output \
-strictly valid JSON, no markdown fences, no commentary.
+In a word list every non-empty line is exactly one card, in the same order. \
+"Programmierer/in" is one card (masculine/feminine forms), not two. Do not add \
+cards for words that are not in the text. Output strictly valid JSON, no \
+markdown fences, no commentary.
 
 TEXT:
 {text}
@@ -106,7 +124,8 @@ def enrich_card(
     if settings.GEMINI_API_KEY:
         try:
             return _enrich_with_gemini(front, language, card_type, back_language, previous_proposal)
-        except Exception:  # noqa: BLE001 — degrade to local detection
+        except Exception as exc:  # noqa: BLE001 — degrade to local detection
+            _log_gemini_failure("enrich", exc)
             return _enrich_fallback(front)
     return _enrich_fallback(front)
 
@@ -1145,6 +1164,7 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
             cards = _parse_with_gemini(text, language, back_language)
             return {"cards": cards, "source": "gemini"}
         except Exception as exc:  # noqa: BLE001 — fall back gracefully
+            _log_gemini_failure("parse", exc)
             return {"cards": _parse_fallback(text, language), "source": f"fallback:{exc.__class__.__name__}"}
     return {"cards": _parse_fallback(text, language), "source": "fallback"}
 
