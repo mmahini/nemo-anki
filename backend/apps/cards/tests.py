@@ -495,3 +495,28 @@ class StudyQueueQueryTests(APITestCase):
             res = self.client.get(url)
         self.assertGreater(len(res.data), first_batch)
         self.assertEqual(len(many), len(few))
+
+
+class BulkCreateSynonymsTests(APITestCase):
+    """Synonyms survive the import commit and mirror onto the reverse card."""
+
+    def test_bulk_create_keeps_synonyms_on_both_directions(self):
+        from apps.decks.models import Deck, DeckConfig
+
+        user = User.objects.create_user(email="bulk-syn@example.com")
+        cfg, _ = DeckConfig.objects.get_or_create(user=user, name="Default")
+        deck = Deck.objects.create(user=user, name="W", config=cfg, language="de")
+        self.client.force_authenticate(user)
+        res = self.client.post(
+            "/api/cards/bulk/",
+            {"deck": deck.id, "cards": [{
+                "card_type": "vocab", "front": "anfangen", "back": "شروع کردن",
+                "synonyms": [" beginnen ", "starten", "beginnen", ""],
+            }]},
+            format="json",
+        )
+        self.assertEqual(res.status_code, 201, res.content)
+        cards = Card.objects.filter(deck=deck).order_by("id")
+        self.assertEqual(cards.count(), 2)  # forward + reverse
+        for c in cards:
+            self.assertEqual(c.synonyms, ["beginnen", "starten"])

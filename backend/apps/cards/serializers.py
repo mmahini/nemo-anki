@@ -38,6 +38,7 @@ class CardSerializer(serializers.ModelSerializer):
             "genders",
             "conjugations",
             "tags",
+            "synonyms",
             "state",
             "due",
             "interval_days",
@@ -101,6 +102,16 @@ class CardSerializer(serializers.ModelSerializer):
         if request and deck.user_id != request.user.id:
             raise serializers.ValidationError("Deck not found.")
         return deck
+
+    def validate_synonyms(self, value):
+        if not isinstance(value, list):
+            raise serializers.ValidationError("Expected a list of strings.")
+        out: list[str] = []
+        for v in value:
+            v = str(v).strip()
+            if v and v not in out:
+                out.append(v[:120])
+        return out[:10]
 
 
 class DraftCardSerializer(CardSerializer):

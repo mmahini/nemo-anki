@@ -37,9 +37,8 @@ from .safe_fetch import ImageFetchError, ImageTooLargeError, UnsafeUrlError, fet
 class ParseRequestSerializer(serializers.Serializer):
     text = serializers.CharField(max_length=20000)
     language = serializers.ChoiceField(choices=["de", "en", ""], required=False, default="")
-    default_type = serializers.ChoiceField(
-        choices=sorted(ALLOWED_TYPES), required=False, default="vocab"
-    )
+    # Language the card backs are written in (the target deck's back side).
+    back_language = serializers.CharField(max_length=40, required=False, default="English")
 
 
 class EnrichRequestSerializer(serializers.Serializer):
@@ -75,7 +74,7 @@ class ImportParseView(AiQuotaMixin, APIView):
         result = parse_text(
             serializer.validated_data["text"],
             serializer.validated_data["language"],
-            serializer.validated_data["default_type"],
+            serializer.validated_data["back_language"],
         )
         return Response(result, status=status.HTTP_200_OK)
 

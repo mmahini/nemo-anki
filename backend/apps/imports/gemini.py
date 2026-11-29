@@ -35,14 +35,23 @@ more than one."""
 ALLOWED_ARTICLES = {"none", "der", "die", "das", "plural"}
 
 _PROMPT = """You are a language-learning flashcard generator. Convert the text \
-below (a section of a {language_name} coursebook) into spaced-repetition cards.
+below (a section of a {language_name} coursebook or a word list) into \
+spaced-repetition cards.
 
 Return ONLY a JSON array. Each element has these keys:
 - "card_type": one of "vocab", "sentence", "grammar", "verb", "adjective", \
-"adverb", "preposition". Default to "{default_type}" when unsure. {type_rules}
+"adverb", "preposition". {type_rules}
 - "front": the prompt shown first (the {language_name} term/sentence, or for \
-grammar a cloze prompt using ___ for the gap).
-- "back": the answer (English translation, or the form that fills the grammar gap).
+grammar a cloze prompt using ___ for the gap). For nouns, WITHOUT the article.
+- "synonyms": array of {language_name} synonyms of the front term. In the text, \
+"=" joins synonyms: "anfangen = beginnen = starten" is ONE card with front \
+"anfangen" and synonyms ["beginnen", "starten"] (strip their articles too). \
+Never put a synonym in "back" and never split synonyms into separate cards. \
+Empty array when there are none.
+- "back": the answer, written in {back_language} (a concise translation of the \
+front, or the form that fills the grammar gap). If the text already gives a \
+{back_language} meaning, use it. If "=" joins several {back_language} meanings, \
+keep them all in "back" separated by ", ".
 - "reading": phonetic transcription / pronunciation of the front (IPA-ish or \
 simple), or "" if not applicable.
 - "article": for {language_name} nouns one of "der","die","das","plural"; \
@@ -1122,26 +1131,28 @@ def conversation_text(language: str, lesson_info: dict | None = None) -> dict:
         return {"text": random.choice(pool), "source": "fallback"}
 
 
-def parse_text(text: str, language: str = "", default_type: str = "vocab") -> dict:
+def parse_text(text: str, language: str = "", back_language: str = "English") -> dict:
+    """Turn pasted text into draft cards. The card type is detected per item;
+    *language* is the target deck's language and *back_language* the language
+    its card backs are written in. "=" joins synonyms (see _PROMPT)."""
     text = (text or "").strip()
     if not text:
         return {"cards": [], "source": "empty"}
-    if default_type not in ALLOWED_TYPES:
-        default_type = "vocab"
+    back_language = (back_language or "English").strip()[:40]
 
     if settings.GEMINI_API_KEY:
         try:
-            cards = _parse_with_gemini(text, language, default_type)
+            cards = _parse_with_gemini(text, language, back_language)
             return {"cards": cards, "source": "gemini"}
         except Exception as exc:  # noqa: BLE001 — fall back gracefully
-            return {"cards": _parse_fallback(text, default_type), "source": f"fallback:{exc.__class__.__name__}"}
-    return {"cards": _parse_fallback(text, default_type), "source": "fallback"}
+            return {"cards": _parse_fallback(text, language), "source": f"fallback:{exc.__class__.__name__}"}
+    return {"cards": _parse_fallback(text, language), "source": "fallback"}
 
 
-def _parse_with_gemini(text: str, language: str, default_type: str) -> list[dict]:
+def _parse_with_gemini(text: str, language: str, back_language: str) -> list[dict]:
     prompt = _PROMPT.format(
         language_name=_LANG_NAMES.get(language, "the target language"),
-        default_type=default_type,
+        back_language=back_language,
         type_rules=_TYPE_RULES,
         text=text[:12000],
     )
@@ -1158,7 +1169,7 @@ def _parse_with_gemini(text: str, language: str, default_type: str) -> list[dict
     data = res.json()
     raw = data["candidates"][0]["content"]["parts"][0]["text"]
     parsed = _extract_json_array(raw)
-    return [_normalise(item, language, default_type) for item in parsed if isinstance(item, dict)]
+    return [_normalise(item, language) for item in parsed if isinstance(item, dict)]
 
 
 def _extract_json_array(raw: str) -> list:
@@ -1177,17 +1188,51 @@ def _extract_json_array(raw: str) -> list:
     return val if isinstance(val, list) else []
 
 
-def _normalise(item: dict, language: str, default_type: str) -> dict:
-    card_type = item.get("card_type") if item.get("card_type") in ALLOWED_TYPES else default_type
+_ARTICLE_PREFIX = re.compile(r"^(der|die|das)\s+", re.IGNORECASE)
+
+
+def split_synonyms(text: str) -> list[str]:
+    """"a = b = c" -> ["a", "b", "c"] (blank parts dropped, order kept)."""
+    out: list[str] = []
+    for part in (text or "").split("="):
+        part = part.strip()
+        if part and part not in out:
+            out.append(part)
+    return out
+
+
+def _clean_synonyms(raw, front: str, language: str) -> list[str]:
+    items = raw if isinstance(raw, list) else []
+    out: list[str] = []
+    for it in items:
+        for syn in split_synonyms(str(it)):
+            if language == "de":
+                syn = _ARTICLE_PREFIX.sub("", syn)
+            if syn and syn != front and syn not in out:
+                out.append(syn[:120])
+    return out[:10]
+
+
+def _normalise(item: dict, language: str) -> dict:
+    card_type = item.get("card_type") if item.get("card_type") in ALLOWED_TYPES else "vocab"
     article = item.get("article") if item.get("article") in ALLOWED_ARTICLES else "none"
     tags = item.get("tags")
     if not isinstance(tags, list):
         tags = []
+    # Safety net: if the model left "a = b" in the front, split it here.
+    front_parts = split_synonyms(str(item.get("front", "")))
+    front = front_parts[0] if front_parts else ""
+    synonyms = _clean_synonyms(
+        [*front_parts[1:], *(item.get("synonyms") or [] if isinstance(item.get("synonyms"), list) else [])],
+        front, language,
+    )
+    back_parts = split_synonyms(str(item.get("back", "")))
     return {
         "card_type": card_type,
         "language": language,
-        "front": str(item.get("front", "")).strip(),
-        "back": str(item.get("back", "")).strip(),
+        "front": front,
+        "synonyms": synonyms,
+        "back": ", ".join(back_parts),
         "reading": str(item.get("reading", "")).strip(),
         "article": article,
         "plural": str(item.get("plural", "")).strip(),
@@ -1200,10 +1245,12 @@ def _normalise(item: dict, language: str, default_type: str) -> dict:
     }
 
 
-_SEPARATORS = [" — ", " – ", " - ", "\t", " = ", "=", ":", ";"]
+# Front/back separators for the offline parser. "=" is deliberately absent:
+# it joins synonyms ("anfangen = beginnen — to begin").
+_SEPARATORS = [" — ", " – ", " - ", "\t", ":", ";"]
 
 
-def _parse_fallback(text: str, default_type: str) -> list[dict]:
+def _parse_fallback(text: str, language: str = "") -> list[dict]:
     cards: list[dict] = []
     for line in text.splitlines():
         line = line.strip()
@@ -1214,22 +1261,30 @@ def _parse_fallback(text: str, default_type: str) -> list[dict]:
             if sep in line:
                 front, back = (p.strip() for p in line.split(sep, 1))
                 break
-        card_type = default_type
-        if default_type == "vocab" and len(front.split()) > 4:
-            card_type = "sentence"
+        front_parts = split_synonyms(front)
+        if not front_parts:
+            continue
+        front = front_parts[0]
+        card_type = "sentence" if len(front.split()) > 4 else "vocab"
+        article = "none"
+        m = _ARTICLE_PREFIX.match(front) if language == "de" and card_type == "vocab" else None
+        if m:
+            article, front = m.group(1).lower(), front[m.end():].strip()
         cards.append(
             {
                 "card_type": card_type,
-                "language": "",
+                "language": language,
                 "front": front,
-                "back": back,
+                "synonyms": _clean_synonyms(front_parts[1:], front, language),
+                "back": ", ".join(split_synonyms(back)),
                 "reading": "",
-                "article": "none",
+                "article": article,
                 "plural": "",
                 "example": "",
                 "notes": "",
                 "table": None,
                 "genders": [],
+                "conjugations": [],
                 "tags": [],
             }
         )
