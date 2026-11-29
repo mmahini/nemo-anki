@@ -595,6 +595,8 @@ export function deleteCardImage(cardId: number, imageId: number): Promise<void> 
 export type DeckProfile = {
   id: number;
   language: "de" | "en" | "";
+  /** The deck's language, else the most common language of its cards. */
+  front_language: "de" | "en" | "";
   /** Inferred from the script of existing card backs; "" for an empty deck. */
   back_language: string;
   card_count: number;

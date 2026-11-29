@@ -59,6 +59,9 @@ export default function ImportPage() {
   // its existing backs decide the language new backs are written in.
   const [profile, setProfile] = useState<DeckProfile | null>(null);
   const [backLang, setBackLang] = useState(getTranslateLang);
+  // Language of the card fronts — from the deck, editable (decks saved as
+  // "Other" would otherwise be parsed as German).
+  const [frontLang, setFrontLang] = useState<"de" | "en" | "">("");
   const [text, setText] = useState("");
   const [drafts, setDrafts] = useState<DraftCard[]>([]);
   // Generated cards open as a flip-through preview; "list" is the bulk editor.
@@ -102,6 +105,7 @@ export default function ImportPage() {
 
   useEffect(() => {
     setProfile(null);
+    setFrontLang(selectedDeck?.language ?? "");
     if (deckId === "") return;
     let live = true;
     fetchDeckProfile(Number(deckId))
@@ -109,6 +113,7 @@ export default function ImportPage() {
         if (!live) return;
         setProfile(p);
         if (p.back_language) setBackLang(p.back_language);
+        setFrontLang(p.front_language || p.language || "");
       })
       .catch(() => {});
     return () => {
@@ -124,7 +129,7 @@ export default function ImportPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await parseImport({ text, language: selectedDeck.language, back_language: backLang });
+      const res = await parseImport({ text, language: frontLang, back_language: backLang });
       setDrafts(res.cards);
       setSource(res.source);
       setReviewView("cards");
@@ -260,10 +265,18 @@ export default function ImportPage() {
               {selectedDeck && (
                 <div className="import__deckinfo">
                   <div className="import__langs">
-                    <span className="import__lang">
+                    <label className="import__lang">
                       <span className="import__langkey">{t("import.frontLang")}</span>
-                      {frontLangName(selectedDeck.language)}
-                    </span>
+                      <select
+                        className="input input--sm"
+                        value={frontLang}
+                        onChange={(e) => setFrontLang(e.target.value as "de" | "en" | "")}
+                      >
+                        {(["de", "en", ""] as const).map((l) => (
+                          <option key={l} value={l}>{frontLangName(l)}</option>
+                        ))}
+                      </select>
+                    </label>
                     <span className="import__langarrow" aria-hidden>→</span>
                     <label className="import__lang">
                       <span className="import__langkey">{t("import.backLang")}</span>

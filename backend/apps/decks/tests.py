@@ -274,3 +274,16 @@ class GuessBackLanguageTests(APITestCase):
         self.assertEqual(guess_back_language(["Tisch", "Stühle"], "en"), "German")
         self.assertEqual(guess_back_language(["стол"]), "Russian")
         self.assertEqual(guess_back_language(["", "123"]), "")
+
+
+class DeckProfileFrontLanguageTests(APITestCase):
+    def test_other_deck_takes_front_language_from_its_cards(self):
+        user = User.objects.create_user(email="front-lang@example.com")
+        self.client.force_authenticate(user)
+        deck = Deck.objects.create(user=user, name="Eng", config=_config(user), language="")
+        for w in ("table", "chair", "house"):
+            Card.objects.create(deck=deck, front=w, back="x", language="en")
+        Card.objects.create(deck=deck, front="Tisch", back="x", language="de")
+        res = self.client.get(reverse("deck-profile", args=[deck.id]))
+        self.assertEqual(res.data["front_language"], "en")
+        self.assertEqual(res.data["language"], "")
