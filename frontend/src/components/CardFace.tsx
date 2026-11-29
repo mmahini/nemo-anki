@@ -13,6 +13,24 @@ import SynonymWord from "./SynonymWord";
 
 type AnyCard = Card | DraftCard;
 
+/** Size modifier for the big prompt text, by length: a single word stays
+ * large, a full sentence steps down so it fits the card in a few lines. */
+export function termSize(text: string): string {
+  const n = (text || "").trim().length;
+  if (n > 110) return "face__term--xl";
+  if (n > 60) return "face__term--l";
+  if (n > 28) return "face__term--m";
+  return "";
+}
+
+/** Same idea for the answer line on the back. */
+function answerSize(text: string): string {
+  const n = (text || "").trim().length;
+  if (n > 90) return "face__answer--l";
+  if (n > 40) return "face__answer--m";
+  return "";
+}
+
 function cardDirection(card: AnyCard): "forward" | "reverse" {
   return "direction" in card ? card.direction : "forward";
 }
@@ -57,7 +75,7 @@ function TermReveal({ card }: { card: AnyCard }) {
         <span className={articlePillClass(card.article)}>{articleLabel(card.article)}</span>
       )}
       <div className="face__termrow">
-        <div className={`face__term ${tint}`}>{card.front}</div>
+        <div className={`face__term ${termSize(card.front)} ${tint}`} dir="auto">{card.front}</div>
         <SpeakButton text={card.front} lang={lang} title={t("cardEditor.hearWord")} />
         <PronunciationCheck text={card.front} lang={lang} />
       </div>
@@ -79,7 +97,7 @@ export function CardFront({ card }: { card: AnyCard }) {
       <div className="face face--front">
         <span className="face__dirbadge">⇄ recall the word</span>
         <div className="face__termrow">
-          <div className="face__term face__term--meaning" dir="auto">{card.back}</div>
+          <div className={`face__term face__term--meaning ${termSize(card.back)}`} dir="auto">{card.back}</div>
         </div>
       </div>
     );
@@ -95,7 +113,7 @@ export function CardFront({ card }: { card: AnyCard }) {
         <span className={articlePillClass(card.article)}>{articleLabel(card.article)}</span>
       )}
       <div className="face__termrow">
-        <div className={`face__term ${vocabTint}`}>
+        <div className={`face__term ${termSize(card.front)} ${vocabTint}`} dir="auto">
           {isVocab ? (
             card.front
           ) : (
@@ -125,7 +143,7 @@ export function CardBack({ card }: { card: AnyCard }) {
       {isReverseVocab ? (
         <TermReveal card={card} />
       ) : (
-        card.back && <div className="face__answer" dir="auto">{card.back}</div>
+        card.back && <div className={`face__answer ${answerSize(card.back)}`} dir="auto">{card.back}</div>
       )}
       {card.reading && (
         <div className="face__readingrow">

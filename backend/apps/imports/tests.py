@@ -809,3 +809,31 @@ class SynonymGenderTests(TestCase):
         self.assertEqual(split_plural_notation("Lehrer,-"), ("Lehrer", "Lehrer"))
         self.assertEqual(split_plural_notation("Mutter,¨"), ("Mutter", "Mütter"))
         self.assertEqual(split_plural_notation("Werkstatt"), ("Werkstatt", ""))
+
+
+class SentenceGendersParseTests(TestCase):
+    """German sentence cards come out of the import already coloured: the
+    parse call returns per-noun genders (same shape as analyze_german)."""
+
+    def test_sentence_keeps_noun_genders_and_vocab_does_not(self):
+        from .gemini import _normalise
+
+        nouns = [
+            {"noun": "Deutsch", "gender": "das", "article": "", "case": "Akkusativ",
+             "reason": "Direct object of lernen", "trigger": "lernen"},
+            {"noun": "Behördengänge", "gender": "plural", "case": "Akkusativ"},
+            {"noun": "Quatsch", "gender": "den"},  # not a dictionary gender -> dropped
+        ]
+        sent = _normalise({
+            "card_type": "sentence",
+            "front": "Ich muss Deutsch lernen, um Behördengänge zu erledigen.",
+            "genders": nouns,
+        }, "de")
+        self.assertEqual([g["noun"] for g in sent["genders"]], ["Deutsch", "Behördengänge"])
+        self.assertEqual(sent["genders"][0]["case"], "Akkusativ")
+        self.assertEqual(sent["genders"][1]["gender"], "plural")
+
+        vocab = _normalise({"card_type": "vocab", "front": "Werkstatt", "genders": nouns}, "de")
+        self.assertEqual(vocab["genders"], [])
+        english = _normalise({"card_type": "sentence", "front": "I go home.", "genders": nouns}, "en")
+        self.assertEqual(english["genders"], [])

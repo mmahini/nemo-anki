@@ -83,6 +83,15 @@ otherwise "none".
 - "example": a short example sentence using the item, or "".
 - "notes": for grammar cards, a one-line rule explanation; else "".
 - "tags": array of short topic tags (lowercase), may be empty.
+- "genders": ONLY for German "sentence" and "grammar" cards (else []): one \
+object per noun in the front, in order of appearance, with "noun" (exactly as \
+written), "gender" (its TRUE dictionary gender — one of "der","die","das",\
+"plural" — NOT the case-inflected article; e.g. in "Ich gebe der Frau das \
+Buch", Frau is "die"), "article" (the article/determiner as written before \
+it, or ""), "case" ("Nominativ","Akkusativ","Dativ" or "Genitiv"), "reason" \
+(a short beginner-friendly English explanation of why that case is used) and \
+"trigger" (the exact word that forces the case — the preposition or governing \
+verb — or "" for a plain subject).
 
 In a word list every non-empty line is exactly one card, in the same order. \
 "Programmierer/in" is one card (masculine/feminine forms), not two. Do not add \
@@ -551,6 +560,29 @@ _ANALYZE_ARTICLES = {"der", "die", "das", "plural"}
 _ANALYZE_CASES = {"Nominativ", "Akkusativ", "Dativ", "Genitiv"}
 
 
+def _clean_nouns(parsed) -> list[dict]:
+    """Validate a model's per-noun analysis into the Card.genders shape."""
+    nouns = []
+    for it in parsed if isinstance(parsed, list) else []:
+        if not isinstance(it, dict):
+            continue
+        noun = str(it.get("noun", "")).strip()
+        if not noun or it.get("gender") not in _ANALYZE_ARTICLES:
+            continue
+        case = it.get("case") if it.get("case") in _ANALYZE_CASES else ""
+        nouns.append(
+            {
+                "noun": noun,
+                "gender": it.get("gender"),
+                "article": str(it.get("article", "")).strip(),
+                "case": case,
+                "reason": str(it.get("reason", "")).strip(),
+                "trigger": str(it.get("trigger", "")).strip(),
+            }
+        )
+    return nouns
+
+
 def analyze_german(text: str) -> dict:
     """Return each noun's true gender so a sentence can be coloured correctly,
     independent of grammatical case. {"nouns": [{"noun","gender"}], "source"}."""
@@ -573,25 +605,7 @@ def analyze_german(text: str) -> dict:
         res.raise_for_status()
         raw = res.json()["candidates"][0]["content"]["parts"][0]["text"]
         parsed = _extract_json_array(raw)
-        nouns = []
-        for it in parsed:
-            if not isinstance(it, dict):
-                continue
-            noun = str(it.get("noun", "")).strip()
-            if not noun or it.get("gender") not in _ANALYZE_ARTICLES:
-                continue
-            case = it.get("case") if it.get("case") in _ANALYZE_CASES else ""
-            nouns.append(
-                {
-                    "noun": noun,
-                    "gender": it.get("gender"),
-                    "article": str(it.get("article", "")).strip(),
-                    "case": case,
-                    "reason": str(it.get("reason", "")).strip(),
-                    "trigger": str(it.get("trigger", "")).strip(),
-                }
-            )
-        return {"nouns": nouns, "source": "gemini"}
+        return {"nouns": _clean_nouns(parsed), "source": "gemini"}
     except Exception as exc:  # noqa: BLE001
         return {"nouns": [], "source": f"error:{exc.__class__.__name__}"}
 
@@ -1314,7 +1328,11 @@ def _normalise(item: dict, language: str) -> dict:
         "example": str(item.get("example", "")).strip(),
         "notes": str(item.get("notes", "")).strip(),
         "table": item.get("table") if isinstance(item.get("table"), dict) else None,
-        "genders": [],
+        "genders": (
+            _clean_nouns(item.get("genders"))
+            if language == "de" and card_type in ("sentence", "grammar")
+            else []
+        ),
         "conjugations": _clean_conjugations(item.get("conjugations"), language),
         "tags": [str(t).strip() for t in tags if str(t).strip()],
     }
