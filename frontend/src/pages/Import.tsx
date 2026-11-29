@@ -20,6 +20,7 @@ import {
   type DraftCard,
 } from "../auth/api";
 import CardEditor from "../components/CardEditor";
+import ImportPreview from "../components/ImportPreview";
 import { articleClass } from "../lib/article";
 import { getTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
 
@@ -59,6 +60,8 @@ export default function ImportPage() {
   const [backLang, setBackLang] = useState(getTranslateLang);
   const [text, setText] = useState("");
   const [drafts, setDrafts] = useState<DraftCard[]>([]);
+  // Generated cards open as a flip-through preview; "list" is the bulk editor.
+  const [reviewView, setReviewView] = useState<"cards" | "list">("cards");
   const [source, setSource] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -123,6 +126,7 @@ export default function ImportPage() {
       const res = await parseImport({ text, language: selectedDeck.language, back_language: backLang });
       setDrafts(res.cards);
       setSource(res.source);
+      setReviewView("cards");
       setStage("review");
     } catch (err) {
       setError(err instanceof Error ? err.message : t("common.error"));
@@ -286,12 +290,14 @@ export default function ImportPage() {
                       <ul>
                         {profile.samples.map((c, i) => (
                           <li key={i} className="import__sample">
-                            <span className={`import__samplefront ${c.article !== "none" ? articleClass(c.article) : ""}`}>
-                              {c.front}
+                            <span dir="ltr">
+                              <span className={`import__samplefront ${c.article !== "none" ? articleClass(c.article) : ""}`}>
+                                {c.front}
+                              </span>
+                              {c.synonyms?.length > 0 && (
+                                <span className="cardrow__syn"> = {c.synonyms.join(" = ")}</span>
+                              )}
                             </span>
-                            {c.synonyms?.length > 0 && (
-                              <span className="cardrow__syn"> = {c.synonyms.join(" = ")}</span>
-                            )}
                             <span className="import__samplesep" aria-hidden>│</span>
                             <span className="import__sampleback" dir="auto">{c.back}</span>
                           </li>
@@ -304,6 +310,7 @@ export default function ImportPage() {
             </div>
             <textarea
               className="import__textarea"
+              dir="auto"
               placeholder={t("import.textPlaceholder")}
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -318,25 +325,50 @@ export default function ImportPage() {
           <div className="import__review">
             <div className="import__reviewbar">
               <div>
-                <strong>{drafts.length}</strong> {t("import.draftCards", { count: drafts.length })}{" "}
+                <strong>{t("import.draftCards", { count: drafts.length })}</strong>{" "}
                 <span className="import__intodeck">{t("import.into", { deck: selectedDeck?.full_name ?? "" })}</span>
                 <span className="import__source"> {t("import.via", { source })}</span>
               </div>
-              <div className="import__commit">
-                <button className="btn btn--ghost" onClick={() => setStage("input")}>{t("import.backBtn")}</button>
-                <button className="btn btn--primary" disabled={busy || !selectedDeck || drafts.length === 0} onClick={onProceed}>
-                  {t("import.proceedBtn", { count: drafts.length, deck: selectedDeck?.name ?? "deck" })}
-                </button>
+              <div className="segmented" role="group">
+                {(["cards", "list"] as const).map((v) => (
+                  <button
+                    key={v}
+                    className={`segmented__btn ${reviewView === v ? "segmented__btn--on" : ""}`}
+                    aria-pressed={reviewView === v}
+                    onClick={() => setReviewView(v)}
+                  >
+                    {t(v === "cards" ? "import.viewCards" : "import.viewList")}
+                  </button>
+                ))}
               </div>
             </div>
-            <ul className="import__list">
-              {drafts.map((d, i) => (
-                <li key={i} className="import__item">
-                  <CardEditor value={d} onChange={(next) => updateDraft(i, next)} compact backLanguage={backLang} />
-                  <button className="cardrow__del" onClick={() => removeDraft(i)}>✕</button>
-                </li>
-              ))}
-            </ul>
+
+            {reviewView === "cards" ? (
+              <ImportPreview drafts={drafts} backLanguage={backLang} onChange={updateDraft} onRemove={removeDraft} />
+            ) : (
+              <ul className="import__list">
+                {drafts.map((d, i) => (
+                  <li key={i} className="import__item">
+                    <CardEditor value={d} onChange={(next) => updateDraft(i, next)} compact backLanguage={backLang} />
+                    <button className="cardrow__del" onClick={() => removeDraft(i)}>✕</button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {/* Nothing is saved until this final confirmation. */}
+            <div className="import__confirmbar">
+              <button className="btn btn--ghost" onClick={() => setStage("input")}>{t("import.backBtn")}</button>
+              <button
+                className="btn btn--primary btn--lg"
+                disabled={busy || !selectedDeck || drafts.length === 0}
+                onClick={onProceed}
+              >
+                {busy
+                  ? t("import.adding")
+                  : t("import.confirmBtn", { count: drafts.length, deck: selectedDeck?.name ?? "" })}
+              </button>
+            </div>
           </div>
         )
       ) : tab === "books" ? (
