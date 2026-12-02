@@ -120,12 +120,13 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
   const isGerman = value.language === "de";
   const isSentence = value.card_type === "sentence";
   const isVerb = value.card_type === "verb";
+  const isPerfekt = value.card_type === "perfekt";
   const isWord = isWordType(value.card_type);
-  const hasReading = isWord || isSentence;
+  const hasReading = (isWord || isSentence) && !isPerfekt;
   // Only nouns carry an article, and those are the ones typed as plain vocab.
   const showArticle = isGerman && value.card_type === "vocab";
   // Accurate colouring only matters for multi-word German noun/sentence cards.
-  const showColourGenders = isGerman && !isWord;
+  const showColourGenders = isGerman && !isWord && !isPerfekt;
 
   // Editing the front invalidates a previous gender analysis.
   function onFrontChange(v: string) {
@@ -152,6 +153,16 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
       });
       // The part of speech comes back detected; the caller's guess was only a
       // hint. Sentence/grammar cards keep the type the user deliberately chose.
+      if (isPerfekt) {
+        // The answer is the verb's own Perfekt form, not a translation.
+        onChange({
+          ...value,
+          back: r.back || value.back,
+          example: r.example || value.example,
+          notes: r.notes || value.notes,
+        });
+        return;
+      }
       const detected = isWordType(value.card_type) && r.card_type ? r.card_type : value.card_type;
       onChange({
         ...value,
@@ -306,7 +317,15 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
 
       <label className="cardeditor__field">
         <span>{t(value.card_type === "grammar" ? "cardEditor.answerLabel" : "cardEditor.backLabel")}</span>
-        <textarea className="input cardeditor__text" rows={2} dir="auto" value={value.back} onChange={(e) => set("back", e.target.value)} />
+        <textarea
+          className="input cardeditor__text"
+          rows={2}
+          dir="auto"
+          value={value.back}
+          onChange={(e) => set("back", e.target.value)}
+          placeholder={isPerfekt ? "habe … gekauft" : ""}
+        />
+        {isPerfekt && <small className="cardeditor__hint">{t("cardEditor.perfektBackHint")}</small>}
       </label>
 
       {hasReading && (
@@ -426,9 +445,9 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
               </div>
             </label>
           )}
-          {value.card_type === "grammar" && (
+          {(value.card_type === "grammar" || isPerfekt) && (
             <label className="cardeditor__field">
-              <span>{t("cardEditor.notesLabel")}</span>
+              <span>{t(isPerfekt ? "cardEditor.meaningLabel" : "cardEditor.notesLabel")}</span>
               <input className="input" value={value.notes} onChange={(e) => set("notes", e.target.value)} />
             </label>
           )}

@@ -257,7 +257,10 @@ export type CardType =
   | "verb"
   | "adjective"
   | "adverb"
-  | "preposition";
+  | "preposition"
+  /** One German verb's Perfekt form: front "kaufen" + a "Perfekt?" cue,
+   * back "habe … gekauft". */
+  | "perfekt";
 export type Article = "none" | "der" | "die" | "das" | "plural";
 
 /** One row of a verb card's conjugation table: a tense/situation, the
@@ -794,6 +797,8 @@ export type EnrichResult = {
   article: Article;
   plural: string;
   example: string;
+  /** Perfekt cards only: the verb's meaning. */
+  notes?: string;
 };
 
 /** Translate one term + fill reading/article/example (the Translate button). */

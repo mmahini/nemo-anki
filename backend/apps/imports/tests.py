@@ -875,3 +875,75 @@ class ParseLanguageAwareTests(TestCase):
         self.assertIn('"der","die","das","plural"', de)
         auto = _parse_prompt("Tisch", "", "Persian")
         self.assertIn('"language": the language of the front', auto)
+
+
+class PerfektCardTests(TestCase):
+    """"kaufen — habe…gekauft" lines become Perfekt cards: front = the verb,
+    back = its normalised Perfekt form."""
+
+    LIST = (
+        "trinken — habe…getrunken\n"
+        "an.rufen — habe…angerufen\n"
+        "gehen — bin … gegangen\n"
+        "der Tisch — table\n"
+        "kaufen — to buy\n"
+    )
+
+    def test_format_perfekt(self):
+        from .gemini import format_perfekt
+
+        self.assertEqual(format_perfekt("habe…getrunken"), "habe … getrunken")
+        self.assertEqual(format_perfekt("bin ... gegangen"), "bin … gegangen")
+        self.assertEqual(format_perfekt("Hat gemacht."), "hat … gemacht")
+        self.assertEqual(format_perfekt("to buy"), "")
+        self.assertEqual(format_perfekt("has bought"), "")
+        self.assertEqual(format_perfekt("habe"), "")
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_offline_parser_detects_perfekt_lines(self):
+        from .gemini import parse_text
+
+        cards = parse_text(self.LIST, "de")["cards"]
+        self.assertEqual(
+            [(c["card_type"], c["front"], c["back"]) for c in cards],
+            [
+                ("perfekt", "trinken", "habe … getrunken"),
+                ("perfekt", "an.rufen", "habe … angerufen"),
+                ("perfekt", "gehen", "bin … gegangen"),
+                ("vocab", "Tisch", "table"),
+                ("vocab", "kaufen", "to buy"),
+            ],
+        )
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_gemini_verb_with_perfekt_back_becomes_perfekt(self, mock_post):
+        from .gemini import parse_text
+
+        mock_post.return_value = _gemini_response(
+            '[{"card_type": "verb", "front": "kaufen", "back": "habe...gekauft", '
+            '"reading": "ˈkaʊ̯fn̩", "article": "none", "plural": "", '
+            '"example": "Ich habe Brot gekauft.", "notes": "to buy", "tags": []}]'
+        )
+        [card] = parse_text("kaufen — habe…gekauft", "de")["cards"]
+        self.assertEqual(card["card_type"], "perfekt")
+        self.assertEqual(card["back"], "habe … gekauft")
+        self.assertEqual(card["reading"], "")
+        self.assertEqual(card["example"], "Ich habe Brot gekauft.")
+        self.assertEqual(card["notes"], "to buy")
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_enrich_perfekt_returns_the_perfekt_form(self, mock_post):
+        mock_post.return_value = _gemini_response(
+            '{"back": "bin…gefahren", "example": "Ich bin nach Berlin gefahren.", "notes": "to drive"}'
+        )
+        result = enrich_card("fahren", "de", "perfekt")
+        self.assertEqual(result["card_type"], "perfekt")
+        self.assertEqual(result["back"], "bin … gefahren")
+        self.assertEqual(result["notes"], "to drive")
+
+    def test_perfekt_card_has_no_reverse(self):
+        from apps.cards.models import Card, CardType
+
+        self.assertFalse(Card(card_type=CardType.PERFEKT).wants_reverse())

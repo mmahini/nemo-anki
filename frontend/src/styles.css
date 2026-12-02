@@ -707,6 +707,13 @@ kbd {
 .face__answer--l { font-size: 1.08rem; line-height: 1.5; font-weight: 500; }
 .face__dirbadge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; color: var(--ink-faint); text-transform: uppercase; }
 .face__hint { font-size: 0.8rem; color: var(--ink-faint); }
+/* Perfekt cards: the "Perfekt form?" cue under the verb, tag-like. */
+.face__cue { display: inline-flex; align-items: center; gap: 4px; align-self: center; margin-top: 4px; font-size: 0.8rem; font-weight: 600; color: var(--art-plural, #a855f7); background: color-mix(in srgb, var(--art-plural, #a855f7) 12%, transparent); border: 1px solid color-mix(in srgb, var(--art-plural, #a855f7) 35%, transparent); padding: 3px 10px; border-radius: 999px; }
+.face__aux { padding: 0 4px; border-radius: 6px; }
+.face__aux--haben { color: var(--art-der, #3b82f6); }
+.face__aux--sein { color: var(--art-die, #ef4444); }
+.cardeditor__hint { display: block; margin-top: 4px; font-size: 0.75rem; color: var(--ink-faint); }
+.face__gap { color: var(--ink-faint); font-weight: 400; }
 .face__answer { font-size: 1.5rem; font-weight: 600; white-space: pre-wrap; }
 .face__readingrow { display: flex; align-items: center; gap: 6px; justify-content: center; }
 .face__reading { font-family: var(--mono); color: var(--ink-soft); font-size: 1rem; }
@@ -778,6 +785,7 @@ kbd {
 .cardtype--adjective { border-color: #f59e0b; }
 .cardtype--adverb { border-color: #14b8a6; }
 .cardtype--preposition { border-color: #ec4899; }
+.cardtype--perfekt { border-color: #8b5cf6; }
 /* Synonyms of the term: "= beginnen · starten" as soft chips under it. */
 .face__synonyms { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .face__synsign { color: var(--ink-faint); font-weight: 700; font-size: 1rem; }

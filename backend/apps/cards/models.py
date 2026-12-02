@@ -5,7 +5,8 @@ from django.utils import timezone
 class CardType(models.TextChoices):
     """What the card teaches. Mostly a part of speech — "vocab" is the catch-all
     for a word whose role has no type of its own, and "sentence"/"grammar" are
-    the two non-word formats."""
+    the two non-word formats. "perfekt" drills one German verb's Perfekt form:
+    front "kaufen" (shown with a "Perfekt?" cue), back "habe … gekauft"."""
 
     VOCAB = "vocab", "Vocabulary"
     SENTENCE = "sentence", "Sentence"
@@ -14,6 +15,7 @@ class CardType(models.TextChoices):
     ADJECTIVE = "adjective", "Adjective"
     ADVERB = "adverb", "Adverb"
     PREPOSITION = "preposition", "Preposition"
+    PERFEKT = "perfekt", "Perfekt form"
 
 
 # Single words, whatever their part of speech — as opposed to the "sentence"
@@ -24,6 +26,7 @@ WORD_TYPES = frozenset({
     CardType.ADJECTIVE,
     CardType.ADVERB,
     CardType.PREPOSITION,
+    CardType.PERFEKT,
 })
 
 # Single-word notes worth drilling in both directions. Verbs are excluded for

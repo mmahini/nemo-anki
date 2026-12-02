@@ -252,7 +252,8 @@
     "previewReverse": "reverse card too",
     "previewEmpty": "No cards left.",
     "confirmBtn": "✓ Confirm — add {{count}} cards to {{deck}}",
-    "aiFallback": "⚠️ The AI translator isn't available right now, so cards were made without it: only lines where you wrote a meaning got a back ({{missing}} cards have an empty back). You can fill them with Translate on each card, or try again later."
+    "aiFallback": "⚠️ The AI translator isn't available right now, so cards were made without it: only lines where you wrote a meaning got a back ({{missing}} cards have an empty back). You can fill them with Translate on each card, or try again later.",
+    "perfektHint": "Perfekt cards: write the verb and its Perfekt form — kaufen — habe…gekauft. The card asks for the Perfekt form and adds an example sentence."
   },
   "study": {
     "backToDecks": "← Decks",
@@ -721,7 +722,13 @@
     "confirmDeleteCard": "Delete this card? This can't be undone.",
     "errDelete": "Couldn't delete the card.",
     "synonymsLabel": "Synonyms",
-    "synonymsPlaceholder": "e.g. beginnen = starten"
+    "synonymsPlaceholder": "e.g. beginnen = starten",
+    "perfektBackHint": "Auxiliary + Partizip II, e.g. habe … gekauft / bin … gegangen",
+    "meaningLabel": "Meaning"
+  },
+  "cardFace": {
+    "perfektCue": "Perfekt form?",
+    "perfektCueTitle": "Recall this verb's Perfekt: haben/sein + Partizip II"
   },
   "review": {
     "colourise": "Colourise (German article / genders)",

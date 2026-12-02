@@ -329,6 +329,7 @@ export default function ImportPage() {
               rows={14}
             />
             <p className="import__hint">{t("import.synonymHint")}</p>
+            <p className="import__hint">{t("import.perfektHint")}</p>
             <button className="btn btn--primary btn--lg" disabled={busy || !text.trim() || !selectedDeck} onClick={onParse}>
               {busy ? t("import.generating") : selectedDeck ? t("import.generateBtn") : t("import.chooseDeckFirst")}
             </button>

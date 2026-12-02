@@ -32,7 +32,7 @@ def _log_gemini_failure(where: str, exc: Exception) -> None:
             detail = f"{resp.status_code}"
     logger.warning("Gemini %s failed: %s %s", where, exc.__class__.__name__, detail)
 
-ALLOWED_TYPES = {"vocab", "sentence", "grammar", "verb", "adjective", "adverb", "preposition"}
+ALLOWED_TYPES = {"vocab", "sentence", "grammar", "verb", "adjective", "adverb", "preposition", "perfekt"}
 
 # The part-of-speech rules, shared by every prompt that has to classify a word,
 # so the same wording drives bulk import, single-card enrich and the Telegram
@@ -45,7 +45,8 @@ never inflected before a noun, like "gestern" or "sehr" -> "adverb"; a \
 preposition like "wegen", "trotz" or "mit" -> "preposition"; anything else \
 (nouns above all) -> "vocab". Full example sentences -> "sentence"; \
 rules/patterns -> "grammar". Pick the single most useful role when a word has \
-more than one."""
+more than one. A German verb given TOGETHER with its Perfekt form \
+("kaufen — habe…gekauft", "gehen — bin … gegangen") -> "perfekt"."""
 ALLOWED_ARTICLES = {"none", "der", "die", "das", "plural"}
 
 _PROMPT = """You are a language-learning flashcard generator. Convert the text \
@@ -54,7 +55,7 @@ spaced-repetition cards.
 
 Return ONLY a JSON array. Each element has these keys:
 {language_key}- "card_type": one of "vocab", "sentence", "grammar", "verb", "adjective", \
-"adverb", "preposition". {type_rules}
+"adverb", "preposition", "perfekt". {type_rules}
 - "front": the prompt shown first (the {language_name} term/sentence, or for \
 grammar a cloze prompt using ___ for the gap). Copy it from the text in the \
 language it is written in — NEVER translate the front into another language. \
@@ -76,6 +77,15 @@ simple), or "" if not applicable.
 - "example": a short {language_name} example sentence using the item, or "".
 - "notes": for grammar cards, a one-line rule explanation; else "".
 - "tags": array of short topic tags (lowercase), may be empty.
+
+"perfekt" cards drill a German verb's Perfekt form and override the rules \
+above: "front" is the infinitive exactly as written (keep a "." that marks a \
+separable prefix, e.g. "an.rufen"); "back" is the Perfekt form in GERMAN, never \
+translated, as the ich-form auxiliary + " … " + Partizip II — "habe … gekauft", \
+"bin … gegangen" (copy it from the text, only normalising the spacing); \
+"example" is a short natural German sentence in the Perfekt using the verb \
+("Ich habe gestern Brot gekauft."); "notes" is the verb's meaning in \
+{back_language}; "reading" "", "article" "none", "plural" "".
 
 In a word list every non-empty line is exactly one card, in the same order. \
 "Programmierer/in" is one card (masculine/feminine forms), not two. Do not add \
@@ -161,6 +171,36 @@ TEXT: {front}
 """
 
 
+_ENRICH_PERFEKT_PROMPT = """For the German verb below, return ONLY a JSON object \
+(no markdown, no commentary) with these keys:
+- "back": its Perfekt form in German as the ich-form auxiliary + " … " + \
+Partizip II, e.g. "habe … gekauft", "bin … gegangen", "habe … angerufen". \
+Never translate it.
+- "example": one short, natural German sentence in the Perfekt using the verb.
+- "notes": the verb's meaning in {back_language}.
+
+VERB: {front}
+"""
+
+
+def _enrich_perfekt_with_gemini(front: str, back_language: str) -> dict:
+    prompt = _ENRICH_PERFEKT_PROMPT.format(
+        back_language=(back_language or "English").strip(), front=front[:200],
+    )
+    raw = _gemini_text(prompt, timeout=30, temperature=0.2)
+    obj = _extract_json_object(raw)
+    back = str(obj.get("back", "")).strip()
+    return {
+        "card_type": "perfekt",
+        "back": format_perfekt(back) or back,
+        "reading": "",
+        "article": "none",
+        "plural": "",
+        "example": str(obj.get("example", "")).strip(),
+        "notes": str(obj.get("notes", "")).strip(),
+    }
+
+
 def enrich_card(
     front: str, language: str = "", card_type: str = "vocab", back_language: str = "English",
     previous_proposal: dict | None = None,
@@ -178,6 +218,15 @@ def enrich_card(
     front = (front or "").strip()
     if not front:
         return {}
+    if card_type == "perfekt":
+        # A Perfekt card's "translation" is the verb's own Perfekt form.
+        if not settings.GEMINI_API_KEY:
+            return {"card_type": "perfekt"}
+        try:
+            return _enrich_perfekt_with_gemini(front, back_language)
+        except Exception as exc:  # noqa: BLE001
+            _log_gemini_failure("enrich-perfekt", exc)
+            return {"card_type": "perfekt"}
     if settings.GEMINI_API_KEY:
         try:
             return _enrich_with_gemini(front, language, card_type, back_language, previous_proposal)
@@ -1327,6 +1376,28 @@ def _clean_synonyms(raw, front: str, language: str) -> list[str]:
     return out[:10]
 
 
+# A German Perfekt form as written in a word list: the conjugated auxiliary,
+# an optional "…"/"..." gap, then the Partizip II — "habe…getrunken",
+# "bin ... gegangen", "habe ferngesehen".
+_PERFEKT_AUX = r"(?:habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)"
+_PERFEKT_RE = re.compile(
+    rf"^\s*({_PERFEKT_AUX})\s*(?:…|\.{{2,}})?\s*([a-zäöüß][\wäöüß-]*)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def format_perfekt(text: str) -> str:
+    """"habe…getrunken" -> "habe … getrunken"; "" when *text* isn't a bare
+    auxiliary + Partizip II (so an English translation never matches)."""
+    m = _PERFEKT_RE.match(text or "")
+    if not m:
+        return ""
+    aux, participle = m.group(1).lower(), m.group(2)
+    if aux == participle.lower():
+        return ""
+    return f"{aux} … {participle}"
+
+
 def _normalise(item: dict, language: str) -> dict:
     # The deck's language wins; when it's unknown the model reports one per card.
     if language not in ("de", "en"):
@@ -1356,17 +1427,26 @@ def _normalise(item: dict, language: str) -> dict:
         front, language,
     )
     back_parts = split_synonyms(str(item.get("back", "")))
+    back = ", ".join(back_parts)
+    notes = str(item.get("notes", "")).strip()
+    # "kaufen — habe…gekauft": a verb + its Perfekt form is a Perfekt card
+    # even if the model typed it as a plain verb.
+    perfekt = format_perfekt(back) if language in ("de", "") else ""
+    if perfekt and card_type in ("verb", "vocab", "perfekt"):
+        card_type, back = "perfekt", perfekt
+    if card_type == "perfekt":
+        article, plural, synonyms = "none", "", []
     return {
         "card_type": card_type,
         "language": language,
         "front": front,
         "synonyms": synonyms,
-        "back": ", ".join(back_parts),
-        "reading": str(item.get("reading", "")).strip(),
+        "back": back,
+        "reading": "" if card_type == "perfekt" else str(item.get("reading", "")).strip(),
         "article": article,
         "plural": plural,
         "example": str(item.get("example", "")).strip(),
-        "notes": str(item.get("notes", "")).strip(),
+        "notes": notes,
         "table": item.get("table") if isinstance(item.get("table"), dict) else None,
         "genders": (
             _clean_nouns(item.get("genders"))
@@ -1398,6 +1478,10 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
         if not front_parts:
             continue
         front = front_parts[0]
+        perfekt = format_perfekt(back) if language in ("de", "") else ""
+        if perfekt:
+            cards.append(_perfekt_draft(front, perfekt))
+            continue
         card_type = "sentence" if len(front.split()) > 4 else "vocab"
         article, plural = "none", ""
         m = _ARTICLE_PREFIX.match(front) if language == "de" and card_type == "vocab" else None
@@ -1425,3 +1509,13 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
             }
         )
     return cards
+
+
+def _perfekt_draft(front: str, back: str) -> dict:
+    """An offline-parsed Perfekt card ("kaufen — habe…gekauft"); the example
+    is left for the editor's Translate button to fill."""
+    return {
+        "card_type": "perfekt", "language": "de", "front": front, "synonyms": [],
+        "back": back, "reading": "", "article": "none", "plural": "", "example": "",
+        "notes": "", "table": None, "genders": [], "conjugations": [], "tags": [],
+    }
