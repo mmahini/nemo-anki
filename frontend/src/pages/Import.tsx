@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -48,7 +48,6 @@ type Stage = "input" | "review";
 type Tab = "paste" | "books" | "anki";
 
 export default function ImportPage() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>("paste");
   const [decks, setDecks] = useState<Deck[]>([]);
@@ -69,6 +68,9 @@ export default function ImportPage() {
   const [source, setSource] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Set after a confirmed import: the paste step reopens empty with this
+  // success note on top, so the next batch can be pasted right away.
+  const [justAdded, setJustAdded] = useState<{ count: number; deck: number; name: string } | null>(null);
 
   const [books, setBooks] = useState<Book[]>([]);
   const [bookParent, setBookParent] = useState<number | "">("");
@@ -119,7 +121,9 @@ export default function ImportPage() {
     return () => {
       live = false;
     };
-  }, [deckId]);
+    // justAdded: re-read the profile after an import so its card count and
+    // samples include the cards just added.
+  }, [deckId, justAdded]);
 
   const frontLangName = (lang: string) =>
     lang === "de" ? t("common.german") : lang === "en" ? t("common.english") : t("import.languageAuto");
@@ -128,6 +132,7 @@ export default function ImportPage() {
     if (!text.trim() || !selectedDeck) return;
     setBusy(true);
     setError(null);
+    setJustAdded(null);
     try {
       const res = await parseImport({ text, language: frontLang, back_language: backLang });
       setDrafts(res.cards);
@@ -154,7 +159,12 @@ export default function ImportPage() {
     setError(null);
     try {
       const res = await bulkCreateCards(Number(deckId), drafts);
-      navigate(`/app/decks/${res.deck}`);
+      setJustAdded({ count: res.created, deck: res.deck, name: selectedDeck?.name ?? "" });
+      setText("");
+      setDrafts([]);
+      setSource("");
+      setStage("input");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err instanceof Error ? err.message : t("common.error"));
     } finally {
@@ -239,6 +249,14 @@ export default function ImportPage() {
       </div>
 
       {error && <div className="panel panel--error">{error}</div>}
+      {justAdded && tab === "paste" && stage === "input" && (
+        <div className="panel panel--success import__added" role="status">
+          <span>{t("import.addedNotice", { count: justAdded.count, deck: justAdded.name })}</span>
+          <Link className="btn btn--ghost btn--sm" to={`/app/decks/${justAdded.deck}`}>
+            {t("import.openDeck")}
+          </Link>
+        </div>
+      )}
 
       {tab === "paste" ? (
         stage === "input" ? (
