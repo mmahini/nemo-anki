@@ -24,8 +24,10 @@ from .gemini import (
     conversation_reply,
     conversation_text,
     enrich_card,
+    explain_grammar_hints,
     extract_text_from_image,
     parse_text,
+    split_grammar_hints,
     transcribe_audio,
     writing_check,
     writing_prompt,
@@ -49,6 +51,10 @@ class EnrichRequestSerializer(serializers.Serializer):
     )
     # Language the translation ("back") should be written in.
     back_language = serializers.CharField(max_length=40, required=False, default="English")
+    # Grammar-hint patterns on the card that still lack an explanation.
+    hint_patterns = serializers.ListField(
+        child=serializers.CharField(max_length=120), required=False, default=list, max_length=5
+    )
 
 
 class ConjugateRequestSerializer(serializers.Serializer):
@@ -88,12 +94,17 @@ class EnrichView(AiQuotaMixin, APIView):
     def post(self, request):
         serializer = EnrichRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        result = enrich_card(
-            serializer.validated_data["front"],
-            serializer.validated_data["language"],
-            serializer.validated_data["card_type"],
-            serializer.validated_data["back_language"],
-        )
+        data = serializer.validated_data
+        # "Ich komme zu dir. (zu + Person)": the "(…)" is a grammar hint —
+        # translate the front without it and explain the hint instead.
+        front, patterns = split_grammar_hints(data["front"])
+        result = enrich_card(front or data["front"], data["language"], data["card_type"], data["back_language"])
+        patterns = [*patterns, *(p for p in data["hint_patterns"] if p not in patterns)]
+        if patterns:
+            result["front"] = front
+            result["grammar_hints"] = explain_grammar_hints(
+                front, patterns, data["language"], data["back_language"]
+            )
         return Response(result, status=status.HTTP_200_OK)
 
 

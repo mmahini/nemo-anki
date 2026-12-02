@@ -10,6 +10,7 @@ import {
   type CardType,
   type Conjugation,
   type DraftCard,
+  type GrammarHint,
 } from "../auth/api";
 import { detectArticle } from "../lib/article";
 import { CARD_TYPES, isWordType } from "../lib/cardTypes";
@@ -35,6 +36,7 @@ export function emptyDraft(language: "de" | "en" | "" = "", card_type: CardType 
     conjugations: [],
     tags: [],
     synonyms: [],
+    grammar_hints: [],
   };
 }
 
@@ -55,6 +57,7 @@ export function cardToDraft(c: Card): DraftCard {
     conjugations: c.conjugations ?? [],
     tags: c.tags,
     synonyms: c.synonyms ?? [],
+    grammar_hints: c.grammar_hints ?? [],
   };
 }
 
@@ -145,18 +148,35 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
     setTranslating(true);
     setTranslateErr(null);
     try {
+      const hints = value.grammar_hints ?? [];
       const r = await enrichCard({
         front: value.front.trim(),
         language: (value.language as any) || undefined,
         card_type: value.card_type,
         back_language: backLang,
+        hint_patterns: hints.filter((h) => h.pattern && !h.explanation).map((h) => h.pattern),
       });
+      // "(zu + Person)" typed into the front moves to the grammar hints, and
+      // hints without an explanation get one. Existing explanations are kept.
+      const hintPatch: Partial<DraftCard> = {};
+      if (r.grammar_hints?.length) {
+        const merged = hints.map((h) => {
+          const got = r.grammar_hints!.find((g) => g.pattern === h.pattern);
+          return !h.explanation && got ? { ...h, explanation: got.explanation } : h;
+        });
+        for (const g of r.grammar_hints) {
+          if (!merged.some((h) => h.pattern === g.pattern)) merged.push(g);
+        }
+        hintPatch.grammar_hints = merged;
+        if (r.front) hintPatch.front = r.front;
+      }
       // The part of speech comes back detected; the caller's guess was only a
       // hint. Sentence/grammar cards keep the type the user deliberately chose.
       if (isPerfekt) {
         // The answer is the verb's own Perfekt form, not a translation.
         onChange({
           ...value,
+          ...hintPatch,
           back: r.back || value.back,
           example: r.example || value.example,
           notes: r.notes || value.notes,
@@ -166,6 +186,7 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
       const detected = isWordType(value.card_type) && r.card_type ? r.card_type : value.card_type;
       onChange({
         ...value,
+        ...hintPatch,
         card_type: detected,
         back: r.back || value.back,
         reading: r.reading || value.reading,
@@ -218,6 +239,11 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
       setConjugating(false);
     }
   }
+
+  const hints = value.grammar_hints ?? [];
+  const setHints = (rows: GrammarHint[]) => set("grammar_hints", rows);
+  const updateHint = (i: number, key: keyof GrammarHint, v: string) =>
+    setHints(hints.map((h, j) => (j === i ? { ...h, [key]: v } : h)));
 
   const setConj = (rows: Conjugation[]) => set("conjugations", rows);
   const addConjRow = () => setConj([...value.conjugations, { tense: "", form: "", meaning: "" }]);
@@ -445,6 +471,46 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
               </div>
             </label>
           )}
+          <div className="cardeditor__field">
+            <span>{t("cardEditor.grammarHintsLabel")}</span>
+            {hints.map((h, i) => (
+              <div key={i} className="grammarhint__row">
+                <input
+                  className="input input--sm"
+                  dir="ltr"
+                  value={h.pattern}
+                  onChange={(e) => updateHint(i, "pattern", e.target.value)}
+                  placeholder="zu + Person"
+                />
+                <input
+                  className="input input--sm"
+                  dir="auto"
+                  value={h.explanation}
+                  onChange={(e) => updateHint(i, "explanation", e.target.value)}
+                  placeholder={t("cardEditor.grammarHintExplanation")}
+                />
+                <button
+                  type="button"
+                  className="conjeditor__del"
+                  onClick={() => setHints(hints.filter((_, j) => j !== i))}
+                  title={t("cardEditor.removeRow")}
+                  aria-label={t("cardEditor.removeRow")}
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm conjeditor__add"
+              onClick={() => setHints([...hints, { pattern: "", explanation: "" }])}
+            >
+              {t("cardEditor.addGrammarHint")}
+            </button>
+            {hints.some((h) => h.pattern && !h.explanation) && (
+              <small className="cardeditor__hint">{t("cardEditor.grammarHintTip")}</small>
+            )}
+          </div>
           {(value.card_type === "grammar" || isPerfekt) && (
             <label className="cardeditor__field">
               <span>{t(isPerfekt ? "cardEditor.meaningLabel" : "cardEditor.notesLabel")}</span>

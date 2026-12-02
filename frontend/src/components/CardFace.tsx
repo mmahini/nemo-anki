@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
-import type { Card, DraftCard } from "../auth/api";
+import type { Card, DraftCard, GrammarHint } from "../auth/api";
 import { articleClass, articlePillClass, articleLabel } from "../lib/article";
 import { speakableFront, speakablePerfekt } from "../lib/cardSpeech";
 import CaseTable from "./CaseTable";
@@ -114,6 +114,25 @@ function PerfektAnswer({ text }: { text: string }) {
   );
 }
 
+/** The "(zu + Person)" hints from the import text, each with a one-line
+ * explanation — a small grammar box on the back. */
+function GrammarHints({ hints }: { hints: GrammarHint[] }) {
+  const { t } = useTranslation();
+  const rows = hints.filter((h) => h.pattern || h.explanation);
+  if (!rows.length) return null;
+  return (
+    <div className="face__grammar">
+      <div className="face__grammartitle">{t("cardFace.grammarTitle")}</div>
+      {rows.map((h, i) => (
+        <div key={i} className="face__grammarrow">
+          {h.pattern && <span className="face__grammarpattern" dir="ltr">{h.pattern}</span>}
+          {h.explanation && <span className="face__grammarwhy" dir="auto">{h.explanation}</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** The front of a card (the recall prompt). Article-tinted for German nouns.
  * On a reverse vocab card the prompt is the meaning instead of the term. */
 export function CardFront({ card }: { card: AnyCard }) {
@@ -216,6 +235,7 @@ export function CardBack({ card }: { card: AnyCard }) {
           <SpeakButton text={card.plural} lang={lang} small title={t("cardEditor.hearPlural")} />
         </div>
       )}
+      {(card.grammar_hints?.length ?? 0) > 0 && <GrammarHints hints={card.grammar_hints!} />}
       {card.notes && <div className="face__notes">{card.notes}</div>}
       {card.table && <GrammarTable table={card.table} />}
       {/* Not gated on card_type: conjugations that survive a type change should

@@ -253,7 +253,8 @@
     "previewEmpty": "کارتی باقی نمانده.",
     "confirmBtn": "✓ تایید نهایی — افزودن {{count}} کارت به {{deck}}",
     "aiFallback": "⚠️ مترجم هوش مصنوعی الان در دسترس نیست و کارت‌ها بدون آن ساخته شدند: فقط سطرهایی که معنی‌شان را نوشته بودی پشت کارت دارند ({{missing}} کارت پشتش خالی است). می‌توانی با دکمهٔ «ترجمه» روی هر کارت پرشان کنی یا بعداً دوباره امتحان کنی.",
-    "perfektHint": "کارت Perfekt: فعل و فرم Perfekt آن را بنویس — kaufen — habe…gekauft. روی کارت فرم Perfekt پرسیده می‌شود و یک جمله‌ی مثال هم ساخته می‌شود."
+    "perfektHint": "کارت Perfekt: فعل و فرم Perfekt آن را بنویس — kaufen — habe…gekauft. روی کارت فرم Perfekt پرسیده می‌شود و یک جمله‌ی مثال هم ساخته می‌شود.",
+    "grammarHint": "نکته‌ی گرامری را داخل پرانتز بنویس — Ich komme zu dir. (zu + Person). پشت کارت با یک توضیح یک‌خطی نشان داده می‌شود."
   },
   "study": {
     "backToDecks": "→ دسته‌ها",
@@ -724,11 +725,16 @@
     "synonymsLabel": "هم‌معنی‌ها",
     "synonymsPlaceholder": "مثلاً beginnen = starten",
     "perfektBackHint": "فعل کمکی + Partizip II، مثلاً habe … gekauft / bin … gegangen",
-    "meaningLabel": "معنی"
+    "meaningLabel": "معنی",
+    "grammarHintsLabel": "نکته‌های گرامری",
+    "grammarHintExplanation": "توضیح یک‌خطی",
+    "addGrammarHint": "+ افزودن نکته‌ی گرامری",
+    "grammarHintTip": "دکمه‌ی Translate توضیح‌های خالی را پر می‌کند."
   },
   "cardFace": {
     "perfektCue": "فرم Perfekt؟",
-    "perfektCueTitle": "فرم Perfekt این فعل را به یاد بیاور: haben/sein + Partizip II"
+    "perfektCueTitle": "فرم Perfekt این فعل را به یاد بیاور: haben/sein + Partizip II",
+    "grammarTitle": "گرامر"
   },
   "review": {
     "colourise": "رنگ‌کردن (حرف تعریف / جنسیت آلمانی)",
