@@ -69,6 +69,7 @@ function toDraft(c: Card): DraftCard {
     conjugations: c.conjugations ?? [],
     tags: c.tags,
     synonyms: c.synonyms ?? [],
+    grammar_hints: c.grammar_hints ?? [],
   };
 }
 

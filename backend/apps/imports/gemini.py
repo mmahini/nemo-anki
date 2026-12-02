@@ -32,7 +32,7 @@ def _log_gemini_failure(where: str, exc: Exception) -> None:
             detail = f"{resp.status_code}"
     logger.warning("Gemini %s failed: %s %s", where, exc.__class__.__name__, detail)
 
-ALLOWED_TYPES = {"vocab", "sentence", "grammar", "verb", "adjective", "adverb", "preposition"}
+ALLOWED_TYPES = {"vocab", "sentence", "grammar", "verb", "adjective", "adverb", "preposition", "perfekt"}
 
 # The part-of-speech rules, shared by every prompt that has to classify a word,
 # so the same wording drives bulk import, single-card enrich and the Telegram
@@ -45,7 +45,8 @@ never inflected before a noun, like "gestern" or "sehr" -> "adverb"; a \
 preposition like "wegen", "trotz" or "mit" -> "preposition"; anything else \
 (nouns above all) -> "vocab". Full example sentences -> "sentence"; \
 rules/patterns -> "grammar". Pick the single most useful role when a word has \
-more than one."""
+more than one. A German verb given TOGETHER with its Perfekt form \
+("kaufen — habe…gekauft", "gehen — bin … gegangen") -> "perfekt"."""
 ALLOWED_ARTICLES = {"none", "der", "die", "das", "plural"}
 
 _PROMPT = """You are a language-learning flashcard generator. Convert the text \
@@ -54,7 +55,7 @@ spaced-repetition cards.
 
 Return ONLY a JSON array. Each element has these keys:
 {language_key}- "card_type": one of "vocab", "sentence", "grammar", "verb", "adjective", \
-"adverb", "preposition". {type_rules}
+"adverb", "preposition", "perfekt". {type_rules}
 - "front": the prompt shown first (the {language_name} term/sentence, or for \
 grammar a cloze prompt using ___ for the gap). Copy it from the text in the \
 language it is written in — NEVER translate the front into another language. \
@@ -76,6 +77,22 @@ simple), or "" if not applicable.
 - "example": a short {language_name} example sentence using the item, or "".
 - "notes": for grammar cards, a one-line rule explanation; else "".
 - "tags": array of short topic tags (lowercase), may be empty.
+- "grammar_hints": text in parentheses after an item is a grammar hint, e.g. \
+"Ich komme zu dir. (zu + Person)". REMOVE it from "front" (and never translate \
+it into "back"), and return one object per parenthetical: {{"pattern": the \
+text inside the parentheses exactly as written, "explanation": ONE short, \
+beginner-friendly line in {back_language} explaining the grammar it points \
+to, e.g. "zu + a person: going to someone — zu always takes the Dativ (zu \
+dir, zum Arzt)"}}. [] when the item has no parentheses.
+
+"perfekt" cards drill a German verb's Perfekt form and override the rules \
+above: "front" is the infinitive exactly as written (keep a "." that marks a \
+separable prefix, e.g. "an.rufen"); "back" is the Perfekt form in GERMAN, never \
+translated, as the ich-form auxiliary + " … " + Partizip II — "habe … gekauft", \
+"bin … gegangen" (copy it from the text, only normalising the spacing); \
+"example" is a short natural German sentence in the Perfekt using the verb \
+("Ich habe gestern Brot gekauft."); "notes" is the verb's meaning in \
+{back_language}; "reading" "", "article" "none", "plural" "".
 
 In a word list every non-empty line is exactly one card, in the same order. \
 "Programmierer/in" is one card (masculine/feminine forms), not two. Do not add \
@@ -161,6 +178,78 @@ TEXT: {front}
 """
 
 
+_ENRICH_PERFEKT_PROMPT = """For the German verb below, return ONLY a JSON object \
+(no markdown, no commentary) with these keys:
+- "back": its Perfekt form in German as the ich-form auxiliary + " … " + \
+Partizip II, e.g. "habe … gekauft", "bin … gegangen", "habe … angerufen". \
+Never translate it.
+- "example": one short, natural German sentence in the Perfekt using the verb.
+- "notes": the verb's meaning in {back_language}.
+
+VERB: {front}
+"""
+
+
+def _enrich_perfekt_with_gemini(front: str, back_language: str) -> dict:
+    prompt = _ENRICH_PERFEKT_PROMPT.format(
+        back_language=(back_language or "English").strip(), front=front[:200],
+    )
+    raw = _gemini_text(prompt, timeout=30, temperature=0.2)
+    obj = _extract_json_object(raw)
+    back = str(obj.get("back", "")).strip()
+    return {
+        "card_type": "perfekt",
+        "back": format_perfekt(back) or back,
+        "reading": "",
+        "article": "none",
+        "plural": "",
+        "example": str(obj.get("example", "")).strip(),
+        "notes": str(obj.get("notes", "")).strip(),
+    }
+
+
+_EXPLAIN_HINTS_PROMPT = """A language learner's flashcard shows the {language_name} text \
+below, with grammar hints the learner wrote in parentheses. For each hint, write \
+ONE short, beginner-friendly line in {back_language} explaining the grammar it \
+points to, as used in the text. Return ONLY a JSON object: {{"explanations": \
+["…", …]}} — one string per hint, in the same order.
+
+TEXT: {front}
+HINTS: {hints}
+"""
+
+
+def explain_grammar_hints(
+    front: str, patterns: list[str], language: str = "", back_language: str = "English",
+) -> list[dict]:
+    """One-line explanations for "(zu + Person)"-style hints. Returns
+    [{"pattern", "explanation"}]; explanations stay "" when the AI fails."""
+    patterns = [str(p).strip()[:120] for p in patterns if str(p).strip()][:5]
+    if not patterns:
+        return []
+    explanations: list = []
+    if settings.GEMINI_API_KEY:
+        try:
+            raw = _gemini_text(
+                _EXPLAIN_HINTS_PROMPT.format(
+                    language_name=_LANG_NAMES.get(language, "the target language"),
+                    back_language=(back_language or "English").strip(),
+                    front=(front or "")[:500],
+                    hints=json.dumps(patterns, ensure_ascii=False),
+                ),
+                timeout=30, temperature=0.2,
+            )
+            explanations = _extract_json_object(raw).get("explanations") or []
+        except Exception as exc:  # noqa: BLE001
+            _log_gemini_failure("explain-hints", exc)
+    if not isinstance(explanations, list):
+        explanations = []
+    return [
+        {"pattern": p, "explanation": str(explanations[i]).strip()[:300] if i < len(explanations) else ""}
+        for i, p in enumerate(patterns)
+    ]
+
+
 def enrich_card(
     front: str, language: str = "", card_type: str = "vocab", back_language: str = "English",
     previous_proposal: dict | None = None,
@@ -178,6 +267,15 @@ def enrich_card(
     front = (front or "").strip()
     if not front:
         return {}
+    if card_type == "perfekt":
+        # A Perfekt card's "translation" is the verb's own Perfekt form.
+        if not settings.GEMINI_API_KEY:
+            return {"card_type": "perfekt"}
+        try:
+            return _enrich_perfekt_with_gemini(front, back_language)
+        except Exception as exc:  # noqa: BLE001
+            _log_gemini_failure("enrich-perfekt", exc)
+            return {"card_type": "perfekt"}
     if settings.GEMINI_API_KEY:
         try:
             return _enrich_with_gemini(front, language, card_type, back_language, previous_proposal)
@@ -1327,6 +1425,61 @@ def _clean_synonyms(raw, front: str, language: str) -> list[str]:
     return out[:10]
 
 
+# A German Perfekt form as written in a word list: the conjugated auxiliary,
+# an optional "…"/"..." gap, then the Partizip II — "habe…getrunken",
+# "bin ... gegangen", "habe ferngesehen".
+_PERFEKT_AUX = r"(?:habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)"
+_PERFEKT_RE = re.compile(
+    rf"^\s*({_PERFEKT_AUX})\s*(?:…|\.{{2,}})?\s*([a-zäöüß][\wäöüß-]*)\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def format_perfekt(text: str) -> str:
+    """"habe…getrunken" -> "habe … getrunken"; "" when *text* isn't a bare
+    auxiliary + Partizip II (so an English translation never matches)."""
+    m = _PERFEKT_RE.match(text or "")
+    if not m:
+        return ""
+    aux, participle = m.group(1).lower(), m.group(2)
+    if aux == participle.lower():
+        return ""
+    return f"{aux} … {participle}"
+
+
+# A grammar hint in parentheses after an item: "Ich komme zu dir. (zu + Person)".
+# Needs whitespace before the "(" so "Programmierer(in)" is left alone.
+_HINT_RE = re.compile(r"\s+\(([^()]+)\)")
+
+
+def split_grammar_hints(front: str) -> tuple[str, list[str]]:
+    """"Ich komme zu dir. (zu + Person)" -> ("Ich komme zu dir.", ["zu + Person"])."""
+    patterns = [m.strip() for m in _HINT_RE.findall(" " + (front or "")) if m.strip()]
+    if not patterns:
+        return (front or "").strip(), []
+    return _HINT_RE.sub("", " " + front).strip(), patterns
+
+
+def _clean_grammar_hints(raw, extra_patterns: list[str]) -> list[dict]:
+    """The model's hints, plus any pattern still left in the front (with an
+    empty explanation), deduplicated by pattern."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    items = raw if isinstance(raw, list) else []
+    items = [*items, *({"pattern": p, "explanation": ""} for p in extra_patterns)]
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        pattern = str(it.get("pattern", "")).strip().strip("()").strip()[:120]
+        explanation = str(it.get("explanation", "")).strip()[:300]
+        key = pattern.lower()
+        if not pattern or key in seen:
+            continue
+        seen.add(key)
+        out.append({"pattern": pattern, "explanation": explanation})
+    return out[:5]
+
+
 def _normalise(item: dict, language: str) -> dict:
     # The deck's language wins; when it's unknown the model reports one per card.
     if language not in ("de", "en"):
@@ -1338,8 +1491,10 @@ def _normalise(item: dict, language: str) -> dict:
     tags = item.get("tags")
     if not isinstance(tags, list):
         tags = []
-    # Safety net: if the model left "a = b" in the front, split it here.
-    front_parts = split_synonyms(str(item.get("front", "")))
+    # Safety net: a "(…)" grammar hint the model left in the front moves to
+    # grammar_hints; "a = b" left in the front is split into synonyms.
+    raw_front, left_patterns = split_grammar_hints(str(item.get("front", "")))
+    front_parts = split_synonyms(raw_front)
     front = front_parts[0] if front_parts else ""
     plural = str(item.get("plural", "")).strip() if german else ""
     if german:
@@ -1356,17 +1511,26 @@ def _normalise(item: dict, language: str) -> dict:
         front, language,
     )
     back_parts = split_synonyms(str(item.get("back", "")))
+    back = ", ".join(back_parts)
+    notes = str(item.get("notes", "")).strip()
+    # "kaufen — habe…gekauft": a verb + its Perfekt form is a Perfekt card
+    # even if the model typed it as a plain verb.
+    perfekt = format_perfekt(back) if language in ("de", "") else ""
+    if perfekt and card_type in ("verb", "vocab", "perfekt"):
+        card_type, back = "perfekt", perfekt
+    if card_type == "perfekt":
+        article, plural, synonyms = "none", "", []
     return {
         "card_type": card_type,
         "language": language,
         "front": front,
         "synonyms": synonyms,
-        "back": ", ".join(back_parts),
-        "reading": str(item.get("reading", "")).strip(),
+        "back": back,
+        "reading": "" if card_type == "perfekt" else str(item.get("reading", "")).strip(),
         "article": article,
         "plural": plural,
         "example": str(item.get("example", "")).strip(),
-        "notes": str(item.get("notes", "")).strip(),
+        "notes": notes,
         "table": item.get("table") if isinstance(item.get("table"), dict) else None,
         "genders": (
             _clean_nouns(item.get("genders"))
@@ -1375,6 +1539,7 @@ def _normalise(item: dict, language: str) -> dict:
         ),
         "conjugations": _clean_conjugations(item.get("conjugations"), language),
         "tags": [str(t).strip() for t in tags if str(t).strip()],
+        "grammar_hints": _clean_grammar_hints(item.get("grammar_hints"), left_patterns),
     }
 
 
@@ -1390,15 +1555,26 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
         if not line:
             continue
         front, back = line, ""
+        # Find the separator outside parentheses — "(Dativ: zu + Person)"
+        # must not split at its ":".
+        masked = re.sub(r"\([^()]*\)", lambda m: "(" + "_" * (len(m.group()) - 2) + ")", line)
         for sep in _SEPARATORS:
-            if sep in line:
-                front, back = (p.strip() for p in line.split(sep, 1))
+            idx = masked.find(sep)
+            if idx >= 0:
+                front, back = line[:idx].strip(), line[idx + len(sep):].strip()
                 break
+        front, patterns = split_grammar_hints(front)
+        hints = _clean_grammar_hints([], patterns)
         front_parts = split_synonyms(front)
         if not front_parts:
             continue
         front = front_parts[0]
-        card_type = "sentence" if len(front.split()) > 4 else "vocab"
+        perfekt = format_perfekt(back) if language in ("de", "") else ""
+        if perfekt:
+            cards.append({**_perfekt_draft(front, perfekt), "grammar_hints": hints})
+            continue
+        n_words = len(front.split())
+        card_type = "sentence" if n_words > 4 or (n_words >= 2 and front[-1:] in ".!?") else "vocab"
         article, plural = "none", ""
         m = _ARTICLE_PREFIX.match(front) if language == "de" and card_type == "vocab" else None
         if m:
@@ -1422,6 +1598,18 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
                 "genders": [],
                 "conjugations": [],
                 "tags": [],
+                "grammar_hints": hints,
             }
         )
     return cards
+
+
+def _perfekt_draft(front: str, back: str) -> dict:
+    """An offline-parsed Perfekt card ("kaufen — habe…gekauft"); the example
+    is left for the editor's Translate button to fill."""
+    return {
+        "card_type": "perfekt", "language": "de", "front": front, "synonyms": [],
+        "back": back, "reading": "", "article": "none", "plural": "", "example": "",
+        "notes": "", "table": None, "genders": [], "conjugations": [], "tags": [],
+        "grammar_hints": [],
+    }

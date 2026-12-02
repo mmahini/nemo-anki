@@ -39,6 +39,7 @@ class CardSerializer(serializers.ModelSerializer):
             "conjugations",
             "tags",
             "synonyms",
+            "grammar_hints",
             "state",
             "due",
             "interval_days",
@@ -112,6 +113,20 @@ class CardSerializer(serializers.ModelSerializer):
             if v and v not in out:
                 out.append(v[:120])
         return out[:10]
+
+
+    def validate_grammar_hints(self, value):
+        if not isinstance(value, list):
+            raise serializers.ValidationError("Expected a list of {pattern, explanation}.")
+        out: list[dict] = []
+        for v in value:
+            if not isinstance(v, dict):
+                continue
+            pattern = str(v.get("pattern", "")).strip()[:120]
+            explanation = str(v.get("explanation", "")).strip()[:300]
+            if pattern or explanation:
+                out.append({"pattern": pattern, "explanation": explanation})
+        return out[:5]
 
 
 class DraftCardSerializer(CardSerializer):

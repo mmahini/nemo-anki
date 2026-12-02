@@ -9,6 +9,7 @@ export const CARD_TYPES: CardType[] = [
   "adjective",
   "adverb",
   "preposition",
+  "perfekt",
   "sentence",
   "grammar",
 ];

@@ -5,7 +5,8 @@ from django.utils import timezone
 class CardType(models.TextChoices):
     """What the card teaches. Mostly a part of speech — "vocab" is the catch-all
     for a word whose role has no type of its own, and "sentence"/"grammar" are
-    the two non-word formats."""
+    the two non-word formats. "perfekt" drills one German verb's Perfekt form:
+    front "kaufen" (shown with a "Perfekt?" cue), back "habe … gekauft"."""
 
     VOCAB = "vocab", "Vocabulary"
     SENTENCE = "sentence", "Sentence"
@@ -14,6 +15,7 @@ class CardType(models.TextChoices):
     ADJECTIVE = "adjective", "Adjective"
     ADVERB = "adverb", "Adverb"
     PREPOSITION = "preposition", "Preposition"
+    PERFEKT = "perfekt", "Perfekt form"
 
 
 # Single words, whatever their part of speech — as opposed to the "sentence"
@@ -24,6 +26,7 @@ WORD_TYPES = frozenset({
     CardType.ADJECTIVE,
     CardType.ADVERB,
     CardType.PREPOSITION,
+    CardType.PERFEKT,
 })
 
 # Single-word notes worth drilling in both directions. Verbs are excluded for
@@ -69,7 +72,7 @@ class CardDirection(models.TextChoices):
 CONTENT_FIELDS = [
     "card_type", "language", "front", "back", "reading", "article",
     "plural", "example", "notes", "table", "genders", "conjugations", "tags",
-    "mnemonic", "synonyms",
+    "mnemonic", "synonyms", "grammar_hints",
 ]
 
 
@@ -101,6 +104,11 @@ class Card(models.Model):
     # synonyms ["beginnen", "starten"]. Written as "anfangen = beginnen" in the
     # import text. Shown alongside the term (front on forward, answer on reverse).
     synonyms = models.JSONField(default=list, blank=True)
+    # Grammar hints written in parentheses after an item in the import text,
+    # e.g. "Ich komme zu dir. (zu + Person)": the pattern is moved off the
+    # front and shown on the back with a one-line explanation —
+    # [{"pattern": "zu + Person", "explanation": "zu + a person = …"}].
+    grammar_hints = models.JSONField(default=list, blank=True)
     # AI-generated memory aid ("🧠" button) — generated once via Gemini and
     # cached here so repeat clicks never re-ask (see CardMnemonicView).
     mnemonic = models.TextField(blank=True, default="")

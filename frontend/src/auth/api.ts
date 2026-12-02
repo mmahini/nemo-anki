@@ -257,12 +257,18 @@ export type CardType =
   | "verb"
   | "adjective"
   | "adverb"
-  | "preposition";
+  | "preposition"
+  /** One German verb's Perfekt form: front "kaufen" + a "Perfekt?" cue,
+   * back "habe … gekauft". */
+  | "perfekt";
 export type Article = "none" | "der" | "die" | "das" | "plural";
 
 /** One row of a verb card's conjugation table: a tense/situation, the
  * conjugated form in the card's language, and its meaning. */
 export type Conjugation = { tense: string; form: string; meaning: string };
+/** A grammar hint written in parentheses after an imported item —
+ * "Ich komme zu dir. (zu + Person)" — with a one-line explanation. */
+export type GrammarHint = { pattern: string; explanation: string };
 export type CardState = "new" | "learning" | "review" | "relearning" | "suspended";
 
 export type GrammarTable = {
@@ -344,6 +350,8 @@ export type Card = {
   tags: string[];
   /** Same-language synonyms of the front term ("anfangen = beginnen"). */
   synonyms: string[];
+  /** "(zu + Person)"-style grammar hints, shown on the back. */
+  grammar_hints?: GrammarHint[];
   state: CardState;
   due: string;
   interval_days: number;
@@ -372,6 +380,7 @@ export type DraftCard = {
   conjugations: Conjugation[];
   tags: string[];
   synonyms: string[];
+  grammar_hints?: GrammarHint[];
 };
 
 // ====== Auth ======
@@ -794,6 +803,12 @@ export type EnrichResult = {
   article: Article;
   plural: string;
   example: string;
+  /** Perfekt cards only: the verb's meaning. */
+  notes?: string;
+  /** Set when the front carried "(…)" hints or hint_patterns were sent: the
+   * front without them, and each hint with its explanation. */
+  front?: string;
+  grammar_hints?: GrammarHint[];
 };
 
 /** Translate one term + fill reading/article/example (the Translate button). */
@@ -802,6 +817,8 @@ export function enrichCard(payload: {
   language?: "de" | "en" | "";
   card_type?: CardType;
   back_language?: string;
+  /** Hint patterns on the card that still need an explanation. */
+  hint_patterns?: string[];
 }): Promise<EnrichResult> {
   return jsonRequest<EnrichResult>("/api/import/enrich/", {
     method: "POST",

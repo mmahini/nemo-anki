@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
-import type { Card, DraftCard } from "../auth/api";
+import type { Card, DraftCard, GrammarHint } from "../auth/api";
 import { articleClass, articlePillClass, articleLabel } from "../lib/article";
+import { speakableFront, speakablePerfekt } from "../lib/cardSpeech";
 import CaseTable from "./CaseTable";
 import ConjTable from "./ConjTable";
 import GermanText from "./GermanText";
@@ -84,6 +85,54 @@ function TermReveal({ card }: { card: AnyCard }) {
   );
 }
 
+/** The "what to recall" cue under a Perfekt card's verb — styled like a tag
+ * so it reads as a question about the word, not part of it. */
+function PerfektCue() {
+  const { t } = useTranslation();
+  return (
+    <div className="face__cue" title={t("cardFace.perfektCueTitle")}>
+      <span aria-hidden="true">⏱</span> {t("cardFace.perfektCue")}
+    </div>
+  );
+}
+
+/** "habe … gekauft" with the auxiliary (haben vs sein — the part learners mix
+ * up) picked out. Anything that isn't aux + participle renders as-is. */
+function PerfektAnswer({ text }: { text: string }) {
+  const m = /^\s*(\S+)\s*(?:…|\.{2,})?\s*(.+)$/u.exec(text);
+  if (!m) return <>{text}</>;
+  const aux = m[1].toLowerCase();
+  const isSein = ["bin", "bist", "ist", "sind", "seid"].includes(aux);
+  const isHaben = ["habe", "hast", "hat", "haben", "habt"].includes(aux);
+  if (!isSein && !isHaben) return <>{text}</>;
+  return (
+    <>
+      <span className={`face__aux ${isSein ? "face__aux--sein" : "face__aux--haben"}`}>{m[1]}</span>
+      <span className="face__gap"> … </span>
+      {m[2]}
+    </>
+  );
+}
+
+/** The "(zu + Person)" hints from the import text, each with a one-line
+ * explanation — a small grammar box on the back. */
+function GrammarHints({ hints }: { hints: GrammarHint[] }) {
+  const { t } = useTranslation();
+  const rows = hints.filter((h) => h.pattern || h.explanation);
+  if (!rows.length) return null;
+  return (
+    <div className="face__grammar">
+      <div className="face__grammartitle">{t("cardFace.grammarTitle")}</div>
+      {rows.map((h, i) => (
+        <div key={i} className="face__grammarrow">
+          {h.pattern && <span className="face__grammarpattern" dir="ltr">{h.pattern}</span>}
+          {h.explanation && <span className="face__grammarwhy" dir="auto">{h.explanation}</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** The front of a card (the recall prompt). Article-tinted for German nouns.
  * On a reverse vocab card the prompt is the meaning instead of the term. */
 export function CardFront({ card }: { card: AnyCard }) {
@@ -107,6 +156,19 @@ export function CardFront({ card }: { card: AnyCard }) {
   // only the articles + their nouns are coloured (verbs etc. stay plain).
   const lang = cardLang(card, user?.learning_languages?.[0] ?? "");
   const vocabTint = isVocab && card.article !== "none" ? articleClass(card.article) : "";
+
+  if (card.card_type === "perfekt") {
+    return (
+      <div className="face face--front">
+        <div className="face__termrow">
+          <div className={`face__term ${termSize(card.front)}`} dir="auto">{card.front}</div>
+          <SpeakButton text={speakableFront(card)} lang={lang} title={t("cardEditor.hearWord")} />
+        </div>
+        <PerfektCue />
+      </div>
+    );
+  }
+
   return (
     <div className="face face--front">
       {isVocab && card.article !== "none" && (
@@ -142,6 +204,15 @@ export function CardBack({ card }: { card: AnyCard }) {
     <div className="face face--back">
       {isReverseVocab ? (
         <TermReveal card={card} />
+      ) : card.card_type === "perfekt" ? (
+        card.back && (
+          <div className="face__termrow">
+            <div className={`face__answer ${answerSize(card.back)}`} dir="ltr">
+              <PerfektAnswer text={card.back} />
+            </div>
+            <SpeakButton text={speakablePerfekt(card.back)} lang={lang} small title={t("cardEditor.hearWord")} />
+          </div>
+        )
       ) : (
         card.back && <div className={`face__answer ${answerSize(card.back)}`} dir="auto">{card.back}</div>
       )}
@@ -164,6 +235,7 @@ export function CardBack({ card }: { card: AnyCard }) {
           <SpeakButton text={card.plural} lang={lang} small title={t("cardEditor.hearPlural")} />
         </div>
       )}
+      {(card.grammar_hints?.length ?? 0) > 0 && <GrammarHints hints={card.grammar_hints!} />}
       {card.notes && <div className="face__notes">{card.notes}</div>}
       {card.table && <GrammarTable table={card.table} />}
       {/* Not gated on card_type: conjugations that survive a type change should

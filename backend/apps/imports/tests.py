@@ -875,3 +875,160 @@ class ParseLanguageAwareTests(TestCase):
         self.assertIn('"der","die","das","plural"', de)
         auto = _parse_prompt("Tisch", "", "Persian")
         self.assertIn('"language": the language of the front', auto)
+
+
+class PerfektCardTests(TestCase):
+    """"kaufen — habe…gekauft" lines become Perfekt cards: front = the verb,
+    back = its normalised Perfekt form."""
+
+    LIST = (
+        "trinken — habe…getrunken\n"
+        "an.rufen — habe…angerufen\n"
+        "gehen — bin … gegangen\n"
+        "der Tisch — table\n"
+        "kaufen — to buy\n"
+    )
+
+    def test_format_perfekt(self):
+        from .gemini import format_perfekt
+
+        self.assertEqual(format_perfekt("habe…getrunken"), "habe … getrunken")
+        self.assertEqual(format_perfekt("bin ... gegangen"), "bin … gegangen")
+        self.assertEqual(format_perfekt("Hat gemacht."), "hat … gemacht")
+        self.assertEqual(format_perfekt("to buy"), "")
+        self.assertEqual(format_perfekt("has bought"), "")
+        self.assertEqual(format_perfekt("habe"), "")
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_offline_parser_detects_perfekt_lines(self):
+        from .gemini import parse_text
+
+        cards = parse_text(self.LIST, "de")["cards"]
+        self.assertEqual(
+            [(c["card_type"], c["front"], c["back"]) for c in cards],
+            [
+                ("perfekt", "trinken", "habe … getrunken"),
+                ("perfekt", "an.rufen", "habe … angerufen"),
+                ("perfekt", "gehen", "bin … gegangen"),
+                ("vocab", "Tisch", "table"),
+                ("vocab", "kaufen", "to buy"),
+            ],
+        )
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_gemini_verb_with_perfekt_back_becomes_perfekt(self, mock_post):
+        from .gemini import parse_text
+
+        mock_post.return_value = _gemini_response(
+            '[{"card_type": "verb", "front": "kaufen", "back": "habe...gekauft", '
+            '"reading": "ˈkaʊ̯fn̩", "article": "none", "plural": "", '
+            '"example": "Ich habe Brot gekauft.", "notes": "to buy", "tags": []}]'
+        )
+        [card] = parse_text("kaufen — habe…gekauft", "de")["cards"]
+        self.assertEqual(card["card_type"], "perfekt")
+        self.assertEqual(card["back"], "habe … gekauft")
+        self.assertEqual(card["reading"], "")
+        self.assertEqual(card["example"], "Ich habe Brot gekauft.")
+        self.assertEqual(card["notes"], "to buy")
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_enrich_perfekt_returns_the_perfekt_form(self, mock_post):
+        mock_post.return_value = _gemini_response(
+            '{"back": "bin…gefahren", "example": "Ich bin nach Berlin gefahren.", "notes": "to drive"}'
+        )
+        result = enrich_card("fahren", "de", "perfekt")
+        self.assertEqual(result["card_type"], "perfekt")
+        self.assertEqual(result["back"], "bin … gefahren")
+        self.assertEqual(result["notes"], "to drive")
+
+    def test_perfekt_card_has_no_reverse(self):
+        from apps.cards.models import Card, CardType
+
+        self.assertFalse(Card(card_type=CardType.PERFEKT).wants_reverse())
+
+
+class GrammarHintTests(APITestCase):
+    """"Ich komme zu dir. (zu + Person)": the parenthetical is a grammar hint —
+    moved off the front onto the card's grammar_hints with an explanation."""
+
+    def test_split_grammar_hints(self):
+        from .gemini import split_grammar_hints
+
+        self.assertEqual(
+            split_grammar_hints("Ich komme zu dir. (zu + Person)"),
+            ("Ich komme zu dir.", ["zu + Person"]),
+        )
+        # No whitespace before "(" -> part of the word, not a hint.
+        self.assertEqual(split_grammar_hints("Programmierer(in)"), ("Programmierer(in)", []))
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_offline_parser_moves_hints_to_the_back(self):
+        from .gemini import parse_text
+
+        cards = parse_text(
+            "Ich komme zu dir. (zu + Person)\n"
+            "Ich gehe zum Arzt. (Dativ: zu + dem) — I go to the doctor\n",
+            "de",
+        )["cards"]
+        self.assertEqual(cards[0]["front"], "Ich komme zu dir.")
+        self.assertEqual(cards[0]["card_type"], "sentence")
+        self.assertEqual(cards[0]["grammar_hints"], [{"pattern": "zu + Person", "explanation": ""}])
+        # The ":" inside the parentheses is not a front/back separator.
+        self.assertEqual(cards[1]["front"], "Ich gehe zum Arzt.")
+        self.assertEqual(cards[1]["back"], "I go to the doctor")
+        self.assertEqual(cards[1]["grammar_hints"][0]["pattern"], "Dativ: zu + dem")
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_gemini_hints_kept_and_leftovers_moved(self, mock_post):
+        from .gemini import parse_text
+
+        mock_post.return_value = _gemini_response(
+            '[{"card_type": "sentence", "front": "Ich komme zu dir. (zu + Person)", '
+            '"back": "I am coming to you.", "grammar_hints": [{"pattern": "zu + Person", '
+            '"explanation": "zu + a person: going to someone; zu takes the Dativ."}]}]'
+        )
+        [card] = parse_text("Ich komme zu dir. (zu + Person)", "de")["cards"]
+        self.assertEqual(card["front"], "Ich komme zu dir.")
+        self.assertEqual(
+            card["grammar_hints"],
+            [{"pattern": "zu + Person", "explanation": "zu + a person: going to someone; zu takes the Dativ."}],
+        )
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_enrich_view_explains_hints(self, mock_post):
+        mock_post.side_effect = [
+            _gemini_response('{"card_type": "sentence", "back": "I am coming to you.", "reading": "", '
+                             '"article": "none", "plural": "", "example": ""}'),
+            _gemini_response('{"explanations": ["zu + a person = to someone (Dativ)"]}'),
+        ]
+        user = get_user_model().objects.create_user(email="hint@example.test")
+        self.client.force_authenticate(user)
+        res = self.client.post(
+            "/api/import/enrich/",
+            {"front": "Ich komme zu dir. (zu + Person)", "language": "de", "card_type": "sentence"},
+            format="json",
+        )
+        self.assertEqual(res.status_code, 200, res.data)
+        self.assertEqual(res.data["front"], "Ich komme zu dir.")
+        self.assertEqual(
+            res.data["grammar_hints"], [{"pattern": "zu + Person", "explanation": "zu + a person = to someone (Dativ)"}]
+        )
+
+    def test_bulk_create_saves_hints(self):
+        from apps.cards.models import Card
+        from apps.decks.models import Deck, DeckConfig
+
+        user = get_user_model().objects.create_user(email="bulk@example.test")
+        config = DeckConfig.objects.create(user=user, name="Default")
+        deck = Deck.objects.create(user=user, name="D", language="de", config=config)
+        self.client.force_authenticate(user)
+        res = self.client.post("/api/cards/bulk/", {"deck": deck.id, "cards": [{
+            "card_type": "sentence", "front": "Ich komme zu dir.", "back": "I come to you.",
+            "grammar_hints": [{"pattern": "zu + Person", "explanation": "x"}, "junk"],
+        }]}, format="json")
+        self.assertEqual(res.status_code, 201, res.data)
+        self.assertEqual(Card.objects.get(deck=deck).grammar_hints, [{"pattern": "zu + Person", "explanation": "x"}])
