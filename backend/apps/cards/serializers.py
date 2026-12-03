@@ -2,6 +2,7 @@ from rest_framework import serializers
 
 from apps.decks.models import Deck
 
+from . import word_order
 from .models import Card
 
 
@@ -40,6 +41,7 @@ class CardSerializer(serializers.ModelSerializer):
             "tags",
             "synonyms",
             "grammar_hints",
+            "word_order",
             "state",
             "due",
             "interval_days",
@@ -127,6 +129,22 @@ class CardSerializer(serializers.ModelSerializer):
             if pattern or explanation:
                 out.append({"pattern": pattern, "explanation": explanation})
         return out[:5]
+
+    def validate_word_order(self, value):
+        if value in (None, ""):
+            return {}
+        if not isinstance(value, dict):
+            raise serializers.ValidationError("Expected an object.")
+        return word_order.clean(value)
+
+    def validate(self, attrs):
+        # A connector card typed into the editor may lack its clauses; derive
+        # them from the sentence.
+        wo = attrs.get("word_order")
+        if wo:
+            front = attrs.get("front") or (self.instance.front if self.instance else "")
+            attrs["word_order"] = word_order.clean(wo, front)
+        return attrs
 
 
 class DraftCardSerializer(CardSerializer):

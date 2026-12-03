@@ -1032,3 +1032,126 @@ class GrammarHintTests(APITestCase):
         }]}, format="json")
         self.assertEqual(res.status_code, 201, res.data)
         self.assertEqual(Card.objects.get(deck=deck).grammar_hints, [{"pattern": "zu + Person", "explanation": "x"}])
+
+
+class ConnectorCardTests(APITestCase):
+    """"Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1,
+    Verb gehe = Position 2)": a word-order annotation makes a connector card
+    whose front asks to join the two clauses."""
+
+    TEXT = (
+        "Ich bin müde, aber ich gehe trotzdem ins Fitnessstudio. (aber = Position 0, Verb gehe = Position 2)\n"
+        "Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2)\n"
+        "Ich frühstücke und dann gehe ich zur Arbeit. (dann = Position 1, Verb gehe = Position 2)\n"
+        "Wenn ich Zeit habe, besuche ich meine Freunde. (wenn = Nebensatz, Verb habe am Ende)\n"
+        "Ich bin glücklich, wenn die Sonne scheint. (wenn = Nebensatz, Verb scheint am Ende)\n"
+        "Ich komme zu dir. (zu + Person)\n"
+    )
+
+    def test_parse_annotation(self):
+        from apps.cards.word_order import parse_annotation
+
+        self.assertEqual(
+            parse_annotation("aber = Position 0, Verb gehe = Position 2"),
+            {"group": "pos0", "connector": "aber", "verb": "gehe"},
+        )
+        self.assertEqual(
+            parse_annotation("weil = Nebensatz, Verb bin am Ende"),
+            {"group": "sub", "connector": "weil", "verb": "bin"},
+        )
+        self.assertEqual(parse_annotation("deshalb = Pos. 1")["group"], "pos1")
+        self.assertIsNone(parse_annotation("zu + Person"))
+        self.assertIsNone(parse_annotation("Dativ: zu + dem"))
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_offline_parser_builds_connector_cards(self):
+        from .gemini import parse_text
+
+        cards = parse_text(self.TEXT, "de")["cards"]
+        self.assertEqual([c["card_type"] for c in cards], ["connector"] * 5 + ["sentence"])
+        aber, deshalb, dann, wenn1, wenn2, plain = cards
+        self.assertEqual(aber["front"], "Ich bin müde, aber ich gehe trotzdem ins Fitnessstudio.")
+        self.assertEqual(aber["grammar_hints"], [])
+        self.assertEqual(
+            aber["word_order"],
+            {"group": "pos0", "connector": "aber", "verb": "gehe", "clause1": "Ich bin müde.",
+             "clause2": "Ich gehe trotzdem ins Fitnessstudio.", "join": "aber"},
+        )
+        # Position 1 / Nebensatz clauses are put back into plain word order.
+        self.assertEqual(deshalb["word_order"]["clause2"], "Ich gehe früh schlafen.")
+        self.assertEqual(
+            (dann["word_order"]["clause1"], dann["word_order"]["join"], dann["word_order"]["clause2"]),
+            ("Ich frühstücke.", "und dann", "Ich gehe zur Arbeit."),
+        )
+        self.assertEqual(
+            (wenn1["word_order"]["clause1"], wenn1["word_order"]["clause2"]),
+            ("Ich besuche meine Freunde.", "Ich habe Zeit."),
+        )
+        self.assertEqual(wenn2["word_order"]["clause2"], "Die Sonne scheint.")
+        # An ordinary hint stays a grammar hint.
+        self.assertEqual(plain["grammar_hints"], [{"pattern": "zu + Person", "explanation": ""}])
+        self.assertEqual(plain["word_order"], {})
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_gemini_clauses_kept_and_annotation_wins(self, mock_post):
+        from .gemini import parse_text
+
+        # The model typed it as a plain sentence and dropped the annotation
+        # into grammar_hints with a wrong verb in its own word_order.
+        mock_post.return_value = _gemini_response(
+            '[{"card_type": "connector", "front": "Ich bin müde. Deshalb gehe ich früh schlafen.", '
+            '"back": "خسته‌ام. برای همین زود می‌خوابم.", "grammar_hints": [], '
+            '"word_order": {"group": "pos0", "connector": "deshalb", "verb": "ich", '
+            '"clause1": "Ich bin müde.", "clause2": "Ich gehe früh ins Bett."}},'
+            '{"card_type": "sentence", "front": "Es regnet. Deshalb nehme ich einen Regenschirm mit.", '
+            '"back": "باران می‌آید.", "grammar_hints": [{"pattern": '
+            '"deshalb = Position 1, Verb nehme = Position 2", "explanation": "…"}]}]'
+        )
+        text = (
+            "Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2)\n"
+            "Es regnet. Deshalb nehme ich einen Regenschirm mit. (deshalb = Position 1, Verb nehme = Position 2)\n"
+        )
+        first, second = parse_text(text, "de", "Persian")["cards"]
+        self.assertEqual(first["card_type"], "connector")
+        self.assertEqual(first["word_order"]["group"], "pos1")
+        self.assertEqual(first["word_order"]["verb"], "gehe")
+        self.assertEqual(first["word_order"]["clause2"], "Ich gehe früh ins Bett.")  # the AI's clause
+        self.assertEqual(second["card_type"], "connector")
+        self.assertEqual(second["grammar_hints"], [])
+        self.assertEqual(second["word_order"]["clause2"], "Ich nehme einen Regenschirm mit.")
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_connector_without_word_order_falls_back_to_sentence(self, mock_post):
+        from .gemini import parse_text
+
+        mock_post.return_value = _gemini_response(
+            '[{"card_type": "connector", "front": "Ich weiß es nicht.", "back": "نمی‌دانم."}]'
+        )
+        [card] = parse_text("Ich weiß es nicht.", "de")["cards"]
+        self.assertEqual(card["card_type"], "sentence")
+        self.assertEqual(card["word_order"], {})
+
+    def test_bulk_create_keeps_and_completes_word_order(self):
+        from apps.cards.models import Card
+        from apps.decks.models import Deck, DeckConfig
+
+        user = get_user_model().objects.create_user(email="conn@example.com")
+        cfg, _ = DeckConfig.objects.get_or_create(user=user, name="Default")
+        deck = Deck.objects.create(user=user, name="K", config=cfg, language="de")
+        self.client.force_authenticate(user)
+        res = self.client.post(
+            "/api/cards/bulk/",
+            {"deck": deck.id, "cards": [{
+                "card_type": "connector", "front": "Ich bleibe zu Hause, weil ich krank bin.",
+                "back": "در خانه می‌مانم، چون مریضم.",
+                "word_order": {"group": "sub", "connector": "weil", "verb": "bin"},
+            }]},
+            format="json",
+        )
+        self.assertEqual(res.status_code, 201, res.content)
+        card = Card.objects.get(deck=deck)
+        self.assertEqual(card.card_type, "connector")
+        self.assertEqual(card.word_order["clause1"], "Ich bleibe zu Hause.")
+        self.assertEqual(card.word_order["clause2"], "Ich bin krank.")

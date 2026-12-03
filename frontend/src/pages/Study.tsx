@@ -287,7 +287,7 @@ export default function Study() {
             article: u.article, plural: u.plural, example: u.example, notes: u.notes,
             table: u.table, genders: u.genders, tags: u.tags, language: u.language,
             images: u.images, synonyms: u.synonyms, conjugations: u.conjugations,
-            grammar_hints: u.grammar_hints,
+            grammar_hints: u.grammar_hints, word_order: u.word_order,
           })}
         />
       )}

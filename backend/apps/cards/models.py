@@ -6,7 +6,9 @@ class CardType(models.TextChoices):
     """What the card teaches. Mostly a part of speech — "vocab" is the catch-all
     for a word whose role has no type of its own, and "sentence"/"grammar" are
     the two non-word formats. "perfekt" drills one German verb's Perfekt form:
-    front "kaufen" (shown with a "Perfekt?" cue), back "habe … gekauft"."""
+    front "kaufen" (shown with a "Perfekt?" cue), back "habe … gekauft".
+    "connector" drills the word order a German connector forces ("Ich bin
+    müde. Deshalb gehe ich …"); its structure lives in Card.word_order."""
 
     VOCAB = "vocab", "Vocabulary"
     SENTENCE = "sentence", "Sentence"
@@ -16,6 +18,7 @@ class CardType(models.TextChoices):
     ADVERB = "adverb", "Adverb"
     PREPOSITION = "preposition", "Preposition"
     PERFEKT = "perfekt", "Perfekt form"
+    CONNECTOR = "connector", "Connector (word order)"
 
 
 # Single words, whatever their part of speech — as opposed to the "sentence"
@@ -72,7 +75,7 @@ class CardDirection(models.TextChoices):
 CONTENT_FIELDS = [
     "card_type", "language", "front", "back", "reading", "article",
     "plural", "example", "notes", "table", "genders", "conjugations", "tags",
-    "mnemonic", "synonyms", "grammar_hints",
+    "mnemonic", "synonyms", "grammar_hints", "word_order",
 ]
 
 
@@ -109,6 +112,10 @@ class Card(models.Model):
     # front and shown on the back with a one-line explanation —
     # [{"pattern": "zu + Person", "explanation": "zu + a person = …"}].
     grammar_hints = models.JSONField(default=list, blank=True)
+    # Connector cards only: which word order the connector forces and the two
+    # clauses it joins — {"group": "pos0"|"pos1"|"sub", "connector", "verb",
+    # "clause1", "clause2", "join"}. See apps/cards/word_order.py.
+    word_order = models.JSONField(default=dict, blank=True)
     # AI-generated memory aid ("🧠" button) — generated once via Gemini and
     # cached here so repeat clicks never re-ask (see CardMnemonicView).
     mnemonic = models.TextField(blank=True, default="")

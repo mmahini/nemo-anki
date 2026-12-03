@@ -1,9 +1,10 @@
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
-import type { Card, DraftCard, GrammarHint } from "../auth/api";
+import type { Card, DraftCard, GrammarHint, WordOrder } from "../auth/api";
 import { articleClass, articlePillClass, articleLabel } from "../lib/article";
 import { speakableFront, speakablePerfekt } from "../lib/cardSpeech";
+import { isWordOrder, leadingConnector, type Slot, wordOrderView } from "../lib/wordOrder";
 import CaseTable from "./CaseTable";
 import ConjTable from "./ConjTable";
 import GermanText from "./GermanText";
@@ -133,6 +134,87 @@ function GrammarHints({ hints }: { hints: GrammarHint[] }) {
   );
 }
 
+/** Connector front: the two clauses to join, with the connector between
+ * them. The colour of the connector's group stays hidden — which word order
+ * it forces is what the learner has to recall. */
+function ConnectorFront({ card, wo }: { card: AnyCard; wo: WordOrder }) {
+  const { t } = useTranslation();
+  const lead = leadingConnector(card.front, wo);
+  if (!wo.clause1 || !wo.clause2) {
+    return (
+      <div className="face face--front">
+        <div className={`face__term ${termSize(card.front)}`} dir="ltr">{card.front}</div>
+        <div className="face__cue face__cue--neutral">{t("cardFace.connectorOrder")}</div>
+      </div>
+    );
+  }
+  return (
+    <div className="face face--front">
+      <div className="wo-join" dir="ltr">
+        <div className="wo-join__clause">{wo.clause1}</div>
+        <span className="wo-join__chip">+ {wo.join || wo.connector}</span>
+        <div className="wo-join__clause">{wo.clause2}</div>
+      </div>
+      <div className="face__cue face__cue--neutral">
+        {lead
+          ? t("cardFace.connectorStart", { word: lead })
+          : t("cardFace.connectorJoin", { join: wo.join || wo.connector })}
+      </div>
+    </div>
+  );
+}
+
+function SlotStrip({ slots }: { slots: Slot[] }) {
+  const { t } = useTranslation();
+  const label = (pos: string) =>
+    pos === "start" ? t("cardFace.slotStart") : pos === "end" ? t("cardFace.slotEnd") : pos;
+  return (
+    <div className="wo-slots" dir="ltr">
+      {slots.map((s, i) => (
+        <div key={i} className={`wo-slot wo-slot--${s.kind}`}>
+          <span className="wo-slot__pos">{label(s.pos)}</span>
+          <span className="wo-slot__text">{s.text}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Connector back: the full sentence with the connector (in its group's
+ * colour) and the verb picked out, the clause as numbered slots, the rule
+ * in one line, then the translation. */
+function ConnectorAnswer({ card, wo, lang }: { card: AnyCard; wo: WordOrder; lang: string }) {
+  const { t } = useTranslation();
+  const view = wordOrderView(card.front, wo);
+  return (
+    <div className={`wo wo--${wo.group}`}>
+      <div className="face__termrow">
+        <div className={`face__answer wo-sentence ${answerSize(card.front)}`} dir="ltr">
+          {view
+            ? view.segments.map((seg, i) =>
+                seg.kind === "plain" ? (
+                  <span key={i}>{seg.text}</span>
+                ) : (
+                  <span key={i} className={seg.kind === "conn" ? "wo-conn" : "wo-verb"}>{seg.text}</span>
+                ),
+              )
+            : card.front}
+        </div>
+        <SpeakButton text={card.front} lang={lang} small title={t("cardEditor.hearWord")} />
+      </div>
+      {view && <SlotStrip slots={view.slots} />}
+      {view?.main && (
+        <>
+          <div className="wo-note">{t("cardFace.connectorMainNote")}</div>
+          <SlotStrip slots={view.main} />
+        </>
+      )}
+      <div className="wo-rule">{t(`cardFace.wo_${wo.group}`)}</div>
+      {card.back && <div className="wo-meaning" dir="auto">{card.back}</div>}
+    </div>
+  );
+}
+
 /** The front of a card (the recall prompt). Article-tinted for German nouns.
  * On a reverse vocab card the prompt is the meaning instead of the term. */
 export function CardFront({ card }: { card: AnyCard }) {
@@ -156,6 +238,10 @@ export function CardFront({ card }: { card: AnyCard }) {
   // only the articles + their nouns are coloured (verbs etc. stay plain).
   const lang = cardLang(card, user?.learning_languages?.[0] ?? "");
   const vocabTint = isVocab && card.article !== "none" ? articleClass(card.article) : "";
+
+  if (card.card_type === "connector" && isWordOrder(card.word_order)) {
+    return <ConnectorFront card={card} wo={card.word_order} />;
+  }
 
   if (card.card_type === "perfekt") {
     return (
@@ -204,6 +290,8 @@ export function CardBack({ card }: { card: AnyCard }) {
     <div className="face face--back">
       {isReverseVocab ? (
         <TermReveal card={card} />
+      ) : card.card_type === "connector" && isWordOrder(card.word_order) ? (
+        <ConnectorAnswer card={card} wo={card.word_order} lang={lang} />
       ) : card.card_type === "perfekt" ? (
         card.back && (
           <div className="face__termrow">

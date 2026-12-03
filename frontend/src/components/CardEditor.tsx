@@ -11,6 +11,8 @@ import {
   type Conjugation,
   type DraftCard,
   type GrammarHint,
+  type WordOrder,
+  type WordOrderGroup,
 } from "../auth/api";
 import { detectArticle } from "../lib/article";
 import { CARD_TYPES, isWordType } from "../lib/cardTypes";
@@ -37,6 +39,7 @@ export function emptyDraft(language: "de" | "en" | "" = "", card_type: CardType 
     tags: [],
     synonyms: [],
     grammar_hints: [],
+    word_order: {},
   };
 }
 
@@ -58,6 +61,7 @@ export function cardToDraft(c: Card): DraftCard {
     tags: c.tags,
     synonyms: c.synonyms ?? [],
     grammar_hints: c.grammar_hints ?? [],
+    word_order: c.word_order ?? {},
   };
 }
 
@@ -124,6 +128,7 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
   const isSentence = value.card_type === "sentence";
   const isVerb = value.card_type === "verb";
   const isPerfekt = value.card_type === "perfekt";
+  const isConnector = value.card_type === "connector";
   const isWord = isWordType(value.card_type);
   const hasReading = (isWord || isSentence) && !isPerfekt;
   // Only nouns carry an article, and those are the ones typed as plain vocab.
@@ -194,7 +199,7 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
         // Plural form is only meaningful for vocab nouns.
         plural: detected === "vocab" ? r.plural || value.plural : value.plural,
         // A sentence card is its own example — don't add a separate one.
-        example: isSentence ? "" : r.example || value.example,
+        example: isSentence || isConnector ? "" : r.example || value.example,
       });
     } catch (err) {
       setTranslateErr(err instanceof Error ? err.message : t("cardEditor.errTranslate"));
@@ -244,6 +249,12 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
   const setHints = (rows: GrammarHint[]) => set("grammar_hints", rows);
   const updateHint = (i: number, key: keyof GrammarHint, v: string) =>
     setHints(hints.map((h, j) => (j === i ? { ...h, [key]: v } : h)));
+
+  const wo: WordOrder = {
+    group: "pos0", connector: "", verb: "", clause1: "", clause2: "", join: "",
+    ...((value.word_order ?? {}) as Partial<WordOrder>),
+  };
+  const setWo = (key: keyof WordOrder, v: string) => set("word_order", { ...wo, [key]: v });
 
   const setConj = (rows: Conjugation[]) => set("conjugations", rows);
   const addConjRow = () => setConj([...value.conjugations, { tense: "", form: "", meaning: "" }]);
@@ -354,6 +365,61 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
         {isPerfekt && <small className="cardeditor__hint">{t("cardEditor.perfektBackHint")}</small>}
       </label>
 
+      {isConnector && (
+        <div className="cardeditor__field">
+          <span>{t("cardEditor.wordOrderLabel")}</span>
+          <div className="wo-editor">
+            <select
+              className="input input--sm"
+              value={wo.group}
+              onChange={(e) => setWo("group", e.target.value as WordOrderGroup)}
+            >
+              {(["pos0", "pos1", "sub"] as const).map((g) => (
+                <option key={g} value={g}>{t(`cardFace.wo_${g}`)}</option>
+              ))}
+            </select>
+            <input
+              className="input input--sm"
+              dir="ltr"
+              value={wo.connector}
+              onChange={(e) => setWo("connector", e.target.value)}
+              placeholder={t("cardEditor.woConnector")}
+            />
+            <input
+              className="input input--sm"
+              dir="ltr"
+              value={wo.verb}
+              onChange={(e) => setWo("verb", e.target.value)}
+              placeholder={t("cardEditor.woVerb")}
+            />
+          </div>
+          <div className="wo-editor">
+            <input
+              className="input input--sm"
+              dir="ltr"
+              value={wo.clause1}
+              onChange={(e) => setWo("clause1", e.target.value)}
+              placeholder="Ich bin müde."
+            />
+            <input
+              className="input input--sm wo-editor__join"
+              dir="ltr"
+              value={wo.join}
+              onChange={(e) => setWo("join", e.target.value)}
+              placeholder={wo.connector || "deshalb"}
+            />
+            <input
+              className="input input--sm"
+              dir="ltr"
+              value={wo.clause2}
+              onChange={(e) => setWo("clause2", e.target.value)}
+              placeholder="Ich gehe früh schlafen."
+            />
+          </div>
+          <small className="cardeditor__hint">{t("cardEditor.wordOrderHint")}</small>
+        </div>
+      )}
+
       {hasReading && (
         <label className="cardeditor__field">
           <span>{t("cardEditor.readingLabel")}</span>
@@ -455,7 +521,7 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
             </div>
           )}
           {/* A sentence card is itself the example — no separate Example field. */}
-          {!isSentence && (
+          {!isSentence && !isConnector && (
             <label className="cardeditor__field">
               <span>{t("cardEditor.exampleLabel")}</span>
               <div className="cardeditor__inline cardeditor__inline--top">
