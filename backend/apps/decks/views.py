@@ -303,6 +303,8 @@ class DeckAutotypeView(APIView):
 
         from apps.cards.models import WORD_TYPES
 
+        if card.card_type == "connector":
+            return "connector"
         f = (card.front or "").strip()
         low = f.lower()
         # A gap/cloze marker or an attached rule table ⇒ grammar.

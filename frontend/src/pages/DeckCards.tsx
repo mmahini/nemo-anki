@@ -70,6 +70,7 @@ function toDraft(c: Card): DraftCard {
     tags: c.tags,
     synonyms: c.synonyms ?? [],
     grammar_hints: c.grammar_hints ?? [],
+    word_order: c.word_order ?? {},
   };
 }
 

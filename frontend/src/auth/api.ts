@@ -260,7 +260,10 @@ export type CardType =
   | "preposition"
   /** One German verb's Perfekt form: front "kaufen" + a "Perfekt?" cue,
    * back "habe … gekauft". */
-  | "perfekt";
+  | "perfekt"
+  /** A German sentence drilling the word order its connector forces
+   * ("Ich bin müde. Deshalb gehe ich …"); structure in `word_order`. */
+  | "connector";
 export type Article = "none" | "der" | "die" | "das" | "plural";
 
 /** One row of a verb card's conjugation table: a tense/situation, the
@@ -269,6 +272,21 @@ export type Conjugation = { tense: string; form: string; meaning: string };
 /** A grammar hint written in parentheses after an imported item —
  * "Ich komme zu dir. (zu + Person)" — with a one-line explanation. */
 export type GrammarHint = { pattern: string; explanation: string };
+/** Which word order a German connector forces: "pos0" (aber/denn/und/oder —
+ * before the clause, order unchanged), "pos1" (deshalb/sonst/dann — takes
+ * Position 1, verb before subject) or "sub" (weil/wenn/dass — verb last). */
+export type WordOrderGroup = "pos0" | "pos1" | "sub";
+/** A connector card's structure: the two clauses (plain standalone
+ * sentences) the front asks to join with `join`, plus the connector and the
+ * verb whose position it controls in the full sentence (the card's front). */
+export type WordOrder = {
+  group: WordOrderGroup;
+  connector: string;
+  verb: string;
+  clause1: string;
+  clause2: string;
+  join: string;
+};
 export type CardState = "new" | "learning" | "review" | "relearning" | "suspended";
 
 export type GrammarTable = {
@@ -352,6 +370,8 @@ export type Card = {
   synonyms: string[];
   /** "(zu + Person)"-style grammar hints, shown on the back. */
   grammar_hints?: GrammarHint[];
+  /** Connector cards only ({} otherwise). */
+  word_order?: WordOrder | Record<string, never>;
   state: CardState;
   due: string;
   interval_days: number;
@@ -381,6 +401,7 @@ export type DraftCard = {
   tags: string[];
   synonyms: string[];
   grammar_hints?: GrammarHint[];
+  word_order?: WordOrder | Record<string, never>;
 };
 
 // ====== Auth ======

@@ -16,6 +16,9 @@ import re
 import requests
 from django.conf import settings
 
+from apps.cards.word_order import clean as clean_word_order
+from apps.cards.word_order import parse_annotation as parse_connector_annotation
+
 logger = logging.getLogger(__name__)
 
 
@@ -32,7 +35,9 @@ def _log_gemini_failure(where: str, exc: Exception) -> None:
             detail = f"{resp.status_code}"
     logger.warning("Gemini %s failed: %s %s", where, exc.__class__.__name__, detail)
 
-ALLOWED_TYPES = {"vocab", "sentence", "grammar", "verb", "adjective", "adverb", "preposition", "perfekt"}
+ALLOWED_TYPES = {
+    "vocab", "sentence", "grammar", "verb", "adjective", "adverb", "preposition", "perfekt", "connector",
+}
 
 # The part-of-speech rules, shared by every prompt that has to classify a word,
 # so the same wording drives bulk import, single-card enrich and the Telegram
@@ -55,7 +60,7 @@ spaced-repetition cards.
 
 Return ONLY a JSON array. Each element has these keys:
 {language_key}- "card_type": one of "vocab", "sentence", "grammar", "verb", "adjective", \
-"adverb", "preposition", "perfekt". {type_rules}
+"adverb", "preposition", "perfekt", "connector". {type_rules}
 - "front": the prompt shown first (the {language_name} term/sentence, or for \
 grammar a cloze prompt using ___ for the gap). Copy it from the text in the \
 language it is written in — NEVER translate the front into another language. \
@@ -93,6 +98,26 @@ translated, as the ich-form auxiliary + " … " + Partizip II — "habe … geka
 "example" is a short natural German sentence in the Perfekt using the verb \
 ("Ich habe gestern Brot gekauft."); "notes" is the verb's meaning in \
 {back_language}; "reading" "", "article" "none", "plural" "".
+
+"connector" cards drill the German word order a connector forces. Use it for \
+a German sentence of two clauses joined by a connector (aber, denn, und, \
+oder, sondern, deshalb, sonst, dann, danach, trotzdem, weil, wenn, dass, \
+obwohl, …) when the text annotates its word order in parentheses — "(aber = \
+Position 0, Verb gehe = Position 2)", "(weil = Nebensatz, Verb bin am Ende)" \
+— or the text is plainly a list of connector examples. For these: "front" is \
+the full sentence WITHOUT the parenthetical; "back" its translation into \
+{back_language}; "grammar_hints" []; "example" ""; and add "word_order": \
+{{"group": "pos0" (aber, denn, und, oder, sondern — the connector stands \
+before the clause, normal word order follows), "pos1" (deshalb, sonst, dann, \
+danach, trotzdem — the connector takes Position 1, so the verb comes before \
+the subject) or "sub" (weil, wenn, dass, obwohl — subordinate clause, \
+conjugated verb at the end); "connector": the connector as written; "verb": \
+the conjugated verb whose position it controls, as written; "clause1": the \
+OTHER clause as a standalone sentence in normal word order; "clause2": the \
+connector's clause as a standalone main clause in normal word order WITHOUT \
+the connector ("Ich gehe früh schlafen." for "Deshalb gehe ich früh \
+schlafen", "Ich bin krank." for "weil ich krank bin")}}. Follow the \
+annotation when there is one. Other cards have no "word_order".
 
 In a word list every non-empty line is exactly one card, in the same order. \
 "Programmierer/in" is one card (masculine/feminine forms), not two. Do not add \
@@ -1319,14 +1344,64 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
         return {"cards": [], "source": "empty"}
     back_language = (back_language or "English").strip()[:40]
 
+    annotations = _connector_annotations(text) if language in ("de", "") else {}
     if settings.GEMINI_API_KEY:
         try:
             cards = _parse_with_gemini(text, language, back_language)
-            return {"cards": cards, "source": "gemini"}
+            return {"cards": _apply_connectors(cards, annotations), "source": "gemini"}
         except Exception as exc:  # noqa: BLE001 — fall back gracefully
             _log_gemini_failure("parse", exc)
-            return {"cards": _parse_fallback(text, language), "source": f"fallback:{exc.__class__.__name__}"}
-    return {"cards": _parse_fallback(text, language), "source": "fallback"}
+            cards = _apply_connectors(_parse_fallback(text, language), annotations)
+            return {"cards": cards, "source": f"fallback:{exc.__class__.__name__}"}
+    return {"cards": _apply_connectors(_parse_fallback(text, language), annotations), "source": "fallback"}
+
+
+def _sentence_key(text: str) -> str:
+    return " ".join(re.findall(r"[\wäöüß]+", (text or "").lower()))
+
+
+def _connector_annotations(text: str) -> dict[str, dict]:
+    """Sentence -> word-order annotation, read straight from the pasted text
+    ("… (aber = Position 0, Verb gehe = Position 2)"), so a connector card
+    never depends on the AI copying the parenthetical back faithfully."""
+    out: dict[str, dict] = {}
+    for line in (text or "").splitlines():
+        front, patterns = split_grammar_hints(line.strip())
+        for p in patterns:
+            ann = parse_connector_annotation(p)
+            if ann and front:
+                out[_sentence_key(front)] = ann
+                break
+    return out
+
+
+def _apply_connectors(cards: list[dict], annotations: dict[str, dict]) -> list[dict]:
+    """Turn annotated sentences into "connector" cards: the annotation (from
+    the text, or left in grammar_hints) fixes group/connector/verb, the AI's
+    clauses are kept, and anything missing is derived from the sentence."""
+    for card in cards:
+        ann, hints = None, []
+        for h in card.get("grammar_hints") or []:
+            parsed = parse_connector_annotation(h.get("pattern", ""))
+            if parsed and ann is None:
+                ann = parsed
+            else:
+                hints.append(h)
+        ann = ann or annotations.get(_sentence_key(card.get("front", "")))
+        if not ann:
+            continue
+        current = card.get("word_order") or {}
+        # The clauses only fit when the AI agreed on the connector.
+        same = str(current.get("connector", "")).lower() == ann["connector"]
+        merged = {**(current if same else {}), **{k: v for k, v in ann.items() if v}}
+        word_order = clean_word_order(merged, card.get("front", ""))
+        if not word_order:
+            continue
+        card.update(
+            card_type="connector", word_order=word_order, grammar_hints=hints,
+            article="none", plural="", synonyms=[], example="",
+        )
+    return cards
 
 
 def _parse_with_gemini(text: str, language: str, back_language: str) -> list[dict]:
@@ -1520,6 +1595,11 @@ def _normalise(item: dict, language: str) -> dict:
         card_type, back = "perfekt", perfekt
     if card_type == "perfekt":
         article, plural, synonyms = "none", "", []
+    word_order = clean_word_order(item.get("word_order"), front) if card_type == "connector" else {}
+    if card_type == "connector":
+        if not word_order:
+            card_type = "sentence"
+        article, plural, synonyms = "none", "", []
     return {
         "card_type": card_type,
         "language": language,
@@ -1540,6 +1620,7 @@ def _normalise(item: dict, language: str) -> dict:
         "conjugations": _clean_conjugations(item.get("conjugations"), language),
         "tags": [str(t).strip() for t in tags if str(t).strip()],
         "grammar_hints": _clean_grammar_hints(item.get("grammar_hints"), left_patterns),
+        "word_order": word_order,
     }
 
 
@@ -1599,6 +1680,7 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
                 "conjugations": [],
                 "tags": [],
                 "grammar_hints": hints,
+                "word_order": {},
             }
         )
     return cards
@@ -1611,5 +1693,5 @@ def _perfekt_draft(front: str, back: str) -> dict:
         "card_type": "perfekt", "language": "de", "front": front, "synonyms": [],
         "back": back, "reading": "", "article": "none", "plural": "", "example": "",
         "notes": "", "table": None, "genders": [], "conjugations": [], "tags": [],
-        "grammar_hints": [],
+        "grammar_hints": [], "word_order": {},
     }

@@ -256,7 +256,8 @@
     "perfektHint": "Perfekt cards: write the verb and its Perfekt form — kaufen — habe…gekauft. The card asks for the Perfekt form and adds an example sentence.",
     "grammarHint": "Grammar hints: put them in parentheses — Ich komme zu dir. (zu + Person). They move to the back of the card with a one-line explanation.",
     "addedNotice": "✓ {{count}} cards added to {{deck}}. Paste the next batch below.",
-    "openDeck": "Open deck →"
+    "openDeck": "Open deck →",
+    "connectorHint": "Connector cards: add the word order in parentheses — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) or (weil = Nebensatz, Verb bin am Ende). The card asks you to join the two clauses and shows where the verb goes."
   },
   "study": {
     "backToDecks": "← Decks",
@@ -731,12 +732,25 @@
     "grammarHintsLabel": "Grammar hints",
     "grammarHintExplanation": "One-line explanation",
     "addGrammarHint": "+ Add grammar hint",
-    "grammarHintTip": "Translate fills in the missing explanations."
+    "grammarHintTip": "Translate fills in the missing explanations.",
+    "wordOrderLabel": "Word order",
+    "woConnector": "connector (deshalb)",
+    "woVerb": "verb (gehe)",
+    "wordOrderHint": "Front: clause 1 + connector + clause 2 (plain word order). Back: the sentence above with numbered slots."
   },
   "cardFace": {
     "perfektCue": "Perfekt form?",
     "perfektCueTitle": "Recall this verb's Perfekt: haben/sein + Partizip II",
-    "grammarTitle": "Grammar"
+    "grammarTitle": "Grammar",
+    "connectorJoin": "Join with “{{join}}”",
+    "connectorStart": "Start with “{{word}} …”",
+    "connectorOrder": "Word order?",
+    "connectorMainNote": "The whole Nebensatz is Position 1, so the main verb comes next",
+    "slotStart": "start",
+    "slotEnd": "end",
+    "wo_pos0": "Position 0 · word order unchanged",
+    "wo_pos1": "Position 1 · verb before the subject",
+    "wo_sub": "Nebensatz · verb goes to the end"
   },
   "review": {
     "colourise": "Colourise (German article / genders)",

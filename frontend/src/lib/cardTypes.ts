@@ -11,6 +11,7 @@ export const CARD_TYPES: CardType[] = [
   "preposition",
   "perfekt",
   "sentence",
+  "connector",
   "grammar",
 ];
 

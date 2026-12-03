@@ -256,7 +256,8 @@
     "perfektHint": "کارت Perfekt: فعل و فرم Perfekt آن را بنویس — kaufen — habe…gekauft. روی کارت فرم Perfekt پرسیده می‌شود و یک جمله‌ی مثال هم ساخته می‌شود.",
     "grammarHint": "نکته‌ی گرامری را داخل پرانتز بنویس — Ich komme zu dir. (zu + Person). پشت کارت با یک توضیح یک‌خطی نشان داده می‌شود.",
     "addedNotice": "✓ {{count}} کارت به {{deck}} اضافه شد. سری بعدی را پایین بچسبان.",
-    "openDeck": "باز کردن دسته ←"
+    "openDeck": "باز کردن دسته ←",
+    "connectorHint": "کارت رابط (Konnektor): ترتیب کلمات را داخل پرانتز بنویس — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) یا (weil = Nebensatz, Verb bin am Ende). روی کارت دو جمله را باید به هم وصل کنی و پشت کارت جای فعل نشان داده می‌شود."
   },
   "study": {
     "backToDecks": "→ دسته‌ها",
@@ -731,12 +732,25 @@
     "grammarHintsLabel": "نکته‌های گرامری",
     "grammarHintExplanation": "توضیح یک‌خطی",
     "addGrammarHint": "+ افزودن نکته‌ی گرامری",
-    "grammarHintTip": "دکمه‌ی Translate توضیح‌های خالی را پر می‌کند."
+    "grammarHintTip": "دکمه‌ی Translate توضیح‌های خالی را پر می‌کند.",
+    "wordOrderLabel": "ترتیب کلمات",
+    "woConnector": "رابط (deshalb)",
+    "woVerb": "فعل (gehe)",
+    "wordOrderHint": "روی کارت: جمله‌ی ۱ + رابط + جمله‌ی ۲ (ترتیب عادی). پشت کارت: جمله‌ی بالا با جایگاه‌های شماره‌دار."
   },
   "cardFace": {
     "perfektCue": "فرم Perfekt؟",
     "perfektCueTitle": "فرم Perfekt این فعل را به یاد بیاور: haben/sein + Partizip II",
-    "grammarTitle": "گرامر"
+    "grammarTitle": "گرامر",
+    "connectorJoin": "با «{{join}}» وصل کن",
+    "connectorStart": "با «{{word}} …» شروع کن",
+    "connectorOrder": "ترتیب کلمات؟",
+    "connectorMainNote": "کل Nebensatz جایگاه ۱ است، پس فعل جمله‌ی اصلی بلافاصله بعدش می‌آید",
+    "slotStart": "اول",
+    "slotEnd": "آخر",
+    "wo_pos0": "جایگاه ۰ · ترتیب کلمات عوض نمی‌شود",
+    "wo_pos1": "جایگاه ۱ · فعل قبل از فاعل",
+    "wo_sub": "Nebensatz · فعل به آخر می‌رود"
   },
   "review": {
     "colourise": "رنگ‌کردن (حرف تعریف / جنسیت آلمانی)",
