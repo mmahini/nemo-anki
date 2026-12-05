@@ -75,7 +75,7 @@ class DeckSerializer(serializers.ModelSerializer):
         return getattr(obj, "_full_name", None) or obj.full_name
 
     def get_counts(self, obj) -> dict:
-        return getattr(obj, "_counts", {"new": 0, "learning": 0, "due": 0, "total": 0})
+        return getattr(obj, "_counts", {"new": 0, "learning": 0, "due": 0, "total": 0, "unseen": 0})
 
     def _request_user(self):
         req = self.context.get("request")

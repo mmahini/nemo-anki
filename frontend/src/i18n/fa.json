@@ -53,6 +53,8 @@
     "continueBtn": "ادامه",
     "startBtn": "شروع",
     "doneToday": "امروز تمومه ✓",
+    "unseen_one": "{{count}} کارت جدید هنوز شروع نشده",
+    "unseen_other": "{{count}} کارت جدید هنوز شروع نشده",
     "allDecks": "همهٔ دسته‌ها ←",
     "dayTitle": "{{date}}: {{count}} کارت",
     "shortcutsAria": "بیشتر",
@@ -191,6 +193,7 @@
     "removeBtn": "حذف",
     "sharedWithMe": "به اشتراک گذاشته‌شده با من ({{count}})",
     "sharedBy": "· به اشتراک گذاشته‌شده توسط {{email}}",
+    "unseen": "{{count}} شروع‌نشده",
     "cardCount": "{{count}} کارت",
     "subdeckCount_one": "{{count}} زیردسته",
     "subdeckCount_other": "{{count}} زیردسته"

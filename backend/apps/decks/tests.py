@@ -220,6 +220,28 @@ class DeckListPerformanceTests(APITestCase):
             ).count()
             self.assertEqual(bulk[d.id], expected, d.name)
 
+    def test_unseen_counts_every_unstarted_word_once(self):
+        """`unseen` ignores today's limits and counts a word once, however many
+        of its cards (forward + reverse) are still new."""
+        from django.utils import timezone
+
+        from apps.cards.models import CardState
+        from apps.cards.queue import bulk_deck_counts
+
+        cfg = self.decks[0].config
+        deck = Deck.objects.create(user=self.user, name="Fresh", config=cfg)
+        child = Deck.objects.create(user=self.user, name="Sub", parent=deck, config=cfg)
+        now = timezone.now()
+        for i in range(3):
+            fwd = Card.objects.create(deck=child, front=f"w{i}", back="b")
+            Card.objects.create(deck=child, front="b", back=f"w{i}", direction="reverse", reverse_of=fwd)
+        Card.objects.create(deck=child, front="seen", back="b", state=CardState.REVIEW, due=now)
+
+        decks = list(Deck.objects.filter(user=self.user).select_related("config"))
+        bulk = bulk_deck_counts(decks, now)
+        self.assertEqual(bulk[child.id]["unseen"], 3)
+        self.assertEqual(bulk[deck.id]["unseen"], 3)  # rolls up to the parent
+
     def test_list_is_constant_in_queries(self):
         res = self.client.get(reverse("deck-list"))
         self.assertEqual(res.status_code, 200)

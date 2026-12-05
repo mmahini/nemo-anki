@@ -84,6 +84,11 @@ export default function ContinueDecks({
                           })
                         : t("home.doneToday")}
                     </span>
+                    {d.counts.unseen > 0 && (
+                      <span className="contdeck__unseen">
+                        {t("home.unseen", { count: d.counts.unseen })}
+                      </span>
+                    )}
                   </span>
                   {left > 0 && (
                     <span className={`btn ${d === lead ? "btn--primary" : "btn--ghost btn--sm"} contdeck__cta`}>

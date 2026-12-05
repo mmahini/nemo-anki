@@ -272,6 +272,7 @@ export default function Decks() {
                   <span className="deckcard__meta">
                     {t("decks.cardCount", { count: d.card_count })}
                     {subCount > 0 && <> · {t("decks.subdeckCount", { count: subCount })}</>}
+                    {d.counts.unseen > 0 && <> · {t("decks.unseen", { count: d.counts.unseen })}</>}
                   </span>
                 </div>
                 {renamingDeck === d.id ? (
