@@ -308,7 +308,15 @@ export type NounGender = {
   trigger?: string; // the word that forces the case (preposition/verb)
 };
 
-export type DeckCounts = { new: number; learning: number; due: number; total: number };
+/** `new` / `due` are what today's limits still allow; `unseen` is every card in
+ * the subtree that has never been started, limits aside. */
+export type DeckCounts = {
+  new: number;
+  learning: number;
+  due: number;
+  total: number;
+  unseen: number;
+};
 
 /** A deck's daily study limits (Settings page). `reviews_per_day` is the whole
  * daily round, new cards included; `new_min_per_day` of its slots are kept for

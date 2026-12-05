@@ -201,6 +201,12 @@ def deck_counts(deck, now: datetime) -> dict:
         "learning": learning,
         "due": review_take,
         "total": cards.exclude(state=CardState.SUSPENDED).count(),
+        # Not capped by today's limits like `new` is: every note in the subtree
+        # nobody has opened yet. Forward cards only, so a word counts once
+        # (the same unit as the deck's card count).
+        "unseen": cards.filter(
+            state=CardState.NEW, direction=CardDirection.FORWARD
+        ).count(),
     }
 
 
@@ -302,6 +308,9 @@ def bulk_deck_counts(decks, now: datetime) -> dict[int, dict]:
             review_due=Count("id", filter=Q(state=CardState.REVIEW, due__lte=now)),
             total=Count("id", filter=~Q(state=CardState.SUSPENDED)),
             forward=Count("id", filter=Q(direction=CardDirection.FORWARD)),
+            unseen=Count(
+                "id", filter=Q(state=CardState.NEW, direction=CardDirection.FORWARD)
+            ),
         )
     ):
         per_deck.setdefault(row["deck_id"], []).append(row)
@@ -352,6 +361,7 @@ def bulk_deck_counts(decks, now: datetime) -> dict[int, dict]:
             "learning": sum(r["learning"] for r in rows),
             "due": review_take,
             "total": sum(r["total"] for r in rows),
+            "unseen": sum(r["unseen"] for r in rows),
             "card_count": sum(r["forward"] for r in rows),
         }
     return result

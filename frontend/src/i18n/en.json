@@ -53,6 +53,8 @@
     "continueBtn": "Continue",
     "startBtn": "Start",
     "doneToday": "Done for today ✓",
+    "unseen_one": "{{count}} new card not started yet",
+    "unseen_other": "{{count}} new cards not started yet",
     "allDecks": "All decks →",
     "dayTitle": "{{date}}: {{count}} cards",
     "shortcutsAria": "More",
@@ -191,6 +193,7 @@
     "removeBtn": "Remove",
     "sharedWithMe": "Shared with me ({{count}})",
     "sharedBy": "· shared by {{email}}",
+    "unseen": "{{count}} not started",
     "cardCount": "{{count}} cards",
     "subdeckCount_one": "{{count}} sub-deck",
     "subdeckCount_other": "{{count}} sub-decks"

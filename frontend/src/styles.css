@@ -2157,6 +2157,8 @@ kbd {
 .contdeck__path { font-size: 0.74rem; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contdeck__name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
 .contdeck__counts { font-size: 0.82rem; color: var(--ink-soft); }
+/* How much of the deck is still untouched — a quiet aside, not a call to action. */
+.contdeck__unseen { font-size: 0.74rem; color: var(--ink-faint); }
 .contdeck__cta { flex: none; }
 /* Bookmark toggle — filled because the deck is bookmarked; pressing it takes
    the deck off Home. */
