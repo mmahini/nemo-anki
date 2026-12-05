@@ -634,6 +634,8 @@
   },
   "practice": {
     "title": "تمرین",
+    "moreTitle": "تمرین‌های دیگر",
+    "backBtn": "→ تمرین",
     "languageLabel": "زبان تمرین",
     "tab_write": "نوشتن",
     "tab_speak": "گفتن",

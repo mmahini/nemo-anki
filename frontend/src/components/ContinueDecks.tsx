@@ -29,7 +29,9 @@ export default function ContinueDecks({
   onUnbookmark,
 }: {
   decks: Deck[];
-  onUnbookmark: (deck: Deck) => void;
+  /** Home passes this to let the user take a deck off the list; where it's
+   * left out (Practice) the rows are just doorways. */
+  onUnbookmark?: (deck: Deck) => void;
 }) {
   const { t } = useTranslation();
 
@@ -89,7 +91,7 @@ export default function ContinueDecks({
                     </span>
                   )}
                 </Link>
-                {d.bookmarked && (
+                {d.bookmarked && onUnbookmark && (
                   <button
                     type="button"
                     className="contdeck__unmark"
