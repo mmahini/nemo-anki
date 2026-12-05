@@ -10,19 +10,42 @@ function studyable(d: Deck): number {
 }
 
 /**
- * Home's main block: the decks the user studied most recently, newest first,
- * each one tap from its study session. `last_studied_at` is stamped on the deck
- * a session was opened on, so this is the set they're actually working through
- * rather than the whole tree. Someone who hasn't studied yet gets their
- * top-level decks with cards waiting instead.
+ * The decks studied most recently, newest first — but never two that overlap.
+ * Studying a deck studies its whole subtree, so a deck and its parent (or any
+ * ancestor) are the same cards twice: once one of them is listed, anything
+ * above or below it in the tree is skipped. Someone who presses Study on a
+ * parent deck every day sees that parent, not its lessons.
+ */
+function recentDecks(decks: Deck[]): Deck[] {
+  const parentOf = new Map(decks.map((d) => [d.id, d.parent]));
+  const isAncestor = (a: number, of: number) => {
+    for (let p = parentOf.get(of) ?? null; p !== null; p = parentOf.get(p) ?? null) {
+      if (p === a) return true;
+    }
+    return false;
+  };
+  const shown: Deck[] = [];
+  const studied = decks
+    .filter((d) => d.last_studied_at)
+    .sort((a, b) => (a.last_studied_at! < b.last_studied_at! ? 1 : -1));
+  for (const d of studied) {
+    if (shown.length === MAX_RECENT) break;
+    if (!shown.some((s) => isAncestor(s.id, d.id) || isAncestor(d.id, s.id))) shown.push(d);
+  }
+  return shown;
+}
+
+/**
+ * Home's main block: the decks the user studied most recently, each one tap
+ * from its study session. `last_studied_at` is stamped on the deck a session
+ * was opened on, so this is the set they're actually working through rather
+ * than the whole tree. Someone who hasn't studied yet gets their top-level
+ * decks with cards waiting instead.
  */
 export default function ContinueDecks({ decks }: { decks: Deck[] }) {
   const { t } = useTranslation();
 
-  const recent = decks
-    .filter((d) => d.last_studied_at)
-    .sort((a, b) => (a.last_studied_at! < b.last_studied_at! ? 1 : -1))
-    .slice(0, MAX_RECENT);
+  const recent = recentDecks(decks);
   // Deck.counts on a parent already rolls up its subtree, so top-level decks
   // are the non-overlapping set to offer a newcomer.
   const list = recent.length
