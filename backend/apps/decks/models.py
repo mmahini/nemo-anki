@@ -59,6 +59,14 @@ class Deck(models.Model):
         ("", "Other"),
     ]
 
+    class Bookmark(models.TextChoices):
+        """Whether Home lists this deck — see apps.decks.bookmarks."""
+
+        NONE = "", "Undecided"
+        AUTO = "auto", "Bookmarked by the system"
+        PINNED = "pinned", "Bookmarked by the user"
+        HIDDEN = "hidden", "Removed by the user"
+
     user = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="decks")
     name = models.CharField(max_length=120)
     parent = models.ForeignKey(
@@ -70,6 +78,9 @@ class Deck(models.Model):
     # When the user last opened a study session on *this* deck (not a child or
     # parent of it) — Home's "continue" list is the most recent of these.
     last_studied_at = models.DateTimeField(null=True, blank=True)
+    bookmark = models.CharField(
+        max_length=8, choices=Bookmark.choices, blank=True, default=Bookmark.NONE
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -79,6 +90,10 @@ class Deck(models.Model):
                 fields=["user", "parent", "name"], name="unique_deck_name_per_parent"
             ),
         ]
+
+    @property
+    def bookmarked(self) -> bool:
+        return self.bookmark in (self.Bookmark.AUTO, self.Bookmark.PINNED)
 
     @property
     def full_name(self) -> str:

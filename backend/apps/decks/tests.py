@@ -489,3 +489,106 @@ class RebackfillLastStudiedTests(APITestCase):
         self.assertEqual(self._stamped(), {"L1", "Words"})
         self.words.refresh_from_db()
         self.assertEqual(self.words.last_studied_at, later)
+
+
+class DeckBookmarkTests(APITestCase):
+    """Home lists bookmarked decks. The system bookmarks what the user studies;
+    the user's own pin / removal always wins (apps.decks.bookmarks)."""
+
+    def setUp(self):
+        from django.utils import timezone
+
+        self.user = User.objects.create_user(email="bookmarks@example.com")
+        self.client.force_authenticate(self.user)
+        self.cfg = DeckConfig.objects.create(user=self.user, name="Default")
+        self.now = timezone.now()
+        self.book = self._deck("Book")
+        self.l1 = self._deck("L1", self.book)
+        self.l2 = self._deck("L2", self.book)
+        self.words = self._deck("Words")
+
+    def _deck(self, name, parent=None):
+        deck = Deck.objects.create(user=self.user, name=name, parent=parent, config=self.cfg)
+        Card.objects.create(deck=deck, front=f"{name} card", back="b", card_type="vocab")
+        return deck
+
+    def _study(self, deck):
+        res = self.client.get(reverse("deck-study", args=[deck.id]))
+        self.assertTrue(res.data)
+
+    def _set(self, deck, bookmarked):
+        res = self.client.patch(
+            reverse("deck-detail", args=[deck.id]), {"bookmarked": bookmarked}, format="json"
+        )
+        self.assertEqual(res.status_code, 200)
+        return res.data
+
+    def _bookmarked(self):
+        return {d["name"] for d in self.client.get(reverse("deck-list")).data if d["bookmarked"]}
+
+    def test_studying_bookmarks_the_deck(self):
+        self.assertEqual(self._bookmarked(), set())
+        self._study(self.words)
+        self.assertEqual(self._bookmarked(), {"Words"})
+
+    def test_newest_wins_on_the_same_branch(self):
+        self._study(self.l1)
+        self._study(self.words)
+        self.assertEqual(self._bookmarked(), {"L1", "Words"})
+        # Studying the parent covers the lesson, so the lesson drops off...
+        self._study(self.book)
+        self.assertEqual(self._bookmarked(), {"Book", "Words"})
+        # ...and going back to a single lesson swaps them again.
+        self._study(self.l2)
+        self.assertEqual(self._bookmarked(), {"L2", "Words"})
+
+    def test_removed_bookmark_does_not_come_back(self):
+        self._study(self.words)
+        self.assertFalse(self._set(self.words, False)["bookmarked"])
+        self._study(self.words)
+        self.assertEqual(self._bookmarked(), set())
+
+    def test_user_can_bookmark_a_deck_they_never_studied(self):
+        self.assertTrue(self._set(self.l2, True)["bookmarked"])
+        self.assertEqual(self._bookmarked(), {"L2"})
+
+    def test_pinned_deck_is_not_displaced_by_studying_its_branch(self):
+        self._study(self.l1)
+        self._set(self.book, True)
+        # Pinning the parent covers the automatically bookmarked lesson.
+        self.assertEqual(self._bookmarked(), {"Book"})
+        self._study(self.l2)
+        self.assertEqual(self._bookmarked(), {"Book"})
+
+    def test_pinning_a_lesson_keeps_the_parent_the_user_studies(self):
+        self._study(self.book)
+        self._set(self.l1, True)
+        self.assertEqual(self._bookmarked(), {"Book", "L1"})
+        # And the other way round: a pinned lesson doesn't stop the parent
+        # from being bookmarked once it's studied.
+        self._set(self.book, False)
+        Deck.objects.filter(id=self.book.id).update(bookmark="")
+        self._study(self.book)
+        self.assertEqual(self._bookmarked(), {"Book", "L1"})
+
+    def test_only_the_most_recent_automatic_bookmarks_are_kept(self):
+        from .bookmarks import AUTO_LIMIT
+
+        self._set(self.words, True)
+        extras = [self._deck(f"Extra {i}") for i in range(AUTO_LIMIT + 1)]
+        for deck in extras:
+            self._study(deck)
+        # The oldest automatic bookmark fell off; the pinned deck is untouched.
+        self.assertEqual(self._bookmarked(), {"Words"} | {d.name for d in extras[1:]})
+
+    def test_another_users_deck_cannot_be_bookmarked(self):
+        other = User.objects.create_user(email="someone-else@example.com")
+        theirs = Deck.objects.create(
+            user=other, name="Theirs", config=DeckConfig.objects.create(user=other, name="Default")
+        )
+        res = self.client.patch(
+            reverse("deck-detail", args=[theirs.id]), {"bookmarked": True}, format="json"
+        )
+        self.assertEqual(res.status_code, 404)
+        theirs.refresh_from_db()
+        self.assertEqual(theirs.bookmark, "")

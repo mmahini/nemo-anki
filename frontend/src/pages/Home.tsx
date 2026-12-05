@@ -8,6 +8,7 @@ import {
   fetchDecks,
   fetchReelsUnseenCount,
   fetchSharedBooks,
+  updateDeck,
   type Deck,
   type ReviewActivity,
 } from "../auth/api";
@@ -17,7 +18,7 @@ import StreakBar from "../components/StreakBar";
 import StudyBuddyCard from "../components/StudyBuddyCard";
 
 /** Home is for getting back into a session fast: a small streak strip beside
- * the greeting, then the decks studied most recently with a Continue button
+ * the greeting, then the user's bookmarked decks with a Continue button
  * each. Everything else — Reels, Import, Books, Study Buddy — is a compact
  * doorway underneath. */
 export default function Home() {
@@ -56,6 +57,19 @@ export default function Home() {
       .filter((d) => d.parent === null)
       .reduce((sum, d) => sum + d.counts.new + d.counts.learning + d.counts.due, 0);
 
+  // Taking a deck off Home: drop it from the list straight away, and put it
+  // back if the server didn't take the change.
+  function onUnbookmark(deck: Deck) {
+    const mark = (bookmarked: boolean) =>
+      setDecks((ds) => ds && ds.map((d) => (d.id === deck.id ? { ...d, bookmarked } : d)));
+    mark(false);
+    setError(null);
+    updateDeck(deck.id, { bookmarked: false }).catch((err) => {
+      mark(true);
+      setError(err instanceof Error ? err.message : t("common.error"));
+    });
+  }
+
   const firstName = user?.display_name?.trim().split(/\s+/)[0] ?? "";
 
   return (
@@ -69,10 +83,11 @@ export default function Home() {
         )}
       </div>
 
-      {error ? (
-        <div className="panel panel--error">{error}</div>
-      ) : decks === null ? (
-        <div className="panel">{t("common.loading")}</div>
+      {error && <div className="panel panel--error">{error}</div>}
+      {decks === null ? (
+        error ? null : (
+          <div className="panel">{t("common.loading")}</div>
+        )
       ) : decks.length === 0 ? (
         <div className="panel decks__empty">
           <h2>{t("home.noDecksTitle")}</h2>
@@ -82,7 +97,7 @@ export default function Home() {
           </Link>
         </div>
       ) : (
-        <ContinueDecks decks={decks} />
+        <ContinueDecks decks={decks} onUnbookmark={onUnbookmark} />
       )}
 
       <nav className="home__shortcuts" aria-label={t("home.shortcutsAria")}>

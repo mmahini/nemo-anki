@@ -339,6 +339,10 @@ export type Deck = {
   /** When a study session was last opened on this deck itself (not on a
    * parent or child of it); null if never. Home's "continue" list. */
   last_studied_at: string | null;
+  /** Listed on Home's "continue" list. The system bookmarks decks the user
+   * studies; setting it via updateDeck is the user's own choice and sticks
+   * (false = "don't put this back"). */
+  bookmarked: boolean;
   created_at: string;
 };
 
@@ -502,7 +506,12 @@ export function createDeck(payload: {
 
 export function updateDeck(
   id: number,
-  payload: Partial<{ name: string; parent: number | null; language: "de" | "en" | "" }>,
+  payload: Partial<{
+    name: string;
+    parent: number | null;
+    language: "de" | "en" | "";
+    bookmarked: boolean;
+  }>,
 ): Promise<Deck> {
   return jsonRequest<Deck>(`/api/decks/${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
 }

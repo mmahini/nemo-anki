@@ -55,7 +55,9 @@
     "doneToday": "Done for today ✓",
     "allDecks": "All decks →",
     "dayTitle": "{{date}}: {{count}} cards",
-    "shortcutsAria": "More"
+    "shortcutsAria": "More",
+    "removeBookmark": "Remove bookmark — take {{name}} off Home",
+    "noBookmarks": "No bookmarked decks. Bookmark a deck from its ⋯ menu to keep it here."
   },
   "studyBuddy": {
     "title": "Study Buddy",
@@ -178,6 +180,8 @@
     "importing": "Importing…",
     "placementTestBtn": "🎓 Quiz",
     "moreActions": "More actions",
+    "bookmark": "🔖 Bookmark (show on Home)",
+    "unbookmark": "🔖 Remove bookmark",
     "shareBtn": "Share",
     "sharing": "Sharing…",
     "shareTitle": "Share \"{{name}}\"",

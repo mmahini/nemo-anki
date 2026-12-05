@@ -109,6 +109,16 @@ export default function DeckTree({
     }
   }
 
+  /** Bookmarked decks are the ones Home lists under "Continue". */
+  async function onBookmark(d: Deck) {
+    try {
+      await updateDeck(d.id, { bookmarked: !d.bookmarked });
+      onChanged();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("common.error"));
+    }
+  }
+
   async function onSetLang(d: Deck, language: "de" | "en" | "") {
     setLangDeck(null);
     if (language === (d.language ?? "")) return;
@@ -285,6 +295,7 @@ export default function DeckTree({
                             <button onClick={() => { setOpenMenu(null); setMovingDeck(d.id); }}>{t("decks.move")}</button>
                             <button onClick={() => { setOpenMenu(null); openAdd(d.id); }}>{t("decks.addSubdeck")}</button>
                             {isLeaf && <button onClick={() => { setOpenMenu(null); navigate(`/app/decks/${d.id}/add`); }}>{t("decks.addCard")}</button>}
+                            <button onClick={() => { setOpenMenu(null); onBookmark(d); }}>{t(d.bookmarked ? "decks.unbookmark" : "decks.bookmark")}</button>
                             <button onClick={() => { setOpenMenu(null); openShare(d); }}>{t("decks.shareBtn")}</button>
                             <button className="deckmenu__danger" onClick={() => { setOpenMenu(null); onDelete(d); }}>{t("decks.delete")}</button>
                           </div>

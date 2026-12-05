@@ -11,6 +11,7 @@ from rest_framework.views import APIView
 from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
 
+from .bookmarks import set_bookmarked
 from .models import Deck, DeckConfig, DeckShare, LanguageLimit
 from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
 
@@ -75,6 +76,7 @@ class DeckListView(APIView):
     def post(self, request):
         serializer = DeckSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        serializer.validated_data.pop("bookmarked", None)
         parent = serializer.validated_data.get("parent")
         if parent and parent.user_id != request.user.id:
             return Response({"detail": "Invalid parent."}, status=status.HTTP_400_BAD_REQUEST)
@@ -190,7 +192,11 @@ class DeckDetailView(APIView):
                         {"detail": "A deck can't be moved under itself or its own sub-deck."},
                         status=status.HTTP_400_BAD_REQUEST,
                     )
+        # A bookmark change is a decision about Home, not a plain field write.
+        bookmarked = serializer.validated_data.pop("bookmarked", None)
         serializer.save()
+        if bookmarked is not None:
+            set_bookmarked(deck, bookmarked)
         _with_counts(deck, timezone.now())
         return Response(DeckSerializer(deck, context={"request": request}).data)
 
