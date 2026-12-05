@@ -613,8 +613,7 @@ kbd {
 .activity__legend { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 0.72rem; color: var(--ink-faint); }
 .activity__legend .heatcell { width: 11px; height: 11px; }
 
-/* Daily dashboard (deck list landing page): what to study, progress, next up. */
-.dashboard { margin: 16px 0 14px; }
+/* Stat tiles (placement-test result levels). */
 .dashboard__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .dashboard__tile {
   display: flex; flex-direction: column; gap: 4px; min-width: 0;
@@ -623,8 +622,6 @@ kbd {
   padding: 14px 16px;
 }
 .dashboard__tile .tile__value { font-size: 1.6rem; }
-.dashboard__cta { align-self: flex-start; margin-top: 6px; }
-.dashboard__more { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.84rem; }
 
 /* ============================================================
    Study / review
@@ -2064,69 +2061,98 @@ kbd {
 .welcome__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .welcome__actions .btn--primary { min-width: 140px; justify-content: center; }
 
-/* Nemo hero card — today's queue + goal + streak in one friendly card. */
-.nemocard {
-  display: flex; align-items: center; gap: 20px;
-  padding: 24px 28px; overflow: hidden;
-  background: linear-gradient(135deg, rgba(76, 110, 245, 0.08), rgba(31, 157, 87, 0.07)), var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
-.nemocard__body { flex: 1; min-width: 0; display: grid; gap: 10px; justify-items: start; }
-.nemocard__title { margin: 0; font-size: 1.3rem; line-height: 1.35; }
-.nemocard__sub { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
-.nemocard__goal { display: grid; gap: 7px; width: 100%; max-width: 380px; }
-.nemocard__goal .scorecard__meter { margin-top: 0; }
-.nemocard__goaltext { font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); }
-.nemocard__cta { margin-top: 2px; }
-.nemocard__next { font-size: 0.8rem; color: var(--ink-faint); }
-.nemocard__img {
-  flex: none; width: 168px; height: auto; align-self: flex-end;
-  margin-bottom: -34px; /* let him dip below the card edge, like he's swimming through */
-  filter: drop-shadow(0 8px 16px rgba(20, 28, 46, 0.18));
-}
-/* The fish faces the text in LTR; mirror him so he still does in RTL. */
-[dir="rtl"] .nemocard__img { transform: scaleX(-1); }
-@media (max-width: 640px) {
-  .nemocard { padding: 18px; gap: 8px; }
-  .nemocard__title { font-size: 1.12rem; }
-  .nemocard__img { width: 116px; margin-bottom: -24px; }
-}
-
-/* Home — greeting, daily dashboard, and the Books/Import doorway cards. */
-.home { display: grid; gap: 20px; align-content: start; }
+/* Home — greeting + streak strip, the decks to continue, then compact
+   doorways (Reels / Import / Books chips and the collapsed Study Buddy). */
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
+.home__top { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; }
 .home__greeting { margin: 0; }
-.home__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-.homecard {
-  display: flex; gap: 14px; align-items: flex-start;
-  padding: 18px; text-decoration: none; color: inherit;
+
+/* Streak strip — the last two weeks, oldest on the left. Green = studied
+   (deeper = more cards), grey = missed. Sized by its cells, not the page. */
+.streakbar {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; max-width: 100%;
+  padding: 10px 14px; text-decoration: none; color: inherit;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease;
 }
-.homecard:hover { border-color: var(--brand); }
-.homecard__icon { font-size: 1.5rem; line-height: 1.2; }
-.homecard__title { display: block; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-.homecard__badge {
-  display: inline-block;
-  margin-inline-start: 8px;
-  padding: 1px 9px;
-  border-radius: 999px;
-  background: var(--brand, #4c6ef5);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  vertical-align: 2px;
+.streakbar:hover { border-color: var(--ink-faint); }
+.streakbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-size: 0.8rem; color: var(--ink-soft); }
+.streakbar__streak { font-weight: 700; color: var(--ink); }
+.streakbar__today { font-weight: 600; white-space: nowrap; }
+.streakbar__days { display: grid; grid-template-columns: repeat(14, minmax(0, 20px)); gap: 5px; }
+.streakbar__day { display: grid; gap: 3px; justify-items: center; }
+.streakbar__cell { display: block; width: 100%; aspect-ratio: 1; border-radius: 5px; background: var(--line); }
+.streakbar__cell[data-level="1"] { background: rgba(31, 157, 87, 0.30); }
+.streakbar__cell[data-level="2"] { background: rgba(31, 157, 87, 0.52); }
+.streakbar__cell[data-level="3"] { background: rgba(31, 157, 87, 0.76); }
+.streakbar__cell[data-level="4"] { background: var(--good); }
+.streakbar__dow { font-size: 0.62rem; font-weight: 600; line-height: 1; color: var(--ink-faint); }
+.streakbar__day--today .streakbar__cell { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink-soft); }
+.streakbar__day--today .streakbar__dow { color: var(--ink); }
+@media (max-width: 640px) {
+  .streakbar { width: 100%; }
+  .streakbar__days { grid-template-columns: repeat(14, minmax(0, 1fr)); }
 }
-.homecard__body { display: block; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.55; }
 
-/* Study Buddy — pairing card on Home (invite / pending / paired stats). */
-.buddycard {
-  display: grid; gap: 12px; padding: 18px;
+/* Continue — the recently studied decks, one tap from a session. */
+.continue { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.continue__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.continue__title { margin: 0; font-size: 1.05rem; }
+.continue__all { font-weight: 700; font-size: 0.84rem; }
+.continue__empty { margin: 0; color: var(--ink-soft); }
+.continue__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.contdeck {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; text-decoration: none; color: inherit;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
 }
-.buddycard__title { margin: 0; font-size: 1rem; }
+.contdeck:hover { border-color: var(--brand); }
+.contdeck__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.contdeck__path { font-size: 0.74rem; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contdeck__name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.contdeck__counts { font-size: 0.82rem; color: var(--ink-soft); }
+.contdeck__cta { flex: none; }
+.contdeck--lead {
+  padding: 18px 20px;
+  background: linear-gradient(135deg, rgba(76, 110, 245, 0.08), rgba(31, 157, 87, 0.07)), var(--surface);
+}
+.contdeck--lead .contdeck__name { font-size: 1.15rem; }
+
+/* Doorway chips — icon + name only; the descriptions live in the tooltip. */
+.home__shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
+.homechip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px; text-decoration: none;
+  font-size: 0.88rem; font-weight: 600; color: var(--ink-soft);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  transition: border-color 0.15s ease;
+}
+.homechip:hover { border-color: var(--brand); color: var(--ink); }
+.homechip__badge {
+  padding: 1px 8px; border-radius: 999px;
+  background: var(--brand); color: #fff;
+  font-size: 0.7rem; font-weight: 700;
+}
+
+/* Study Buddy — one collapsed line on Home; opens to the pairing controls
+   (invite / pending / paired stats). */
+.buddycard {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.buddycard__head {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 10px 14px; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; text-align: start;
+}
+.buddycard__title { flex: none; font-size: 0.88rem; font-weight: 700; }
+.buddycard__summary { flex: 1; min-width: 0; font-size: 0.82rem; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buddycard__chev { flex: none; color: var(--ink-faint); transition: transform 0.15s ease; }
+.buddycard__head[aria-expanded="true"] .buddycard__chev { transform: rotate(180deg); }
+.buddycard__body { display: grid; gap: 12px; padding: 4px 14px 14px; }
 .buddycard__hint { margin: 0; font-size: 0.85rem; color: var(--ink-soft); flex: 1; }
 .buddycard__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .buddycard__row .input { flex: 1; min-width: 180px; }

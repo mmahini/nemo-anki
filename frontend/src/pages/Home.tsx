@@ -3,35 +3,42 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
+  fetchActivity,
   fetchBooks,
   fetchDecks,
   fetchReelsUnseenCount,
   fetchSharedBooks,
   type Deck,
+  type ReviewActivity,
 } from "../auth/api";
 import { useAuth } from "../auth/AuthContext";
-import DailyDashboard from "../components/DailyDashboard";
+import ContinueDecks from "../components/ContinueDecks";
+import StreakBar from "../components/StreakBar";
 import StudyBuddyCard from "../components/StudyBuddyCard";
 
-/** Home: today's numbers and the study CTA (DailyDashboard), plus the
- * doorways that used to crowd the deck list — Books and Import. The deck
- * list itself is now purely about managing decks. */
+/** Home is for getting back into a session fast: a small streak strip beside
+ * the greeting, then the decks studied most recently with a Continue button
+ * each. Everything else — Reels, Import, Books, Study Buddy — is a compact
+ * doorway underneath. */
 export default function Home() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [decks, setDecks] = useState<Deck[] | null>(null);
+  const [activity, setActivity] = useState<ReviewActivity | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [newReels, setNewReels] = useState(0);
   // Books is a doorway most users never need — it only earns a slot once they
-  // actually have a book (their own or shared with them), and then at the
-  // bottom, after the everyone-features.
+  // actually have a book (their own or shared with them).
   const [hasBooks, setHasBooks] = useState(false);
 
   useEffect(() => {
     fetchDecks()
       .then(setDecks)
       .catch((err) => setError(err instanceof Error ? err.message : t("common.error")));
-    // Best-effort badge; the card is a doorway either way.
+    fetchActivity()
+      .then(setActivity)
+      .catch(() => {});
+    // Best-effort badge; the chip is a doorway either way.
     fetchReelsUnseenCount()
       .then((r) => setNewReels(r.count))
       .catch(() => {});
@@ -41,13 +48,26 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Deck.counts on a parent deck already rolls up its descendants (see
+  // deck_counts() in the backend), so only top-level decks give the true total.
+  const remaining =
+    decks &&
+    decks
+      .filter((d) => d.parent === null)
+      .reduce((sum, d) => sum + d.counts.new + d.counts.learning + d.counts.due, 0);
+
   const firstName = user?.display_name?.trim().split(/\s+/)[0] ?? "";
 
   return (
     <div className="home">
-      <h1 className="home__greeting">
-        {firstName ? t("home.greeting", { name: firstName }) : t("home.greetingNoName")}
-      </h1>
+      <div className="home__top">
+        <h1 className="home__greeting">
+          {firstName ? t("home.greeting", { name: firstName }) : t("home.greetingNoName")}
+        </h1>
+        {decks !== null && decks.length > 0 && (
+          <StreakBar activity={activity} remaining={remaining} />
+        )}
+      </div>
 
       {error ? (
         <div className="panel panel--error">{error}</div>
@@ -62,45 +82,36 @@ export default function Home() {
           </Link>
         </div>
       ) : (
-        <DailyDashboard decks={decks} />
+        <ContinueDecks decks={decks} />
       )}
 
-      <StudyBuddyCard />
-
-      <div className="home__grid">
-        <Link className="homecard" to="/app/reels">
-          <span className="homecard__icon" aria-hidden>🎬</span>
-          <span>
-            <span className="homecard__title">
-              {t("home.reelsTitle")}
-              {newReels > 0 && (
-                <span className="homecard__badge">
-                  {t("home.reelsNew", { count: Math.min(newReels, 99) })}
-                </span>
-              )}
+      <nav className="home__shortcuts" aria-label={t("home.shortcutsAria")}>
+        <Link
+          className="homechip"
+          to="/app/reels"
+          title={newReels > 0 ? t("home.reelsBodyNew") : t("home.reelsBody")}
+        >
+          <span aria-hidden>🎬</span>
+          {t("home.reelsTitle")}
+          {newReels > 0 && (
+            <span className="homechip__badge">
+              {t("home.reelsNew", { count: Math.min(newReels, 99) })}
             </span>
-            <span className="homecard__body">
-              {newReels > 0 ? t("home.reelsBodyNew") : t("home.reelsBody")}
-            </span>
-          </span>
+          )}
         </Link>
-        <Link className="homecard" to="/app/import">
-          <span className="homecard__icon" aria-hidden>↓</span>
-          <span>
-            <span className="homecard__title">{t("home.importTitle")}</span>
-            <span className="homecard__body">{t("home.importBody")}</span>
-          </span>
+        <Link className="homechip" to="/app/import" title={t("home.importBody")}>
+          <span aria-hidden>↓</span>
+          {t("home.importTitle")}
         </Link>
         {hasBooks && (
-          <Link className="homecard" to="/app/books">
-            <span className="homecard__icon" aria-hidden>📖</span>
-            <span>
-              <span className="homecard__title">{t("home.booksTitle")}</span>
-              <span className="homecard__body">{t("home.booksBody")}</span>
-            </span>
+          <Link className="homechip" to="/app/books" title={t("home.booksBody")}>
+            <span aria-hidden>📖</span>
+            {t("home.booksTitle")}
           </Link>
         )}
-      </div>
+      </nav>
+
+      <StudyBuddyCard />
     </div>
   );
 }

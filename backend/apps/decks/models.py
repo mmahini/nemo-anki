@@ -67,6 +67,9 @@ class Deck(models.Model):
     config = models.ForeignKey(DeckConfig, on_delete=models.PROTECT, related_name="decks")
     language = models.CharField(max_length=4, choices=LANGUAGE_CHOICES, blank=True, default="")
     color = models.CharField(max_length=20, blank=True, default="")
+    # When the user last opened a study session on *this* deck (not a child or
+    # parent of it) — Home's "continue" list is the most recent of these.
+    last_studied_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

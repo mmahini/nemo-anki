@@ -407,6 +407,11 @@ class StudyView(APIView):
         config = deck.config
         for c in cards:
             c._intervals = scheduler.preview_intervals(c, config, now)
+        # Remember which deck the user is working through, for Home's
+        # "continue" list — only when there was something to study (opening a
+        # finished deck isn't working on it).
+        if cards:
+            Deck.objects.filter(id=deck.id).update(last_studied_at=now)
         return Response(CardSerializer(cards, many=True).data)
 
 
