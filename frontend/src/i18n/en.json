@@ -47,7 +47,15 @@
     "reelsBody": "Short videos from language-teaching creators, picked for your languages.",
     "reelsBodyNew": "Fresh reels are waiting for you — tap to watch.",
     "importTitle": "Import",
-    "importBody": "Paste a word list or bring an Anki deck — the cards get built for you."
+    "importBody": "Paste a word list or bring an Anki deck — the cards get built for you.",
+    "continueTitle": "Continue",
+    "startTitle": "Start studying",
+    "continueBtn": "Continue",
+    "startBtn": "Start",
+    "doneToday": "Done for today ✓",
+    "allDecks": "All decks →",
+    "dayTitle": "{{date}}: {{count}} cards",
+    "shortcutsAria": "More"
   },
   "studyBuddy": {
     "title": "Study Buddy",
@@ -64,7 +72,8 @@
     "todayCount": "{{count}} today",
     "nudgeBtn": "👋 Nudge",
     "nudgedBtn": "Nudged today ✓",
-    "unpairBtn": "Unpair"
+    "unpairBtn": "Unpair",
+    "summary": "You {{me}} · buddy {{buddy}} today"
   },
   "classroom": {
     "title": "Classroom",
@@ -387,14 +396,9 @@
     "startToday": "Study a deck to start a streak."
   },
   "dashboard": {
-    "heroTitle": "Nemo's lined up {{count}} cards for you today!",
     "studySub": "{{new}} new · {{learning}} learning · {{due}} due",
     "heroDoneTitle": "All clear for today! 🎉",
-    "heroDoneSub": "Nothing left to review — Nemo's off for a swim. See you tomorrow!",
-    "goalCount": "{{done}} / {{goal}} cards today",
-    "heroCta": "Let's go!",
-    "nextUp": "Up next: {{name}}",
-    "viewStats": "Full stats ←"
+    "goalCount": "{{done}} / {{goal}} cards today"
   },
   "placementTest": {
     "backBtn": "← Quiz",

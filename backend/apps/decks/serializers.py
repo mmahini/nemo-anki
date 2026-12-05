@@ -60,9 +60,10 @@ class DeckSerializer(serializers.ModelSerializer):
             "shared_with",
             "card_count",
             "limits",
+            "last_studied_at",
             "created_at",
         ]
-        read_only_fields = ["id", "full_name", "created_at"]
+        read_only_fields = ["id", "full_name", "last_studied_at", "created_at"]
         extra_kwargs = {"config": {"required": False}}
 
     def get_full_name(self, obj) -> str:

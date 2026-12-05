@@ -47,7 +47,15 @@
     "reelsBody": "ویدئوهای کوتاه از مدرس‌های زبان، متناسب با زبان‌های تو.",
     "reelsBodyNew": "ریلزهای تازه منتظرت‌اند — بزن و ببین.",
     "importTitle": "وارد کردن",
-    "importBody": "یک لیست کلمه بچسبان یا یک دستهٔ انکی بیاور — کارت‌ها خودشان ساخته می‌شوند."
+    "importBody": "یک لیست کلمه بچسبان یا یک دستهٔ انکی بیاور — کارت‌ها خودشان ساخته می‌شوند.",
+    "continueTitle": "ادامه بده",
+    "startTitle": "شروع کن",
+    "continueBtn": "ادامه",
+    "startBtn": "شروع",
+    "doneToday": "امروز تمومه ✓",
+    "allDecks": "همهٔ دسته‌ها ←",
+    "dayTitle": "{{date}}: {{count}} کارت",
+    "shortcutsAria": "بیشتر"
   },
   "studyBuddy": {
     "title": "همراه مطالعه",
@@ -64,7 +72,8 @@
     "todayCount": "{{count}} امروز",
     "nudgeBtn": "👋 یادآوری بفرست",
     "nudgedBtn": "امروز فرستادی ✓",
-    "unpairBtn": "جدا شدن"
+    "unpairBtn": "جدا شدن",
+    "summary": "تو {{me}} · همراهت {{buddy}} امروز"
   },
   "classroom": {
     "title": "کلاس",
@@ -387,14 +396,9 @@
     "startToday": "یک دسته مطالعه کن تا زنجیره‌ات شروع شود."
   },
   "dashboard": {
-    "heroTitle": "نمو امروز {{count}} کارت برات کنار گذاشته!",
     "studySub": "{{new}} جدید · {{learning}} یادگیری · {{due}} مرور",
     "heroDoneTitle": "امروز همه‌چیز تمومه! 🎉",
-    "heroDoneSub": "چیزی برای مرور نمونده — نمو رفته شنا. فردا می‌بینمت!",
-    "goalCount": "{{done}} از {{goal}} کارتِ امروز",
-    "heroCta": "بزن بریم!",
-    "nextUp": "بعدی: {{name}}",
-    "viewStats": "تحلیل کامل ←"
+    "goalCount": "{{done}} از {{goal}} کارتِ امروز"
   },
   "placementTest": {
     "backBtn": "→ کوییز",

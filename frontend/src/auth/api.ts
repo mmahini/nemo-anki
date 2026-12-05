@@ -336,6 +336,9 @@ export type Deck = {
   /** Total (forward) cards in this deck + its subtree. */
   card_count: number;
   limits: DeckLimits;
+  /** When a study session was last opened on this deck itself (not on a
+   * parent or child of it); null if never. Home's "continue" list. */
+  last_studied_at: string | null;
   created_at: string;
 };
 

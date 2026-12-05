@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { fetchActivity, type ReviewActivity as Activity } from "../auth/api";
 import { fmtDuration } from "./charts";
 
-function level(count: number): number {
+/** Review volume → 0–4 intensity step, shared by the heatmap and Home's streak bar. */
+export function level(count: number): number {
   if (!count) return 0;
   if (count < 5) return 1;
   if (count < 15) return 2;

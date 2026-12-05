@@ -496,6 +496,25 @@ class StudyQueueQueryTests(APITestCase):
         self.assertGreater(len(res.data), first_batch)
         self.assertEqual(len(many), len(few))
 
+    def test_studying_stamps_only_the_deck_that_was_opened(self):
+        """Home's "continue" list is the decks with the newest last_studied_at."""
+        self.assertIsNone(self.deck.last_studied_at)
+        res = self.client.get(reverse("deck-study", args=[self.deck.id]))
+        self.assertTrue(res.data)
+        self.deck.refresh_from_db()
+        self.assertIsNotNone(self.deck.last_studied_at)
+        self.assertIsNone(self.deck.parent.last_studied_at)
+        decks = {d["id"]: d for d in self.client.get(reverse("deck-list")).data}
+        self.assertIsNotNone(decks[self.deck.id]["last_studied_at"])
+        self.assertIsNone(decks[self.deck.parent_id]["last_studied_at"])
+
+    def test_opening_a_deck_with_nothing_to_study_does_not_stamp_it(self):
+        empty = Deck.objects.create(user=self.user, name="Empty", config=self.deck.config)
+        res = self.client.get(reverse("deck-study", args=[empty.id]))
+        self.assertEqual(res.data, [])
+        empty.refresh_from_db()
+        self.assertIsNone(empty.last_studied_at)
+
 
 class BulkCreateSynonymsTests(APITestCase):
     """Synonyms survive the import commit and mirror onto the reverse card."""
