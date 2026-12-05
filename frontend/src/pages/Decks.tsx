@@ -126,6 +126,16 @@ export default function Decks() {
     }
   }
 
+  /** Bookmarked decks are the ones Home lists under "Continue". */
+  async function onBookmark(d: Deck) {
+    try {
+      await updateDeck(d.id, { bookmarked: !d.bookmarked });
+      load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("common.error"));
+    }
+  }
+
   async function onSetLang(d: Deck, language: "de" | "en" | "") {
     setLangDeck(null);
     if (language === (d.language ?? "")) return;
@@ -344,6 +354,7 @@ export default function Decks() {
                               <button onClick={() => { setOpenMenu(null); setMovingDeck(d.id); }}>{t("decks.move")}</button>
                               <button onClick={() => { setOpenMenu(null); openAdd(d.id); }}>{t("decks.addSubdeck")}</button>
                               {subCount === 0 && <button onClick={() => { setOpenMenu(null); navigate(`/app/decks/${d.id}/add`); }}>{t("decks.addCard")}</button>}
+                              <button onClick={() => { setOpenMenu(null); onBookmark(d); }}>{t(d.bookmarked ? "decks.unbookmark" : "decks.bookmark")}</button>
                               <button onClick={() => { setOpenMenu(null); openShare(d.id); }}>{t("decks.shareBtn")}</button>
                               <button className="deckmenu__danger" onClick={() => { setOpenMenu(null); onDelete(d); }}>{t("decks.delete")}</button>
                             </div>

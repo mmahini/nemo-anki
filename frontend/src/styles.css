@@ -2103,22 +2103,34 @@ kbd {
 .continue__empty { margin: 0; color: var(--ink-soft); }
 .continue__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .contdeck {
-  display: flex; align-items: center; gap: 14px;
-  padding: 12px 16px; text-decoration: none; color: inherit;
+  display: flex; align-items: stretch;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease;
 }
 .contdeck:hover { border-color: var(--brand); }
+.contdeck__main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px; padding-inline-end: 6px; text-decoration: none; color: inherit;
+}
 .contdeck__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .contdeck__path { font-size: 0.74rem; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contdeck__name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
 .contdeck__counts { font-size: 0.82rem; color: var(--ink-soft); }
 .contdeck__cta { flex: none; }
+/* Bookmark toggle — filled because the deck is bookmarked; pressing it takes
+   the deck off Home. */
+.contdeck__unmark {
+  flex: none; display: grid; place-items: center; width: 44px;
+  border: 0; background: none; cursor: pointer; color: var(--ink-faint);
+  border-start-end-radius: var(--radius); border-end-end-radius: var(--radius);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.contdeck__unmark:hover { color: var(--again); background: var(--line-soft); }
 .contdeck--lead {
-  padding: 18px 20px;
   background: linear-gradient(135deg, rgba(76, 110, 245, 0.08), rgba(31, 157, 87, 0.07)), var(--surface);
 }
+.contdeck--lead .contdeck__main { padding-block: 18px; padding-inline-start: 20px; }
 .contdeck--lead .contdeck__name { font-size: 1.15rem; }
 
 /* Doorway chips — icon + name only; the descriptions live in the tooltip. */

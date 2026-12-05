@@ -43,6 +43,9 @@ class DeckSerializer(serializers.ModelSerializer):
     shared_with = serializers.SerializerMethodField()
     card_count = serializers.SerializerMethodField()
     limits = serializers.SerializerMethodField()
+    # Listed on Home. Writable: true pins the deck, false removes it for good
+    # (DeckDetailView hands the change to apps.decks.bookmarks).
+    bookmarked = serializers.BooleanField(required=False)
 
     class Meta:
         model = Deck
@@ -61,6 +64,7 @@ class DeckSerializer(serializers.ModelSerializer):
             "card_count",
             "limits",
             "last_studied_at",
+            "bookmarked",
             "created_at",
         ]
         read_only_fields = ["id", "full_name", "last_studied_at", "created_at"]

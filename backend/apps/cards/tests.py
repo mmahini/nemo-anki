@@ -482,6 +482,9 @@ class StudyQueueQueryTests(APITestCase):
         from django.db import connection
         from django.test.utils import CaptureQueriesContext
 
+        # The first session on a deck also bookmarks it (a one-off, a couple of
+        # extra queries) — get that out of the way before counting.
+        self.client.get(url)
         with CaptureQueriesContext(connection) as few:
             res = self.client.get(url)
         self.assertEqual(res.status_code, 200)
@@ -507,6 +510,9 @@ class StudyQueueQueryTests(APITestCase):
         decks = {d["id"]: d for d in self.client.get(reverse("deck-list")).data}
         self.assertIsNotNone(decks[self.deck.id]["last_studied_at"])
         self.assertIsNone(decks[self.deck.parent_id]["last_studied_at"])
+        # ...and it's what Home lists from now on.
+        self.assertTrue(decks[self.deck.id]["bookmarked"])
+        self.assertFalse(decks[self.deck.parent_id]["bookmarked"])
 
     def test_opening_a_deck_with_nothing_to_study_does_not_stamp_it(self):
         empty = Deck.objects.create(user=self.user, name="Empty", config=self.deck.config)

@@ -3,54 +3,44 @@ import { useTranslation } from "react-i18next";
 
 import type { Deck } from "../auth/api";
 
-const MAX_RECENT = 4;
+const MAX_STARTERS = 4;
 
 function studyable(d: Deck): number {
   return d.counts.new + d.counts.learning + d.counts.due;
 }
 
-/**
- * The decks studied most recently, newest first — but never two that overlap.
- * Studying a deck studies its whole subtree, so a deck and its parent (or any
- * ancestor) are the same cards twice: once one of them is listed, anything
- * above or below it in the tree is skipped. Someone who presses Study on a
- * parent deck every day sees that parent, not its lessons.
- */
-function recentDecks(decks: Deck[]): Deck[] {
-  const parentOf = new Map(decks.map((d) => [d.id, d.parent]));
-  const isAncestor = (a: number, of: number) => {
-    for (let p = parentOf.get(of) ?? null; p !== null; p = parentOf.get(p) ?? null) {
-      if (p === a) return true;
-    }
-    return false;
-  };
-  const shown: Deck[] = [];
-  const studied = decks
-    .filter((d) => d.last_studied_at)
-    .sort((a, b) => (a.last_studied_at! < b.last_studied_at! ? 1 : -1));
-  for (const d of studied) {
-    if (shown.length === MAX_RECENT) break;
-    if (!shown.some((s) => isAncestor(s.id, d.id) || isAncestor(d.id, s.id))) shown.push(d);
-  }
-  return shown;
+/** Most recently studied first; bookmarked-but-never-studied decks after, by name. */
+function byRecency(a: Deck, b: Deck): number {
+  if (a.last_studied_at && b.last_studied_at) return a.last_studied_at < b.last_studied_at ? 1 : -1;
+  if (a.last_studied_at || b.last_studied_at) return a.last_studied_at ? -1 : 1;
+  return a.full_name.localeCompare(b.full_name);
 }
 
 /**
- * Home's main block: the decks the user studied most recently, each one tap
- * from its study session. `last_studied_at` is stamped on the deck a session
- * was opened on, so this is the set they're actually working through rather
- * than the whole tree. Someone who hasn't studied yet gets their top-level
- * decks with cards waiting instead.
+ * Home's main block: the user's bookmarked decks, each one tap from its study
+ * session. The system bookmarks the decks a user studies (see
+ * apps/decks/bookmarks.py); they can add more from a deck's ⋯ menu, and take
+ * one off right here with the bookmark button — it then stays off. Someone who
+ * hasn't studied anything yet gets their top-level decks with cards waiting
+ * instead.
  */
-export default function ContinueDecks({ decks }: { decks: Deck[] }) {
+export default function ContinueDecks({
+  decks,
+  onUnbookmark,
+}: {
+  decks: Deck[];
+  onUnbookmark: (deck: Deck) => void;
+}) {
   const { t } = useTranslation();
 
-  const recent = recentDecks(decks);
-  // Deck.counts on a parent already rolls up its subtree, so top-level decks
-  // are the non-overlapping set to offer a newcomer.
-  const list = recent.length
-    ? recent
-    : decks.filter((d) => d.parent === null && studyable(d) > 0).slice(0, MAX_RECENT);
+  const bookmarked = decks.filter((d) => d.bookmarked).sort(byRecency);
+  // Newcomer: nothing bookmarked because nothing was ever studied. Deck.counts
+  // on a parent already rolls up its subtree, so top-level decks are the
+  // non-overlapping set to offer.
+  const newcomer = bookmarked.length === 0 && !decks.some((d) => d.last_studied_at);
+  const list = newcomer
+    ? decks.filter((d) => d.parent === null && studyable(d) > 0).slice(0, MAX_STARTERS)
+    : bookmarked;
   // The one filled button on the page: the first deck that still has cards.
   const lead = list.find((d) => studyable(d) > 0);
 
@@ -58,7 +48,7 @@ export default function ContinueDecks({ decks }: { decks: Deck[] }) {
     <section className="continue">
       <div className="continue__head">
         <h2 className="continue__title">
-          {recent.length ? t("home.continueTitle") : t("home.startTitle")}
+          {newcomer ? t("home.startTitle") : t("home.continueTitle")}
         </h2>
         <Link className="continue__all" to="/app/decks">
           {t("home.allDecks")}
@@ -66,16 +56,18 @@ export default function ContinueDecks({ decks }: { decks: Deck[] }) {
       </div>
 
       {list.length === 0 ? (
-        <p className="continue__empty">{t("dashboard.heroDoneTitle")}</p>
+        <p className="continue__empty">
+          {newcomer ? t("dashboard.heroDoneTitle") : t("home.noBookmarks")}
+        </p>
       ) : (
         <ul className="continue__list">
           {list.map((d) => {
             const left = studyable(d);
             const path = d.full_name.split("::").slice(0, -1).join(" › ");
             return (
-              <li key={d.id}>
+              <li key={d.id} className={`contdeck${d === lead ? " contdeck--lead" : ""}`}>
                 <Link
-                  className={`contdeck${d === lead ? " contdeck--lead" : ""}`}
+                  className="contdeck__main"
                   to={left > 0 ? `/app/study/${d.id}` : `/app/decks/${d.id}`}
                 >
                   <span className="contdeck__text">
@@ -93,10 +85,23 @@ export default function ContinueDecks({ decks }: { decks: Deck[] }) {
                   </span>
                   {left > 0 && (
                     <span className={`btn ${d === lead ? "btn--primary" : "btn--ghost btn--sm"} contdeck__cta`}>
-                      {recent.length ? t("home.continueBtn") : t("home.startBtn")}
+                      {newcomer ? t("home.startBtn") : t("home.continueBtn")}
                     </span>
                   )}
                 </Link>
+                {d.bookmarked && (
+                  <button
+                    type="button"
+                    className="contdeck__unmark"
+                    title={t("home.removeBookmark", { name: d.name })}
+                    aria-label={t("home.removeBookmark", { name: d.name })}
+                    onClick={() => onUnbookmark(d)}
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+                      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z" fill="currentColor" />
+                    </svg>
+                  </button>
+                )}
               </li>
             );
           })}

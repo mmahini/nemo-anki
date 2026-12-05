@@ -12,6 +12,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.decks.bookmarks import note_studied
 from apps.decks.models import Deck
 from apps.subscriptions.quota import AiQuotaMixin, consume_ai_quota
 from core import cdp
@@ -411,7 +412,7 @@ class StudyView(APIView):
         # "continue" list — only when there was something to study (opening a
         # finished deck isn't working on it).
         if cards:
-            Deck.objects.filter(id=deck.id).update(last_studied_at=now)
+            note_studied(deck, now)
         return Response(CardSerializer(cards, many=True).data)
 
 

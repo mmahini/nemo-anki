@@ -55,7 +55,9 @@
     "doneToday": "امروز تمومه ✓",
     "allDecks": "همهٔ دسته‌ها ←",
     "dayTitle": "{{date}}: {{count}} کارت",
-    "shortcutsAria": "بیشتر"
+    "shortcutsAria": "بیشتر",
+    "removeBookmark": "برداشتن نشان — حذف {{name}} از خانه",
+    "noBookmarks": "دستهٔ نشان‌شده‌ای نداری. از منوی ⋯ هر دسته نشانش کن تا اینجا بماند."
   },
   "studyBuddy": {
     "title": "همراه مطالعه",
@@ -178,6 +180,8 @@
     "importing": "در حال وارد کردن…",
     "placementTestBtn": "🎓 کوییز",
     "moreActions": "کارهای بیشتر",
+    "bookmark": "🔖 نشان کردن (نمایش در خانه)",
+    "unbookmark": "🔖 برداشتن نشان",
     "shareBtn": "اشتراک‌گذاری",
     "sharing": "در حال اشتراک‌گذاری…",
     "shareTitle": "اشتراک‌گذاری «{{name}}»",
