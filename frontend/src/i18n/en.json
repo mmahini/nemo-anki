@@ -634,6 +634,8 @@
   },
   "practice": {
     "title": "Practice",
+    "moreTitle": "More ways to practise",
+    "backBtn": "← Practice",
     "languageLabel": "Practising",
     "tab_write": "Write",
     "tab_speak": "Speak",

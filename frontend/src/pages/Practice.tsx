@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { writingBooks, type WritingBook } from "../auth/api";
+import { fetchDecks, writingBooks, type Deck, type WritingBook } from "../auth/api";
+import ContinueDecks from "../components/ContinueDecks";
 import { LANGS } from "./practice/languages";
 import ReadPanel from "./practice/ReadPanel";
 import SpeakPanel from "./practice/SpeakPanel";
@@ -10,6 +11,7 @@ import WritePanel from "./practice/WritePanel";
 
 const TABS = ["write", "speak", "read"] as const;
 type Tab = (typeof TABS)[number];
+const TAB_ICON: Record<Tab, string> = { write: "✎", speak: "🎙", read: "📖" };
 
 const LANG_KEY = "nemo-anki.practice.lang";
 
@@ -32,12 +34,62 @@ function storedLang(): string {
  * Merging them means you pick those once, and the nav loses an item.
  *
  * The tab lives in the URL (`/app/practice/speak`) so back/forward work and a
- * link points at the tab you meant.
+ * link points at the tab you meant. With no tab (`/app/practice`) you get the
+ * menu instead — see PracticeMenu.
  */
 export default function Practice() {
+  const { tab: tabParam } = useParams<{ tab: string }>();
+  return tabParam === undefined ? <PracticeMenu /> : <PracticeTabs tabParam={tabParam} />;
+}
+
+/**
+ * The Practice landing page. Reviewing decks is the core of the app, so the
+ * user's bookmarked decks — the same list Home shows — come first, each one
+ * tap from its study session. Write / Speak / Read aloud sit underneath as
+ * smaller doorways into the tabbed view.
+ */
+function PracticeMenu() {
+  const { t } = useTranslation();
+  const [decks, setDecks] = useState<Deck[] | null>(null);
+
+  useEffect(() => {
+    // Best-effort: without the decks the page is still a working menu.
+    fetchDecks()
+      .then(setDecks)
+      .catch(() => setDecks([]));
+  }, []);
+
+  return (
+    <div className="practice practicemenu">
+      <h1>{t("practice.title")}</h1>
+
+      {decks === null ? (
+        <div className="panel">{t("common.loading")}</div>
+      ) : (
+        decks.length > 0 && <ContinueDecks decks={decks} />
+      )}
+
+      <section className="practicemenu__more">
+        <h2 className="practicemenu__title">{t("practice.moreTitle")}</h2>
+        <div className="practicemenu__modes">
+          {TABS.map((key) => (
+            <Link key={key} className="practicemode" to={`/app/practice/${key}`}>
+              <span className="practicemode__icon" aria-hidden>{TAB_ICON[key]}</span>
+              <span className="practicemode__text">
+                <span className="practicemode__name">{t(`practice.tab_${key}`)}</span>
+                <span className="practicemode__sub">{t(`practice.sub_${key}`)}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function PracticeTabs({ tabParam }: { tabParam: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { tab: tabParam } = useParams<{ tab: string }>();
   const tab: Tab = TABS.includes(tabParam as Tab) ? (tabParam as Tab) : "write";
 
   const [language, setLanguage] = useState(storedLang);
@@ -61,7 +113,7 @@ export default function Practice() {
     }
   }, [language]);
 
-  // Normalise a bad/absent tab segment so the URL always names the visible tab.
+  // Normalise a bad tab segment so the URL always names the visible tab.
   useEffect(() => {
     if (tabParam !== tab) navigate(`/app/practice/${tab}`, { replace: true });
   }, [tabParam, tab, navigate]);
@@ -81,7 +133,10 @@ export default function Practice() {
     <div className="practice">
       <div className="practice__head">
         <div>
-          <h1>{t("practice.title")}</h1>
+          <Link className="practice__back" to="/app/practice">
+            {t("practice.backBtn")}
+          </Link>
+          <h1>{t(`practice.tab_${tab}`)}</h1>
           <p className="practice__sub">{t(`practice.sub_${tab}`)}</p>
         </div>
         <label className="inlinefield practice__lang">
@@ -117,9 +172,7 @@ export default function Practice() {
             className={`segmented__btn ${tab === key ? "segmented__btn--on" : ""}`}
             onClick={() => navigate(`/app/practice/${key}`)}
           >
-            <span className="segmented__icon" aria-hidden>
-              {key === "write" ? "✎" : key === "speak" ? "🎙" : "📖"}
-            </span>
+            <span className="segmented__icon" aria-hidden>{TAB_ICON[key]}</span>
             {t(`practice.tab_${key}`)}
           </button>
         ))}

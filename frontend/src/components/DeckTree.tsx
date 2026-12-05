@@ -289,7 +289,14 @@ export default function DeckTree({
                       {openMenu === d.id && menuPos && (
                         <>
                           <div className="menu-overlay" onClick={() => setOpenMenu(null)} />
-                          <div className="deckmenu" style={{ top: menuPos.top, right: menuPos.right }}>
+                          {/* Anchored under the ⋯ button on desktop; a bottom sheet on phones,
+                              where the CSS ignores the anchor (see .deckmenu). */}
+                          <div
+                            className="deckmenu"
+                            role="menu"
+                            style={{ "--menu-top": `${menuPos.top}px`, "--menu-right": `${menuPos.right}px` } as React.CSSProperties}
+                          >
+                            <div className="deckmenu__title">{d.name}</div>
                             <button onClick={() => { setOpenMenu(null); setRenameVal(d.name); setRenamingDeck(d.id); }}>{t("decks.rename")}</button>
                             <button onClick={() => { setOpenMenu(null); setLangDeck(d.id); }}>{t("decks.language")}{d.language ? ` (${d.language.toUpperCase()})` : ""}</button>
                             <button onClick={() => { setOpenMenu(null); setMovingDeck(d.id); }}>{t("decks.move")}</button>
