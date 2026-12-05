@@ -410,3 +410,82 @@ class LanguageLimitViewTests(APITestCase):
         self.client.put(reverse("language-limit-detail", args=["de"]), {"reviews_per_day": 50}, format="json")
         self.client.force_authenticate(other)
         self.assertEqual(self.client.get(reverse("language-limit-list")).data, [])
+
+
+class RebackfillLastStudiedTests(APITestCase):
+    """Migration 0006: review history is turned into a guess at which deck each
+    session was opened on — the lowest common ancestor of the decks reviewed on
+    a tree's most recent study day."""
+
+    def setUp(self):
+        from django.utils import timezone
+
+        self.user = User.objects.create_user(email="rebackfill@example.com")
+        self.cfg = DeckConfig.objects.create(user=self.user, name="Default")
+        self.now = timezone.now()
+        self.book = self._deck("Book")
+        self.l1 = self._deck("L1", self.book)
+        self.l2 = self._deck("L2", self.book)
+        self.l3 = self._deck("L3", self.book)
+        self.words = self._deck("Words")
+
+    def _deck(self, name, parent=None):
+        return Deck.objects.create(user=self.user, name=name, parent=parent, config=self.cfg)
+
+    def _ago(self, **kwargs):
+        from datetime import timedelta
+
+        return self.now - timedelta(**kwargs)
+
+    def _review(self, deck, when):
+        card = Card.objects.create(deck=deck, front=f"f{Card.objects.count()}", back="b", card_type="vocab")
+        from apps.cards.models import ReviewLog
+
+        log = ReviewLog.objects.create(
+            card=card, user=self.user, rating=3, state_before="new", state_after="learning",
+            prev_snapshot={},
+        )
+        ReviewLog.objects.filter(id=log.id).update(reviewed_at=when)
+        # What 0005 did: stamp the deck that directly holds the card.
+        Deck.objects.filter(id=deck.id).update(last_studied_at=when)
+
+    def _run(self):
+        from importlib import import_module
+        from types import SimpleNamespace
+
+        from django.apps import apps
+        from django.db import connection
+
+        migration = import_module("apps.decks.migrations.0006_rebackfill_last_studied_at")
+        migration.rebackfill_last_studied(apps, SimpleNamespace(connection=connection))
+
+    def _stamped(self):
+        return set(
+            Deck.objects.filter(user=self.user, last_studied_at__isnull=False).values_list("name", flat=True)
+        )
+
+    def test_reviews_across_lessons_point_at_the_parent(self):
+        day = self._ago(days=2).replace(hour=10, minute=0)
+        self._review(self.l1, day)
+        self._review(self.l2, day.replace(minute=5))
+        self._review(self.l3, day.replace(minute=5) - (self.now - self._ago(days=3)))  # an earlier day
+        self._review(self.words, day.replace(minute=30))
+        self._run()
+        self.assertEqual(self._stamped(), {"Book", "Words"})
+        self.book.refresh_from_db()
+        self.assertEqual(self.book.last_studied_at, day.replace(minute=5))
+
+    def test_a_single_lesson_stays_on_that_lesson(self):
+        self._review(self.l1, self._ago(days=5))
+        self._review(self.l2, self._ago(days=2))
+        self._run()
+        self.assertEqual(self._stamped(), {"L2"})
+
+    def test_real_stamps_since_0005_are_kept(self):
+        self._review(self.l1, self._ago(days=2))
+        later = self._ago(minutes=-5)  # after 0005 was applied: a real session
+        Deck.objects.filter(id=self.words.id).update(last_studied_at=later)
+        self._run()
+        self.assertEqual(self._stamped(), {"L1", "Words"})
+        self.words.refresh_from_db()
+        self.assertEqual(self.words.last_studied_at, later)
