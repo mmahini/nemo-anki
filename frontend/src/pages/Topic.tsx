@@ -21,7 +21,11 @@ export default function Topic() {
   // the stored user is applied) until the reader picks one with the toggle.
   const [picked, setPicked] = useState<UiLang | null>(null);
   const ui = picked ?? asUiLang(i18n.language);
-  const [loaded, setLoaded] = useState(false);
+  // The frame's height lives in React state, never set on the element by
+  // hand: a hand-set height gets wiped the next time React re-renders the
+  // iframe's style, which left the frame at its 150px default in production
+  // (only the title showed). null = not loaded yet.
+  const [height, setHeight] = useState<number | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const observer = useRef<ResizeObserver | null>(null);
 
@@ -37,19 +41,16 @@ export default function Topic() {
     // and drop the page's standalone padding (the shell has gutters).
     doc.documentElement.dataset.theme = "light";
     doc.documentElement.classList.add("embedded");
-    const fit = () => {
-      el.style.height = `${doc.body.scrollHeight}px`;
-    };
+    const fit = () => setHeight(doc.body.scrollHeight);
     observer.current?.disconnect();
     observer.current = new ResizeObserver(fit);
     observer.current.observe(doc.body);
     fit();
-    setLoaded(true);
   }
 
   function switchTo(next: UiLang) {
     if (next === ui) return;
-    setLoaded(false);
+    setHeight(null);
     setPicked(next);
     window.scrollTo({ top: 0 });
   }
@@ -75,7 +76,7 @@ export default function Topic() {
         </div>
       </div>
 
-      {!loaded && <div className="panel topic__loading">{t("common.loading")}</div>}
+      {height === null && <div className="panel topic__loading">{t("common.loading")}</div>}
       <iframe
         key={ui}
         ref={frame}
@@ -83,7 +84,7 @@ export default function Topic() {
         src={topicUrl(topic, ui)}
         title={topic.title[ui]}
         onLoad={onLoad}
-        style={loaded ? undefined : { height: 0 }}
+        style={{ height: height ?? 0 }}
       />
     </div>
   );
