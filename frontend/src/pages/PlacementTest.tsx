@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { seedStarterDecks } from "../auth/api";
 
-/** Quiz setup — a top-level page inside the shell, so the mobile tab bar
- * stays visible. Picking language + length here; the test itself runs
+/** Quiz setup — reached from the Practice menu, so it's a sub-page with a
+ * back link to Practice (no tab bar). Picking language + length here; the test itself runs
  * full-screen (no chrome) at /app/placement-test/run. */
 export default function PlacementTest() {
   const navigate = useNavigate();
@@ -30,6 +30,9 @@ export default function PlacementTest() {
 
   return (
     <div className="ptsetup">
+      <Link className="practice__back" to="/app/practice">
+        {t("practice.backBtn")}
+      </Link>
       <div className="reviewcard pt-intro">
         <h1>{t("placementTest.title")}</h1>
         <p className="pt-intro__desc">{t("placementTest.description")}</p>

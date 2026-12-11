@@ -1,0 +1,56 @@
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import { LANGUAGES } from "../lib/languages";
+import { asUiLang, TOPICS } from "../lib/topics";
+
+/**
+ * Learn — a shelf of in-depth topic pages (grammar concepts explained
+ * properly, with small interactive parts). Each row opens the topic in the
+ * reader (pages/Topic.tsx), written in the user's interface language.
+ */
+export default function Learn() {
+  const { t, i18n } = useTranslation();
+  const ui = asUiLang(i18n.language);
+
+  // Group by the language being taught, in catalogue order.
+  const groups = LANGUAGES.map((lang) => ({
+    lang,
+    topics: TOPICS.filter((tp) => tp.language === lang.code),
+  })).filter((g) => g.topics.length > 0);
+
+  return (
+    <div className="learn">
+      <div>
+        <h1>{t("learn.title")}</h1>
+        <p className="learn__sub">{t("learn.subtitle")}</p>
+      </div>
+
+      {groups.map(({ lang, topics }) => (
+        <section key={lang.code} className="learn__group">
+          {groups.length > 1 && <h2 className="learn__lang">{lang.endonym}</h2>}
+          <ol className="learn__list">
+            {topics.map((tp, i) => (
+              <li key={tp.slug}>
+                <Link className="topicrow" to={`/app/learn/${tp.language}/${tp.slug}`}>
+                  <span className="topicrow__num" aria-hidden>{(i + 1).toLocaleString(ui)}</span>
+                  <span className="topicrow__text">
+                    <span className="topicrow__title">{tp.title[ui]}</span>
+                    <span className="topicrow__summary">{tp.summary[ui]}</span>
+                    <span className="topicrow__meta">
+                      <span className="topicrow__tag">{tp.level}</span>
+                      <span className="topicrow__tag">{t("learn.interactive")}</span>
+                    </span>
+                  </span>
+                  <span className="topicrow__chev" aria-hidden>›</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      <p className="learn__more">{t("learn.comingSoon")}</p>
+    </div>
+  );
+}

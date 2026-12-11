@@ -40,19 +40,20 @@ function IconReels() {
     </svg>
   );
 }
-function IconQuiz() {
+function IconLearn() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M12 6.5v14" stroke="currentColor" strokeWidth="2" opacity=".6" />
     </svg>
   );
 }
 
 /* Home carries the daily dashboard plus the Books/Import doorways, so neither
    needs a nav slot; Support lives in the account menu, and Writing +
-   Conversation merged into Practice. Quiz (the placement test) is its own
-   destination — a full-screen flow, not a Practice tab.
+   Conversation merged into Practice. Quiz (the placement test) now sits in
+   the Practice menu beside Write / Speak / Read aloud, which freed this slot
+   for Learn — the in-depth topic pages.
 
    Five tabs is the ceiling on a phone: the labels are already short, and a
    sixth would either wrap or force scrolling. Anything added after Reels has
@@ -62,7 +63,7 @@ const NAV = [
   { to: "/app/decks", end: false, key: "nav.decks", Icon: IconDecks },
   { to: "/app/practice", end: false, key: "nav.practice", Icon: IconPractice },
   { to: "/app/reels", end: false, key: "nav.reels", Icon: IconReels },
-  { to: "/app/placement-test", end: false, key: "nav.quiz", Icon: IconQuiz },
+  { to: "/app/learn", end: false, key: "nav.learn", Icon: IconLearn },
 ] as const;
 
 function AiUsageChip() {
@@ -89,7 +90,7 @@ const MAIN_ROUTES = [
   /^\/app\/decks\/?$/,
   /^\/app\/practice(\/[\w-]+)?\/?$/,
   /^\/app\/reels\/?$/,
-  /^\/app\/placement-test\/?$/,
+  /^\/app\/learn\/?$/,
 ];
 
 export default function AppShell() {

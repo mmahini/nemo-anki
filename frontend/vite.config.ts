@@ -49,7 +49,9 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
-          navigateFallbackDenylist: [/^\/api\//, /^\/media\//],
+          // Topic pages load in an iframe — a navigation request — so they must
+          // reach the real file, not the SPA shell.
+          navigateFallbackDenylist: [/^\/api\//, /^\/media\//, /^\/topics\//],
           // Adds push/notificationclick handlers to the generated SW without
           // switching off generateSW mode (see public/push-sw.js).
           importScripts: ["push-sw.js"],
