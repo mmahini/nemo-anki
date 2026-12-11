@@ -30,6 +30,8 @@ import Subscribe from "./pages/Subscribe";
 import Classroom from "./pages/Classroom";
 import Reels from "./pages/Reels";
 import Settings from "./pages/Settings";
+import Learn from "./pages/Learn";
+import Topic from "./pages/Topic";
 import BackendStatus from "./components/BackendStatus";
 import UpdateToast from "./components/UpdateToast";
 import SpeechHelp from "./components/SpeechHelp";
@@ -102,6 +104,8 @@ export default function App() {
               <Route path="/app/subscribe" element={<Subscribe />} />
               <Route path="/app/classroom" element={<Classroom />} />
               <Route path="/app/reels" element={<Reels />} />
+              <Route path="/app/learn" element={<Learn />} />
+              <Route path="/app/learn/:language/:slug" element={<Topic />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

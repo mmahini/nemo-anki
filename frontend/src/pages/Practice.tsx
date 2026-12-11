@@ -13,6 +13,11 @@ const TABS = ["write", "speak", "read"] as const;
 type Tab = (typeof TABS)[number];
 const TAB_ICON: Record<Tab, string> = { write: "✎", speak: "🎙", read: "📖" };
 
+/* Menu-only entries: they open their own pages, not a tab here. */
+const MENU_EXTRAS = [
+  { key: "quiz", icon: "🎓", to: "/app/placement-test" },
+] as const;
+
 const LANG_KEY = "nemo-anki.practice.lang";
 
 function storedLang(): string {
@@ -72,9 +77,12 @@ function PracticeMenu() {
       <section className="practicemenu__more">
         <h2 className="practicemenu__title">{t("practice.moreTitle")}</h2>
         <div className="practicemenu__modes">
-          {TABS.map((key) => (
-            <Link key={key} className="practicemode" to={`/app/practice/${key}`}>
-              <span className="practicemode__icon" aria-hidden>{TAB_ICON[key]}</span>
+          {[
+            ...TABS.map((key) => ({ key, icon: TAB_ICON[key], to: `/app/practice/${key}` })),
+            ...MENU_EXTRAS,
+          ].map(({ key, icon, to }) => (
+            <Link key={key} className="practicemode" to={to}>
+              <span className="practicemode__icon" aria-hidden>{icon}</span>
               <span className="practicemode__text">
                 <span className="practicemode__name">{t(`practice.tab_${key}`)}</span>
                 <span className="practicemode__sub">{t(`practice.sub_${key}`)}</span>

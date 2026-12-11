@@ -1,0 +1,139 @@
+/* Shared base for the Learn topics (public/topics/<lang>/<slug>.<ui>.html).
+ *
+ * Each topic is a self-contained HTML page: it opens fine on its own, and the
+ * app shows it in an iframe (pages/Topic.tsx). When embedded, the host adds
+ * `embedded` to <html> and drops the page's own outer padding, since the app
+ * shell already has gutters.
+ *
+ * Three role colours run through every topic and mean the same thing
+ * everywhere — keep them for new topics too:
+ *   --k0  amber  outside the clause / linker
+ *   --vf  blue   Vorfeld (first position)
+ *   --kl  red    the verb bracket
+ */
+@font-face { font-family: "IRANSans"; font-weight: 400; font-display: swap; src: url("/fonts/iransans/IRANSansWeb.woff2") format("woff2"); }
+@font-face { font-family: "IRANSans"; font-weight: 500; font-display: swap; src: url("/fonts/iransans/IRANSansWeb_Medium.woff2") format("woff2"); }
+@font-face { font-family: "IRANSans"; font-weight: 600 900; font-display: swap; src: url("/fonts/iransans/IRANSansWeb_Bold.woff2") format("woff2"); }
+
+:root {
+  --bg: #f6f7fb; --surface: #fff; --ink: #1c2230; --muted: #5b6478; --line: #e1e4ee;
+  --brand: #4c6ef5;
+  --k0: #b45f06; --vf: #2f6fed; --kl: #d42f4a; --ok: #1f9d57;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, "IRANSans", sans-serif;
+  --de: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+:root[lang="fa"] { --ui: "IRANSans", Tahoma, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --bg: #12171d; --surface: #1a212a; --ink: #e6ebf0; --muted: #93a0ad; --line: #2b3440; --k0: #e0a43a; --vf: #6aa7f0; --kl: #f07a8c; --ok: #4cc38a; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --bg: #12171d; --surface: #1a212a; --ink: #e6ebf0; --muted: #93a0ad; --line: #2b3440; --k0: #e0a43a; --vf: #6aa7f0; --kl: #f07a8c; --ok: #4cc38a; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 16px; line-height: 1.85; }
+:root[lang="en"] body { line-height: 1.65; }
+main { max-width: 680px; margin: 0 auto; padding: 28px 18px 64px; display: flex; flex-direction: column; gap: 34px; }
+.embedded body { background: transparent; }
+.embedded main { padding: 0 0 24px; }
+
+h1, h2, h3 { text-wrap: balance; line-height: 1.45; margin: 0; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.22rem; } h3 { font-size: 1rem; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.de { font-family: var(--de); direction: ltr; unicode-bidi: isolate; font-weight: 500; }
+.c0 { color: var(--k0); } .c1 { color: var(--vf); } .c2 { color: var(--kl); }
+.muted { color: var(--muted); }
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid var(--vf); outline-offset: 2px; }
+
+/* Header */
+.topic-head { display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+.topic-head .kicker { color: var(--muted); font-size: .85rem; font-weight: 500; }
+.topic-head .lead { font-size: 1.04rem; }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.tag { font-size: .74rem; font-weight: 500; border: 1px solid currentColor; border-radius: 99px; padding: 0 9px; line-height: 1.8; }
+
+/* Horizontal scroller for anything wider than a phone */
+.scroll { overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+
+/* German example lines */
+.pair { font-family: var(--de); direction: ltr; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; line-height: 1.8; font-size: .95rem; }
+.pair b { color: var(--kl); font-weight: 600; }
+.ok, .no { font-family: var(--de); direction: ltr; text-align: left; font-size: .95rem; line-height: 1.7; }
+.ok::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+.no::before { content: "✗ "; color: var(--kl); font-weight: 700; }
+.no { color: var(--muted); }
+
+/* Callout */
+.note { border-inline-start: 3px solid var(--kl); padding-inline-start: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Chips (pick one) */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; direction: ltr; }
+.chips button { font-family: var(--de); font-size: .95rem; font-weight: 500; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 99px; padding: 7px 14px; min-height: 38px; cursor: pointer; }
+.chips button[aria-pressed="true"] { color: #fff; border-color: transparent; }
+
+/* Self-check questions */
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.q .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.q .opts button { font-size: .92rem; background: var(--bg); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 14px; min-height: 42px; cursor: pointer; }
+.q .opts button.right { border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.q .opts button.wrong { border-color: var(--kl); color: var(--kl); text-decoration: line-through; }
+.q .fb { font-size: .92rem; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: .92rem; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: start; vertical-align: top; }
+td.de { text-align: left; }
+thead th { font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Sentence frame (Satzklammer) — used by the word-order topics.
+   Five slots, always left-to-right (German order) even on an RTL page. Sized
+   to fit a 375px phone without scrolling; wider content scrolls in .scroll. */
+.frame { direction: ltr; display: grid; grid-template-columns: auto auto auto minmax(min-content, 1fr) auto; gap: 4px; min-width: 296px; }
+.slot { border: 1.5px solid var(--line); border-radius: 9px; background: var(--surface); padding: 4px 6px 7px; display: flex; flex-direction: column; gap: 2px; min-height: 66px; }
+.slot .lab { font-size: .64rem; color: var(--muted); line-height: 1.45; unicode-bidi: plaintext; text-align: left; }
+.slot .w { font-family: var(--de); font-weight: 600; font-size: .9rem; line-height: 1.35; margin-top: auto; overflow-wrap: break-word; }
+@media (max-width: 380px) { .card, .q, .fig { padding-left: 10px; padding-right: 10px; } }
+.slot.s0 { border-color: var(--k0); background: color-mix(in srgb, var(--k0) 10%, var(--surface)); } .slot.s0 .w { color: var(--k0); }
+.slot.s1 { border-color: var(--vf); background: color-mix(in srgb, var(--vf) 10%, var(--surface)); } .slot.s1 .w { color: var(--vf); }
+.slot.s2 { border-color: var(--kl); background: color-mix(in srgb, var(--kl) 10%, var(--surface)); } .slot.s2 .w { color: var(--kl); }
+.slot.off { border-style: dashed; background: transparent; } .slot.off .w { color: var(--muted); font-weight: 400; }
+.pre { font-family: var(--de); direction: ltr; text-align: left; color: var(--muted); font-size: .92rem; margin-bottom: 4px; }
+.sentence { font-family: var(--de); direction: ltr; text-align: left; font-size: .98rem; }
+.rules { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Three-picture overview: hinge / word on the panel / car + trailer. */
+.figs { display: grid; gap: 10px; }
+.fig { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: grid; gap: 6px; }
+.fig svg { width: 100%; height: auto; display: block; direction: ltr; }
+.fig svg text { font-family: var(--de); font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+.fig .plate { fill: color-mix(in srgb, var(--vf) 7%, var(--surface)); stroke: var(--muted); stroke-width: 1.2; }
+.fig .plate-t { fill: var(--ink); }
+.fig .hinge { fill: color-mix(in srgb, var(--k0) 14%, var(--surface)); stroke: var(--k0); stroke-width: 1.5; }
+.fig .hinge-off { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fig .car { fill: color-mix(in srgb, var(--vf) 16%, var(--surface)); stroke: var(--vf); stroke-width: 1.5; }
+.fig .trailer { fill: color-mix(in srgb, var(--kl) 9%, var(--surface)); stroke: var(--kl); stroke-width: 1.5; }
+.fig .wheel { fill: var(--ink); }
+.fig .hitch { stroke: var(--kl); stroke-width: 2.5; }
+.fig .t0 { fill: var(--k0); } .fig .t1 { fill: var(--vf); } .fig .t2 { fill: var(--kl); }
+.fig figcaption { font-size: .9rem; }
+
+/* RTL pages: slot labels read in the page's direction, and a translation
+   after a German line keeps its own direction (period on the right side). */
+:root[dir="rtl"] .slot .lab { direction: rtl; text-align: right; unicode-bidi: isolate; }
+.tr { unicode-bidi: isolate; }
+:root[dir="rtl"] .tr { direction: rtl; }
+.q p .de, .card p > .de { display: inline-block; max-width: 100%; }
+
+/* Meanings: a quiet gloss next to a German word, and the glossary list. */
+.mean { font-weight: 400; color: var(--muted); font-size: .9em; }
+.gloss dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; align-items: baseline; }
+.gloss dt { color: var(--ink); }
+.gloss dd { margin: 0; color: var(--muted); font-size: .92rem; }
+:root[dir="rtl"] .pair .tr, :root[dir="rtl"] td .tr, :root[dir="rtl"] .sentence .tr { display: block; text-align: right; font-family: var(--ui); }

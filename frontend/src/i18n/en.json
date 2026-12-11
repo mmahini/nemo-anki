@@ -17,7 +17,8 @@
     "invite": "Invite friends",
     "classroom": "Classroom",
     "reels": "Reels",
-    "settings": "Settings"
+    "settings": "Settings",
+    "learn": "Learn"
   },
   "studyReminder": {
     "label": "Daily reminder",
@@ -650,7 +651,9 @@
     "referenceEmpty": "Get a text to translate, or just start writing below — both get corrected.",
     "sourceLabel": "Text source",
     "readEmpty": "Get a passage, then read it aloud.",
-    "typeHint": "Type a message in {{lang}} to get started."
+    "typeHint": "Type a message in {{lang}} to get started.",
+    "tab_quiz": "Quiz",
+    "sub_quiz": "A short placement test to find your level."
   },
   "welcome": {
     "nameTitle": "What should I call you?",
@@ -857,5 +860,13 @@
     "languageLimited": "Limited",
     "cardCount_one": "{{count}} card",
     "cardCount_other": "{{count}} cards"
+  },
+  "learn": {
+    "title": "Learn",
+    "subtitle": "Grammar explained properly, one topic at a time — with parts you can tap and try.",
+    "interactive": "Interactive",
+    "backBtn": "← Learn",
+    "readIn": "Read in",
+    "comingSoon": "More topics are on the way."
   }
 }
