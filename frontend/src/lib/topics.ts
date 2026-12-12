@@ -34,6 +34,19 @@ export const TOPICS: Topic[] = [
       fa: "چرا denn جایگاه صفر است، deshalb جایگاه یک، و weil فعل را آخر می‌فرستد؛ یک مدل به‌جای سه فهرست.",
     },
   },
+  {
+    slug: "cases",
+    language: "de",
+    level: "A1–B1",
+    title: {
+      en: "Nominative, accusative, dative: the role of every noun",
+      fa: "نومیناتیو، آکوزاتیو، داتیو: نقش هر اسم در جمله",
+    },
+    summary: {
+      en: "Three questions decide the article. Then the patterns that make it stick: prepositions, Wo vs Wohin, and which verbs take the dative — and why.",
+      fa: "سه سؤال حرف تعریف را تعیین می‌کند. بعد الگوهایی که حفظ‌کردن را آسان می‌کنند: حروف اضافه، کجا یا به کجا، و اینکه کدام فعل‌ها داتیو می‌خواهند و چرا.",
+    },
+  },
 ];
 
 export function findTopic(language: string, slug: string): Topic | undefined {
