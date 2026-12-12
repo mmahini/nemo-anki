@@ -137,3 +137,52 @@ thead th { font-weight: 500; }
 .gloss dt { color: var(--ink); }
 .gloss dd { margin: 0; color: var(--muted); font-size: .92rem; }
 :root[dir="rtl"] .pair .tr, :root[dir="rtl"] td .tr, :root[dir="rtl"] .sentence .tr { display: block; text-align: right; font-family: var(--ui); }
+
+/* Case + gender colours (the cases topic, and any later topic about them).
+   Genders match the app's article colours (docs/GERMAN_COLORS.md); cases get
+   their own three hues so the two never read as the same thing. */
+:root {
+  --nom: #475569; --akk: #c2410c; --dat: #0f766e;
+  --der: #2f6fed; --die: #e23b54; --das: #1f9d57; --pl: #8a63d2;
+}
+:root[data-theme="dark"] { --nom: #a3b1c6; --akk: #f59e5b; --dat: #4fd1c5; --der: #6aa7f0; --die: #f07a8c; --das: #4cc38a; --pl: #b39af0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nom: #a3b1c6; --akk: #f59e5b; --dat: #4fd1c5; --der: #6aa7f0; --die: #f07a8c; --das: #4cc38a; --pl: #b39af0; } }
+.cN { color: var(--nom); } .cA { color: var(--akk); } .cD { color: var(--dat); }
+.gM { color: var(--der); } .gF { color: var(--die); } .gN { color: var(--das); } .gP { color: var(--pl); }
+b.cN, b.cA, b.cD { font-weight: 700; }
+.badge { display: inline-block; font-size: .72rem; font-weight: 700; color: #fff; border-radius: 6px; padding: 0 7px; line-height: 1.7; font-family: var(--de); vertical-align: middle; }
+.badge.N { background: var(--nom); } .badge.A { background: var(--akk); } .badge.D { background: var(--dat); }
+.badge.W { background: linear-gradient(90deg, var(--dat) 50%, var(--akk) 50%); }
+
+/* Segmented picker inside a topic */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; }
+.seg button { font-family: var(--de); font-size: .9rem; font-weight: 500; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 12px; min-height: 38px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Output rows: case label + German line + translation */
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; background: var(--bg); border-radius: 10px; padding: 8px 10px; }
+.row .de { font-size: 1rem; }
+.row .tr { grid-column: 2; font-size: .86rem; }
+
+/* Searchable verb list */
+.vsearch { width: 100%; font: inherit; font-family: var(--de); padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); direction: ltr; }
+.vlist { display: grid; gap: 6px; }
+.vlist details, .vlist .vrow { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.vlist summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.vlist summary::-webkit-details-marker { display: none; }
+.vlist .vrow { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.vlist details[open] summary { margin-bottom: 6px; }
+.vlist .ex { font-family: var(--de); direction: ltr; text-align: left; }
+
+/* One-at-a-time drill */
+.drill { display: grid; gap: 12px; }
+.drill .say { font-family: var(--de); direction: ltr; text-align: center; font-size: 1.25rem; font-weight: 600; padding: 10px 0; }
+.drill .opts { display: flex; gap: 10px; justify-content: center; direction: ltr; }
+.drill .opts button { font-family: var(--de); font-size: 1.05rem; font-weight: 600; min-width: 96px; min-height: 46px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.drill .opts button.right { border-color: var(--ok); color: var(--ok); }
+.drill .opts button.wrong { border-color: var(--kl); color: var(--kl); text-decoration: line-through; }
+.drill .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .88rem; }
+.drill .next { font-weight: 600; background: var(--ink); color: var(--surface); border: 0; border-radius: 10px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.badge { direction: ltr; unicode-bidi: isolate; }
+:root[dir="rtl"] #vfilter { direction: rtl; } #vfilter button { font-family: var(--ui); }
