@@ -47,6 +47,19 @@ export const TOPICS: Topic[] = [
       fa: "سه سؤال حرف تعریف را تعیین می‌کند. بعد الگوهایی که حفظ‌کردن را آسان می‌کنند: حروف اضافه، کجا یا به کجا، و اینکه کدام فعل‌ها داتیو می‌خواهند و چرا.",
     },
   },
+  {
+    slug: "gender",
+    language: "de",
+    level: "A1–B1",
+    title: {
+      en: "der, die, das: how to tell a noun's gender",
+      fa: "der، die، das: جنس اسم را چطور بفهمیم",
+    },
+    summary: {
+      en: "How Germans learn it, seven memory techniques, the endings and meaning groups that give gender away, a gender detective and a guessing game.",
+      fa: "آلمانی‌ها خودشان چطور یاد می‌گیرند، هفت تکنیک برای حفظ کردن، پسوندها و گروه‌های معنایی که جنس را لو می‌دهند، کارآگاه جنس و یک بازی.",
+    },
+  },
 ];
 
 export function findTopic(language: string, slug: string): Topic | undefined {

@@ -186,3 +186,21 @@ b.cN, b.cA, b.cD { font-weight: 700; }
 .drill .next { font-weight: 600; background: var(--ink); color: var(--surface); border: 0; border-radius: 10px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
 .badge { direction: ltr; unicode-bidi: isolate; }
 :root[dir="rtl"] #vfilter { direction: rtl; } #vfilter button { font-family: var(--ui); }
+
+/* der/die/das topic */
+.lvl { letter-spacing: 1px; color: var(--k0); font-size: .85em; direction: ltr; unicode-bidi: isolate; }
+.gbox { display: flex; flex-direction: column; gap: 12px; }
+.gbox .out { display: flex; flex-direction: column; gap: 8px; min-height: 5em; }
+.gpick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr; }
+.gpick > div { border-radius: 12px; padding: 10px; text-align: center; font-family: var(--de); }
+.gpick b { display: block; font-size: 1.2rem; }
+.gpick small { display: block; color: var(--muted); font-family: var(--ui); font-size: .78rem; margin-top: 2px; }
+.gm { background: color-mix(in srgb, var(--der) 12%, var(--surface)); }
+.gf { background: color-mix(in srgb, var(--die) 12%, var(--surface)); }
+.gn { background: color-mix(in srgb, var(--das) 12%, var(--surface)); }
+.drill.game .opts button { min-width: 84px; }
+.nw { white-space: nowrap; }
+.rules p > .de { display: inline-block; max-width: 100%; }
+.card li > .de { display: block; margin-top: 2px; }
+:root[dir="rtl"] .card li > .de { text-align: right; }
+.de.ex { color: var(--muted); font-size: .9em; font-weight: 400; }
