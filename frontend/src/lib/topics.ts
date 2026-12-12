@@ -60,6 +60,19 @@ export const TOPICS: Topic[] = [
       fa: "آلمانی‌ها خودشان چطور یاد می‌گیرند، هفت تکنیک برای حفظ کردن، پسوندها و گروه‌های معنایی که جنس را لو می‌دهند، کارآگاه جنس و یک بازی.",
     },
   },
+  {
+    slug: "perfekt",
+    language: "de",
+    level: "A1–B1",
+    title: {
+      en: "Perfekt: the past tense Germans speak",
+      fa: "پرفکت: گذشته‌ای که آلمانی‌ها با آن حرف می‌زنند",
+    },
+    summary: {
+      en: "How to build any verb's participle, haben or sein and why, and where the Perfekt sits among the other tenses — with a verb lab and drills.",
+      fa: "اسم مفعول هر فعل چطور ساخته می‌شود، haben یا sein و چرا، و جای پرفکت کنار بقیه‌ی زمان‌ها؛ با آزمایشگاه فعل و تمرین.",
+    },
+  },
 ];
 
 export function findTopic(language: string, slug: string): Topic | undefined {

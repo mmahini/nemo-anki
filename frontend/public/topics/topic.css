@@ -143,10 +143,10 @@ thead th { font-weight: 500; }
    their own three hues so the two never read as the same thing. */
 :root {
   --nom: #475569; --akk: #c2410c; --dat: #0f766e;
-  --der: #2f6fed; --die: #e23b54; --das: #1f9d57; --pl: #8a63d2;
+  --der: #2f6fed; --die: #e23b54; --das: #1f9d57; --pl: #c99a06; --sep: #8a63d2;
 }
-:root[data-theme="dark"] { --nom: #a3b1c6; --akk: #f59e5b; --dat: #4fd1c5; --der: #6aa7f0; --die: #f07a8c; --das: #4cc38a; --pl: #b39af0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nom: #a3b1c6; --akk: #f59e5b; --dat: #4fd1c5; --der: #6aa7f0; --die: #f07a8c; --das: #4cc38a; --pl: #b39af0; } }
+:root[data-theme="dark"] { --nom: #a3b1c6; --akk: #f59e5b; --dat: #4fd1c5; --der: #6aa7f0; --die: #f07a8c; --das: #4cc38a; --pl: #f2c94c; --sep: #b39af0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nom: #a3b1c6; --akk: #f59e5b; --dat: #4fd1c5; --der: #6aa7f0; --die: #f07a8c; --das: #4cc38a; --pl: #f2c94c; --sep: #b39af0; } }
 .cN { color: var(--nom); } .cA { color: var(--akk); } .cD { color: var(--dat); }
 .gM { color: var(--der); } .gF { color: var(--die); } .gN { color: var(--das); } .gP { color: var(--pl); }
 b.cN, b.cA, b.cD { font-weight: 700; }
@@ -204,3 +204,30 @@ b.cN, b.cA, b.cD { font-weight: 700; }
 .card li > .de { display: block; margin-top: 2px; }
 :root[dir="rtl"] .card li > .de { text-align: right; }
 .de.ex { color: var(--muted); font-size: .9em; font-weight: 400; }
+
+/* Perfekt topic: participle parts */
+.ppP { color: var(--sep); }            /* separable prefix */
+.ppG { color: var(--kl); }            /* ge- */
+.ppS { color: var(--ink); }           /* stem */
+.ppI { color: var(--das); }           /* inseparable prefix / no ge- */
+.ppE { color: var(--vf); }            /* ending -t / -en */
+.ppbig { font-size: 1.7rem; font-weight: 700; letter-spacing: .5px; text-align: center; margin: 4px 0; }
+.ppbig span + span { margin-inline-start: 2px; }
+.ppwhy { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 4px; font-size: .94rem; }
+.aux { color: var(--k0); }
+.tname { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .86rem; }
+.legend .de { font-weight: 700; }
+.ppwhy li > .de { display: inline; margin: 0; }
+:root[dir="rtl"] .ppwhy li > .de { text-align: inherit; }
+#labFam button, #sfilter button { font-family: var(--ui); }
+:root[dir="rtl"] #labFam, :root[dir="rtl"] #sfilter { direction: rtl; }
+/* Colour classes win over the red bold used in example boxes. */
+.pair .gM, .sentence .gM { color: var(--der); }
+.pair .gF, .sentence .gF { color: var(--die); }
+.pair .gN, .sentence .gN { color: var(--das); }
+.pair .gP, .sentence .gP { color: var(--pl); }
+.pair .aux, .sentence .aux { color: var(--k0); }
+.pair .cN, .sentence .cN { color: var(--nom); }
+.pair .cA, .sentence .cA { color: var(--akk); }
+.pair .cD, .sentence .cD { color: var(--dat); }
