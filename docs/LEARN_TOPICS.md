@@ -1,0 +1,324 @@
+# Writing Learn topics
+
+The framework for the in-depth grammar pages in the **Learn** tab
+(`/app/learn`). Read this before you write a new topic or change an existing
+one. It sets out the teaching ideas the topics so far are built on, the shape
+every page follows, the parts you can reuse, and the checks a topic must pass
+before it ships.
+
+The five topics written so far are the reference implementations. When this
+document and a topic disagree, fix whichever one is wrong.
+
+| Slug | Central model (the one idea the page hangs on) |
+| --- | --- |
+| `sentence-frame` | One frame with numbered positions explains `denn` (position 0), `deshalb` (position 1) and `weil` (verb to the end): one model instead of three lists. |
+| `cases` | Three questions (wer? / wen? / wem?) decide the article. Wo? is a dot (dative), Wohin? is an arrow (accusative). Dative verbs are grouped by *why* they are dative. |
+| `gender` | Learn the article and noun as one chunk, the way German children do, and read the clues (endings, meaning groups, the last word of a compound), each marked with how reliable it is. |
+| `perfekt` | How Germans actually speak about the past. Build any participle from its parts. haben or sein follows the A→B picture: movement or a change of state takes sein. |
+| `verb-prepositions` | Every preposition is a picture (auf = arrow at a target, an = touching, über = hovering over, vor = standing in front of you). The picture gives the meaning, and the movement gives the case, by the same dot/arrow rule as `cases`. |
+
+---
+
+## 1. Teaching principles
+
+These are the ideas that make the topics work. A new topic should use most of
+them, and a topic that uses none of them is a reference table, not a Learn
+topic.
+
+1. **One model instead of a list.** Look for the underlying logic that
+   *generates* the rules, so the list becomes a set of consequences the learner
+   can work out. Slogans that worked: "one model instead of three lists",
+   "learn the picture, not the list". If you can't find a model, ask whether
+   the topic belongs in Learn at all.
+
+2. **Open with the learner's real mistake.** The lead paragraph names the
+   mistake people actually make and why lists don't prevent it, e.g. "every
+   list says just memorise them … a week later, *ich warte für dich*". It's a
+   hook the reader recognises.
+
+3. **The whole picture first.** Right after the header comes one figure (an
+   inline SVG) that shows the entire model at once: "The whole picture in one
+   image" or "The big picture". Everything after it zooms into part of that
+   figure.
+
+4. **Meaning before form: always say why.** Don't give a rule without its
+   reason. Group items by *why* they behave as they do (dative verbs: towards
+   someone, feelings, giving). In reference lists, **every single item carries
+   its own reason**, in two parts where it applies: why this form (e.g. this
+   preposition) *and* why this case. See `vwhy` in `verb-prepositions`.
+
+5. **Pictures and physical metaphors.** Dot vs arrow, A→B movement, an arrow at
+   a target, touching, hovering, a wall in front of you, a weight on top of
+   you. Draw them as small SVGs and keep reusing the same image for the same
+   idea everywhere.
+
+6. **Prove the model with contrast pairs.** Show the same word in two settings
+   where only the model's variable changes: `liegen / legen`,
+   `sich freuen auf / über`, `schreiben an + Akk / + Dat`, `leiden an / unter`.
+   If the model predicts both halves correctly, the reader trusts it.
+
+7. **Build on earlier topics and link both ways.** Reuse an earlier model
+   rather than inventing a new one: `verb-prepositions` is the `cases` dot/arrow
+   rule applied to thoughts. Add a short bridge paragraph to the older topic
+   that links to the new one, and link back from the new one.
+
+8. **Be honest about the limits.** Every model has edges. Say where it stops,
+   in a section like "Where the picture stops", and mark how reliable a clue is
+   (`gender` uses reliability dots: almost always / usually / a tendency). Call
+   a mnemonic a mnemonic ("a memory hook, not a law of physics"). Never claim
+   100% where it isn't.
+
+9. **When the model runs out: learn it as a chunk.** For the leftovers, tell
+   the reader to learn the item with its partner as one unit (article + noun,
+   verb + preposition + case), the way native speakers pick them up.
+
+10. **Traps from the reader's own language.** Each language version has its
+    *own* traps section, written for that reader, not translated: the English
+    page covers English interference ("wait *for*" → `für`), the Persian page
+    covers Persian interference («ترسیدن از» → `von`, «شرکت در» → `in`). Also
+    point out where the reader's language *helps* («فکر کردن به» = `denken an`).
+
+11. **Real usage, not textbook usage.** Say how much a form is used and where
+    (the Perfekt is the spoken past and the Präteritum is mostly written), and
+    use examples people would actually say.
+
+12. **Practice that tests the logic, not recall.** Drills ask the reader to
+    picture or reason first ("Don't reach for the list. Picture the scene
+    first"). Every answer, right or wrong, shows **the reason**, the full
+    correct sentence (coloured) and its **translation**. A wrong pick also
+    highlights the right option.
+
+13. **End by placing it on the map.** Close with a short note that connects
+    the topic to the others ("The whole map: …").
+
+---
+
+## 2. Page structure
+
+One topic = one HTML page per interface language. The numbered sections vary,
+but the order of the kinds of section below is the standard. A typical topic
+has 8–11 numbered sections.
+
+```
+header.topic-head
+  p.kicker      "German grammar · <area> (<German term>)"
+  h1            the question or promise, in plain words
+  p.lead        the hook: the real mistake, and why lists don't fix it
+
+section         The whole picture in one image   ← SVG overview, no number
+section 1..n    The model, one part per section
+section         Contrast pairs ("One verb, several pictures")
+section         The fixed / regular cases you already know (link back)
+section         Related forms (questions, pronoun forms, wo-/da- …)
+section         Traps from the reader's language
+section         Where the model stops (honest limits, learn-as-chunk advice)
+section         Reference explorer (searchable list, every item with its why)
+section         Drill (one at a time, with feedback)
+section         Check yourself (self-check quiz)
+section         Closing note: the whole map
+```
+
+Section headings are numbered (`1.`, `۱.`) in the page language. Keep
+paragraphs short: one idea per paragraph, and examples in `.pair` boxes
+rather than inline whenever there are two or more.
+
+---
+
+## 3. Reusable parts
+
+All shared styling is in `frontend/public/topics/topic.css`. Interactive
+behaviour lives in one script per topic (`<slug>.js`) shared by both language
+pages.
+
+### The data contract
+
+- The **German data** (words, examples, answers) lives **once**, in the
+  topic's `.js` file.
+- **Everything in the reader's language** (meanings, translations, reasons,
+  button labels) lives in a `window.TOPIC = { … }` block at the bottom of
+  each HTML page, set before the script loads.
+- Key the per-language entries by a stable id (`"warten-auf"`, or
+  `"schreiben-an-A"` when one verb has two entries). Never key them by array
+  index for anything a reader can filter or search.
+- Document the expected `TOPIC` keys in the comment at the top of the `.js`
+  file.
+
+### Example markup
+
+In example strings, `{x}` renders as **dative** (teal) and `[x]` as
+**accusative** (orange), through the topic's `mark()` helper. Escape
+everything else with `esc()`; never put raw data into `innerHTML`.
+
+### Building blocks (class → use)
+
+| Part | Classes / ids | Seen in |
+| --- | --- | --- |
+| Overview figure | `figure.fig` + inline `svg`, `.figs` grid | every topic |
+| Picture cards | `.pics` grid of `.pic` (SVG + one-line meaning + German examples) | `verb-prepositions` |
+| Content card | `.card` with `h3` | all |
+| Example box | `.pair` (German, `b` for the highlighted part, `.muted.tr` translation) | all |
+| Right / wrong line | `p.ok` / `p.no` | `cases`, `verb-prepositions` |
+| Aside / key idea | `.note` | all |
+| Table | `table` inside `.scroll` (for narrow screens) | all |
+| Segmented picker | `.seg` with `button[aria-pressed]` | `cases`, `verb-prepositions` |
+| Output rows | `.rows` / `.row` with a `.badge` (case label) | `cases` |
+| Searchable explorer | `.vsearch` + `.seg` filter + `.vlist` of `details` (summary, `.why`, `.ex`, `.tr`) | `cases`, `verb-prepositions` |
+| Practice cards | `.drill.pcard`: show the item, ask step 1, then step 2, then reveal the why | `verb-prepositions` |
+| One-at-a-time drill | `.card.drill` (`.say`, `.opts`, `.fb`, `.meta`, `.next`, score) | `cases`, `perfekt`, `verb-prepositions` |
+| Self-check | `#quiz` of `.q` boxes, retry until right, then why + translation | most topics |
+| Lab / builder | the reader picks inputs and sees the result change (article builder, connector lab, verb lab) | `cases`, `sentence-frame`, `perfekt` |
+| Detective | type a word and the page names the clue that decides it | `gender` |
+| Guessing game | `.drill.game` | `gender` |
+| Glossary | `#gloss` (built by the script, coloured by slot); `.gloss dl` for a static one | `sentence-frame`, `gender` |
+| Reliability | `.lvl` dots | `gender` |
+
+Reuse these before inventing new ones. If a topic needs something new, put its
+CSS in a `<style>` block in the page when only that page uses it, or in a
+commented section of `topic.css` when more than one will.
+
+### Interaction rules
+
+- Every drill and quiz answer shows **why + full coloured sentence +
+  translation**.
+- A wrong answer also highlights the right option, and the reader can always
+  move on.
+- Shuffle practice decks, and make filters apply to practice as well as to
+  the list.
+- Show a counter ("3 of 14 · correct: 2") and a *Start over* at the end.
+
+---
+
+## 4. Colour system
+
+Colour carries information, and a colour means the same thing in every topic.
+Say what each colour means in the text the first time it appears ("orange is
+accusative and teal is dative").
+
+| Meaning | Variable | Class |
+| --- | --- | --- |
+| Outside the clause / linker, auxiliary verb | `--k0` (amber) | `.c0`, `.aux` |
+| Vorfeld (first position) | `--vf` (blue) | `.c1` |
+| Verb bracket | `--kl` (red) | `.c2` |
+| Nominative / accusative / dative | `--nom` / `--akk` / `--dat` | `.cN` / `.cA` / `.cD`, `.badge.N/A/D` |
+| der / die / das / plural | `--der` blue / `--die` red / `--das` green / `--pl` yellow | `.gM` / `.gF` / `.gN` / `.gP` |
+| Separable prefix | `--sep` (purple) | `.ppP` |
+
+- Gender colours match the app's article colours (`docs/GERMAN_COLORS.md`).
+  Case colours are deliberately different, so the two never read as the same
+  thing.
+- Don't override a gender, case or auxiliary colour with generic red emphasis
+  inside an example. `.pair b` is red by default, so give the `b` the right
+  class (`b.cA`, `b.gF` …).
+- In a topic about gender, colour **every** article by its gender.
+- Dark mode: only use the variables, never fixed hex values in markup.
+
+---
+
+## 5. Two languages
+
+Every topic ships in **Persian (`fa`) and English (`en`)**, as two separate
+files written for their own readers.
+
+- Write each one natively; don't translate sentence by sentence. Traps
+  sections differ by language (principle 10).
+- `fa` pages: `<html lang="fa" dir="rtl">`. Address the reader as «تو», keep
+  sentences short and plain, and use the established terms: آکوزاتیو، داتیو،
+  نومیناتیو، حرف اضافه، حرف تعریف، حالت.
+- `en` pages: plain, friendly British English; address the reader as "you".
+- **German inside Persian text** must sit in an element with `class="de"` (or
+  inside `.pair`, `.ex`, `.sentence`, `.say`), which sets `direction: ltr`.
+  Otherwise punctuation jumps to the wrong end. This happened once, in the
+  practice card: a German example rendered RTL with its full stop on the left.
+  Any new widget that shows German needs an LTR rule.
+- Translations sit in `.muted.tr` right under the German.
+- Both pages must have the **same set of keys** in `window.TOPIC`. A missing
+  key shows up as an empty line, so check for empties (see the checklist).
+
+---
+
+## 6. Technical setup
+
+```
+frontend/public/topics/
+  topic.css                  shared styles + colour system
+  <lang>/<slug>.en.html      English page
+  <lang>/<slug>.fa.html      Persian page
+  <lang>/<slug>.js           shared German data + widgets
+frontend/src/lib/topics.ts   the catalogue (order, level, title, summary)
+frontend/src/pages/Learn.tsx the shelf
+frontend/src/pages/Topic.tsx the reader (iframe + fa/en switch)
+```
+
+- **Register** the topic in `TOPICS` in `frontend/src/lib/topics.ts`: `slug`,
+  `language`, `level` (CEFR band, e.g. `"A2–B1"`), and `title` and `summary`
+  in both `en` and `fa`. Array order is shelf order, so put a topic after the
+  one it builds on.
+- Pages are **plain static HTML**: no build step, no modules, no framework, no
+  CDN, no web fonts beyond the self-hosted ones in `topic.css`. Scripts are a
+  single IIFE in plain ES5-style JavaScript.
+- The page must work **on its own** (open the file URL) and **embedded**. The
+  reader loads it in a same-origin iframe, adds `embedded` to `<html>`, pins
+  the light theme, and grows the iframe to the content height with a
+  `ResizeObserver`. So don't use fixed heights, `position: fixed`, or
+  internal scroll areas for the main content.
+- **Links to other topics** use the app route and break out of the iframe:
+  `<a href="/app/learn/de/cases" target="_top">`.
+- `/topics/` is in the service worker's `navigateFallbackDenylist`
+  (`frontend/vite.config.ts`), so the iframe always gets the real file. Keep
+  it there.
+- Hide things with the `hidden` attribute. If the element also has an inline
+  `display`, add `[hidden] { display: none !important }` for it, because
+  inline styles beat `hidden`.
+
+---
+
+## 7. Workflow for a new topic or an update
+
+1. **Find the model.** Write the central idea in one sentence (see the table
+   at the top). If it's a new angle on an existing model, **update that topic
+   and add a bridge**. If it has its own model, **create a new topic** and
+   link the two.
+2. **Collect the content**: the model, its contrast pairs, its real
+   exceptions, the traps for English and for Persian speakers, and a
+   reference list in which every item has a reason.
+3. **Check the German.** Every example must be natural and correct, and
+   every highlighted article must have the right case and gender. When a
+   model claims a case, check each item against it; anything that doesn't fit
+   goes in the honest-limits section.
+4. **Write the `.js`** first (data + widgets, reusing the parts above), then
+   the **`en` page**, then the **`fa` page**, written natively.
+5. **Register** it in `topics.ts` and add **bridge links** to and from the
+   related topics.
+6. **Verify** (checklist below), open a PR, wait for the checks to pass,
+   merge, and confirm it's live.
+
+---
+
+## 8. Checklist before shipping
+
+Content
+- [ ] One central model, named in the lead and drawn in the overview figure.
+- [ ] The lead opens with a real learner mistake.
+- [ ] Contrast pairs that prove the model.
+- [ ] Every reference item has its own why (form + case where relevant).
+- [ ] An honest-limits section; nothing claimed as a rule that is a tendency.
+- [ ] A traps section written for each language separately.
+- [ ] A drill and a self-check whose feedback gives why + coloured sentence +
+      translation.
+- [ ] Bridge links to and from related topics (`target="_top"`).
+- [ ] German examples checked: natural, correct case and gender, coloured
+      correctly.
+
+Technical
+- [ ] Registered in `topics.ts` with title and summary in both languages.
+- [ ] Start the `frontend` dev server and open
+      `/topics/<lang>/<slug>.en.html` and `.fa.html`. Click through every
+      widget; run each drill and the practice deck to the end.
+- [ ] In the browser console, check that no list item renders an empty
+      meaning, translation or why (e.g. count
+      `[...document.querySelectorAll('#vlist .why')].filter(x => !x.textContent.trim())`).
+- [ ] German renders LTR on the Persian page, including inside widgets.
+- [ ] No console errors from the topic page.
+- [ ] `npm run build` passes in `frontend/`.
+- [ ] After merge, the page is live at
+      `https://anki.nemowise.com/topics/<lang>/<slug>.fa.html`.

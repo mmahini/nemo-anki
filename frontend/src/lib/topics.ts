@@ -7,6 +7,8 @@
  * public/topics/topic.css.
  *
  * Adding a topic = write the two HTML files, then add an entry here.
+ * Follow docs/LEARN_TOPICS.md: the teaching principles, page structure,
+ * reusable parts and pre-ship checklist every topic is written to.
  */
 export type UiLang = "en" | "fa";
 
