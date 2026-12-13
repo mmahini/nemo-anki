@@ -1,4 +1,6 @@
 /* Shared base for the Learn topics (public/topics/<lang>/<slug>.<ui>.html).
+ * How to write a topic (principles, structure, parts, checklist):
+ * docs/LEARN_TOPICS.md.
  *
  * Each topic is a self-contained HTML page: it opens fine on its own, and the
  * app shows it in an iframe (pages/Topic.tsx). When embedded, the host adds

@@ -56,6 +56,7 @@ docs/       Anki research, review-UX research, deploy plan, design notes
 - [docs/REVIEW_UX_RESEARCH.md](docs/REVIEW_UX_RESEARCH.md) — review-screen UX research & decisions
 - [docs/GERMAN_COLORS.md](docs/GERMAN_COLORS.md) — der/die/das colour system
 - [docs/GRAMMAR_CARDS.md](docs/GRAMMAR_CARDS.md) — the grammar-card design (cloze + table)
+- [docs/LEARN_TOPICS.md](docs/LEARN_TOPICS.md) — how to write Learn topics: teaching principles, page structure, parts, checklist
 - [docs/BOOK_CONTENT.md](docs/BOOK_CONTENT.md) — Menschen & Oxford deck structure
 - [docs/DEPLOY.md](docs/DEPLOY.md) — Render + Vercel + shared Postgres deployment plan
 - [docs/FUTURE.md](docs/FUTURE.md) — deferred ideas / backlog (e.g. background book processing)
