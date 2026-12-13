@@ -29,7 +29,7 @@ services:
       - key: DJANGO_ALLOWED_HOSTS
         value: nemo-anki-backend.onrender.com
       - key: CORS_ALLOWED_ORIGINS
-        value: https://anki.nemoapps.xyz,https://nemo-anki.vercel.app,https://nemo-anki-frontend.onrender.com
+        value: https://anki.nemowise.com,https://anki.nemoapps.xyz,https://nemo-anki.vercel.app,https://nemo-anki-frontend.onrender.com
       - key: CSRF_TRUSTED_ORIGINS
         value: https://nemo-anki-backend.onrender.com
       # Shared Postgres with the other mmahini projects — sync: false so the
@@ -154,6 +154,7 @@ services:
     # manages the TLS cert directly. Render provisions the cert once the
     # blueprint is applied and DNS resolves.
     domains:
+      - anki.nemowise.com
       - anki.nemoapps.xyz
     # SPA fallback: serve index.html for client-side routes. Render serves a
     # real built file first when one exists at the path, so hashed assets and

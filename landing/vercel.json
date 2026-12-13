@@ -3,12 +3,12 @@
   "redirects": [
     {
       "source": "/anki",
-      "destination": "https://anki.nemoapps.xyz",
+      "destination": "https://anki.nemowise.com",
       "permanent": false
     },
     {
       "source": "/anki/:path*",
-      "destination": "https://anki.nemoapps.xyz/:path*",
+      "destination": "https://anki.nemowise.com/:path*",
       "permanent": false
     },
     {
