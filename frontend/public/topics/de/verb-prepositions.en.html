@@ -15,6 +15,18 @@
 .pic .de { font-size: .92rem; }
 #verbBox { display: flex; flex-direction: column; gap: 10px; }
 .vlist summary .badge { font-size: .66rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--brand) 6%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.why .sign { font-family: var(--de); direction: ltr; unicode-bidi: isolate; color: var(--muted); font-weight: 700; }
+.pcard .say .badge { font-size: .8rem; vertical-align: middle; }
+.pcard .pmean, .pcard .pask { text-align: center; }
+.pcard .pask { font-weight: 600; }
+.pcard .opts { flex-wrap: wrap; }
+.pcard .pout { display: flex; flex-direction: column; gap: 8px; }
+.pcard .pout:empty { display: none; }
+.pcard .ex { font-family: var(--de); direction: ltr; text-align: center; }
+.pcard .tr { text-align: center; }
+#vlistwrap[hidden], #vprac[hidden] { display: none !important; }
+#vmode button { font-family: var(--ui); }
 a.topic-link { color: var(--brand); font-weight: 600; }
 </style>
 </head>
@@ -195,13 +207,17 @@ a.topic-link { color: var(--brand); font-weight: 600; }
 </section>
 
 <section>
-<h2>8. All the verbs</h2>
-<p class="muted">Search, or pick a preposition. Tap a verb to see an example. <b class="cA">Orange</b> is accusative and <b class="cD">teal</b> is dative.</p>
+<h2>8. All the verbs: why this preposition, why this case</h2>
+<p class="muted">Every verb says <strong>why</strong> it takes its preposition and its case. Read them as a <strong>list</strong>, or switch to <strong>practice cards</strong>: you see the verb, pick the preposition, then Akk or Dat, and the card shows the picture behind both. <b class="cA">Orange</b> is accusative and <b class="cD">teal</b> is dative.</p>
 <div class="card" id="verbBox">
-<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="warten, wait…" aria-label="Search verbs" autocomplete="off">
+<div class="seg" id="vmode" role="group"></div>
 <div class="seg" id="vfilter" role="group" aria-label="Preposition"></div>
+<div id="vlistwrap" style="display:flex;flex-direction:column;gap:10px">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="warten, wait…" aria-label="Search verbs" autocomplete="off">
 <p class="muted" id="vcount"></p>
 <div class="vlist" id="vlist"></div>
+</div>
+<div id="vprac" hidden></div>
 </div>
 </section>
 
@@ -273,6 +289,71 @@ window.TOPIC = {
     "gehen-um": "It's about the future.", "gratulieren-zu": "Happy birthday!", "einladen-zu": "I'm inviting you to the party.",
     "bestehen-aus": "The table is made of wood."
   },
+  vwhy: {
+    "warten-auf": "<b>auf</b>: your mind is aimed at the bus that's coming. It hasn't arrived, your thoughts move towards it, so <b class=\"cA\">Akk</b>.",
+    "hoffen-auf": "<b>auf</b>: hope is aimed at something still ahead of you. Aimed and moving towards it, so <b class=\"cA\">Akk</b>.",
+    "freuen-auf": "<b>auf</b>: the holiday is still ahead and your joy flies towards it, so <b class=\"cA\">Akk</b>. If it were already here, you'd use <span class=\"de\">über</span>.",
+    "achten-auf": "<b>auf</b>: your attention is an arrow aimed at the traffic. It goes out towards it, so <b class=\"cA\">Akk</b>.",
+    "aufpassen-auf": "<b>auf</b>: your eyes are aimed at the baby, watching for what comes next. Attention moving towards it, so <b class=\"cA\">Akk</b>.",
+    "konzentrieren-auf": "<b>auf</b>: all your focus is aimed at one target. Moving towards it, so <b class=\"cA\">Akk</b>.",
+    "verlassen-auf": "<b>auf</b>: you put your weight towards someone and count on them to catch it. Moving towards them, so <b class=\"cA\">Akk</b>.",
+    "vorbereiten-auf": "<b>auf</b>: preparing is aimed at an event that's coming. Ahead and moving towards it, so <b class=\"cA\">Akk</b>.",
+    "reagieren-auf": "<b>auf</b>: your reaction is fired back at the news, aimed at it. Moving towards it, so <b class=\"cA\">Akk</b>.",
+    "antworten-auf": "<b>auf</b>: your answer is aimed at the question and flies to it, so <b class=\"cA\">Akk</b>. (The person gets a plain dative: <span class=\"de\">antworte mir</span>.)",
+    "verzichten-auf": "<b>auf</b>: your wish is aimed at the dessert, and you decide not to go there. It's still aimed at a target, so <b class=\"cA\">Akk</b>.",
+    "bestehen-auf": "<b>auf</b> = on: you stand firmly on your right and don't move an inch. No movement, so <b class=\"cD\">Dat</b>. One of the few <span class=\"de\">auf</span> verbs with dative, and the picture tells you why.",
+    "basieren-auf": "<b>auf</b> = on: the film rests on a story like a house on its foundation. Nothing moves, so <b class=\"cD\">Dat</b>.",
+    "denken-an": "<b>an</b>: your thoughts travel out and touch the person. They move there, so <b class=\"cA\">Akk</b>.",
+    "erinnern-an": "<b>an</b>: your memory reaches back and touches that day. It moves there, so <b class=\"cA\">Akk</b>.",
+    "glauben-an": "<b>an</b>: your trust reaches out and holds on to someone. Moving towards them, so <b class=\"cA\">Akk</b>.",
+    "gewoehnen-an": "<b>an</b>: you move closer and closer to something until it feels normal against you. Moving there, so <b class=\"cA\">Akk</b>.",
+    "schreiben-an-A": "<b>an</b>: the letter travels to grandma and reaches her. Moving to her, so <b class=\"cA\">Akk</b>. (Compare: <span class=\"de\">an ihrem Roman</span>, dative.)",
+    "wenden-an": "<b>an</b>: you turn and go to someone for help. Moving towards them, so <b class=\"cA\">Akk</b>.",
+    "arbeiten-an": "<b>an</b>: your hands are already on the project. Already there, in contact, so <b class=\"cD\">Dat</b>.",
+    "schreiben-an-D": "<b>an</b>: she's sitting at her novel, already in contact with it. Already there, so <b class=\"cD\">Dat</b>. (Compare: <span class=\"de\">an meine Oma</span>, accusative.)",
+    "teilnehmen-an": "<b>an</b>: you're already part of the course, at it, inside it. No movement, so <b class=\"cD\">Dat</b>.",
+    "leiden-an": "<b>an</b>: the illness is attached to you and stays there. Already there, so <b class=\"cD\">Dat</b>.",
+    "zweifeln-an": "<b>an</b>: your doubt sticks to the story and stays there. Already there, so <b class=\"cD\">Dat</b>.",
+    "erkennen-an": "<b>an</b>: the voice is a feature already on the person, and you recognise them by it. Nothing moves, so <b class=\"cD\">Dat</b>.",
+    "sprechen-ueber": "<b>über</b>: you hover over the film and look at all of it from above. Your mind travels across the topic, so <b class=\"cA\">Akk</b>.",
+    "nachdenken-ueber": "<b>über</b>: your mind walks across the question, from one side to the other. Movement over it, so <b class=\"cA\">Akk</b>.",
+    "freuen-ueber": "<b>über</b>: the present is already here, and you look it over with joy. <span class=\"de\">über</span> with verbs is always <b class=\"cA\">Akk</b>: the mind travels over it.",
+    "aergern-ueber": "<b>über</b>: your anger spreads over the noise. Moving over it, so <b class=\"cA\">Akk</b>.",
+    "lachen-ueber": "<b>über</b>: your laugh goes over the joke, looking down at it. Moving over it, so <b class=\"cA\">Akk</b>.",
+    "beschweren-ueber": "<b>über</b>: you look over the food and find what's wrong. Your mind moves across it, so <b class=\"cA\">Akk</b>.",
+    "diskutieren-ueber": "<b>über</b>: everyone looks over the topic from every side. Moving across it, so <b class=\"cA\">Akk</b>.",
+    "informieren-ueber": "<b>über</b>: you get an overview of the course from above. Moving across it, so <b class=\"cA\">Akk</b>.",
+    "wundern-ueber": "<b>über</b>: you look over his answer and it surprises you. Your mind moves over it, so <b class=\"cA\">Akk</b>.",
+    "angst-vor": "<b>vor</b>: the dog stands in front of her, and she stops. Nobody moves towards it, so <b class=\"cD\">Dat</b>. English \"afraid of\" makes people say <span class=\"de\">von</span>.",
+    "fuerchten-vor": "<b>vor</b>: the darkness stands in front of the child like a wall. It just stands there, so <b class=\"cD\">Dat</b>.",
+    "warnen-vor": "<b>vor</b>: the storm is ahead of you, standing in your way, and I point at it. It stays there, so <b class=\"cD\">Dat</b>.",
+    "schuetzen-vor": "<b>vor</b>: the sun is in front of you, and the cream stands between you as a shield. Nothing moves, so <b class=\"cD\">Dat</b>.",
+    "fliehen-vor": "<b>vor</b>: the war stood in front of them, so they ran away from it. The danger just stands there, so <b class=\"cD\">Dat</b>.",
+    "ekeln-vor": "<b>vor</b>: the spider is right there in front of you and you pull back. It stays there, so <b class=\"cD\">Dat</b>.",
+    "respekt-vor": "<b>vor</b>: your teacher stands in front of you and you stay still out of respect. No movement, so <b class=\"cD\">Dat</b>.",
+    "verlieben-in": "<b>in</b>: you fall into love, into the person. A movement into something, so <b class=\"cA\">Akk</b>.",
+    "einmischen-in": "<b>in</b>: you push your way into someone else's business. Movement into it, so <b class=\"cA\">Akk</b>.",
+    "leiden-unter": "<b>unter</b>: stress lies on top of you like a weight and you stay under it. Nobody moves, so <b class=\"cD\">Dat</b>.",
+    "sprechen-mit": "<b>mit</b> = with: you talk with someone. A fixed preposition: <span class=\"de\">mit</span> is always <b class=\"cD\">Dat</b>.",
+    "aufhoeren-mit": "<b>mit</b> = with: you stop with the thing you were doing. <span class=\"de\">mit</span> is always <b class=\"cD\">Dat</b>.",
+    "anfangen-mit": "<b>mit</b> = with: you start with the work. <span class=\"de\">mit</span> is always <b class=\"cD\">Dat</b>.",
+    "traeumen-von": "<b>von</b> = of, from: your dream is of a house. <span class=\"de\">von</span> is always <b class=\"cD\">Dat</b>.",
+    "erzaehlen-von": "<b>von</b> = from, about: the story comes from the trip. <span class=\"de\">von</span> is always <b class=\"cD\">Dat</b>.",
+    "abhaengen-von": "<b>von</b> = from: the answer hangs from the weather and comes from it. <span class=\"de\">von</span> is always <b class=\"cD\">Dat</b>.",
+    "halten-von": "<b>von</b> = of: your opinion of the plan. <span class=\"de\">von</span> is always <b class=\"cD\">Dat</b>.",
+    "fragen-nach": "<b>nach</b> = after: you reach after something you don't have yet (the way). <span class=\"de\">nach</span> is always <b class=\"cD\">Dat</b>.",
+    "suchen-nach": "<b>nach</b> = after: you reach after a solution you don't have yet. <span class=\"de\">nach</span> is always <b class=\"cD\">Dat</b>.",
+    "riechen-nach": "<b>nach</b> = after, like: the smell points after coffee. <span class=\"de\">nach</span> is always <b class=\"cD\">Dat</b>.",
+    "interessieren-fuer": "<b>für</b> = for: a fixed pairing with no picture behind it, so learn it as one chunk. <span class=\"de\">für</span> is always <b class=\"cA\">Akk</b>.",
+    "bedanken-fuer": "<b>für</b> = for: thanks for the help, just like in English. <span class=\"de\">für</span> is always <b class=\"cA\">Akk</b>.",
+    "entscheiden-fuer": "<b>für</b> = for: you decide for the red dress. <span class=\"de\">für</span> is always <b class=\"cA\">Akk</b>.",
+    "bitten-um": "<b>um</b> = around: your request circles around what you want. <span class=\"de\">um</span> is always <b class=\"cA\">Akk</b>. English \"ask for\" makes people say <span class=\"de\">für</span>.",
+    "kuemmern-um": "<b>um</b> = around: your care goes around the children. <span class=\"de\">um</span> is always <b class=\"cA\">Akk</b>.",
+    "gehen-um": "<b>um</b> = around: the conversation circles around the future. <span class=\"de\">um</span> is always <b class=\"cA\">Akk</b>.",
+    "gratulieren-zu": "<b>zu</b> = to: the congratulations go to the occasion. <span class=\"de\">zu</span> is always <b class=\"cD\">Dat</b> (<span class=\"de\">zu dem → zum</span>).",
+    "einladen-zu": "<b>zu</b> = to: you invite someone to the party. <span class=\"de\">zu</span> is always <b class=\"cD\">Dat</b> (<span class=\"de\">zu der → zur</span>).",
+    "bestehen-aus": "<b>aus</b> = out of: the table is made out of wood. <span class=\"de\">aus</span> is always <b class=\"cD\">Dat</b>."
+  },
   drillTr: ["I'm waiting for you.", "I often think of my grandma.", "We're talking about the film.", "She's afraid of the dog.",
     "It's nearly Friday! I'm looking forward to the weekend.", "Thanks! I'm really happy about your present.", "He's working on a new book.",
     "I'm interested in music.", "Can you look after the children?", "Do you remember our first day?", "Many people suffer from stress.",
@@ -310,6 +391,8 @@ window.TOPIC = {
   ],
   ui: {
     count: "{n} verbs", next: "Next", again: "Start over",
+    modeList: "List", modeCards: "Practice cards", askPrep: "Which preposition?", askCase: "And the case?",
+    bothRight: "Both right. Here is the picture behind it:", notQuite: "Not quite. Here is the picture behind it:",
     drillCount: "{i} of {n} · correct: {s}", pick: "Pick one.", tryAgain: "Not quite. Is the mind going there, or already there?"
   }
 };

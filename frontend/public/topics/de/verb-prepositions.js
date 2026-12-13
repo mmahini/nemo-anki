@@ -2,7 +2,7 @@
  * and en pages. German data lives here once; each page sets window.TOPIC with
  * its own wording before loading this script:
  *   groups {all, auf, an, ueber, vor, inunter, fixed}
- *   vmean {id: meaning}, vtr {id: translation}
+ *   vmean {id: meaning}, vtr {id: translation}, vwhy {id: why this preposition and case}
  *   drillTr [], drillWhy [], quizTr [], quizWhy [], ui {…small labels}
  *
  * Example markup, as in the cases topic: {x} = dative (teal), [x] = accusative
@@ -103,28 +103,111 @@
     ["einladen-zu", "einladen", "zu", "D", "fixed", "Ich lade [dich] {zur} Party ein."],
     ["bestehen-aus", "bestehen", "aus", "D", "fixed", "Der Tisch besteht aus {Holz}."]
   ];
+  // A small sign for each picture, shown next to the reason.
+  var SIGN = { auf: "→◎", an: "→▏", "über": "⌒", vor: "●▮", "in": "↘", unter: "▼" };
+  function sign(p) { return SIGN[p] || "📌"; }
+  function why(v) {
+    return '<p class="why"><span class="sign" aria-hidden="true">' + sign(v[2]) + "</span> " + (T.vwhy[v[0]] || "") + "</p>";
+  }
+  function head(v) { return esc(v[1]) + ' <b class="c' + v[3] + '">' + esc(v[2]) + "</b>"; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
   var vList = document.getElementById("vlist"), vSearch = document.getElementById("vsearch"), vFilter = document.getElementById("vfilter"), vCount = document.getElementById("vcount");
-  var vGroup = "all";
+  var vMode = document.getElementById("vmode"), vPrac = document.getElementById("vprac"), vListWrap = document.getElementById("vlistwrap");
+  var vGroup = "all", mode = "list";
+  function inGroup(v) { return vGroup === "all" || v[4] === vGroup; }
   function drawVerbs() {
     var q = (vSearch.value || "").trim().toLowerCase();
     vList.textContent = "";
     var n = 0;
     VERBS.forEach(function (v) {
-      if (vGroup !== "all" && v[4] !== vGroup) return;
+      if (!inGroup(v)) return;
       var m = T.vmean[v[0]] || "";
       var label = v[1] + " " + v[2];
       if (q && label.toLowerCase().indexOf(q) < 0 && m.toLowerCase().indexOf(q) < 0) return;
       n++;
       var d = el("details", null);
-      d.appendChild(el("summary", null, '<span class="de">' + esc(v[1]) + " <b class=\"c" + v[3] + "\">" + esc(v[2]) + "</b></span>" + badge(v[3]) + '<span class="muted">' + esc(m) + "</span>"));
+      d.appendChild(el("summary", null, '<span class="de">' + head(v) + "</span>" + badge(v[3]) + '<span class="muted">' + esc(m) + "</span>"));
+      d.appendChild(el("div", null, why(v)));
       d.appendChild(el("p", "ex", mark(v[5])));
       d.appendChild(el("p", "muted tr", esc(T.vtr[v[0]] || "")));
       vList.appendChild(d);
     });
     vCount.textContent = T.ui.count.replace("{n}", n);
   }
+
+  /* Practice cards: see the verb, pick the preposition, then the case; the
+   * card then shows the picture behind both. Uses the current filter. */
+  var deck = [], pi = 0, pScore = 0;
+  var CORE = ["auf", "an", "über", "vor"], TRAPS = ["für", "von", "mit", "in"];
+  function newDeck() { deck = shuffle(VERBS.filter(inGroup)); pi = 0; pScore = 0; drawCard(); }
+  function drawCard() {
+    vPrac.textContent = "";
+    if (!deck.length) return;
+    var v = deck[pi], step = 1, prepOk = false;
+    var card = el("div", "drill pcard");
+    var meta = el("div", "meta"), cnt = el("span", "muted"), next = el("button", "next", esc(T.ui.next));
+    next.type = "button";
+    next.style.visibility = "hidden";
+    var say = el("p", "say", esc(v[1]) + ' <span class="muted">___</span>');
+    var mean = el("p", "muted pmean", esc(T.vmean[v[0]] || ""));
+    var ask = el("p", "pask", esc(T.ui.askPrep));
+    var opts = el("div", "opts");
+    var out = el("div", "pout");
+    function count() { cnt.textContent = T.ui.drillCount.replace("{i}", pi + 1).replace("{n}", deck.length).replace("{s}", pScore); }
+    function buttons(list, answer, onDone) {
+      opts.textContent = "";
+      list.forEach(function (w) {
+        var b = el("button", null, null);
+        b.type = "button";
+        b.textContent = w[1];
+        b.addEventListener("click", function () {
+          if (opts.dataset.done) return;
+          opts.dataset.done = "1";
+          var ok = w[0] === answer;
+          b.classList.add(ok ? "right" : "wrong");
+          if (!ok) [].forEach.call(opts.children, function (x, k) { if (list[k][0] === answer) x.classList.add("right"); });
+          onDone(ok);
+        });
+        opts.appendChild(b);
+      });
+      delete opts.dataset.done;
+    }
+    var pool = shuffle(CORE.concat(TRAPS).filter(function (p) { return p !== v[2]; })).slice(0, 3);
+    buttons(shuffle(pool.concat([v[2]])).map(function (p) { return [p, p]; }), v[2], function (ok) {
+      prepOk = ok;
+      say.innerHTML = head(v) + ' <span class="muted">+ ?</span>';
+      setTimeout(function () {
+        ask.textContent = T.ui.askCase;
+        buttons([["A", "Akk"], ["D", "Dat"]], v[3], function (ok2) {
+          if (prepOk && ok2) pScore++;
+          say.innerHTML = head(v) + " " + badge(v[3]);
+          ask.textContent = prepOk && ok2 ? T.ui.bothRight : T.ui.notQuite;
+          out.innerHTML = why(v) + '<p class="ex">' + mark(v[5]) + '</p><p class="muted tr">' + esc(T.vtr[v[0]] || "") + "</p>";
+          next.textContent = pi === deck.length - 1 ? T.ui.again : T.ui.next;
+          next.style.visibility = "visible";
+          count();
+        });
+      }, 450);
+    });
+    next.addEventListener("click", function () {
+      if (pi === deck.length - 1) { newDeck(); return; }
+      pi++;
+      drawCard();
+    });
+    meta.appendChild(cnt); meta.appendChild(next);
+    card.appendChild(say); card.appendChild(mean); card.appendChild(ask); card.appendChild(opts); card.appendChild(out); card.appendChild(meta);
+    vPrac.appendChild(card);
+    count();
+  }
+  function showMode() {
+    vListWrap.hidden = mode !== "list";
+    vPrac.hidden = mode !== "cards";
+    if (mode === "cards") newDeck(); else drawVerbs();
+  }
   if (vList) {
-    seg(vFilter, [["all", T.groups.all], ["auf", T.groups.auf], ["an", T.groups.an], ["ueber", T.groups.ueber], ["vor", T.groups.vor], ["inunter", T.groups.inunter], ["fixed", T.groups.fixed]], function (g) { vGroup = g; drawVerbs(); }, 0);
+    seg(vMode, [["list", T.ui.modeList], ["cards", T.ui.modeCards]], function (m) { mode = m; showMode(); }, 0);
+    seg(vFilter, [["all", T.groups.all], ["auf", T.groups.auf], ["an", T.groups.an], ["ueber", T.groups.ueber], ["vor", T.groups.vor], ["inunter", T.groups.inunter], ["fixed", T.groups.fixed]], function (g) { vGroup = g; showMode(); }, 0);
     vSearch.addEventListener("input", drawVerbs);
     drawVerbs();
   }
