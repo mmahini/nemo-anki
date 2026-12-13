@@ -199,7 +199,6 @@ export type SubscriptionTier = {
 
 export type SubscriptionPlans = {
   tiers: SubscriptionTier[];
-  payment: { method: string; network: string; address: string };
 };
 
 export type AuthUser = {
@@ -479,17 +478,14 @@ export function fetchSubscription(): Promise<SubscriptionSummary> {
   return jsonRequest<SubscriptionSummary>("/api/subscription", { method: "GET" });
 }
 
-/** "I've transferred" — records a pending claim (with the user's source wallet
- * or transaction hash) for admin verification (Phase 1). */
-export function submitSubscriptionClaim(
-  plan: string,
-  txReference: string,
-): Promise<{ ok: boolean; status: string }> {
+/** "Request subscription" — records a pending request; the backend alerts the
+ * admins, who follow up with the user to arrange payment. */
+export function submitSubscriptionClaim(plan: string): Promise<{ ok: boolean; status: string }> {
   // Tracked SERVER-side as `subscription_requested` (apps.subscriptions.views)
   // — every event the backend can see happen is emitted there.
   return jsonRequest<{ ok: boolean; status: string }>("/api/subscription/claim", {
     method: "POST",
-    body: JSON.stringify({ plan, tx_reference: txReference }),
+    body: JSON.stringify({ plan }),
   });
 }
 

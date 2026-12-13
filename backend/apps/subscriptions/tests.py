@@ -52,3 +52,27 @@ class SubscriptionCdpTests(TestCase):
         with patch("core.cdp.threading.Thread") as thread:
             cdp.track(self.user, "anything")
         thread.assert_not_called()
+
+
+class SubscriptionRequestTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user("asker@x.com")
+        self.client = APIClient()
+        self.client.force_authenticate(user=self.user)
+
+    def test_plans_do_not_expose_payment_details(self):
+        res = self.client.get(reverse("subscription-plans"))
+        self.assertEqual(res.status_code, 200)
+        self.assertNotIn("payment", res.json())
+
+    def test_request_alerts_admin_group_once(self):
+        with patch("core.telegram.send_telegram_message") as send:
+            first = self.client.post(reverse("subscription-claim"), {"plan": "pro_yearly"})
+            again = self.client.post(reverse("subscription-claim"), {"plan": "pro_yearly"})
+        self.assertEqual((first.status_code, again.status_code), (201, 201))
+        send.assert_called_once()
+        text = send.call_args.args[0]
+        self.assertIn("asker@x.com", text)
+        self.assertIn("Pro · 12 months", text)
+        self.assertIn("$45.00", text)
+

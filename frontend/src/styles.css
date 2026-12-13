@@ -1528,16 +1528,6 @@ kbd {
   font-weight: 700; font-size: 0.82rem; padding: 2px 10px; border-radius: 999px;
   background: rgba(20, 28, 46, 0.06);
 }
-.subscribe__payintro { margin-top: 0; color: var(--ink-soft); line-height: 1.6; }
-.subscribe__payrow { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
-.subscribe__wallet { margin: 16px 0; }
-.subscribe__walletlabel { display: block; font-size: 0.78rem; color: var(--ink-faint); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-.subscribe__walletrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.subscribe__addr {
-  flex: 1; min-width: 0; word-break: break-all;
-  font-family: var(--mono); font-size: 0.9rem;
-  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px;
-}
 /* ============================================================
    Shell nav v2 — account menu + mobile bottom tab bar
    ============================================================ */
@@ -1681,9 +1671,8 @@ kbd {
 }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
-.subscribe__tx { display: block; margin-top: 18px; }
-.subscribe__tx .input { width: 100%; margin-top: 6px; }
-.subscribe__txhint { display: block; margin-top: 6px; color: var(--ink-faint); font-size: 0.85rem; line-height: 1.5; }
+.subscribe__request { width: 100%; }
+.subscribe__txhint { display: block; margin-top: 8px; text-align: center; color: var(--ink-faint); font-size: 0.85rem; line-height: 1.5; }
 .subscribe__thanks { text-align: center; font-weight: 600; color: var(--good); }
 .subscribe__back { display: inline-block; margin-top: 20px; color: var(--ink-soft); }
 
