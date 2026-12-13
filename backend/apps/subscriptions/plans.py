@@ -40,7 +40,8 @@ TRIAL_DAYS = 7
 REFERRAL_BONUS_TIER = BASIC
 REFERRAL_BONUS_DAYS = _MONTH
 
-# Phase 1: manual crypto transfer. See docs/plans/subscription.md phase 2.
+# Phase 1: manual transfer, arranged by an admin after the user's request.
+# Admin reference only — never sent to the client. See docs/plans/subscription.md.
 PAYMENT = {
     "method": "crypto",
     "network": "BSC (BEP-20)",

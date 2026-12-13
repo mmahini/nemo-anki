@@ -6,7 +6,8 @@ from rest_framework.views import APIView
 from core import cdp
 
 from .models import Subscription, SubscriptionRequest
-from .plans import PAYMENT, tiers_public
+from .notifications import notify_subscription_request
+from .plans import tiers_public
 from .serializers import ClaimSerializer, subscription_summary
 
 
@@ -21,16 +22,19 @@ class SubscriptionView(APIView):
 
 
 class PlansView(APIView):
-    """Available plans + payment instructions for the buy page."""
+    """Available plans for the subscribe page. Payment details are deliberately
+    not exposed: the user only sends a request, and an admin follows up with
+    them directly (see notify_subscription_request)."""
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        return Response({"tiers": tiers_public(), "payment": PAYMENT})
+        return Response({"tiers": tiers_public()})
 
 
 class ClaimView(APIView):
-    """User taps "I've paid" — record a pending request for admin verification.
+    """User taps "Request subscription" — record a pending request and alert the
+    admins' Telegram group so someone can follow up with the user.
 
     Phase 1 is manual: this does NOT grant access. An admin approves it (see
     docs/plans/subscription.md)."""
@@ -44,7 +48,7 @@ class ClaimView(APIView):
         tx_reference = serializer.validated_data.get("tx_reference", "").strip()
         # Collapse rapid double-taps: reuse an existing pending request for the
         # same plan rather than stacking duplicates in the admin queue.
-        req, _ = SubscriptionRequest.objects.get_or_create(
+        req, created = SubscriptionRequest.objects.get_or_create(
             user=request.user,
             plan=serializer.validated_data["plan"],
             status=SubscriptionRequest.PENDING,
@@ -53,6 +57,8 @@ class ClaimView(APIView):
         if tx_reference and req.tx_reference != tx_reference:
             req.tx_reference = tx_reference
             req.save(update_fields=["tx_reference"])
+        if created:
+            notify_subscription_request(req)
         # The money conversation lands here, so it's tracked here — reliably,
         # ad-blockers notwithstanding (Wiser CDP; see core.cdp).
         cdp.track(

@@ -13,36 +13,21 @@ export default function Subscribe() {
   const [data, setData] = useState<SubscriptionPlans | null>(null);
   const [tierKey, setTierKey] = useState<string>(sub?.tier ?? "basic");
   const [selected, setSelected] = useState<string>("");
-  const [txRef, setTxRef] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     fetchSubscriptionPlans().then(setData).catch(() => {});
   }, []);
 
-  const address = data?.payment.address ?? "";
-  const network = data?.payment.network ?? "";
   const activeTier = data?.tiers.find((tr) => tr.key === tierKey) ?? data?.tiers[0] ?? null;
-  const selectedPlan = data?.tiers.flatMap((tr) => tr.plans).find((p) => p.key === selected) ?? null;
 
   function tierName(key: string) {
     return key === "pro" ? t("subscription.tierPro") : t("subscription.tierBasic");
   }
 
-  async function copyAddress() {
-    try {
-      await navigator.clipboard.writeText(address);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      /* clipboard unavailable — the address is visible to copy manually */
-    }
-  }
-
-  async function onPaid() {
+  async function onRequest() {
     if (!selected) {
       setError(t("subscription.selectPlanFirst"));
       return;
@@ -50,7 +35,7 @@ export default function Subscribe() {
     setSubmitting(true);
     setError(null);
     try {
-      await submitSubscriptionClaim(selected, txRef.trim());
+      await submitSubscriptionClaim(selected);
       setSubmitted(true);
       refreshUser().catch(() => {});
     } catch (e) {
@@ -117,43 +102,11 @@ export default function Subscribe() {
             ))}
           </div>
 
-          <div className="panel subscribe__pay">
-            <h2 className="subscribe__h2">{t("subscription.payTitle")}</h2>
-            <p className="subscribe__payintro">{t("subscription.payIntro", { network })}</p>
-            <div className="subscribe__payrow">
-              <span>{t("subscription.network")}</span>
-              <strong>{network || "—"}</strong>
-            </div>
-            <div className="subscribe__payrow">
-              <span>{t("subscription.amount")}</span>
-              <strong>{selectedPlan ? `$${selectedPlan.price_usd}` : "—"}</strong>
-            </div>
-            <div className="subscribe__wallet">
-              <span className="subscribe__walletlabel">{t("subscription.wallet")}</span>
-              <div className="subscribe__walletrow">
-                <code className="subscribe__addr">{address || "…"}</code>
-                <button type="button" className="btn btn--ghost btn--sm" onClick={copyAddress}>
-                  {copied ? t("subscription.copied") : t("subscription.copy")}
-                </button>
-              </div>
-            </div>
-
-            <label className="subscribe__tx">
-              <span className="subscribe__walletlabel">{t("subscription.txLabel")}</span>
-              <input
-                className="input"
-                value={txRef}
-                onChange={(e) => setTxRef(e.target.value)}
-                placeholder={t("subscription.txPlaceholder")}
-              />
-              <span className="subscribe__txhint">{t("subscription.txHint")}</span>
-            </label>
-
-            {error && <p className="auth__error">{error}</p>}
-            <button className="btn btn--primary btn--lg" onClick={onPaid} disabled={submitting}>
-              {submitting ? t("subscription.submitting") : t("subscription.transferredBtn")}
-            </button>
-          </div>
+          {error && <p className="auth__error">{error}</p>}
+          <button className="btn btn--primary btn--lg subscribe__request" onClick={onRequest} disabled={submitting}>
+            {submitting ? t("subscription.submitting") : t("subscription.requestBtn")}
+          </button>
+          <p className="subscribe__txhint">{t("subscription.requestHint")}</p>
         </>
       )}
 
