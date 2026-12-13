@@ -1,6 +1,6 @@
 /**
  * Referral link plumbing. An invite link is any app URL with `?ref=<code>`
- * (shared as the site root, e.g. https://anki.nemoapps.xyz/?ref=abc123).
+ * (shared as the site root, e.g. https://anki.nemowise.com/?ref=abc123).
  * The code is stashed in localStorage on first page load so it survives the
  * sign-in / OTP round-trip, then sent with verify-otp and cleared.
  */
