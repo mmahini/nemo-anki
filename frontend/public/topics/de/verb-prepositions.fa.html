@@ -15,6 +15,18 @@
 .pic .de { font-size: .92rem; }
 #verbBox { display: flex; flex-direction: column; gap: 10px; }
 .vlist summary .badge { font-size: .66rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--brand) 6%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.why .sign { font-family: var(--de); direction: ltr; unicode-bidi: isolate; color: var(--muted); font-weight: 700; }
+.pcard .say .badge { font-size: .8rem; vertical-align: middle; }
+.pcard .pmean, .pcard .pask { text-align: center; }
+.pcard .pask { font-weight: 600; }
+.pcard .opts { flex-wrap: wrap; }
+.pcard .pout { display: flex; flex-direction: column; gap: 8px; }
+.pcard .pout:empty { display: none; }
+.pcard .ex { font-family: var(--de); direction: ltr; text-align: center; }
+.pcard .tr { text-align: center; }
+#vlistwrap[hidden], #vprac[hidden] { display: none !important; }
+#vmode button { font-family: var(--ui); }
 a.topic-link { color: var(--brand); font-weight: 600; }
 </style>
 </head>
@@ -196,13 +208,17 @@ a.topic-link { color: var(--brand); font-weight: 600; }
 </section>
 
 <section>
-<h2>۸. همه‌ی فعل‌ها</h2>
-<p class="muted">جست‌وجو کن یا یک حرف اضافه را انتخاب کن. روی هر فعل بزن تا مثالش را ببینی. <b class="cA">نارنجی</b> آکوزاتیو است و <b class="cD">فیروزه‌ای</b> داتیو.</p>
+<h2>۸. همه‌ی فعل‌ها: چرا این حرف اضافه، چرا این حالت</h2>
+<p class="muted">برای هر فعل نوشته‌ایم <strong>چرا</strong> این حرف اضافه و چرا این حالت را می‌گیرد. می‌توانی به شکل <strong>فهرست</strong> بخوانی، یا <strong>کارت تمرین</strong> را بزنی: فعل را می‌بینی، حرف اضافه را انتخاب می‌کنی، بعد آکوزاتیو یا داتیو، و کارت تصویرِ پشت هر دو را نشانت می‌دهد. <b class="cA">نارنجی</b> آکوزاتیو است و <b class="cD">فیروزه‌ای</b> داتیو.</p>
 <div class="card" id="verbBox">
+<div class="seg" id="vmode" role="group"></div>
+<div class="seg" id="vfilter" role="group" aria-label="Preposition"></div>
+<div id="vlistwrap" style="display:flex;flex-direction:column;gap:10px">
 <input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="warten، منتظر…" aria-label="جست‌وجوی فعل" autocomplete="off">
-<div class="seg" id="vfilter" role="group" aria-label="حرف اضافه"></div>
 <p class="muted" id="vcount"></p>
 <div class="vlist" id="vlist"></div>
+</div>
+<div id="vprac" hidden></div>
 </div>
 </section>
 
@@ -274,6 +290,71 @@ window.TOPIC = {
     "gehen-um": "موضوع آینده است.", "gratulieren-zu": "تولدت مبارک!", "einladen-zu": "تو را به مهمانی دعوت می‌کنم.",
     "bestehen-aus": "میز از چوب ساخته شده."
   },
+  vwhy: {
+    "warten-auf": "<b>auf</b>: ذهنت به اتوبوسی نشانه رفته که در راه است. هنوز نرسیده و فکرت به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "hoffen-auf": "<b>auf</b>: امید به چیزی نشانه رفته که هنوز جلوتر است. به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "freuen-auf": "<b>auf</b>: تعطیلات هنوز جلوتر است و ذوقت به سمتش پرواز می‌کند، پس <b class=\"cA\">آکوزاتیو</b>. اگر رسیده بود، <span class=\"de\">über</span> می‌گفتی.",
+    "achten-auf": "<b>auf</b>: توجهت پیکانی است که به سمت ماشین‌ها نشانه رفته. به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "aufpassen-auf": "<b>auf</b>: چشمت به بچه نشانه رفته و منتظر است ببیند چه پیش می‌آید. توجه به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "konzentrieren-auf": "<b>auf</b>: همه‌ی تمرکزت روی یک هدف نشانه رفته. به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "verlassen-auf": "<b>auf</b>: وزنت را به سمت کسی می‌اندازی و حساب می‌کنی که تو را می‌گیرد. به سمتش می‌روی، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "vorbereiten-auf": "<b>auf</b>: آماده شدن به سمت اتفاقی نشانه رفته که در راه است. پس <b class=\"cA\">آکوزاتیو</b>.",
+    "reagieren-auf": "<b>auf</b>: واکنشت مثل تیری به سمت خبر شلیک می‌شود. به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "antworten-auf": "<b>auf</b>: جوابت به سمت سؤال نشانه رفته و به آن می‌رسد، پس <b class=\"cA\">آکوزاتیو</b>. (خودِ آدم داتیوِ ساده می‌گیرد: <span class=\"de\">antworte mir</span>.)",
+    "verzichten-auf": "<b>auf</b>: خواسته‌ات به سمت دسر نشانه رفته ولی تصمیم می‌گیری سراغش نروی. هنوز به هدفی نشانه رفته، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "bestehen-auf": "<b>auf</b> = روی: محکم روی حقت ایستاده‌ای و ذره‌ای تکان نمی‌خوری. حرکتی نیست، پس <b class=\"cD\">داتیو</b>. یکی از معدود فعل‌های <span class=\"de\">auf</span> با داتیو، و خود تصویر دلیلش را می‌گوید.",
+    "basieren-auf": "<b>auf</b> = روی: فیلم مثل خانه‌ای روی پی‌اش، روی یک داستان تکیه کرده. چیزی حرکت نمی‌کند، پس <b class=\"cD\">داتیو</b>.",
+    "denken-an": "<b>an</b>: فکرت بیرون می‌رود و آن آدم را لمس می‌کند. به آنجا می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "erinnern-an": "<b>an</b>: حافظه‌ات به عقب برمی‌گردد و آن روز را لمس می‌کند. به آنجا می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "glauben-an": "<b>an</b>: اعتمادت دست دراز می‌کند و کسی را محکم می‌گیرد. به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "gewoehnen-an": "<b>an</b>: آن‌قدر به چیزی نزدیک می‌شوی که برایت عادی شود. به سمتش می‌روی، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "schreiben-an-A": "<b>an</b>: نامه به سمت مادربزرگ سفر می‌کند و به او می‌رسد. به سمتش می‌رود، پس <b class=\"cA\">آکوزاتیو</b>. (مقایسه کن: <span class=\"de\">an ihrem Roman</span>، داتیو.)",
+    "wenden-an": "<b>an</b>: برمی‌گردی و برای کمک سراغ کسی می‌روی. به سمتش می‌روی، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "arbeiten-an": "<b>an</b>: دستت همین حالا روی پروژه است. آنجایی و در تماسی، پس <b class=\"cD\">داتیو</b>.",
+    "schreiben-an-D": "<b>an</b>: پشت رمانش نشسته و همین حالا با آن در تماس است. آنجاست، پس <b class=\"cD\">داتیو</b>. (مقایسه کن: <span class=\"de\">an meine Oma</span>، آکوزاتیو.)",
+    "teilnehmen-an": "<b>an</b>: همین حالا بخشی از دوره‌ای، داخلش هستی. حرکتی نیست، پس <b class=\"cD\">داتیو</b>.",
+    "leiden-an": "<b>an</b>: بیماری به تو چسبیده و همان‌جا می‌ماند. آنجاست، پس <b class=\"cD\">داتیو</b>.",
+    "zweifeln-an": "<b>an</b>: شکت به داستان چسبیده و همان‌جا می‌ماند. آنجاست، پس <b class=\"cD\">داتیو</b>.",
+    "erkennen-an": "<b>an</b>: صدا ویژگی‌ای است که همین حالا روی آن آدم هست و از رویش می‌شناسی‌اش. چیزی حرکت نمی‌کند، پس <b class=\"cD\">داتیو</b>.",
+    "sprechen-ueber": "<b>über</b>: بالای فیلم معلقی و از بالا به همه‌اش نگاه می‌کنی. ذهنت روی موضوع حرکت می‌کند، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "nachdenken-ueber": "<b>über</b>: ذهنت از این سر سؤال تا آن سرش راه می‌رود. حرکت روی آن، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "freuen-ueber": "<b>über</b>: هدیه رسیده و با خوشحالی از بالا نگاهش می‌کنی. <span class=\"de\">über</span> با فعل‌ها همیشه <b class=\"cA\">آکوزاتیو</b> است: ذهن روی آن حرکت می‌کند.",
+    "aergern-ueber": "<b>über</b>: عصبانیتت روی سروصدا پخش می‌شود. حرکت روی آن، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "lachen-ueber": "<b>über</b>: خنده‌ات از بالا روی شوخی می‌رود. حرکت روی آن، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "beschweren-ueber": "<b>über</b>: غذا را از بالا وارسی می‌کنی و ایرادش را پیدا می‌کنی. ذهنت روی آن حرکت می‌کند، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "diskutieren-ueber": "<b>über</b>: همه از هر طرف به موضوع نگاه می‌کنند. حرکت روی آن، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "informieren-ueber": "<b>über</b>: از بالا یک دید کلی از دوره پیدا می‌کنی. حرکت روی آن، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "wundern-ueber": "<b>über</b>: جوابش را از بالا نگاه می‌کنی و تعجب می‌کنی. ذهنت روی آن حرکت می‌کند، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "angst-vor": "<b>vor</b>: سگ جلویش ایستاده و او سر جایش خشک می‌شود. کسی به سمتش نمی‌رود، پس <b class=\"cD\">داتیو</b>. فارسیِ «از» باعث می‌شود اشتباهی <span class=\"de\">von</span> بگوییم.",
+    "fuerchten-vor": "<b>vor</b>: تاریکی مثل دیواری جلوی بچه ایستاده. فقط آنجاست، پس <b class=\"cD\">داتیو</b>.",
+    "warnen-vor": "<b>vor</b>: طوفان جلوی راهت ایستاده و من به آن اشاره می‌کنم. همان‌جا می‌ماند، پس <b class=\"cD\">داتیو</b>.",
+    "schuetzen-vor": "<b>vor</b>: آفتاب جلوی توست و کرم مثل سپری بین تو و آن می‌ایستد. چیزی حرکت نمی‌کند، پس <b class=\"cD\">داتیو</b>.",
+    "fliehen-vor": "<b>vor</b>: جنگ جلویشان ایستاده بود، پس از آن فرار کردند. خطر فقط آنجاست، پس <b class=\"cD\">داتیو</b>.",
+    "ekeln-vor": "<b>vor</b>: عنکبوت درست جلویت است و خودت را عقب می‌کشی. همان‌جا می‌ماند، پس <b class=\"cD\">داتیو</b>.",
+    "respekt-vor": "<b>vor</b>: معلمت جلویت ایستاده و تو از روی احترام آرام می‌ایستی. حرکتی نیست، پس <b class=\"cD\">داتیو</b>.",
+    "verlieben-in": "<b>in</b>: در عشق می‌افتی، در دلِ آن آدم. حرکت به داخل چیزی، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "einmischen-in": "<b>in</b>: خودت را به داخل کارِ کس دیگری می‌اندازی. حرکت به داخل، پس <b class=\"cA\">آکوزاتیو</b>.",
+    "leiden-unter": "<b>unter</b>: استرس مثل باری رویت افتاده و تو زیرش می‌مانی. کسی حرکت نمی‌کند، پس <b class=\"cD\">داتیو</b>.",
+    "sprechen-mit": "<b>mit</b> = با: با کسی حرف می‌زنی. حرف اضافه‌ی ثابت: <span class=\"de\">mit</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "aufhoeren-mit": "<b>mit</b> = با: از کاری که می‌کردی دست می‌کشی. <span class=\"de\">mit</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "anfangen-mit": "<b>mit</b> = با: کار را شروع می‌کنی. <span class=\"de\">mit</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "traeumen-von": "<b>von</b> = از، درباره‌ی: رؤیایت درباره‌ی یک خانه است. <span class=\"de\">von</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "erzaehlen-von": "<b>von</b> = از: قصه از سفر می‌آید. <span class=\"de\">von</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "abhaengen-von": "<b>von</b> = از: جواب از هوا آویزان است و از آن می‌آید. فارسیِ «بستگی به» تله است. <span class=\"de\">von</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "halten-von": "<b>von</b> = درباره‌ی: نظرت درباره‌ی برنامه. <span class=\"de\">von</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "fragen-nach": "<b>nach</b> = به دنبالِ: دست دراز می‌کنی به سمت چیزی که هنوز نداری (راه). <span class=\"de\">nach</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "suchen-nach": "<b>nach</b> = به دنبالِ: دنبال راه‌حلی می‌گردی که هنوز نداری. <span class=\"de\">nach</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "riechen-nach": "<b>nach</b> = شبیهِ: بو به سمت قهوه اشاره می‌کند. <span class=\"de\">nach</span> همیشه <b class=\"cD\">داتیو</b> است.",
+    "interessieren-fuer": "<b>für</b> = برای: ترکیبی ثابت که تصویری پشتش نیست، پس یک‌جا یادش بگیر. فارسیِ «علاقه به» تله است. <span class=\"de\">für</span> همیشه <b class=\"cA\">آکوزاتیو</b> است.",
+    "bedanken-fuer": "<b>für</b> = بابتِ: تشکر بابت کمک. <span class=\"de\">für</span> همیشه <b class=\"cA\">آکوزاتیو</b> است.",
+    "entscheiden-fuer": "<b>für</b> = به نفعِ: به نفع لباس قرمز تصمیم می‌گیری. <span class=\"de\">für</span> همیشه <b class=\"cA\">آکوزاتیو</b> است.",
+    "bitten-um": "<b>um</b> = دورِ: خواهشت دور چیزی که می‌خواهی می‌چرخد. <span class=\"de\">um</span> همیشه <b class=\"cA\">آکوزاتیو</b> است. انگلیسیِ «ask for» باعث می‌شود اشتباهی <span class=\"de\">für</span> بگوییم.",
+    "kuemmern-um": "<b>um</b> = دورِ: مراقبتت دور بچه‌ها می‌چرخد. <span class=\"de\">um</span> همیشه <b class=\"cA\">آکوزاتیو</b> است.",
+    "gehen-um": "<b>um</b> = دورِ: حرف دور آینده می‌چرخد. <span class=\"de\">um</span> همیشه <b class=\"cA\">آکوزاتیو</b> است.",
+    "gratulieren-zu": "<b>zu</b> = به: تبریک به مناسبت می‌رسد. <span class=\"de\">zu</span> همیشه <b class=\"cD\">داتیو</b> است (<span class=\"de\">zu dem → zum</span>).",
+    "einladen-zu": "<b>zu</b> = به: کسی را به مهمانی دعوت می‌کنی. <span class=\"de\">zu</span> همیشه <b class=\"cD\">داتیو</b> است (<span class=\"de\">zu der → zur</span>).",
+    "bestehen-aus": "<b>aus</b> = از جنسِ: میز از چوب درآمده. <span class=\"de\">aus</span> همیشه <b class=\"cD\">داتیو</b> است."
+  },
   drillTr: ["منتظرت هستم.", "زیاد به مادربزرگم فکر می‌کنم.", "درباره‌ی فیلم حرف می‌زنیم.", "از سگ می‌ترسد.",
     "تقریباً جمعه است! منتظر آخر هفته‌ام.", "ممنون! از هدیه‌ات خیلی خوشحالم.", "دارد روی کتاب تازه‌ای کار می‌کند.",
     "به موسیقی علاقه دارم.", "می‌توانی مراقب بچه‌ها باشی؟", "روز اولمان یادت هست؟", "خیلی‌ها از استرس رنج می‌برند.",
@@ -311,6 +392,8 @@ window.TOPIC = {
   ],
   ui: {
     count: "{n} فعل", next: "بعدی", again: "از اول",
+    modeList: "فهرست", modeCards: "کارت تمرین", askPrep: "کدام حرف اضافه؟", askCase: "و حالتش؟",
+    bothRight: "هر دو درست. تصویرِ پشتش این است:", notQuite: "نه کاملاً. تصویرِ پشتش این است:",
     drillCount: "{i} از {n} · درست: {s}", pick: "یکی را انتخاب کن.", tryAgain: "نه؛ دوباره فکر کن: ذهن دارد به آنجا می‌رود یا همین حالا آنجاست؟"
   }
 };
