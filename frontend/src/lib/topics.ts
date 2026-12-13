@@ -48,6 +48,19 @@ export const TOPICS: Topic[] = [
     },
   },
   {
+    slug: "verb-prepositions",
+    language: "de",
+    level: "A2–B1",
+    title: {
+      en: "Verbs with prepositions: learn the picture, not the list",
+      fa: "فعل‌های حرف‌اضافه‌دار: تصویر را یاد بگیر، نه فهرست را",
+    },
+    summary: {
+      en: "warten auf, denken an, Angst vor: each preposition is a picture that gives the meaning, and the movement gives the case. With a verb explorer and drills.",
+      fa: "warten auf، denken an، Angst vor: هر حرف اضافه یک تصویر است که معنا را می‌دهد، و حرکت، حالت را. با فهرست فعل‌ها و تمرین.",
+    },
+  },
+  {
     slug: "gender",
     language: "de",
     level: "A1–B1",
