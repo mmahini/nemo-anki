@@ -240,13 +240,16 @@ files written for their own readers.
 
 ```
 frontend/public/topics/
-  topic.css                  shared styles + colour system
+  topic.css                  shared styles + colour system + public chrome
+  chrome.js                  public header, share button, call to action
   <lang>/<slug>.en.html      English page
   <lang>/<slug>.fa.html      Persian page
   <lang>/<slug>.js           shared German data + widgets
 frontend/src/lib/topics.ts   the catalogue (order, level, title, summary)
 frontend/src/pages/Learn.tsx the shelf
-frontend/src/pages/Topic.tsx the reader (iframe + fa/en switch)
+frontend/src/pages/Topic.tsx the reader (iframe + fa/en switch + share)
+frontend/build/topicsSeo.ts  public URLs, SEO <head>, topic list, sitemap
+frontend/scripts/make_og_images.py   share-preview images
 ```
 
 - **Register** the topic in `TOPICS` in `frontend/src/lib/topics.ts`: `slug`,
@@ -262,13 +265,53 @@ frontend/src/pages/Topic.tsx the reader (iframe + fa/en switch)
   `ResizeObserver`. So don't use fixed heights, `position: fixed`, or
   internal scroll areas for the main content.
 - **Links to other topics** use the app route and break out of the iframe:
-  `<a href="/app/learn/de/cases" target="_top">`.
+  `<a href="/app/learn/de/cases" target="_top">`. On a public page,
+  `chrome.js` rewrites them to the public address in the same language.
 - `/topics/` is in the service worker's `navigateFallbackDenylist`
   (`frontend/vite.config.ts`), so the iframe always gets the real file. Keep
   it there.
 - Hide things with the `hidden` attribute. If the element also has an inline
   `display`, add `[hidden] { display: none !important }` for it, because
   inline styles beat `hidden`.
+
+### Public pages, sharing and SEO
+
+Every topic is also a public page that needs no account, so it can be shared
+and found by search engines:
+
+| Address | Serves |
+| --- | --- |
+| `/learn/<lang>/<slug>` | the Persian page (default) |
+| `/learn/<lang>/<slug>/en` | the English page |
+| `/learn/<lang>` and `/learn/<lang>/en` | the topic list, generated |
+| `/sitemap.xml` | every public page with its hreflang pair, generated |
+
+- **Nothing to do per topic beyond registering it.** `build/topicsSeo.ts`
+  reads `topics.ts` and, at build time, adds the following to each page's
+  `<head>`:
+  - the description (the topic's `summary`) and a canonical URL
+  - `hreflang` fa/en links, Open Graph and Twitter tags
+  - JSON-LD (`LearningResource` + `BreadcrumbList`)
+  - `window.TOPIC_META` and `chrome.js`
+
+  It also writes the topic-list pages and the sitemap. The same middleware
+  serves all of this in `vite dev` and `vite preview`.
+- **Don't hand-write SEO tags** into a topic page; change `topics.ts` (the
+  `title` and `summary` are what search results and link previews show, so
+  write them well).
+- `chrome.js` adds the public header (Nemo Anki, all topics, language switch,
+  share) and the end panel (share + call to action). It does nothing inside
+  the app's iframe. Sharing uses the system share sheet where there is one,
+  otherwise its own sheet: copy link, Telegram, WhatsApp, X, email.
+- **Share-preview image:** run `python3 frontend/scripts/make_og_images.py`
+  after adding a topic and commit the new `public/og/topics/<lang>-<slug>.png`.
+  Without it, the page falls back to the generic image.
+- **Server:** in production, Render rewrites the `/learn` addresses to the
+  files in `/topics` (routes on the `nemo-anki-frontend` service, documented
+  in `render.yaml`). The rules use `:lang`/`:slug` placeholders, so a new
+  topic needs no new route.
+- `/learn`, `/sitemap.xml` and `/robots.txt` are in the service worker's
+  `navigateFallbackDenylist` with `/topics/`.
 
 ---
 
@@ -288,7 +331,7 @@ frontend/src/pages/Topic.tsx the reader (iframe + fa/en switch)
 4. **Write the `.js`** first (data + widgets, reusing the parts above), then
    the **`en` page**, then the **`fa` page**, written natively.
 5. **Register** it in `topics.ts` and add **bridge links** to and from the
-   related topics.
+   related topics. Run `make_og_images.py` for its share-preview image.
 6. **Verify** (checklist below), open a PR, wait for the checks to pass,
    merge, and confirm it's live.
 
@@ -320,5 +363,10 @@ Technical
 - [ ] German renders LTR on the Persian page, including inside widgets.
 - [ ] No console errors from the topic page.
 - [ ] `npm run build` passes in `frontend/`.
+- [ ] Share-preview image generated (`public/og/topics/<lang>-<slug>.png`).
+- [ ] With `vite preview`, open `/learn/<lang>/<slug>` and `/en` on a phone
+      size and a desktop size: header, share sheet, end panel and links
+      between topics all work.
 - [ ] After merge, the page is live at
-      `https://anki.nemowise.com/topics/<lang>/<slug>.fa.html`.
+      `https://anki.nemowise.com/learn/<lang>/<slug>` and listed in
+      `https://anki.nemowise.com/sitemap.xml`.

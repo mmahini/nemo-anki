@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { asUiLang, findTopic, topicUrl, type UiLang } from "../lib/topics";
+import { asUiLang, findTopic, publicTopicPath, topicUrl, type UiLang } from "../lib/topics";
 
 /**
  * Reader for one Learn topic. The topic is a static HTML page (see
@@ -26,6 +26,7 @@ export default function Topic() {
   // iframe's style, which left the frame at its 150px default in production
   // (only the title showed). null = not loaded yet.
   const [height, setHeight] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
   const observer = useRef<ResizeObserver | null>(null);
 
@@ -48,6 +49,28 @@ export default function Topic() {
     fit();
   }
 
+  /** Share the public page, so whoever gets the link can read it without an
+   * account: the system share sheet where there is one, else copy the link. */
+  async function share() {
+    if (!topic) return;
+    const url = window.location.origin + publicTopicPath(topic, ui);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: topic.title[ui], text: topic.summary[ui], url });
+        return;
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt(t("learn.copyPrompt"), url);
+    }
+  }
+
   function switchTo(next: UiLang) {
     if (next === ui) return;
     setHeight(null);
@@ -61,18 +84,33 @@ export default function Topic() {
         <Link className="practice__back" to="/app/learn">
           {t("learn.backBtn")}
         </Link>
-        <div className="segmented segmented--sm" role="group" aria-label={t("learn.readIn")}>
-          {(["fa", "en"] as const).map((l) => (
-            <button
-              key={l}
-              type="button"
-              className={`segmented__btn ${ui === l ? "segmented__btn--on" : ""}`}
-              aria-pressed={ui === l}
-              onClick={() => switchTo(l)}
-            >
-              {l === "fa" ? "فارسی" : "English"}
-            </button>
-          ))}
+        <div className="topic__tools">
+          <button type="button" className="btn btn--ghost btn--sm topic__share" onClick={share}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+              />
+            </svg>
+            {copied ? t("learn.linkCopied") : t("learn.share")}
+          </button>
+          <div className="segmented segmented--sm" role="group" aria-label={t("learn.readIn")}>
+            {(["fa", "en"] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                className={`segmented__btn ${ui === l ? "segmented__btn--on" : ""}`}
+                aria-pressed={ui === l}
+                onClick={() => switchTo(l)}
+              >
+                {l === "fa" ? "فارسی" : "English"}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
