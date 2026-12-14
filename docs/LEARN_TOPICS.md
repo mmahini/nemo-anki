@@ -307,13 +307,16 @@ and found by search engines:
   after adding a topic and commit the new `public/og/topics/<lang>-<slug>.png`.
   Without it, the page falls back to the generic image.
 - **Server:** the build also writes each public page as a real file,
-  `dist/learn/<lang>/<slug>[/en]/index.html`, which Render serves directly.
-  One rule on the `nemo-anki-frontend` service (documented in `render.yaml`)
-  sends every other `/learn/...` address to `dist/learn/404.html`, a
-  bilingual not-found page that links to the topic list. A new topic needs
-  no new route. (Don't go back to rewriting `/learn/...` to `/topics/...`
-  with placeholders: when the target file is missing, Render answers 200
-  with an empty body.)
+  `dist/learn/<lang>/<slug>[/en]/index.html`. Render only finds that file
+  when the address ends in `/`, so each public address has an exact rewrite
+  to its file. A `/learn/*` rule after them sends every other address to
+  `dist/learn/404.html`, a bilingual not-found page that links to the topic
+  list. **After merging a new topic, run**
+  `python3 frontend/scripts/sync_render_routes.py` (with `RENDER_API_KEY`
+  from `.secrets/deploy.env`). It adds the topic's two rules and keeps the
+  order right. Without it, the new topic's address shows the not-found page.
+  Don't use placeholder rewrites (`/learn/:lang/:slug`): when the target file
+  is missing, Render answers 200 with an empty body.
 - `/learn`, `/sitemap.xml` and `/robots.txt` are in the service worker's
   `navigateFallbackDenylist` with `/topics/`.
 
@@ -371,6 +374,6 @@ Technical
 - [ ] With `vite preview`, open `/learn/<lang>/<slug>` and `/en` on a phone
       size and a desktop size: header, share sheet, end panel and links
       between topics all work.
-- [ ] After merge, the page is live at
+- [ ] After merge, `sync_render_routes.py` was run, and the page is live at
       `https://anki.nemowise.com/learn/<lang>/<slug>` and listed in
       `https://anki.nemowise.com/sitemap.xml`.

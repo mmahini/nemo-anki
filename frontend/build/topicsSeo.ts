@@ -8,9 +8,10 @@
  *   - clean URLs:   /learn/<lang>/<slug>       (Persian, the default)
  *                   /learn/<lang>/<slug>/en    (English)
  *                   /learn/<lang>[/en]         (the topic list)
- *     The build writes each one as a real file (dist/learn/.../index.html),
- *     so the host serves it as is; any other /learn address is rewritten to
- *     dist/learn/404.html (see render.yaml). In dev and preview the
+ *     The build writes each one as a real file (dist/learn/.../index.html);
+ *     Render rewrites each address to its file with an exact rule
+ *     (scripts/sync_render_routes.py) and any other /learn address to
+ *     dist/learn/404.html. In dev and preview the
  *     middleware below does the same.
  *   - <head> SEO: description, canonical, hreflang, Open Graph, Twitter,
  *     JSON-LD, plus window.TOPIC_META for the public chrome
@@ -360,8 +361,8 @@ export default function topicsSeo(): Plugin {
       server.middlewares.use(middleware(outDir));
     },
     writeBundle: {
-      // /learn/... pages as real files (<path>/index.html): the host serves
-      // them directly and sends every other /learn address to learn/404.html.
+      // /learn/... pages as real files (<path>/index.html), plus the page for
+      // every other /learn address, learn/404.html.
       sequential: true,
       order: "pre",
       handler() {
