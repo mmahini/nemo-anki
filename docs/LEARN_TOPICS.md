@@ -306,10 +306,14 @@ and found by search engines:
 - **Share-preview image:** run `python3 frontend/scripts/make_og_images.py`
   after adding a topic and commit the new `public/og/topics/<lang>-<slug>.png`.
   Without it, the page falls back to the generic image.
-- **Server:** in production, Render rewrites the `/learn` addresses to the
-  files in `/topics` (routes on the `nemo-anki-frontend` service, documented
-  in `render.yaml`). The rules use `:lang`/`:slug` placeholders, so a new
-  topic needs no new route.
+- **Server:** the build also writes each public page as a real file,
+  `dist/learn/<lang>/<slug>[/en]/index.html`, which Render serves directly.
+  One rule on the `nemo-anki-frontend` service (documented in `render.yaml`)
+  sends every other `/learn/...` address to `dist/learn/404.html`, a
+  bilingual not-found page that links to the topic list. A new topic needs
+  no new route. (Don't go back to rewriting `/learn/...` to `/topics/...`
+  with placeholders: when the target file is missing, Render answers 200
+  with an empty body.)
 - `/learn`, `/sitemap.xml` and `/robots.txt` are in the service worker's
   `navigateFallbackDenylist` with `/topics/`.
 

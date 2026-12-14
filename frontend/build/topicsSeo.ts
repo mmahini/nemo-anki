@@ -8,8 +8,10 @@
  *   - clean URLs:   /learn/<lang>/<slug>       (Persian, the default)
  *                   /learn/<lang>/<slug>/en    (English)
  *                   /learn/<lang>[/en]         (the topic list)
- *     In production Render rewrites these to the files (see render.yaml and
- *     docs/LEARN_TOPICS.md); in dev and preview the middleware below does.
+ *     The build writes each one as a real file (dist/learn/.../index.html),
+ *     so the host serves it as is; any other /learn address is rewritten to
+ *     dist/learn/404.html (see render.yaml). In dev and preview the
+ *     middleware below does the same.
  *   - <head> SEO: description, canonical, hreflang, Open Graph, Twitter,
  *     JSON-LD, plus window.TOPIC_META for the public chrome
  *     (public/topics/chrome.js: header, share button, call to action).
@@ -237,6 +239,48 @@ ${items}
 `;
 }
 
+/** The page for a /learn address that doesn't exist: both languages, since
+ * we can't tell which one the visitor wanted. Not indexed. */
+export function notFoundPage(): string {
+  const hubs = [...new Set(TOPICS.map((t) => t.language))];
+  const links = (ui: UiLang) =>
+    hubs.map((l) => `<a class="pub-btn" href="${hubPath(l, ui)}">${esc(HUB_TITLE[ui](l))}</a>`).join("\n");
+  return `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>این صفحه پیدا نشد · Page not found · Nemo Anki</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="pub">
+<header class="pub-bar"><div class="pub-bar__inner"><a class="pub-brand" href="/">Nemo&nbsp;Anki</a></div></header>
+<main class="nf">
+<section class="nf-block">
+<p class="nf-code">404</p>
+<h1>این صفحه پیدا نشد</h1>
+<p class="lead">شاید آدرس اشتباه تایپ شده یا این درس جابه‌جا شده. از فهرست درس‌ها پیدایش کن:</p>
+<div class="nf-links">
+${links("fa")}
+<a class="pub-btn" href="/">صفحه‌ی اصلی Nemo Anki</a>
+</div>
+</section>
+<section class="nf-block" lang="en" dir="ltr">
+<h2>Page not found</h2>
+<p class="lead">The address may be mistyped, or the topic has moved. Find it in the topic list:</p>
+<div class="nf-links">
+${links("en")}
+<a class="pub-btn" href="/">Nemo Anki home</a>
+</div>
+</section>
+</main>
+</body>
+</html>
+`;
+}
+
 export function sitemap(): string {
   const urls: string[] = [];
   const entry = (loc: string, alts: Record<UiLang, string>) =>
@@ -278,14 +322,14 @@ export default function topicsSeo(): Plugin {
   let publicDir = "";
   let outDir = "";
   // Serves the clean URLs, generated pages and transformed topics in dev and preview.
-  const middleware = (root: string) => (req: { url?: string }, res: { setHeader: (k: string, v: string) => void; end: (b: string) => void }, next: () => void) => {
+  const middleware = (root: string) => (req: { url?: string }, res: { statusCode?: number; setHeader: (k: string, v: string) => void; end: (b: string) => void }, next: () => void) => {
     const p = (req.url || "").split("?")[0];
     if (p === "/sitemap.xml") {
       res.setHeader("Content-Type", "application/xml; charset=utf-8");
       return res.end(sitemap());
     }
     const file = resolveLearnPath(p) ?? (p.startsWith("/topics/") && p.endsWith(".html") ? p : null);
-    if (!file) return next();
+    if (!file) return /^\/learn\/./.test(p) ? notFound(res) : next();
     const hub = file.match(/^\/topics\/([a-z]{2})\/index\.(fa|en)\.html$/);
     let html: string | null = null;
     if (hub) html = hubPage(hub[1], hub[2] as UiLang, root);
@@ -294,9 +338,14 @@ export default function topicsSeo(): Plugin {
       const abs = path.join(root, file);
       if (found && fs.existsSync(abs)) html = transformTopicPage(fs.readFileSync(abs, "utf8"), found.topic, found.ui, root);
     }
-    if (html === null) return next();
+    if (html === null) return p.startsWith("/learn/") ? notFound(res) : next();
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.end(html);
+  };
+  const notFound = (res: { statusCode?: number; setHeader: (k: string, v: string) => void; end: (b: string) => void }) => {
+    res.statusCode = 404;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end(notFoundPage());
   };
   return {
     name: "nemo-topics-seo",
@@ -311,9 +360,18 @@ export default function topicsSeo(): Plugin {
       server.middlewares.use(middleware(outDir));
     },
     writeBundle: {
+      // /learn/... pages as real files (<path>/index.html): the host serves
+      // them directly and sends every other /learn address to learn/404.html.
       sequential: true,
       order: "pre",
       handler() {
+        const writeLearn = (urlPath: string, html: string) => {
+          const dir = path.join(outDir, urlPath);
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, "index.html"), html);
+        };
+        fs.rmSync(path.join(outDir, "learn"), { recursive: true, force: true });
+        fs.mkdirSync(path.join(outDir, "learn"), { recursive: true });
         for (const t of TOPICS) {
           for (const ui of UIS) {
             const file = path.join(outDir, "topics", t.language, `${t.slug}.${ui}.html`);
@@ -321,14 +379,19 @@ export default function topicsSeo(): Plugin {
               this.warn(`Learn topic ${t.language}/${t.slug} has no ${ui} page at ${file}`);
               continue;
             }
-            fs.writeFileSync(file, transformTopicPage(fs.readFileSync(file, "utf8"), t, ui, publicDir));
+            const html = transformTopicPage(fs.readFileSync(file, "utf8"), t, ui, publicDir);
+            fs.writeFileSync(file, html);
+            writeLearn(topicPath(t.language, t.slug, ui), html);
           }
         }
         for (const lang of [...new Set(TOPICS.map((t) => t.language))]) {
           for (const ui of UIS) {
-            fs.writeFileSync(path.join(outDir, "topics", lang, `index.${ui}.html`), hubPage(lang, ui, publicDir));
+            const html = hubPage(lang, ui, publicDir);
+            fs.writeFileSync(path.join(outDir, "topics", lang, `index.${ui}.html`), html);
+            writeLearn(hubPath(lang, ui), html);
           }
         }
+        fs.writeFileSync(path.join(outDir, "learn", "404.html"), notFoundPage());
         fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap());
       },
     },

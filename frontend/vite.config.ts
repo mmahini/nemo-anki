@@ -56,9 +56,12 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // Topic pages load in an iframe — a navigation request — so they must
           // reach the real file, not the SPA shell. /learn is their public,
-          // shareable URL (rewritten to /topics on the server), and the
+          // shareable URL (real files written by build/topicsSeo.ts), and the
           // sitemap/robots are for crawlers.
           navigateFallbackDenylist: [/^\/api\//, /^\/media\//, /^\/topics\//, /^\/learn(\/|$)/, /^\/sitemap\.xml$/, /^\/robots\.txt$/],
+          // The /learn copies are for visitors from outside; the app reads
+          // the same pages from /topics, which stay precached.
+          globIgnores: ["learn/**"],
           // Adds push/notificationclick handlers to the generated SW without
           // switching off generateSW mode (see public/push-sw.js).
           importScripts: ["push-sw.js"],

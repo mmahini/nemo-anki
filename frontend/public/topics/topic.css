@@ -292,3 +292,9 @@ b.cN, b.cA, b.cD { font-weight: 700; }
 .hub-text strong { font-size: 1.02rem; line-height: 1.5; }
 .hub-text .muted { font-size: .92rem; }
 .hub-level { font-size: .76rem; font-weight: 700; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+
+/* Not-found page for /learn (build/topicsSeo.ts) */
+.nf { padding-top: 32px; }
+.nf-block { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.nf-code { font-size: 3rem; font-weight: 800; color: var(--brand); line-height: 1; font-family: var(--de); }
+.nf-links { display: flex; flex-wrap: wrap; gap: 8px; }

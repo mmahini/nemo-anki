@@ -160,23 +160,16 @@ services:
     # real built file first when one exists at the path, so hashed assets and
     # the PWA files (sw.js, manifest.webmanifest, icons) are unaffected.
     routes:
-      # Public Learn topic addresses (frontend/build/topicsSeo.ts). Order
-      # matters: the more specific rules come first, the SPA fallback last.
+      # Public Learn topic addresses (frontend/build/topicsSeo.ts). The build
+      # writes each page as a real file (dist/learn/.../index.html), which
+      # Render serves before any rule, so only unknown /learn addresses reach
+      # the catch-all below and get the not-found page. The SPA fallback last.
       - type: redirect
         source: /learn
         destination: /learn/de
       - type: rewrite
-        source: /learn/:lang/en
-        destination: /topics/:lang/index.en.html
-      - type: rewrite
-        source: /learn/:lang/:slug/en
-        destination: /topics/:lang/:slug.en.html
-      - type: rewrite
-        source: /learn/:lang/:slug
-        destination: /topics/:lang/:slug.fa.html
-      - type: rewrite
-        source: /learn/:lang
-        destination: /topics/:lang/index.fa.html
+        source: /learn/*
+        destination: /learn/404.html
       - type: rewrite
         source: /*
         destination: /index.html
