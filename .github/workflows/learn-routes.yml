@@ -1,0 +1,38 @@
+name: Learn routes
+
+# Keeps the Render routes for the public Learn pages (/learn/<lang>/<slug>)
+# in step with frontend/src/lib/topics.ts, so a new topic's address works
+# without anyone touching Render. Waits for the deploy of the new pages
+# first. See frontend/scripts/sync_render_routes.py and docs/LEARN_TOPICS.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - frontend/src/lib/topics.ts
+      - frontend/public/topics/**
+      - frontend/build/topicsSeo.ts
+      - frontend/scripts/sync_render_routes.py
+      - .github/workflows/learn-routes.yml
+  workflow_dispatch:
+
+concurrency:
+  group: learn-routes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync Render routes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync routes
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RENDER_API_KEY" ]; then
+            echo "::error::RENDER_API_KEY secret is not set"
+            exit 1
+          fi
+          python3 frontend/scripts/sync_render_routes.py --wait-live

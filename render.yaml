@@ -164,7 +164,8 @@ services:
       # writes each page as dist/learn/.../index.html; Render finds it only
       # with a trailing slash, so each address gets an exact rewrite. These
       # are generated from src/lib/topics.ts by
-      # frontend/scripts/sync_render_routes.py (run it after adding a topic);
+      # frontend/scripts/sync_render_routes.py, which CI runs on every push to
+      # main that touches the topics (.github/workflows/learn-routes.yml);
       # two shown here. Unknown /learn addresses get the not-found page.
       - type: rewrite
         source: /learn/de
