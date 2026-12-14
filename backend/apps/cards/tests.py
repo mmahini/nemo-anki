@@ -410,10 +410,59 @@ class StreakSummaryTests(TestCase):
             self._log_on(d)
         self.assertEqual(streak_summary(self.user, self.today)["streak"], 2)
 
-    def test_gap_breaks_the_streak(self):
-        self._log_on(self.today)
-        self._log_on(self.today - timedelta(days=2))  # gap at yesterday
+    def _days_ago(self, *ns):
+        for n in ns:
+            self._log_on(self.today - timedelta(days=n))
+
+    def test_one_missed_day_is_frozen(self):
+        self._days_ago(0, 2, 3)  # missed yesterday only
+        self.assertEqual(streak_summary(self.user, self.today)["streak"], 3)
+
+    def test_two_missed_days_in_a_row_reset_the_streak(self):
+        self._days_ago(0, 3, 4)  # missed yesterday and the day before
         self.assertEqual(streak_summary(self.user, self.today)["streak"], 1)
+
+    def test_frozen_yesterday_still_alive_before_todays_review(self):
+        # Missed yesterday, hasn't studied yet today: still alive until today ends.
+        self._days_ago(2, 3)
+        self.assertEqual(streak_summary(self.user, self.today)["streak"], 2)
+
+    def test_missing_yesterday_and_today_ends_it_the_next_day(self):
+        self._days_ago(3, 4)  # nothing on day -2 or -1
+        self.assertEqual(streak_summary(self.user, self.today)["streak"], 0)
+
+    def test_several_single_gaps_each_freeze(self):
+        self._days_ago(0, 2, 4, 5)
+        self.assertEqual(streak_summary(self.user, self.today)["streak"], 4)
+
+
+class StreakFreezeTests(TestCase):
+    """apps.cards.activity: the freeze rule itself and the longest streak."""
+
+    today = date(2026, 8, 10)
+
+    def _set(self, *ns):
+        return {self.today - timedelta(days=n) for n in ns}
+
+    def test_reports_the_frozen_days(self):
+        from .activity import streak_detail
+
+        streak, frozen = streak_detail(self._set(0, 2, 4, 5), self.today)
+        self.assertEqual(streak, 4)
+        self.assertEqual(frozen, [self.today - timedelta(days=1), self.today - timedelta(days=3)])
+
+    def test_no_frozen_day_without_an_earlier_active_day(self):
+        from .activity import streak_detail
+
+        self.assertEqual(streak_detail(self._set(0), self.today), (1, []))
+
+    def test_longest_streak_bridges_single_gaps_only(self):
+        from .activity import longest_streak
+
+        # 3 days, one missed day, 2 more days (= 5); then a longer gap; then 2 days.
+        active = self._set(0, 1, 5, 6, 8, 9, 10)
+        self.assertEqual(longest_streak(active), 5)
+        self.assertEqual(longest_streak(set()), 0)
 
 
 class CardTypeReverseTests(TestCase):

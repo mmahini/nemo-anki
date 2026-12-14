@@ -20,8 +20,9 @@ export function level(count: number): number {
  * would put "today" on the left and break the mental model people bring from
  * every other heatmap they've seen.
  */
-export function ActivityHeatmap({ days }: { days: Activity["days"] }) {
+export function ActivityHeatmap({ days, frozen = [] }: { days: Activity["days"]; frozen?: string[] }) {
   const { t } = useTranslation();
+  const frozenSet = new Set(frozen);
   // Pad so the first column starts on the right weekday (0 = Sunday).
   const firstDow = new Date(days[0].date + "T00:00:00").getDay();
   const cells: (Activity["days"][number] | null)[] = [...Array(firstDow).fill(null), ...days];
@@ -34,8 +35,12 @@ export function ActivityHeatmap({ days }: { days: Activity["days"] }) {
             d ? (
               <span
                 key={d.date}
-                className={`heatcell heat--${level(d.count)}`}
-                title={`${d.date}: ${d.count} review${d.count === 1 ? "" : "s"}${d.count ? ` · ${fmtDuration(d.seconds)}` : ""}`}
+                className={`heatcell heat--${level(d.count)}${frozenSet.has(d.date) ? " heatcell--frozen" : ""}`}
+                title={
+                  frozenSet.has(d.date)
+                    ? t("activity.frozenDay", { date: d.date })
+                    : `${d.date}: ${d.count} review${d.count === 1 ? "" : "s"}${d.count ? ` · ${fmtDuration(d.seconds)}` : ""}`
+                }
               />
             ) : (
               <span key={`pad-${i}`} className="heatcell heatcell--pad" />
@@ -51,6 +56,12 @@ export function ActivityHeatmap({ days }: { days: Activity["days"] }) {
         <span className="heatcell heat--3" />
         <span className="heatcell heat--4" />
         <span>{t("activity.more")}</span>
+        {frozen.length > 0 && (
+          <>
+            <span className="heatcell heatcell--frozen" />
+            <span>{t("activity.frozenLegend")}</span>
+          </>
+        )}
       </div>
     </>
   );
@@ -74,11 +85,14 @@ export default function ReviewActivity() {
 
   if (!data) return null;
 
+  const yesterday = data.days.length > 1 ? data.days[data.days.length - 2].date : "";
   const nudge =
     data.today.count > 0
       ? t("activity.doneToday")
       : data.streak > 0
-        ? t("activity.keepStreak")
+        ? (data.frozen_days ?? []).includes(yesterday)
+          ? `❄️ ${t("activity.frozenWarn")}`
+          : t("activity.keepStreak")
         : t("activity.startToday");
 
   return (

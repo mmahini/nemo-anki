@@ -21,7 +21,8 @@ function emptyDays(): Activity["days"] {
 /**
  * Home's progress strip: the streak as a row of the last two weeks, oldest on
  * the left. A studied day is green — deeper the more cards were reviewed — and
- * a missed one grey. Deliberately small: it sits beside the greeting so the
+ * a missed one grey, and a missed day that a streak freeze bridged is ice blue.
+ * Deliberately small: it sits beside the greeting so the
  * decks to continue are the first thing on the page. Forced LTR like the Stats
  * heatmap, so "today" is always the right-most cell.
  */
@@ -38,6 +39,10 @@ export default function StreakBar({
   const weekday = new Intl.DateTimeFormat(i18n.language, { weekday: "narrow" });
   const streak = activity?.streak ?? 0;
   const done = activity?.today.count ?? 0;
+  const frozen = new Set(activity?.frozen_days ?? []);
+  // Yesterday was frozen and nothing yet today: one more missed day resets it.
+  const yesterday = days.length > 1 ? days[days.length - 2].date : "";
+  const atRisk = streak > 0 && done === 0 && frozen.has(yesterday);
 
   return (
     <Link className="streakbar" to="/app/stats" title={t("activity.viewStats")}>
@@ -57,14 +62,17 @@ export default function StreakBar({
           </span>
         )}
       </span>
+      {atRisk && <span className="streakbar__freeze">❄️ {t("activity.frozenWarn")}</span>}
       <span className="streakbar__days" dir="ltr" role="img" aria-label={t("activity.heatmapAria")}>
         {days.map((d, i) => (
           <span
             key={d.date}
             className={`streakbar__day${i === days.length - 1 ? " streakbar__day--today" : ""}`}
-            title={t("home.dayTitle", { date: d.date, count: d.count })}
+            title={frozen.has(d.date) ? t("activity.frozenDay", { date: d.date }) : t("home.dayTitle", { date: d.date, count: d.count })}
           >
-            <span className="streakbar__cell" data-level={level(d.count)} />
+            <span className="streakbar__cell" data-level={level(d.count)} data-frozen={frozen.has(d.date) || undefined}>
+              {frozen.has(d.date) ? "❄" : null}
+            </span>
             <span className="streakbar__dow">{weekday.format(new Date(d.date + "T00:00:00"))}</span>
           </span>
         ))}

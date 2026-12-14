@@ -399,7 +399,7 @@ export default function Stats() {
               />
               <Tile label={t("activity.allTime")} value={fmtCount(activity.total_reviews)} />
             </div>
-            <ActivityHeatmap days={activity.days} />
+            <ActivityHeatmap days={activity.days} frozen={activity.frozen_days} />
           </ChartCard>
         )}
 

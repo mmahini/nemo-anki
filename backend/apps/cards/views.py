@@ -18,7 +18,7 @@ from apps.subscriptions.quota import AiQuotaMixin, consume_ai_quota
 from core import cdp
 
 from . import scheduler
-from .activity import current_streak
+from .activity import longest_streak, streak_detail
 from .models import (
     Card,
     CardImage,
@@ -463,7 +463,8 @@ class AnswerView(APIView):
 
 class ReviewActivityView(APIView):
     """Per-day review activity for the motivational panel: counts + time spent
-    over a trailing window, plus current/longest streaks."""
+    over a trailing window, plus current/longest streaks. One missed day is a
+    streak freeze; two in a row reset the streak (apps.cards.activity)."""
 
     permission_classes = [IsAuthenticated]
     DAYS = 119  # ~17 weeks of heatmap
@@ -486,16 +487,8 @@ class ReviewActivityView(APIView):
             days.append({"date": day.isoformat(), "count": c, "seconds": round(ms / 1000)})
 
         active = {d for d, (c, _) in by_date.items() if c > 0}
-        streak = current_streak(active, today)
-
-        longest = 0
-        if active:
-            ordered = sorted(active)
-            run = 1
-            longest = 1
-            for a, b in zip(ordered, ordered[1:]):
-                run = run + 1 if (b - a).days == 1 else 1
-                longest = max(longest, run)
+        streak, frozen = streak_detail(active, today)
+        longest = longest_streak(active)
 
         tc, tms = by_date.get(today, (0, 0))
         return Response(
@@ -503,6 +496,8 @@ class ReviewActivityView(APIView):
                 "days": days,
                 "streak": streak,
                 "longest_streak": longest,
+                # Missed days that a streak freeze bridged, newest first.
+                "frozen_days": [d.isoformat() for d in frozen],
                 "active_days": len(active),
                 "today": {"count": tc, "seconds": round(tms / 1000)},
                 "total_reviews": ReviewLog.objects.filter(user=request.user).count(),
