@@ -401,7 +401,10 @@
     "heatmapAria": "Review activity over the last weeks",
     "doneToday": "Reviewed today — keep it going.",
     "keepStreak": "Don't break the streak — a few cards is enough.",
-    "startToday": "Study a deck to start a streak."
+    "startToday": "Study a deck to start a streak.",
+    "frozenWarn": "Yesterday was frozen. Study today or your streak resets.",
+    "frozenDay": "{{date}}: missed, but the streak was frozen ❄️",
+    "frozenLegend": "Frozen (one missed day doesn't break a streak)"
   },
   "dashboard": {
     "studySub": "{{new}} new · {{learning}} learning · {{due}} due",

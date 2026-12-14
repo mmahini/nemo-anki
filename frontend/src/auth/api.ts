@@ -723,6 +723,9 @@ export type ReviewActivity = {
   days: ActivityDay[];
   streak: number;
   longest_streak: number;
+  /** Missed days a streak freeze bridged (one missed day keeps the streak;
+   * two in a row reset it), newest first, as YYYY-MM-DD. */
+  frozen_days?: string[];
   active_days: number;
   today: { count: number; seconds: number };
   total_reviews: number;
