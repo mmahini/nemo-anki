@@ -861,6 +861,9 @@
     "interactive": "Interactive",
     "backBtn": "← Learn",
     "readIn": "Read in",
-    "comingSoon": "More topics are on the way."
+    "comingSoon": "More topics are on the way.",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "copyPrompt": "Copy this link:"
   }
 }

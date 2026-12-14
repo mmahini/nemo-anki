@@ -1,6 +1,7 @@
 import { Link, Navigate } from "react-router-dom";
 
 import { useAuth } from "../auth/AuthContext";
+import { publicTopicPath, TOPICS } from "../lib/topics";
 
 /* Small icons stay inline SVG; the scene illustrations live in
    /public/landing/*.webp (Gemini-generated, see the main nemoapps.xyz
@@ -140,6 +141,7 @@ export default function LandingPage() {
           <a href="#features" className="landing__navlink">Features</a>
           <a href="#ai" className="landing__navlink">How it works</a>
           <a href="#reels" className="landing__navlink">Reels</a>
+          <a href="#grammar" className="landing__navlink">Grammar</a>
           <a href="#about" className="landing__navlink">About</a>
           {/* Always go to /app — ProtectedRoute sends guests to sign-in, so a
               signed-in user is never asked to log in again. */}
@@ -360,6 +362,39 @@ export default function LandingPage() {
             </ul>
           </article>
         </div>
+      </section>
+
+      {/* ---------- GRAMMAR TOPICS ----------
+          Plain <a> links to the public /learn pages (static, crawlable, no
+          sign-in), so search engines and visitors can reach every topic. */}
+      <section className="grammar" id="grammar">
+        <header className="section-head">
+          <span className="section-kicker">Free grammar topics</span>
+          <h2>German grammar, explained properly</h2>
+          <p>
+            One clear model instead of a list to memorise — with pictures, drills and a
+            self-check. Open to everyone, in English and Persian, no sign-up needed.
+          </p>
+        </header>
+        <ol className="grammar__list">
+          {TOPICS.filter((tp) => tp.language === "de").map((tp) => (
+            <li key={tp.slug} className="grammar__item">
+              <a className="grammar__link" href={publicTopicPath(tp, "en")}>
+                <span className="grammar__title">{tp.title.en}</span>
+                <span className="grammar__summary">{tp.summary.en}</span>
+              </a>
+              <span className="grammar__meta">
+                <span>{tp.level}</span>
+                <a href={publicTopicPath(tp, "fa")} lang="fa" hrefLang="fa">
+                  فارسی
+                </a>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="grammar__all">
+          <a href="/learn/de/en">All German topics →</a>
+        </p>
       </section>
 
       {/* ---------- ABOUT ---------- */}

@@ -441,6 +441,19 @@ kbd {
 
 .langs { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 84px 24px; }
 .langs__grid { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+/* Landing: free grammar topics (links to the public /learn pages) */
+.grammar { padding: 84px 24px; }
+.grammar__list { list-style: none; margin: 0 auto; padding: 0; max-width: 940px; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.grammar__item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: border-color .15s, transform .15s; }
+.grammar__item:hover { border-color: var(--brand); transform: translateY(-2px); }
+.grammar__link { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; flex: 1; }
+.grammar__title { font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.grammar__summary { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.55; }
+.grammar__meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: var(--ink-faint); }
+.grammar__meta a { color: var(--brand); text-decoration: none; padding: 4px 8px; border-radius: 8px; background: rgba(76, 110, 245, 0.08); }
+.grammar__all { text-align: center; margin: 26px 0 0; }
+.grammar__all a { color: var(--brand); font-weight: 700; text-decoration: none; }
 @media (max-width: 760px) { .langs__grid { grid-template-columns: 1fr; } }
 .langpanel { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 24px; }
 .langpanel__title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; margin: 0 0 12px; }
@@ -3080,5 +3093,7 @@ body.reels-immersive .reels-feed__pill {
 .topic { max-width: 720px; margin: 0 auto; }
 .topic__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .topic__bar .practice__back { margin: 0; }
+.topic__tools { display: flex; align-items: center; gap: 8px; }
+.topic__share { display: inline-flex; align-items: center; gap: 6px; }
 .topic__frame { display: block; width: 100%; border: 0; background: transparent; }
 .topic__loading { margin-bottom: 12px; }

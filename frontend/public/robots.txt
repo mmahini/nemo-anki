@@ -1,0 +1,10 @@
+# anki.nemowise.com
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /app$
+Disallow: /auth/
+Disallow: /api/
+Disallow: /media/
+
+Sitemap: https://anki.nemowise.com/sitemap.xml

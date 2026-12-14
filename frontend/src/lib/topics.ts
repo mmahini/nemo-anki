@@ -94,6 +94,12 @@ export function findTopic(language: string, slug: string): Topic | undefined {
   return TOPICS.find((t) => t.language === language && t.slug === slug);
 }
 
+/** The topic's public, shareable address (no sign-in needed). Production
+ * rewrites it to the static page; see build/topicsSeo.ts. */
+export function publicTopicPath(topic: Topic, ui: UiLang): string {
+  return `/learn/${topic.language}/${topic.slug}${ui === "en" ? "/en" : ""}`;
+}
+
 export function topicUrl(topic: Topic, ui: UiLang): string {
   return `/topics/${topic.language}/${topic.slug}.${ui}.html`;
 }
