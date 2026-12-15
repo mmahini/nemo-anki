@@ -11,6 +11,7 @@ import {
   type PodcastWordGloss,
 } from "../auth/api";
 import GlossSheet, { type GlossTarget } from "../components/GlossSheet";
+import PodcastReport from "../components/PodcastReport";
 import { formatDuration, levelLabel } from "./Podcasts";
 
 const RATES = [0.75, 0.9, 1, 1.25];
@@ -329,6 +330,25 @@ export default function PodcastEpisode() {
             </a>
           )}
         </div>
+      </div>
+
+      <div className="podcredit">
+        <p className="podcredit__line">
+          {t("podcasts.creditLine", { name: ep.source_info.name, handle: ep.source_info.handle })}
+          {ep.publisher && <span className="podcredit__pub" lang="de"> · {ep.publisher}</span>}
+        </p>
+        <div className="podcredit__links">
+          {ep.source_post_url && (
+            <a href={ep.source_post_url} target="_blank" rel="noreferrer noopener">{t("podcasts.viewPost")}</a>
+          )}
+          {ep.source_info.url && (
+            <a href={ep.source_info.url} target="_blank" rel="noreferrer noopener">
+              {t("podcasts.openChannel", { name: ep.source_info.name, handle: ep.source_info.handle })}
+            </a>
+          )}
+          <PodcastReport source={ep.source_info.slug} episode={{ id: ep.id, title: ep.title }} />
+        </div>
+        <p className="podcredit__notice">{t("podcasts.noticeShort")}</p>
       </div>
 
       <div className="podplayer">

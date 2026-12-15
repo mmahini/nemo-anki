@@ -15,7 +15,10 @@ $PY scripts/podcasts/tg_login.py                      # once; you type the phone
 $PY scripts/podcasts/tg_list.py > /tmp/dhochd.jsonl   # optional: see what's in the channel
 $PY scripts/podcasts/tg_download.py ~/nemo-podcasts/raw   # new episodes only
 $PY scripts/podcasts/align.py ~/nemo-podcasts/raw/*/      # Whisper on the GPU → timed.json
-$PY scripts/podcasts/gloss.py ~/nemo-podcasts/raw/*/      # Gemini, ~$0.02/episode → gloss.json
+$PY scripts/podcasts/gloss.py prep ~/nemo-podcasts/raw/*/   # chunks to translate → <ep>/gloss_parts/in-NN.txt
+# Claude (this session or subagents) writes out-NN.json per chunk, following INSTRUCTIONS.txt
+$PY scripts/podcasts/gloss.py todo ~/nemo-podcasts/raw/*/   # what is still untranslated
+$PY scripts/podcasts/gloss.py merge ~/nemo-podcasts/raw/*/  # validate → gloss.json
 ```
 
 In a git worktree, set `NEMO_SECRETS=/path/to/main/checkout/.secrets`.
@@ -41,8 +44,19 @@ python manage.py import_podcasts ~/nemo-podcasts/raw/* --allow you@example.com
 - **gloss.py** gives every word its lemma and meaning *in its sentence* (so "rührt … um"
   glosses as "umrühren"), plus a Persian and English translation of each sentence.
 
-## Visibility
+## Access
 
-Imported series are **private**: staff and the users passed with `--allow` only. We have
-no right to redistribute this material. Open a series up (Django admin → Podcast series →
-visibility) only once the rights holder agrees.
+Each channel is a **podcast source** (Django admin → Podcast sources). Signed-in users
+see the source card (credit, notice, episode count) and press **Request access**; the
+admin Telegram group gets an alert with a link to approve. Approving a request grants
+every episode of that source; *revoke* takes it back (old media links die with it).
+`access` on the source can also be `open` (all signed-in users) or `private`
+(staff and `allowed_users` only). `--allow` on import adds users to `allowed_users`.
+
+Takedown: untick *is published* on the episode or the source in Django admin. It takes
+effect at once, no redeploy. Users can send a "Report / request removal" from any
+episode; it alerts the admin Telegram group.
+
+Audio and PDFs live under a private prefix in storage with random keys, and are only
+served through `/api/podcasts/episodes/<id>/media/…` with a short-lived signed token
+bound to the user.

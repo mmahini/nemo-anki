@@ -1,16 +1,47 @@
 from django.urls import reverse
 from rest_framework import serializers
 
-from .models import Episode, PodcastSeries
+from .models import Episode, PodcastSource
 
 
-class SeriesSerializer(serializers.ModelSerializer):
+class SourceSerializer(serializers.ModelSerializer):
+    """A source card: credit, what's inside, and this user's access state."""
+
+    series = serializers.SerializerMethodField()
+    episode_count = serializers.SerializerMethodField()
+    levels = serializers.SerializerMethodField()
+    access_state = serializers.SerializerMethodField()
+
     class Meta:
-        model = PodcastSeries
-        fields = ["slug", "title", "description", "language", "publisher", "source_url"]
+        model = PodcastSource
+        fields = ["slug", "name", "handle", "url", "access", "series", "episode_count", "levels", "access_state"]
+
+    def _episodes(self, obj):
+        return Episode.objects.filter(series__source=obj, is_published=True)
+
+    def get_series(self, obj):
+        return [
+            {"slug": s.slug, "title": s.title, "description": s.description, "publisher": s.publisher}
+            for s in obj.series.all()
+        ]
+
+    def get_episode_count(self, obj) -> int:
+        return self._episodes(obj).count()
+
+    def get_levels(self, obj) -> list[str]:
+        order = ["A1", "A2", "B1", "B2", "C1", "C2"]
+        found = {lv for level in self._episodes(obj).values_list("level", flat=True) for lv in level.split("-")}
+        return [lv for lv in order if lv in found]
+
+    def get_access_state(self, obj) -> str:
+        """granted | pending | rejected | revoked | none."""
+        if obj.id in self.context.get("access_ids", set()):
+            return "granted"
+        return self.context.get("request_status", {}).get(obj.id, "none")
 
 
 class EpisodeListSerializer(serializers.ModelSerializer):
+    source = serializers.CharField(source="series.source.slug", read_only=True)
     series = serializers.CharField(source="series.slug", read_only=True)
     series_title = serializers.CharField(source="series.title", read_only=True)
     listened = serializers.SerializerMethodField()
@@ -20,7 +51,7 @@ class EpisodeListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Episode
         fields = [
-            "id", "series", "series_title", "number", "title", "level",
+            "id", "source", "series", "series_title", "number", "title", "level",
             "published_at", "duration_seconds", "listened", "listened_at", "position",
         ]
 
@@ -41,12 +72,20 @@ class EpisodeListSerializer(serializers.ModelSerializer):
 
 
 class EpisodeDetailSerializer(EpisodeListSerializer):
-    series_info = SeriesSerializer(source="series", read_only=True)
+    source_info = serializers.SerializerMethodField()
+    publisher = serializers.CharField(source="series.publisher", read_only=True)
+    source_post_url = serializers.CharField(read_only=True)
     audio_url = serializers.SerializerMethodField()
     pdf_url = serializers.SerializerMethodField()
 
     class Meta(EpisodeListSerializer.Meta):
-        fields = EpisodeListSerializer.Meta.fields + ["series_info", "transcript", "glossary", "audio_url", "pdf_url"]
+        fields = EpisodeListSerializer.Meta.fields + [
+            "source_info", "publisher", "source_post_url", "transcript", "glossary", "audio_url", "pdf_url",
+        ]
+
+    def get_source_info(self, obj):
+        s = obj.series.source
+        return {"slug": s.slug, "name": s.name, "handle": s.handle, "url": s.url}
 
     def _media(self, obj, kind: str):
         from .views import media_token

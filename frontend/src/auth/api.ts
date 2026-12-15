@@ -1506,17 +1506,24 @@ export type PodcastGlossary = {
   sentences?: Record<string, { fa?: string; en?: string; w?: PodcastWordGloss[] }>;
 };
 
-export type PodcastSeriesInfo = {
+export type PodcastAccessState = "granted" | "pending" | "rejected" | "revoked" | "none";
+
+/** A source card (e.g. a Telegram channel): credit, contents and this user's access. */
+export type PodcastSourceCard = {
   slug: string;
-  title: string;
-  description: string;
-  language: string;
-  publisher: string;
-  source_url: string;
+  name: string;
+  handle: string;
+  url: string;
+  access: "request" | "open" | "private";
+  series: { slug: string; title: string; description: string; publisher: string }[];
+  episode_count: number;
+  levels: string[];
+  access_state: PodcastAccessState;
 };
 
 export type PodcastEpisode = {
   id: number;
+  source: string;
   series: string;
   series_title: string;
   number: number;
@@ -1530,7 +1537,10 @@ export type PodcastEpisode = {
 };
 
 export type PodcastEpisodeDetail = PodcastEpisode & {
-  series_info: PodcastSeriesInfo;
+  source_info: { slug: string; name: string; handle: string; url: string };
+  publisher: string;
+  /** The source's own post for this episode (e.g. https://t.me/dhochd/69). */
+  source_post_url: string;
   transcript: PodcastTranscript;
   glossary: PodcastGlossary;
   audio_url: string | null;
@@ -1542,12 +1552,21 @@ export function podcastMediaUrl(path: string | null): string | null {
   return path ? API_BASE_URL + path : null;
 }
 
-export function fetchPodcasts(): Promise<{ series: PodcastSeriesInfo[]; episodes: PodcastEpisode[] }> {
+export function fetchPodcasts(): Promise<{ sources: PodcastSourceCard[]; episodes: PodcastEpisode[] }> {
   return jsonRequest("/api/podcasts/", { method: "GET" });
 }
 
-export function fetchPodcastSummary(): Promise<{ episodes: number; listened: number }> {
+export function fetchPodcastSummary(): Promise<{ sources: number; episodes: number; listened: number }> {
   return jsonRequest("/api/podcasts/summary/", { method: "GET" });
+}
+
+export function requestPodcastAccess(source: string): Promise<{ status: PodcastAccessState | "approved" }> {
+  return jsonRequest(`/api/podcasts/sources/${encodeURIComponent(source)}/request-access/`, { method: "POST" });
+}
+
+/** "Report / request removal" for a source or one of its episodes. */
+export function reportPodcast(payload: { source: string; episode?: number; message?: string }): Promise<{ ok: boolean }> {
+  return jsonRequest("/api/podcasts/report/", { method: "POST", body: JSON.stringify(payload) });
 }
 
 export function fetchPodcastEpisode(id: number): Promise<PodcastEpisodeDetail> {

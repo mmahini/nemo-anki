@@ -3226,3 +3226,40 @@ body.reels-immersive .reels-feed__pill {
   .podplayer { top: calc(var(--safe-t) + 4px); }
   .podrow { padding: 10px 12px; }
 }
+
+/* Podcast sources (cards with credit + notice), episode credit, report. */
+.podsource {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; display: grid; gap: 10px; box-shadow: var(--shadow-sm);
+}
+.podsource__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.podsource__head h2 { margin: 0; font-size: 1.05rem; }
+.podsource__meta, .podsource__series { color: var(--ink-soft); font-size: 0.85rem; margin: 0; }
+.podsource__access { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.podsource__why { color: var(--ink-faint); font-size: 0.8rem; }
+.podsource__granted { color: var(--good); font-weight: 600; font-size: 0.9rem; }
+.podsource__pending {
+  color: #9a6700; background: #fff7d6; border-radius: 999px; padding: 4px 12px; font-size: 0.85rem;
+}
+.podsource__denied { color: var(--ink-soft); font-size: 0.85rem; }
+.podsource__notice, .podcredit__notice {
+  margin: 0; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.6;
+  border-top: 1px solid var(--line-soft); padding-top: 8px;
+}
+.podsource__links, .podcredit__links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; }
+.podsource__links a, .podcredit__links a { color: var(--brand-dark); }
+.podcredit { display: grid; gap: 6px; }
+.podcredit__line { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+.podcredit__notice { border-top: 0; padding-top: 0; }
+.podreport__link {
+  border: 0; background: none; padding: 0; font: inherit; font-size: 0.85rem;
+  color: var(--ink-soft); text-decoration: underline; cursor: pointer;
+}
+.podreport__link:hover { color: var(--again); }
+.podreport { display: grid; gap: 8px; }
+.podreport__what { margin: 0; font-weight: 600; }
+.podreport__help { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+.podreport textarea {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  resize: vertical; min-height: 90px;
+}
