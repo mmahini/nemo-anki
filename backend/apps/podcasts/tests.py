@@ -251,6 +251,36 @@ class PodcastTests(TestCase):
         self.assertEqual(r["Content-Range"], f"bytes 100-1099/{len(AUDIO)}")
         self.assertEqual(b"".join(r.streaming_content), AUDIO[100:1100])
 
+    def test_media_redirects_to_short_lived_signed_url_on_r2(self):
+        from storages.backends.s3 import S3Storage
+
+        from .storage import private_storage
+
+        r2 = S3Storage(
+            bucket_name="b",
+            access_key="k",
+            secret_key="s",
+            endpoint_url="https://acct.r2.cloudflarestorage.com",
+            region_name="auto",
+            custom_domain=None,
+            location="private/podcasts",
+            querystring_auth=True,
+        )
+        private_storage._setup()
+        url = reverse("podcast-media", args=[self.ep.id, "audio"])
+        t = media_token(self.member.id, self.ep.id, "audio")
+        with patch.object(private_storage, "_wrapped", r2):
+            r = APIClient().get(url, {"t": t}, HTTP_RANGE="bytes=0-99")
+            self.assertEqual(r.status_code, 302)
+            loc = r["Location"]
+            self.assertTrue(loc.startswith("https://acct.r2.cloudflarestorage.com/b/private/podcasts/"))
+            self.assertIn("X-Amz-Expires=300", loc)
+            self.assertIn("response-content-type=audio%2Fmpeg", loc)
+            self.assertIn("no-store", r["Cache-Control"])
+            # Every request re-checks access: once revoked, no new link.
+            PodcastAccessRequest.objects.filter(user=self.member, source=self.source).update(status=REVOKED)
+            self.assertEqual(APIClient().get(url, {"t": t}).status_code, 404)
+
     def test_media_rejects_bad_or_foreign_tokens(self):
         url = reverse("podcast-media", args=[self.ep.id, "audio"])
         self.assertEqual(APIClient().get(url, {"t": "nope"}).status_code, 403)

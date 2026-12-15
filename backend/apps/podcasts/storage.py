@@ -6,7 +6,8 @@ models' docstring). So they get their own storage:
 
   * no custom domain, and object keys are random UUIDs under `private/podcasts/`;
   * the browser never sees the object key or an R2 URL. Audio and PDFs are
-    streamed through `EpisodeMediaView`, which checks a short-lived signed token.
+    reached through `EpisodeMediaView`, which checks a signed token and access,
+    then redirects to a storage URL signed for a few minutes.
 
 `PODCASTS_R2_BUCKET` moves the files into a separate, non-public bucket when one
 exists. Without R2 configured (local dev, tests) files go to MEDIA_ROOT/private_podcasts.

@@ -15,7 +15,7 @@ import mimetypes
 import re
 
 from django.core import signing
-from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseRedirect, StreamingHttpResponse
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -39,6 +39,9 @@ from .serializers import EpisodeDetailSerializer, EpisodeListSerializer, SourceS
 TOKEN_SALT = "podcasts.media"
 TOKEN_MAX_AGE = 12 * 60 * 60
 MEDIA_KINDS = {"audio": "audio", "pdf": "pdf"}
+# Lifetime of the storage URL the media endpoint redirects to. Short, so a copied
+# link stops working soon; the player asks the endpoint again when it expires.
+SIGNED_URL_TTL = 5 * 60
 CHUNK = 256 * 1024
 # Longest answer to one Range request. Browsers ask for "bytes=N-" and then read
 # at playback speed; with gunicorn's two sync workers an open-ended stream would
@@ -194,7 +197,14 @@ class EpisodeProgressView(APIView):
 
 
 class EpisodeMediaView(APIView):
-    """GET /api/podcasts/episodes/<id>/media/<kind>/?t=<token> — stream audio or PDF."""
+    """GET /api/podcasts/episodes/<id>/media/<kind>/?t=<token> — audio or PDF.
+
+    Checks the token and the user's access on every request (so revoking access
+    takes effect at once), then redirects to a storage URL that is signed for a
+    few minutes. Range requests and the bytes go straight to storage, never
+    through the app's workers. Without R2 (local dev, tests) the file is
+    streamed from disk instead.
+    """
 
     permission_classes = [AllowAny]
     authentication_classes: list = []
@@ -215,7 +225,31 @@ class EpisodeMediaView(APIView):
         field = getattr(episode, MEDIA_KINDS[kind])
         if not field:
             raise Http404
+        url = _signed_url(field, kind, episode)
+        if url:
+            resp = HttpResponseRedirect(url)
+            resp["Cache-Control"] = "no-store, private"
+            resp["Referrer-Policy"] = "no-referrer"
+            return resp
         return _stream(field, request.headers.get("Range"))
+
+
+def _signed_url(field, kind: str, episode) -> str | None:
+    """A short-lived signed storage URL, or None when storage can't sign (disk)."""
+    storage = field.storage
+    storage = getattr(storage, "_wrapped", storage)
+    if not hasattr(storage, "bucket_name"):
+        return None
+    ctype = "audio/mpeg" if kind == "audio" else "application/pdf"
+    filename = f"{episode.series.slug}-{episode.number or episode.pk}.{'mp3' if kind == 'audio' else 'pdf'}"
+    return storage.url(
+        field.name,
+        parameters={
+            "ResponseContentType": ctype,
+            "ResponseContentDisposition": f'inline; filename="{filename}"',
+        },
+        expire=SIGNED_URL_TTL,
+    )
 
 
 def _stream(field, range_header: str | None):
