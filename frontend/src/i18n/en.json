@@ -902,6 +902,26 @@
     "deck": "Deck",
     "addToDeck": "Add to deck",
     "added": "Added",
-    "noDecks": "Create a deck first, then you can add words to it."
+    "noDecks": "Create a deck first, then you can add words to it.",
+    "fromSource": "Podcasts from {{name}} ({{handle}})",
+    "episodeCount_one": "{{count}} episode",
+    "episodeCount_other": "{{count}} episodes",
+    "requestAccess": "Request access",
+    "requestWhy": "An admin approves each request.",
+    "accessPending": "Request sent, waiting for approval.",
+    "accessGranted": "You have access",
+    "accessDenied": "Access wasn't approved.",
+    "notice": "These podcasts come from the public Telegram channel {{name}} ({{handle}}) and appear here with the channel admin's permission, to make listening and studying easier. All rights belong to their owners. If you hold rights to an episode, or there is any restriction on its use, let the channel admin or us know and we'll remove it promptly.",
+    "noticeShort": "Shown here with the channel admin's permission. All rights belong to their owners.",
+    "creditLine": "Source: {{name}} ({{handle}})",
+    "openChannel": "{{name}} on Telegram",
+    "viewPost": "This episode on Telegram",
+    "report": "Report / request removal",
+    "reportTitle": "Report or request removal",
+    "reportHelp": "Tell us what's wrong, or that you hold rights to this content. An admin sees it right away.",
+    "reportPlaceholder": "Your message (optional)",
+    "reportSend": "Send",
+    "reportThanks": "Thanks. An admin has been notified and will look at it promptly.",
+    "noSources": "No podcasts yet."
   }
 }

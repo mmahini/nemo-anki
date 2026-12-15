@@ -32,9 +32,9 @@ export default function Home() {
   // Books is a doorway most users never need — it only earns a slot once they
   // actually have a book (their own or shared with them).
   const [hasBooks, setHasBooks] = useState(false);
-  // Podcasts are private per user (see apps/podcasts): the doorway shows only
-  // to someone with at least one episode they're allowed to hear.
-  const [podcasts, setPodcasts] = useState<{ episodes: number; listened: number } | null>(null);
+  // Podcasts: the doorway shows whenever there's a source card to see (most
+  // need an access request first); the badge counts unheard episodes.
+  const [podcasts, setPodcasts] = useState<{ sources: number; episodes: number; listened: number } | null>(null);
 
   useEffect(() => {
     fetchDecks()
@@ -125,7 +125,7 @@ export default function Home() {
           <span aria-hidden>↓</span>
           {t("home.importTitle")}
         </Link>
-        {podcasts && podcasts.episodes > 0 && (
+        {podcasts && podcasts.sources > 0 && (
           <Link className="homechip" to="/app/podcasts" title={t("home.podcastsBody")}>
             <span aria-hidden>🎧</span>
             {t("home.podcastsTitle")}

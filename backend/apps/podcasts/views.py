@@ -1,5 +1,6 @@
-"""Podcasts API. Everything is scoped by `visible_episodes(user)`, so private
-series simply don't exist for anyone outside their allow-list.
+"""Podcasts API. Signed-in users only. Episode content (transcript, glosses,
+audio, PDF) is scoped by `visible_episodes(user)`: sources the user has been
+granted (approved request, open source, allow-list, or staff).
 
 Media is never handed out as a storage URL. The detail response carries
 `/api/podcasts/episodes/<id>/media/<kind>/?t=<token>`: the token is signed,
@@ -23,8 +24,17 @@ from rest_framework.views import APIView
 
 from django.contrib.auth import get_user_model
 
-from .models import EpisodeProgress, visible_episodes
-from .serializers import EpisodeDetailSerializer, EpisodeListSerializer, SeriesSerializer
+from . import notifications
+from .models import (
+    APPROVED,
+    EpisodeProgress,
+    PodcastAccessRequest,
+    PodcastReport,
+    accessible_source_ids,
+    listed_sources,
+    visible_episodes,
+)
+from .serializers import EpisodeDetailSerializer, EpisodeListSerializer, SourceSerializer
 
 TOKEN_SALT = "podcasts.media"
 TOKEN_MAX_AGE = 12 * 60 * 60
@@ -45,26 +55,34 @@ def _progress_map(user, episodes) -> dict[int, EpisodeProgress]:
     return {p.episode_id: p for p in EpisodeProgress.objects.filter(user=user, episode__in=episodes)}
 
 
-class PodcastListView(APIView):
-    """GET /api/podcasts/ — the library: series and episodes this user can see, with progress.
+def _source_context(request, sources) -> dict:
+    user = request.user
+    reqs = {r.source_id: r.status for r in PodcastAccessRequest.objects.filter(user=user, source__in=sources)}
+    return {"request": request, "access_ids": accessible_source_ids(user), "request_status": reqs}
 
-    `?level=B2` narrows to episodes whose level mentions that CEFR step
+
+class PodcastListView(APIView):
+    """GET /api/podcasts/ — the library.
+
+    `sources`: every source card this user may see, with its credit, episode
+    count, levels and this user's access state. `episodes`: only episodes of
+    sources they have access to. `?level=B2` narrows episodes to a CEFR step
     ("A2-B1" matches both A2 and B1).
     """
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
+        sources = list(listed_sources(request.user))
         episodes = visible_episodes(request.user)
         level = (request.query_params.get("level") or "").upper()
         if re.fullmatch(r"[ABC][12]", level):
             episodes = episodes.filter(level__contains=level)
         episodes = list(episodes)
-        series = {e.series_id: e.series for e in episodes}
         ctx = {"request": request, "progress": _progress_map(request.user, episodes)}
         return Response(
             {
-                "series": SeriesSerializer(sorted(series.values(), key=lambda s: (s.position, s.title)), many=True).data,
+                "sources": SourceSerializer(sources, many=True, context=_source_context(request, sources)).data,
                 "episodes": EpisodeListSerializer(episodes, many=True, context=ctx).data,
             }
         )
@@ -77,11 +95,55 @@ class PodcastSummaryView(APIView):
 
     def get(self, request):
         episodes = visible_episodes(request.user)
-        total = episodes.count()
         listened = EpisodeProgress.objects.filter(
             user=request.user, episode__in=episodes, listened_at__isnull=False
         ).count()
-        return Response({"episodes": total, "listened": listened})
+        return Response(
+            {"sources": listed_sources(request.user).count(), "episodes": episodes.count(), "listened": listened}
+        )
+
+
+class RequestAccessView(APIView):
+    """POST /api/podcasts/sources/<slug>/request-access/ — ask staff for a source's episodes.
+
+    Idempotent while pending. A rejected or revoked request isn't reopened from
+    here: staff can change it in the admin.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, slug):
+        source = listed_sources(request.user).filter(slug=slug).first()
+        if source is None:
+            raise Http404
+        if source.id in accessible_source_ids(request.user):
+            return Response({"status": APPROVED})
+        req, created = PodcastAccessRequest.objects.get_or_create(user=request.user, source=source)
+        if created:
+            notifications.notify_access_request(req, request)
+        return Response({"status": req.status}, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+
+
+class ReportView(APIView):
+    """POST /api/podcasts/report/ {source, episode?, message?} — "Report / request removal"."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        source = listed_sources(request.user).filter(slug=request.data.get("source", "")).first()
+        if source is None:
+            raise Http404
+        episode = None
+        if request.data.get("episode"):
+            episode = visible_episodes(request.user).filter(
+                pk=request.data.get("episode"), series__source=source
+            ).first()
+            if episode is None:
+                raise Http404
+        message = str(request.data.get("message") or "")[:2000]
+        report = PodcastReport.objects.create(user=request.user, source=source, episode=episode, message=message)
+        notifications.notify_report(report, request)
+        return Response({"ok": True}, status=status.HTTP_201_CREATED)
 
 
 class EpisodeDetailView(APIView):
