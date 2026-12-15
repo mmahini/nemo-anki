@@ -8,6 +8,8 @@ import Modal from "./Modal";
 /** What the reader tapped or selected, with whatever meaning was precomputed for it. */
 export type GlossTarget = {
   kind: "word" | "phrase";
+  /** Set when a whole sentence was picked with its button. */
+  sentenceIndex?: number;
   /** The text as it appears in the transcript. */
   text: string;
   /** Dictionary form ("die Zwiebel", "umrühren") when known. */

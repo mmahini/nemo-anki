@@ -890,7 +890,7 @@
     "speed": "Playback speed",
     "follow": "Follow text",
     "following": "Following ✓",
-    "hint": "Tap any word for its meaning. Select a phrase or sentence to translate it.",
+    "hint": "Tap any word for its meaning. Tap the bubble at the end of a sentence to translate it, or select a phrase.",
     "hintNoGloss": "Tap a word or select a sentence to add it to a deck.",
     "wordTitle": "Word",
     "phraseTitle": "Phrase",
@@ -922,6 +922,7 @@
     "reportPlaceholder": "Your message (optional)",
     "reportSend": "Send",
     "reportThanks": "Thanks. An admin has been notified and will look at it promptly.",
-    "noSources": "No podcasts yet."
+    "noSources": "No podcasts yet.",
+    "sentenceButton": "Translate this sentence"
   }
 }

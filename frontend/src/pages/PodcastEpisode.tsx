@@ -217,7 +217,33 @@ export default function PodcastEpisode() {
 
   const sentenceText = (s: PodcastSentence) => s.w.map((w) => w[0]).join(" ");
 
+  function openSentence(si: number, rect: DOMRect) {
+    const s = sentences.get(si);
+    if (!s) return;
+    const sg = ep?.glossary.sentences?.[String(si)];
+    const sentenceMeaning = sg ? { fa: sg.fa, en: sg.en } : undefined;
+    window.getSelection()?.removeAllRanges();
+    setGloss({
+      kind: "phrase",
+      text: sentenceText(s),
+      sentence: sentenceText(s),
+      meaning: sentenceMeaning,
+      sentenceMeaning,
+      rect,
+      start: s.a,
+      sentenceIndex: si,
+    });
+  }
+
   function onTranscriptClick(e: MouseEvent<HTMLDivElement>) {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-sbtn]");
+    if (btn) {
+      e.preventDefault();
+      const si = Number(btn.dataset.sbtn);
+      const el = sentenceEls.current.get(si) ?? btn;
+      openSentence(si, el.getBoundingClientRect());
+      return;
+    }
     const sel = window.getSelection();
     if (sel && !sel.isCollapsed && sel.toString().trim().includes(" ")) return; // a phrase: handled below
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-t]");
@@ -391,14 +417,14 @@ export default function PodcastEpisode() {
           b.k === "h" ? (
             <h2 key={bi} className="podtext__h">
               {b.s.map((s) => (
-                <Sentence key={s.i} s={s} timedIndex={timedIndex} timed={timed} sentenceEls={sentenceEls} />
+                <Sentence key={s.i} s={s} timedIndex={timedIndex} timed={timed} sentenceEls={sentenceEls} selected={gloss?.sentenceIndex === s.i} label={t("podcasts.sentenceButton")} />
               ))}
             </h2>
           ) : (
             <p key={bi} className={`podtext__p ${b.sp ? "podtext__p--turn" : ""}`}>
               {b.sp && <span className="podtext__sp">{b.sp}</span>}
               {b.s.map((s) => (
-                <Sentence key={s.i} s={s} timedIndex={timedIndex} timed={timed} sentenceEls={sentenceEls} />
+                <Sentence key={s.i} s={s} timedIndex={timedIndex} timed={timed} sentenceEls={sentenceEls} selected={gloss?.sentenceIndex === s.i} label={t("podcasts.sentenceButton")} />
               ))}
             </p>
           ),
@@ -415,7 +441,11 @@ function Sentence({
   timedIndex,
   timed,
   sentenceEls,
+  selected,
+  label,
 }: {
+  selected: boolean;
+  label: string;
   s: PodcastSentence;
   timedIndex: Map<string, number>;
   timed: React.MutableRefObject<Timed[]>;
@@ -423,7 +453,7 @@ function Sentence({
 }) {
   return (
     <span
-      className="ps"
+      className={selected ? "ps ps--sel" : "ps"}
       data-sent={s.i}
       ref={(el) => {
         if (el) sentenceEls.current.set(s.i, el);
@@ -451,6 +481,17 @@ function Sentence({
           </span>
         );
       })}
+      <button type="button" className="ps__btn" data-sbtn={s.i} aria-label={label} title={label}>
+        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">
+          <path
+            d="M4 4h12a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 14h-6l-4 3v-3H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 4Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>{" "}
     </span>
   );
 }
