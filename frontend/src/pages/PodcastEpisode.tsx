@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import {
   fetchPodcastEpisode,
+  podcastMediaUrl,
   savePodcastProgress,
   type PodcastEpisodeDetail,
   type PodcastSentence,
@@ -323,7 +324,7 @@ export default function PodcastEpisode() {
             {listened ? `✓ ${t("podcasts.listened")}` : t("podcasts.markListened")}
           </button>
           {ep.pdf_url && (
-            <a className="btn btn--ghost btn--sm" href={ep.pdf_url} target="_blank" rel="noreferrer">
+            <a className="btn btn--ghost btn--sm" href={podcastMediaUrl(ep.pdf_url) ?? undefined} target="_blank" rel="noreferrer">
               {t("podcasts.pdf")}
             </a>
           )}
@@ -332,7 +333,7 @@ export default function PodcastEpisode() {
 
       <div className="podplayer">
         {ep.audio_url && (
-          <audio ref={audio} src={ep.audio_url} controls preload="metadata" className="podplayer__audio" />
+          <audio ref={audio} src={podcastMediaUrl(ep.audio_url) ?? undefined} controls preload="metadata" className="podplayer__audio" />
         )}
         <div className="podplayer__row">
           <button className="btn btn--ghost btn--sm" onClick={() => skip(-5)} aria-label={t("podcasts.back5")}>

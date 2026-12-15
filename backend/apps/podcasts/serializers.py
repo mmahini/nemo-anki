@@ -53,9 +53,11 @@ class EpisodeDetailSerializer(EpisodeListSerializer):
 
         if not getattr(obj, kind):
             return None
+        # A path, not an absolute URL: behind Render's proxy Django would build
+        # http:// links. The client prefixes its own API origin.
         request = self.context["request"]
         path = reverse("podcast-media", args=[obj.id, kind])
-        return request.build_absolute_uri(f"{path}?t={media_token(request.user.id, obj.id, kind)}")
+        return f"{path}?t={media_token(request.user.id, obj.id, kind)}"
 
     def get_audio_url(self, obj):
         return self._media(obj, "audio")

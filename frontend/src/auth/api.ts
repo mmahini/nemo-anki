@@ -1537,6 +1537,11 @@ export type PodcastEpisodeDetail = PodcastEpisode & {
   pdf_url: string | null;
 };
 
+/** Media links come back as API paths; this makes them loadable by <audio>/<a>. */
+export function podcastMediaUrl(path: string | null): string | null {
+  return path ? API_BASE_URL + path : null;
+}
+
 export function fetchPodcasts(): Promise<{ series: PodcastSeriesInfo[]; episodes: PodcastEpisode[] }> {
   return jsonRequest("/api/podcasts/", { method: "GET" });
 }

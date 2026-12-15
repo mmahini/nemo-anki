@@ -93,7 +93,7 @@ class PodcastTests(TestCase):
 
     def test_detail_hides_storage_paths(self):
         data = self.client_for(self.owner).get(reverse("podcast-episode", args=[self.ep.id])).json()
-        self.assertIn("/api/podcasts/episodes/", data["audio_url"])
+        self.assertTrue(data["audio_url"].startswith("/api/podcasts/episodes/"))
         self.assertIn("?t=", data["audio_url"])
         self.assertNotIn(self.ep.audio.name, data["audio_url"])
         self.assertIsNone(data["pdf_url"])
