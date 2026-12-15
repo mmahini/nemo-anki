@@ -3154,15 +3154,71 @@ body.reels-immersive .reels-feed__pill {
 .podep__listened { background: var(--good); border-color: var(--good); color: #fff; }
 .podep__hint { margin: 0; color: var(--ink-soft); font-size: 0.85rem; }
 
-/* The player stays on screen while the transcript scrolls under it. */
+/* The player stays on screen while the transcript scrolls: a card stuck to the
+   top on wide screens, a bar fixed to the bottom edge on phones (below). */
 .podplayer {
-  position: sticky; top: calc(var(--safe-t) + 8px); z-index: 5;
+  position: sticky; top: calc(var(--safe-t) + 8px); z-index: 25;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 10px 12px; box-shadow: var(--shadow-md); display: grid; gap: 8px;
+  padding: 10px 14px 12px; box-shadow: var(--shadow-md); display: grid; gap: 6px;
+  direction: ltr;
 }
-.podplayer__audio { width: 100%; height: 40px; }
-.podplayer__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-.podplayer__follow--on { color: var(--brand-dark); }
+.podplayer__seek { display: flex; align-items: center; gap: 10px; }
+.podplayer__time {
+  font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--ink-soft);
+  min-width: 2.6em; text-align: center;
+}
+.podplayer__range {
+  flex: 1; min-width: 0; height: 22px; margin: 0; background: transparent;
+  -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: none;
+}
+.podplayer__range::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 99px;
+  background: linear-gradient(to right, var(--brand) var(--pct, 0%), var(--line) var(--pct, 0%));
+}
+.podplayer__range::-moz-range-track { height: 4px; border-radius: 99px; background: var(--line); }
+.podplayer__range::-moz-range-progress { height: 4px; border-radius: 99px; background: var(--brand); }
+.podplayer__range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%;
+  background: var(--brand); border: 0; box-shadow: 0 1px 4px rgba(20, 28, 46, 0.25);
+}
+.podplayer__range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--brand); border: 0; }
+.podplayer__controls {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+}
+.podplayer__controls > .podplayer__chip:first-child { justify-self: start; }
+.podplayer__controls > .podplayer__chip:last-child { justify-self: end; }
+.podplayer__main { display: flex; align-items: center; gap: 14px; }
+.podplayer__play {
+  width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: var(--brand); color: #fff;
+  box-shadow: 0 4px 14px rgba(76, 110, 245, 0.35);
+  transition: transform 0.1s, background-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.podplayer__play:hover { background: var(--brand-dark); }
+.podplayer__play:active { transform: scale(0.94); }
+.podplayer__play--busy { animation: podplayer-pulse 1s ease-in-out infinite; }
+@keyframes podplayer-pulse { 50% { opacity: 0.7; } }
+.podplayer__icon {
+  position: relative; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.podplayer__icon:hover { background: var(--line-soft); }
+.podplayer__icon:active { transform: scale(0.92); }
+.podplayer__icon span {
+  position: absolute; inset: 0; display: grid; place-items: center; padding-top: 2px;
+  font-size: 0.58rem; font-weight: 800;
+}
+.podplayer__chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-soft); font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.podplayer__chip:hover { color: var(--ink); }
+.podplayer__chip--on { color: var(--brand-dark); border-color: rgba(76, 110, 245, 0.45); background: rgba(76, 110, 245, 0.08); }
 
 .podtext {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -3235,7 +3291,20 @@ body.reels-immersive .reels-feed__pill {
 
 @media (max-width: 640px) {
   .podtext { padding: 14px 14px 45vh; font-size: 1.05rem; }
-  .podplayer { top: calc(var(--safe-t) + 4px); }
+  /* Phones: a bar pinned to the bottom edge, in thumb reach. The episode page
+     is a sub-page, so there is no tab bar underneath it. */
+  .podplayer {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0;
+    border-radius: 20px 20px 0 0; border-width: 1px 0 0;
+    padding: 8px max(14px, var(--safe-r)) calc(10px + var(--safe-b)) max(14px, var(--safe-l));
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 -6px 24px rgba(20, 28, 46, 0.12);
+  }
+  .podplayer__chiplabel { display: none; }
+  .podplayer__chip { padding: 0 10px; }
+  .podep { padding-bottom: calc(130px + var(--safe-b)); }
   .podrow { padding: 10px 12px; }
 }
 

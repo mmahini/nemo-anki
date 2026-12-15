@@ -11,10 +11,10 @@ import {
   type PodcastWordGloss,
 } from "../auth/api";
 import GlossSheet, { type GlossTarget } from "../components/GlossSheet";
+import PodcastPlayer from "../components/PodcastPlayer";
 import PodcastReport from "../components/PodcastReport";
 import { formatDuration, levelLabel } from "./Podcasts";
 
-const RATES = [0.75, 0.9, 1, 1.25];
 const SAVE_EVERY = 15; // seconds of playback between progress saves
 const FOLLOW_PAUSE_MS = 6000; // after the reader scrolls, stop auto-scrolling this long
 const LISTENED_AT = 0.95; // share of the episode that counts as "listened"
@@ -361,11 +361,6 @@ export default function PodcastEpisode() {
     setGloss(null);
   }
 
-  function skip(by: number) {
-    const a = audio.current;
-    if (a) a.currentTime = Math.max(0, a.currentTime + by);
-  }
-
   if (error) return <div className="podep"><p className="pod-error">{error}</p></div>;
   if (!ep) return <div className="podep"><p className="pod-muted">{t("common.loading")}</p></div>;
 
@@ -418,38 +413,21 @@ export default function PodcastEpisode() {
         <p className="podcredit__notice">{t("podcasts.noticeShort")}</p>
       </div>
 
-      <div className="podplayer">
-        {ep.audio_url && (
-          <audio ref={audio} src={podcastMediaUrl(ep.audio_url) ?? undefined} controls preload="metadata" className="podplayer__audio" />
-        )}
-        <div className="podplayer__row">
-          <button className="btn btn--ghost btn--sm" onClick={() => skip(-5)} aria-label={t("podcasts.back5")}>
-            ↺ 5
-          </button>
-          <div className="segmented segmented--sm" role="group" aria-label={t("podcasts.speed")}>
-            {RATES.map((r) => (
-              <button
-                key={r}
-                className={`segmented__btn ${rate === r ? "segmented__btn--on" : ""}`}
-                aria-pressed={rate === r}
-                onClick={() => setRate(r)}
-              >
-                {r}×
-              </button>
-            ))}
-          </div>
-          <button
-            className={`btn btn--sm ${follow ? "btn--ghost podplayer__follow--on" : "btn--ghost"}`}
-            onClick={() => {
-              setFollow((f) => !f);
-              lastUserScroll.current = 0;
-            }}
-            aria-pressed={follow}
-          >
-            {follow ? t("podcasts.following") : t("podcasts.follow")}
-          </button>
-        </div>
-      </div>
+      {ep.audio_url && (
+        <audio ref={audio} src={podcastMediaUrl(ep.audio_url) ?? undefined} preload="metadata" />
+      )}
+      <PodcastPlayer
+        audio={audio}
+        rate={rate}
+        onRate={setRate}
+        follow={follow}
+        onFollow={() => {
+          setFollow((f) => !f);
+          lastUserScroll.current = 0;
+        }}
+        title={ep.title}
+        series={ep.series_title}
+      />
 
       <p className="podep__hint">{hasGloss ? t("podcasts.hint") : t("podcasts.hintNoGloss")}</p>
 
