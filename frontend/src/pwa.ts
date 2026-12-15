@@ -12,6 +12,7 @@ export const PWA_UPDATE_EVENT = "nemo:pwa-update";
 
 let updateSW: ((reloadPage?: boolean) => Promise<void>) | null = null;
 let updateReady = false;
+let swRegistration: ServiceWorkerRegistration | null = null;
 
 /** Register the service worker and keep it fresh. `registerType: "prompt"`
  * (see vite.config.ts) parks a detected update in "waiting" until the user
@@ -28,6 +29,7 @@ export function initPwaUpdates(): void {
     },
     onRegisteredSW(_url, registration) {
       if (!registration) return;
+      swRegistration = registration;
       window.setInterval(() => {
         registration.update().catch(() => {});
       }, UPDATE_CHECK_INTERVAL_MS);
@@ -50,7 +52,31 @@ export function pwaUpdateReady(): boolean {
   return updateReady;
 }
 
-/** Activate the waiting service worker and reload onto the new version. */
+/** How long to wait for the new service worker to take over before
+ * reloading anyway. */
+const UPDATE_FALLBACK_MS = 4000;
+
+/** Activate the waiting service worker and reload onto the new version.
+ *
+ * Never leaves the app stuck on "Updating…": when several deploys land in a
+ * row, the worker the prompt was raised for can be replaced by a newer one
+ * while it waits, and the plugin's own skip-waiting message then goes to a
+ * discarded worker, so the "controlling" event it reloads on never fires.
+ * So also tell whichever worker is waiting now to take over, reload as soon
+ * as any new worker controls the page, and reload regardless after a few
+ * seconds (a plain reload is enough once the new worker is active, and at
+ * worst shows the current version again). */
 export function applyPwaUpdate(): Promise<void> {
-  return updateSW ? updateSW(true) : Promise.resolve();
+  let reloaded = false;
+  const reload = () => {
+    if (reloaded) return;
+    reloaded = true;
+    window.location.reload();
+  };
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("controllerchange", reload, { once: true });
+  }
+  swRegistration?.waiting?.postMessage({ type: "SKIP_WAITING" });
+  window.setTimeout(reload, UPDATE_FALLBACK_MS);
+  return (updateSW ? updateSW(true) : Promise.resolve()).catch(() => reload());
 }
