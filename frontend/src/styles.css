@@ -3180,12 +3180,23 @@ body.reels-immersive .reels-feed__pill {
 .ps { border-radius: 4px; transition: background-color 0.2s; }
 .ps--now { background: #fff7d6; box-shadow: 0 0 0 3px #fff7d6; }
 .pw { cursor: pointer; border-radius: 3px; }
+.ps--sel { background: #e6efff; box-shadow: 0 0 0 3px #e6efff; }
+.ps__btn {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 22px; height: 22px; margin-inline-start: -2px; padding: 0; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--brand-dark);
+  cursor: pointer; opacity: 0.35; user-select: none; -webkit-user-select: none;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+.ps:hover .ps__btn, .ps__btn:focus-visible, .ps--sel .ps__btn { opacity: 1; }
+.ps__btn:hover { background: #e6efff; }
+@media (hover: none) { .ps__btn { opacity: 0.6; } }
 .pw:hover { background: var(--line-soft); }
 .pw--now { background: #ffd84d; box-shadow: 0 0 0 2px #ffd84d; }
 .pw--dir { cursor: default; color: var(--ink-faint); font-style: italic; }
 .pw--dir:hover { background: none; }
 
-.gloss { display: grid; gap: 10px; }
+.gloss { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .gloss__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .gloss__lemma { font-size: 1.3rem; font-weight: 700; }
 .gloss__form { color: var(--ink-soft); font-size: 0.9rem; }
@@ -3200,17 +3211,18 @@ body.reels-immersive .reels-feed__pill {
 .gloss__context p { margin: 0; }
 .gloss__context-tr { color: var(--ink-soft); }
 .gloss__play { justify-self: start; }
-.gloss__card { display: grid; gap: 8px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.gloss__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
 .gloss__field { display: grid; gap: 3px; font-size: 0.78rem; color: var(--ink-soft); }
 .gloss__field input, .gloss__add select {
   font: inherit; font-size: 0.95rem; color: var(--ink); padding: 7px 10px;
   border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); min-width: 0;
 }
 .gloss__add { display: flex; gap: 8px; }
-.gloss__add select { flex: 1; }
+.gloss__add select { flex: 1; min-width: 0; }
+.gloss__add button { flex: none; }
 
 .glosspop {
-  position: fixed; z-index: 60; width: min(360px, calc(100vw - 16px));
+  position: fixed; z-index: 60; width: min(380px, calc(100vw - 16px));
   max-height: min(70vh, 520px); overflow: auto;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow-md); padding: 14px 16px;
