@@ -49,6 +49,8 @@ export default function PodcastEpisode() {
   const cur = useRef<{ w: number; s: number }>({ w: -1, s: -1 });
   const lastUserScroll = useRef(0);
   const lastSaved = useRef(0);
+  const lastRecover = useRef(0);
+  const wantPlay = useRef(false);
   const followRef = useRef(follow);
   followRef.current = follow;
 
@@ -145,6 +147,38 @@ export default function PodcastEpisode() {
       if (!listened && a.duration && a.currentTime / a.duration >= LISTENED_AT) markListened(true);
     };
     const onEnded = () => markListened(true);
+    // The audio URL redirects to a storage link that lives a few minutes. When
+    // it has expired (a seek or a pause long after loading), ask for a fresh
+    // one and carry on from the same spot. At most once every 10 s, so a
+    // real failure doesn't loop.
+    const onError = () => {
+      if (Date.now() - lastRecover.current < 10_000) return;
+      lastRecover.current = Date.now();
+      const at = a.currentTime || lastSaved.current;
+      const resume = wantPlay.current;
+      fetchPodcastEpisode(ep.id)
+        .then((fresh) => {
+          const url = podcastMediaUrl(fresh.audio_url);
+          if (!url) return;
+          a.addEventListener(
+            "loadedmetadata",
+            () => {
+              a.currentTime = at;
+              if (resume) a.play().catch(() => {});
+            },
+            { once: true },
+          );
+          a.src = url;
+          a.load();
+        })
+        .catch(() => {});
+    };
+    const onIntent = () => {
+      wantPlay.current = !a.paused;
+    };
+    a.addEventListener("error", onError);
+    a.addEventListener("play", onIntent);
+    a.addEventListener("pause", onIntent);
     a.addEventListener("play", onPlay);
     a.addEventListener("pause", onPause);
     a.addEventListener("seeked", onSeeked);
@@ -157,6 +191,9 @@ export default function PodcastEpisode() {
       a.removeEventListener("seeked", onSeeked);
       a.removeEventListener("timeupdate", onTime);
       a.removeEventListener("ended", onEnded);
+      a.removeEventListener("error", onError);
+      a.removeEventListener("play", onIntent);
+      a.removeEventListener("pause", onIntent);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ep, listened, highlight]);
