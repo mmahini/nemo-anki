@@ -50,6 +50,8 @@ export default function PodcastEpisode() {
   const lastUserScroll = useRef(0);
   const lastSaved = useRef(0);
   const lastRecover = useRef(0);
+  // Last position actually played; a reload of the source resets currentTime to 0.
+  const lastPos = useRef(0);
   const wantPlay = useRef(false);
   const followRef = useRef(follow);
   followRef.current = follow;
@@ -139,10 +141,12 @@ export default function PodcastEpisode() {
     };
     const onPause = () => {
       cancelAnimationFrame(raf);
-      save(a.currentTime);
+      if (a.readyState > 0) save(a.currentTime);
     };
     const onSeeked = () => highlight(a.currentTime, true);
     const onTime = () => {
+      if (a.readyState === 0) return; // source reloading: keep the old spot
+      lastPos.current = a.currentTime;
       if (Math.abs(a.currentTime - lastSaved.current) >= SAVE_EVERY) save(a.currentTime);
       if (!listened && a.duration && a.currentTime / a.duration >= LISTENED_AT) markListened(true);
     };
@@ -154,7 +158,7 @@ export default function PodcastEpisode() {
     const onError = () => {
       if (Date.now() - lastRecover.current < 10_000) return;
       lastRecover.current = Date.now();
-      const at = a.currentTime || lastSaved.current;
+      const at = a.readyState > 0 ? a.currentTime : lastPos.current || lastSaved.current;
       const resume = wantPlay.current;
       fetchPodcastEpisode(ep.id)
         .then((fresh) => {
