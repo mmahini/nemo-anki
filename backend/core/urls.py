@@ -24,6 +24,7 @@ urlpatterns = [
     path("api/", include("apps.buddy.urls")),
     path("api/", include("apps.classroom.urls")),
     path("api/", include("apps.reels.urls")),
+    path("api/", include("apps.podcasts.urls")),
 ]
 
 if settings.DEBUG:

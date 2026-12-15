@@ -1,0 +1,7 @@
+# Local-only tooling for the podcast pipeline (never installed on the server).
+telethon
+cryptg
+pymupdf
+mlx-whisper   # Apple Silicon GPU transcription (default)
+stable-ts     # CPU fallback: align.py --cpu
+requests

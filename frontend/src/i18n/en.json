@@ -60,7 +60,10 @@
     "dayTitle": "{{date}}: {{count}} cards",
     "shortcutsAria": "More",
     "removeBookmark": "Remove bookmark — take {{name}} off Home",
-    "noBookmarks": "No bookmarked decks. Bookmark a deck from its ⋯ menu to keep it here."
+    "noBookmarks": "No bookmarked decks. Bookmark a deck from its ⋯ menu to keep it here.",
+    "podcastsTitle": "Podcasts",
+    "podcastsBody": "Listen to German podcasts with a transcript that follows along.",
+    "podcastsNew": "{{count}} new"
   },
   "studyBuddy": {
     "title": "Study Buddy",
@@ -865,5 +868,40 @@
     "share": "Share",
     "linkCopied": "Link copied",
     "copyPrompt": "Copy this link:"
+  },
+  "podcasts": {
+    "title": "Podcasts",
+    "lede": "Listen with the transcript. Tap a word for its meaning, or select a sentence.",
+    "back": "← Home",
+    "backToLibrary": "← Podcasts",
+    "tabNew": "To listen",
+    "tabListened": "Listened",
+    "levelFilter": "Filter by level",
+    "allLevels": "All levels",
+    "seriesFilter": "Filter by series",
+    "allSeries": "All series",
+    "emptyNew": "Nothing left here: you've listened to everything at this level.",
+    "emptyListened": "Episodes you finish show up here with a green tick.",
+    "inProgress": "Partly listened",
+    "listened": "Listened",
+    "markListened": "Mark as listened",
+    "pdf": "Transcript PDF",
+    "back5": "Back 5 seconds",
+    "speed": "Playback speed",
+    "follow": "Follow text",
+    "following": "Following ✓",
+    "hint": "Tap any word for its meaning. Select a phrase or sentence to translate it.",
+    "hintNoGloss": "Tap a word or select a sentence to add it to a deck.",
+    "wordTitle": "Word",
+    "phraseTitle": "Phrase",
+    "noMeaning": "No translation yet. Type one below.",
+    "playSentence": "Play this sentence",
+    "cardFront": "Card front",
+    "cardBack": "Meaning",
+    "cardBackPlaceholder": "Type the meaning",
+    "deck": "Deck",
+    "addToDeck": "Add to deck",
+    "added": "Added",
+    "noDecks": "Create a deck first, then you can add words to it."
   }
 }

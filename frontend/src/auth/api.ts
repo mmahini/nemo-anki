@@ -1488,3 +1488,73 @@ export function makeCardsFromReel(id: number): Promise<{ deck: number }> {
     body: "{}",
   });
 }
+
+// ====== Podcasts ======
+// Private-by-default library (see backend apps/podcasts). Transcripts carry
+// word timings and precomputed glosses, so playback and lookups need no AI.
+
+/** A transcript word: [text] when untimed, or [text, start, end] in seconds. */
+export type PodcastWord = [string] | [string, number, number];
+export type PodcastSentence = { i: number; a: number | null; b: number | null; w: PodcastWord[] };
+export type PodcastBlock = { k: "h" | "p"; sp: string | null; s: PodcastSentence[] };
+export type PodcastTranscript = { v: number; title: string; duration: number; blocks: PodcastBlock[] };
+
+/** One word as glossed in context: [token index, lemma, fa, en, part of speech?]. */
+export type PodcastWordGloss = [number, string, string, string, string?];
+export type PodcastGlossary = {
+  v?: number;
+  sentences?: Record<string, { fa?: string; en?: string; w?: PodcastWordGloss[] }>;
+};
+
+export type PodcastSeriesInfo = {
+  slug: string;
+  title: string;
+  description: string;
+  language: string;
+  publisher: string;
+  source_url: string;
+};
+
+export type PodcastEpisode = {
+  id: number;
+  series: string;
+  series_title: string;
+  number: number;
+  title: string;
+  level: string;
+  published_at: string | null;
+  duration_seconds: number;
+  listened: boolean;
+  listened_at: string | null;
+  position: number;
+};
+
+export type PodcastEpisodeDetail = PodcastEpisode & {
+  series_info: PodcastSeriesInfo;
+  transcript: PodcastTranscript;
+  glossary: PodcastGlossary;
+  audio_url: string | null;
+  pdf_url: string | null;
+};
+
+export function fetchPodcasts(): Promise<{ series: PodcastSeriesInfo[]; episodes: PodcastEpisode[] }> {
+  return jsonRequest("/api/podcasts/", { method: "GET" });
+}
+
+export function fetchPodcastSummary(): Promise<{ episodes: number; listened: number }> {
+  return jsonRequest("/api/podcasts/summary/", { method: "GET" });
+}
+
+export function fetchPodcastEpisode(id: number): Promise<PodcastEpisodeDetail> {
+  return jsonRequest(`/api/podcasts/episodes/${id}/`, { method: "GET" });
+}
+
+export function savePodcastProgress(
+  id: number,
+  payload: { position?: number; listened?: boolean },
+): Promise<{ position: number; listened: boolean; listened_at: string | null }> {
+  return jsonRequest(`/api/podcasts/episodes/${id}/progress/`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
