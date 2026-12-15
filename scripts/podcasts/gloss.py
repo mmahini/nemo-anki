@@ -8,7 +8,8 @@ chunks and merges the answers, so the work is checkpointed per chunk and can res
     gloss.py todo  ~/nemo-podcasts/raw/*/    # lists chunks that still have no out-NN.json
     gloss.py merge ~/nemo-podcasts/raw/*/    # validates out-NN.json files -> <ep>/gloss.json
 
-An in-NN.txt has one German sentence per line, each word tagged with its index:
+An in-NN.txt has one German sentence per line, each word tagged with its index
+(numbers and punctuation appear untagged: translate them, but give them no "w" entry):
     12: Jemand[0] brät[1] Zwiebeln[2] an[3] …[4]
 The matching out-NN.json must be:
     {"sentences": [{"i": 12, "fa": "<Persian sentence>", "en": "<English sentence>",
@@ -67,7 +68,7 @@ def prep(ep: Path) -> int:
         path = parts / f"in-{k:02d}.txt"
         if not path.exists():
             lines = [
-                f"{s['i']}: " + " ".join(f"{w[0]}[{ti}]" for ti, w in enumerate(s["w"]) if is_word(w[0]))
+                f"{s['i']}: " + " ".join(f"{w[0]}[{ti}]" if is_word(w[0]) else w[0] for ti, w in enumerate(s["w"]))
                 for s in sents[start:start + CHUNK]
             ]
             path.write_text("\n".join(lines) + "\n")
