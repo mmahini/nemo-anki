@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { readLastDeck, saveLastDeck } from "../lib/lastDeck";
 import { useTranslation } from "react-i18next";
 
 import { createCard, fetchDecks, type Article, type CardType, type Deck } from "../auth/api";
@@ -25,7 +26,6 @@ export type GlossTarget = {
   start?: number | null;
 };
 
-const LAST_DECK_KEY = "podcasts.lastDeck";
 const ARTICLES: Article[] = ["der", "die", "das"];
 
 function splitArticle(lemma: string): { article: Article; word: string } {
@@ -92,6 +92,7 @@ export default function GlossSheet({
 
   const [decks, setDecks] = useState<Deck[] | null>(null);
   const [deckId, setDeckId] = useState<number | null>(null);
+  const userId = user?.id;
   const [front, setFront] = useState(defaultFront);
   const [back, setBack] = useState(defaultBack);
   const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
@@ -110,12 +111,12 @@ export default function GlossSheet({
       .then((all) => {
         const own = all.filter((d) => d.is_owner).sort((a, b) => a.full_name.localeCompare(b.full_name));
         setDecks(own);
-        const last = Number(localStorage.getItem(LAST_DECK_KEY));
+        const last = readLastDeck(userId);
         const pick = own.find((d) => d.id === last) ?? own.find((d) => d.language === "de") ?? own[0];
         setDeckId(pick?.id ?? null);
       })
       .catch(() => setDecks([]));
-  }, []);
+  }, [userId]);
 
   async function add() {
     if (!deckId || !front.trim()) return;
@@ -132,7 +133,7 @@ export default function GlossSheet({
         language: "de",
         example: isWord ? target.sentence : "",
       });
-      localStorage.setItem(LAST_DECK_KEY, String(deckId));
+      saveLastDeck(userId, deckId);
       setState("saved");
     } catch (err) {
       setError(err instanceof Error ? err.message : t("common.error"));
@@ -205,7 +206,11 @@ export default function GlossSheet({
           <div className="gloss__add">
             <select
               value={deckId ?? ""}
-              onChange={(e) => setDeckId(Number(e.target.value))}
+              onChange={(e) => {
+                const id = Number(e.target.value);
+                setDeckId(id);
+                if (id) saveLastDeck(userId, id);
+              }}
               aria-label={t("podcasts.deck")}
               disabled={!decks}
             >
