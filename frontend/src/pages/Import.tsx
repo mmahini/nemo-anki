@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { useAuth } from "../auth/AuthContext";
+import { readLastDeck, saveLastDeck } from "../lib/lastDeck";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -25,25 +27,6 @@ import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
 import { getTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
 
-const LAST_DECK_KEY = "nemo-anki.importDeck";
-
-function readLastDeck(): number | "" {
-  try {
-    const v = Number(localStorage.getItem(LAST_DECK_KEY));
-    return v > 0 ? v : "";
-  } catch {
-    return "";
-  }
-}
-
-function saveLastDeck(id: number) {
-  try {
-    localStorage.setItem(LAST_DECK_KEY, String(id));
-  } catch {
-    /* ignore */
-  }
-}
-
 type Stage = "input" | "review";
 type Tab = "paste" | "books" | "anki";
 
@@ -53,7 +36,8 @@ export default function ImportPage() {
   const [decks, setDecks] = useState<Deck[]>([]);
 
   const [stage, setStage] = useState<Stage>("input");
-  const [deckId, setDeckId] = useState<number | "">(readLastDeck);
+  const userId = useAuth().user?.id;
+  const [deckId, setDeckId] = useState<number | "">(() => readLastDeck(userId) ?? "");
   // What the target deck's cards look like: its language decides the front,
   // its existing backs decide the language new backs are written in.
   const [profile, setProfile] = useState<DeckProfile | null>(null);
@@ -270,7 +254,7 @@ export default function ImportPage() {
                   onChange={(e) => {
                     const id = e.target.value ? Number(e.target.value) : "";
                     setDeckId(id);
-                    if (id !== "") saveLastDeck(id);
+                    if (id !== "") saveLastDeck(userId, id);
                   }}
                 >
                   <option value="">{t("import.chooseDeck")}</option>
