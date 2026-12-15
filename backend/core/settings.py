@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "apps.buddy",
     "apps.classroom",
     "apps.reels",
+    "apps.podcasts",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -134,6 +135,8 @@ R2_ACCOUNT_ID = os.getenv("R2_ACCOUNT_ID", "")
 R2_BUCKET = os.getenv("R2_BUCKET", "")
 R2_PUBLIC_DOMAIN = os.getenv("R2_PUBLIC_DOMAIN", "")
 R2_LOCATION_PREFIX = os.getenv("R2_LOCATION_PREFIX", "").strip("/")
+# Optional separate, non-public bucket for private podcast media (apps.podcasts.storage).
+PODCASTS_R2_BUCKET = os.getenv("PODCASTS_R2_BUCKET", "")
 
 if R2_ACCESS_KEY and R2_SECRET_KEY and R2_ACCOUNT_ID and R2_BUCKET:
     _r2_options = {

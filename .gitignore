@@ -53,3 +53,7 @@ Thumbs.db
 *.tsbuildinfo
 docs/SESSION_NOTES.md
 
+
+# Telegram (Telethon) sessions: local-only, never commit
+*.session
+*.session-journal

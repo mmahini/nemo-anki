@@ -67,6 +67,12 @@ export default defineConfig(({ mode }) => {
           importScripts: ["push-sw.js"],
           runtimeCaching: [
             {
+              // Podcast audio/PDFs: private, large and fetched with Range
+              // requests. Straight to the network, never into a cache.
+              urlPattern: ({ url }) => /^\/api\/podcasts\/episodes\/\d+\/media\//.test(url.pathname),
+              handler: "NetworkOnly",
+            },
+            {
               urlPattern: ({ url }) => url.pathname.startsWith("/api/"),
               handler: "NetworkFirst",
               options: {

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
   fetchActivity,
   fetchBooks,
+  fetchPodcastSummary,
   fetchDecks,
   fetchReelsUnseenCount,
   fetchSharedBooks,
@@ -31,6 +32,9 @@ export default function Home() {
   // Books is a doorway most users never need — it only earns a slot once they
   // actually have a book (their own or shared with them).
   const [hasBooks, setHasBooks] = useState(false);
+  // Podcasts are private per user (see apps/podcasts): the doorway shows only
+  // to someone with at least one episode they're allowed to hear.
+  const [podcasts, setPodcasts] = useState<{ episodes: number; listened: number } | null>(null);
 
   useEffect(() => {
     fetchDecks()
@@ -45,6 +49,9 @@ export default function Home() {
       .catch(() => {});
     Promise.all([fetchBooks().catch(() => []), fetchSharedBooks().catch(() => [])])
       .then(([own, shared]) => setHasBooks(own.length > 0 || shared.length > 0))
+      .catch(() => {});
+    fetchPodcastSummary()
+      .then(setPodcasts)
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -118,6 +125,17 @@ export default function Home() {
           <span aria-hidden>↓</span>
           {t("home.importTitle")}
         </Link>
+        {podcasts && podcasts.episodes > 0 && (
+          <Link className="homechip" to="/app/podcasts" title={t("home.podcastsBody")}>
+            <span aria-hidden>🎧</span>
+            {t("home.podcastsTitle")}
+            {podcasts.episodes > podcasts.listened && (
+              <span className="homechip__badge">
+                {t("home.podcastsNew", { count: Math.min(podcasts.episodes - podcasts.listened, 99) })}
+              </span>
+            )}
+          </Link>
+        )}
         {hasBooks && (
           <Link className="homechip" to="/app/books" title={t("home.booksBody")}>
             <span aria-hidden>📖</span>

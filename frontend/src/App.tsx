@@ -29,6 +29,8 @@ import Support from "./pages/Support";
 import Subscribe from "./pages/Subscribe";
 import Classroom from "./pages/Classroom";
 import Reels from "./pages/Reels";
+import Podcasts from "./pages/Podcasts";
+import PodcastEpisode from "./pages/PodcastEpisode";
 import Settings from "./pages/Settings";
 import Learn from "./pages/Learn";
 import Topic from "./pages/Topic";
@@ -104,6 +106,8 @@ export default function App() {
               <Route path="/app/subscribe" element={<Subscribe />} />
               <Route path="/app/classroom" element={<Classroom />} />
               <Route path="/app/reels" element={<Reels />} />
+              <Route path="/app/podcasts" element={<Podcasts />} />
+              <Route path="/app/podcasts/:episodeId" element={<PodcastEpisode />} />
               <Route path="/app/learn" element={<Learn />} />
               <Route path="/app/learn/:language/:slug" element={<Topic />} />
             </Route>
