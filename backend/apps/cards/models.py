@@ -258,6 +258,29 @@ class ReviewLog(models.Model):
         indexes = [models.Index(fields=["user", "-reviewed_at"])]
 
 
+class CustomReviewLog(models.Model):
+    """One answer given in a *custom review* — an extra pass over a filtered
+    set of a deck's cards (see apps/cards/custom_review.py).
+
+    Kept apart from ReviewLog on purpose: a custom review never touches a
+    card's schedule, so it must not count towards the daily limits, the
+    streak, the retention stats or undo either — all of which read ReviewLog.
+    These rows only record that the practice happened, for the activity panel.
+    """
+
+    card = models.ForeignKey(Card, on_delete=models.CASCADE, related_name="custom_review_logs")
+    user = models.ForeignKey(
+        "accounts.User", on_delete=models.CASCADE, related_name="custom_review_logs"
+    )
+    rating = models.PositiveSmallIntegerField(choices=ReviewLog.RATING_CHOICES)
+    time_ms = models.PositiveIntegerField(default=0)
+    reviewed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-reviewed_at"]
+        indexes = [models.Index(fields=["user", "-reviewed_at"])]
+
+
 class CardImage(models.Model):
     """A photo shown on a card's answer side. Always attached to the primary
     (forward) card so both directions of a note share the same images."""

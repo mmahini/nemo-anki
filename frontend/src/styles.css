@@ -2135,6 +2135,7 @@ kbd {
 /* Streak freeze: a single missed day that kept the streak alive. */
 .streakbar__cell[data-frozen] { background: #d6ecfb; color: #3b8fd6; display: grid; place-items: center; font-size: 0.7rem; line-height: 1; }
 .streakbar__freeze { font-size: 0.78rem; font-weight: 600; color: #2b7bbf; }
+.streakbar__custom { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
 @media (max-width: 640px) {
   .streakbar { width: 100%; }
   .streakbar__days { grid-template-columns: repeat(14, minmax(0, 1fr)); }
@@ -3343,4 +3344,51 @@ body.reels-immersive .reels-feed__pill {
 .podreport textarea {
   font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm);
   resize: vertical; min-height: 90px;
+}
+
+/* ---------- Custom review (pages/CustomReview.tsx) ----------
+   Setup screen for an extra, schedule-free pass over chosen cards. Chips are
+   multi-select filters; the segmented controls are single choices. */
+.creview {
+  width: 100%; max-width: 720px; margin: 0 auto;
+  padding: 24px var(--gutter-r) calc(40px + var(--safe-b)) var(--gutter-l);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.creview__title { margin: 0; font-size: 1.5rem; }
+.creview__deck { margin: -12px 0 0; color: var(--ink-soft); font-weight: 600; }
+.creview__note {
+  margin: 0; padding: 10px 14px; border-radius: var(--radius-sm);
+  background: var(--line-soft); color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5;
+}
+.creview__badge {
+  font-size: 0.8rem; font-weight: 700; color: var(--brand-dark);
+  background: var(--line-soft); padding: 4px 12px; border-radius: 999px;
+}
+.creview__presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.creview__group h2 {
+  margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.creview__row { display: flex; flex-wrap: wrap; gap: 18px 28px; }
+.creview__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.creview__chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  font: inherit; font-size: 0.88rem; font-weight: 600;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.creview__chip:hover { color: var(--ink); border-color: var(--ink-faint); }
+.creview__chip.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.creview__check { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+.creview__check input { width: 18px; height: 18px; accent-color: var(--brand); }
+.creview__hint { margin: 8px 0 0; color: var(--ink-faint); font-size: 0.85rem; }
+.creview__start {
+  position: sticky; bottom: 0; margin-top: 6px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 14px 0 calc(6px + var(--safe-b)); background: var(--bg); border-top: 1px solid var(--line);
+}
+.creview__count { font-weight: 700; color: var(--ink-soft); }
+.creview__doneactions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+@media (max-width: 640px) {
+  .creview__start .btn { flex: 1; justify-content: center; }
 }

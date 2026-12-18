@@ -716,6 +716,62 @@ export function undoLastAnswer(): Promise<Card> {
   return jsonRequest<Card>("/api/cards/undo/", { method: "POST" });
 }
 
+// ====== Custom review ======
+// An extra pass over a filtered set of a deck's cards. Answers are logged
+// apart from the normal routine: no card's schedule changes, and the daily
+// limits, streak and stats don't count them (backend apps/cards/custom_review.py).
+
+export type CustomReviewFilters = {
+  /** Card types, plus "noun" (a vocab card with a German article). [] = all. */
+  types: string[];
+  /** new / learning / review / suspended. [] = everything but suspended. */
+  states: string[];
+  /** Only review cards whose next review is at least this many days away. */
+  dueAfter: number | null;
+  /** Only cards forgotten at least once. */
+  lapsed: boolean;
+  direction: "" | "forward" | "reverse";
+  order: "random" | "deck" | "hardest";
+  /** null = every matching card (the server caps it at 500). */
+  limit: number | null;
+};
+
+function customReviewQuery(f: CustomReviewFilters, extra: Record<string, string> = {}): string {
+  const p = new URLSearchParams(extra);
+  if (f.types.length) p.set("types", f.types.join(","));
+  if (f.states.length) p.set("states", f.states.join(","));
+  if (f.dueAfter != null) p.set("due_after", String(f.dueAfter));
+  if (f.lapsed) p.set("lapsed", "1");
+  if (f.direction) p.set("direction", f.direction);
+  p.set("order", f.order);
+  if (f.limit != null) p.set("limit", String(f.limit));
+  return p.toString();
+}
+
+export function countCustomReview(deckId: number, f: CustomReviewFilters): Promise<{ total: number }> {
+  return jsonRequest(`/api/decks/${deckId}/custom-review/?${customReviewQuery(f, { count: "1" })}`, {
+    method: "GET",
+  });
+}
+
+export function fetchCustomReview(
+  deckId: number,
+  f: CustomReviewFilters,
+): Promise<{ total: number; cards: Card[] }> {
+  return jsonRequest(`/api/decks/${deckId}/custom-review/?${customReviewQuery(f)}`, { method: "GET" });
+}
+
+export function answerCustomReview(cardId: number, rating: 1 | 2 | 3 | 4, timeMs = 0): Promise<{ id: number }> {
+  return jsonRequest(`/api/cards/${cardId}/custom-answer/`, {
+    method: "POST",
+    body: JSON.stringify({ rating, time_ms: timeMs }),
+  });
+}
+
+export function undoCustomReview(): Promise<{ card: number }> {
+  return jsonRequest("/api/cards/custom-undo/", { method: "POST" });
+}
+
 // ====== Activity / stats ======
 
 export type ActivityDay = { date: string; count: number; seconds: number };
@@ -729,6 +785,8 @@ export type ReviewActivity = {
   active_days: number;
   today: { count: number; seconds: number };
   total_reviews: number;
+  /** Custom reviews — extra practice kept out of the streak and the counts above. */
+  custom?: { today: number; today_seconds: number; total: number };
 };
 
 export function fetchActivity(): Promise<ReviewActivity> {

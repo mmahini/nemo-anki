@@ -200,7 +200,8 @@
     "unseen": "{{count}} not started",
     "cardCount": "{{count}} cards",
     "subdeckCount_one": "{{count}} sub-deck",
-    "subdeckCount_other": "{{count}} sub-decks"
+    "subdeckCount_other": "{{count}} sub-decks",
+    "customReview": "🎯 Custom review…"
   },
   "library": {
     "title": "Deck library",
@@ -387,7 +388,9 @@
     "nothingToColour": "Nothing to colour — the cards are already coloured, or no German nouns were found.",
     "mnemonicCardTitle": "Generate an AI memory aid for this card",
     "mnemonicShowTitle": "Show the memory aid",
-    "autotypeTitle": "Check every card and set its type automatically from its content"
+    "autotypeTitle": "Check every card and set its type automatically from its content",
+    "customReview": "Custom review",
+    "customReviewHint": "Go over chosen cards of this deck without changing their schedule"
   },
   "activity": {
     "dayStreak": "day streak",
@@ -407,7 +410,10 @@
     "startToday": "Study a deck to start a streak.",
     "frozenWarn": "Yesterday was frozen. Study today or your streak resets.",
     "frozenDay": "{{date}}: missed, but the streak was frozen ❄️",
-    "frozenLegend": "Frozen (one missed day doesn't break a streak)"
+    "frozenLegend": "Frozen (one missed day doesn't break a streak)",
+    "customHint": "Custom reviews today — extra practice, not counted in the streak",
+    "customToday_one": "{{count}} card in custom review today",
+    "customToday_other": "{{count}} cards in custom review today"
   },
   "dashboard": {
     "studySub": "{{new}} new · {{learning}} learning · {{due}} due",
@@ -929,5 +935,73 @@
     "reportThanks": "Thanks. An admin has been notified and will look at it promptly.",
     "noSources": "No podcasts yet.",
     "sentenceButton": "Translate this sentence"
+  },
+  "customReview": {
+    "backBtn": "← Deck",
+    "badge": "Custom review",
+    "title": "Custom review",
+    "note": "Extra practice on the cards you pick. It doesn't change any card's schedule, and it doesn't count towards your daily reviews, streak or stats.",
+    "preset": {
+      "whole": "Whole deck",
+      "longAgo": "Not due for a month+",
+      "forgotten": "Ones I've forgotten"
+    },
+    "types": "Card types",
+    "all": "All",
+    "allStates": "All (not suspended)",
+    "type": {
+      "noun": "Nouns",
+      "verb": "Verbs",
+      "adjective": "Adjectives",
+      "adverb": "Adverbs",
+      "preposition": "Prepositions",
+      "vocab": "All words (vocab)",
+      "perfekt": "Perfekt forms",
+      "sentence": "Sentences",
+      "connector": "Connectors",
+      "grammar": "Grammar"
+    },
+    "states": "Status",
+    "state": {
+      "new": "Unseen",
+      "learning": "Learning",
+      "review": "In review",
+      "suspended": "Suspended"
+    },
+    "nextReview": "Next review",
+    "due": {
+      "any": "Any time",
+      "7": "1 week+ away",
+      "30": "1 month+ away",
+      "90": "3 months+ away",
+      "180": "6 months+ away"
+    },
+    "dueHint": "Only cards you already know whose next review is still that far off — the ones you haven't seen in a long while.",
+    "lapsed": "Only cards I've forgotten at least once",
+    "direction": "Direction",
+    "dir": {
+      "both": "Both",
+      "forward": "Word → meaning",
+      "reverse": "Meaning → word"
+    },
+    "order": "Order",
+    "orders": {
+      "random": "Shuffled",
+      "deck": "Deck order",
+      "hardest": "Hardest first"
+    },
+    "limit": "How many",
+    "matching_one": "{{count}} card matches",
+    "matching_other": "{{count}} cards match",
+    "start_one": "Start · {{count}} card",
+    "start_other": "Start · {{count}} cards",
+    "remaining": "Cards left in this round",
+    "doneTitle": "Round finished",
+    "doneSummary": "{{cards}} cards reviewed — you knew {{knew}} on the first try.",
+    "doneNote": "Practice only: your cards' schedules are unchanged.",
+    "againMissed_one": "Go over the {{count}} I missed",
+    "againMissed_other": "Go over the {{count}} I missed",
+    "newRound": "New custom review",
+    "backToDeck": "Back to deck"
   }
 }
