@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Card, CustomReviewLog, ReviewLog
+from .models import Card, CustomReviewLog, CustomReviewSession, ReviewLog
 
 
 @admin.register(Card)
@@ -22,3 +22,9 @@ class CustomReviewLogAdmin(admin.ModelAdmin):
     list_display = ("card", "user", "rating", "reviewed_at")
     list_filter = ("rating",)
     search_fields = ("card__front", "user__email")
+
+
+@admin.register(CustomReviewSession)
+class CustomReviewSessionAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "deck", "answers", "created_at", "finished_at")
+    search_fields = ("user__email", "deck__name")

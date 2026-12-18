@@ -12,6 +12,11 @@ from .views import (
     CardImageView,
     CardListView,
     CustomAnswerView,
+    CustomReviewSessionAnswerView,
+    CustomReviewSessionListView,
+    CustomReviewSessionRetryView,
+    CustomReviewSessionUndoView,
+    CustomReviewSessionView,
     CustomReviewView,
     CustomUndoView,
     ReviewActivityView,
@@ -37,5 +42,20 @@ urlpatterns = [
     path("cards/<int:pk>/images/", CardImageView.as_view(), name="card-images"),
     path("cards/<int:pk>/images/<int:img_id>/", CardImageDetailView.as_view(), name="card-image-detail"),
     path("decks/<int:pk>/study/", StudyView.as_view(), name="deck-study"),
+    path("custom-reviews/", CustomReviewSessionListView.as_view(), name="custom-review-list"),
+    path("custom-reviews/<int:pk>/", CustomReviewSessionView.as_view(), name="custom-review-detail"),
+    path(
+        "custom-reviews/<int:pk>/answer/",
+        CustomReviewSessionAnswerView.as_view(),
+        name="custom-review-answer",
+    ),
+    path(
+        "custom-reviews/<int:pk>/undo/", CustomReviewSessionUndoView.as_view(), name="custom-review-undo"
+    ),
+    path(
+        "custom-reviews/<int:pk>/retry/",
+        CustomReviewSessionRetryView.as_view(),
+        name="custom-review-retry",
+    ),
     path("decks/<int:pk>/custom-review/", CustomReviewView.as_view(), name="deck-custom-review"),
 ]

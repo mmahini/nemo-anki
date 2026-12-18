@@ -656,7 +656,9 @@
     "readEmpty": "Get a passage, then read it aloud.",
     "typeHint": "Type a message in {{lang}} to get started.",
     "tab_quiz": "Quiz",
-    "sub_quiz": "A short placement test to find your level."
+    "sub_quiz": "A short placement test to find your level.",
+    "tab_custom": "Custom review",
+    "sub_custom": "Go over chosen cards of a deck, without touching their schedule."
   },
   "welcome": {
     "nameTitle": "What should I call you?",
@@ -1002,6 +1004,26 @@
     "againMissed_one": "Go over the {{count}} I missed",
     "againMissed_other": "Go over the {{count}} I missed",
     "newRound": "New custom review",
-    "backToDeck": "Back to deck"
+    "backToDeck": "Back to deck",
+    "allTypes": "All types",
+    "listSep": ", ",
+    "lapsedShort": "forgotten before",
+    "retryRound": "Missed ones",
+    "roundProgress": "{{done}} of {{total}} done · {{date}}",
+    "roundDone": "Finished {{date}} · knew {{knew}} of {{total}}",
+    "continue": "Continue",
+    "view": "View",
+    "discard": "Discard this round",
+    "discardConfirm": "Discard this unfinished round? Your answers stay in your activity.",
+    "unfinished": "Unfinished custom reviews",
+    "unfinishedHere": "Unfinished rounds of this deck",
+    "history": "Finished custom reviews",
+    "historyHere": "Earlier custom reviews of this deck",
+    "seeAll": "All custom reviews →",
+    "startNew": "Start a new one",
+    "pickDeck": "Deck",
+    "chooseCards": "Choose cards →",
+    "noneUnfinished": "Nothing half-done — start one above.",
+    "noDecks": "Make a deck first, then you can review any part of it here."
   }
 }

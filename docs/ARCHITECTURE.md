@@ -36,7 +36,10 @@ Three Docker services, same shape as the sibling nemo-* projects.
 | `POST /api/cards/bulk/` | bulk-create (import "Proceed") |
 | `POST /api/cards/undo/` | undo last answer |
 | `GET /api/decks/<id>/custom-review/` | custom review: a deck's cards narrowed by filters (`types`, `states`, `due_after`, `lapsed`, `direction`, `order`, `limit`; `count=1` for just the total) |
-| `POST /api/cards/<id>/custom-answer/` · `/cards/custom-undo/` | log / unlog a custom-review answer — never reschedules, kept out of ReviewLog (streak, limits, stats) |
+| `POST /api/decks/<id>/custom-review/` | start a saved custom review round (same filters, as JSON) — its cards are dealt and fixed so it can be resumed |
+| `GET /api/custom-reviews/` (`?status=active\|finished`, `?deck=`) · `GET/DELETE /api/custom-reviews/<id>/` | list rounds · resume one (remaining queue + cards) · discard it |
+| `POST /api/custom-reviews/<id>/answer/` · `/undo/` · `/retry/` | answer the round's card (logs it, moves the queue; never reschedules, kept out of ReviewLog) · take back the latest answer · new round of the first-try misses |
+| `POST /api/cards/<id>/custom-answer/` · `/cards/custom-undo/` | older unsaved custom-review answers (kept for cached clients) |
 | `POST /api/import/parse/` | text → draft cards |
 | `GET /api/health/` | liveness |
 

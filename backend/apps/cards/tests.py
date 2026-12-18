@@ -14,7 +14,7 @@ from apps.subscriptions.plans import TRIAL_DAILY_AI_LIMIT
 
 from . import scheduler
 from .activity import streak_summary
-from .models import Card, CustomReviewLog, ReviewLog
+from .models import Card, CustomReviewLog, CustomReviewSession, ReviewLog
 
 User = get_user_model()
 
@@ -969,3 +969,129 @@ class CustomReviewTests(APITestCase):
         )
         res = self.client.post(reverse("card-custom-answer", args=[card.id]), {"rating": 3})
         self.assertEqual(res.status_code, 404)
+
+
+class CustomReviewSessionTests(APITestCase):
+    """Saved custom review rounds: started once, resumed any time, kept as
+    history when finished — and still never touching a card's schedule."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(email="learner@example.com")
+        self.client.force_authenticate(self.user)
+        self.config = DeckConfig.objects.create(user=self.user)
+        self.deck = Deck.objects.create(user=self.user, name="German", config=self.config)
+        self.now = timezone.now()
+        self.cards = [
+            Card.objects.create(deck=self.deck, front=f, card_type="vocab", article="der", position=i)
+            for i, f in enumerate(["Tisch", "Stuhl", "Hund"])
+        ]
+        Card.objects.create(deck=self.deck, front="gehen", card_type="verb", position=9)
+
+    def _start(self, **body):
+        res = self.client.post(
+            reverse("deck-custom-review", args=[self.deck.id]),
+            {"types": ["noun"], "order": "deck", **body},
+            format="json",
+        )
+        self.assertEqual(res.status_code, 201, res.data)
+        return res.data
+
+    def _answer(self, sid, card_id, rating):
+        return self.client.post(
+            reverse("custom-review-answer", args=[sid]), {"card": card_id, "rating": rating}
+        )
+
+    def test_start_deals_the_matching_cards_and_saves_the_round(self):
+        data = self._start()
+        ids = [c.id for c in self.cards]
+        self.assertEqual(data["queue"], ids)
+        self.assertEqual([c["id"] for c in data["cards"]], ids)
+        self.assertEqual((data["total"], data["remaining"]), (3, 3))
+        self.assertEqual(data["filters"]["types"], ["noun"])
+        self.assertIsNone(data["finished_at"])
+
+    def test_start_with_no_matches_is_refused(self):
+        res = self.client.post(
+            reverse("deck-custom-review", args=[self.deck.id]), {"types": ["grammar"]}, format="json"
+        )
+        self.assertEqual(res.status_code, 400)
+        self.assertFalse(CustomReviewSession.objects.exists())
+
+    def test_resume_picks_up_where_it_was_left(self):
+        sid = self._start()["id"]
+        a, b, c = (x.id for x in self.cards)
+        self._answer(sid, a, 3)
+        self._answer(sid, b, 1)  # Again: back of the queue
+        # "Closing the app": a fresh GET is all the client has.
+        data = self.client.get(reverse("custom-review-detail", args=[sid])).data
+        self.assertEqual(data["queue"], [c, b])
+        self.assertEqual((data["remaining"], data["answered"], data["knew"], data["missed"]), (2, 2, 1, 1))
+        active = self.client.get(reverse("custom-review-list"), {"status": "active"}).data
+        self.assertEqual([s["id"] for s in active], [sid])
+
+    def test_finishing_moves_it_to_history_and_schedule_is_untouched(self):
+        sid = self._start()["id"]
+        a, b, c = (x.id for x in self.cards)
+        for card_id, rating in [(a, 1), (b, 3), (c, 4), (a, 3)]:
+            self.assertEqual(self._answer(sid, card_id, rating).status_code, 200)
+        session = CustomReviewSession.objects.get()
+        self.assertIsNotNone(session.finished_at)
+        self.assertEqual(session.answers, 4)
+        self.assertEqual(CustomReviewLog.objects.filter(session=session).count(), 4)
+        self.assertFalse(ReviewLog.objects.exists())
+        for card in self.cards:
+            card.refresh_from_db()
+            self.assertEqual((card.state, card.reps), ("new", 0))
+        self.assertEqual(self.client.get(reverse("custom-review-list"), {"status": "active"}).data, [])
+        done = self.client.get(reverse("custom-review-list"), {"status": "finished"}).data
+        self.assertEqual([(s["id"], s["knew"], s["missed"]) for s in done], [(sid, 2, 1)])
+
+    def test_answering_a_card_not_waiting_is_a_conflict(self):
+        sid = self._start()["id"]
+        self._answer(sid, self.cards[0].id, 3)
+        self.assertEqual(self._answer(sid, self.cards[0].id, 3).status_code, 409)
+
+    def test_undo_restores_the_queue_and_reopens_a_finished_round(self):
+        sid = self._start()["id"]
+        a, b, c = (x.id for x in self.cards)
+        self._answer(sid, a, 1)
+        res = self.client.post(reverse("custom-review-undo", args=[sid]))
+        self.assertEqual(res.data["card"], a)
+        session = CustomReviewSession.objects.get()
+        self.assertEqual(session.queue, [a, b, c])
+        self.assertEqual((session.first_ratings, session.answers), ({}, 0))
+        for card_id in (a, b, c):
+            self._answer(sid, card_id, 3)
+        self.client.post(reverse("custom-review-undo", args=[sid]))
+        session.refresh_from_db()
+        self.assertIsNone(session.finished_at)
+        self.assertEqual(session.queue, [c])
+
+    def test_retry_starts_a_round_of_the_missed_cards(self):
+        sid = self._start()["id"]
+        a, b, c = (x.id for x in self.cards)
+        for card_id, rating in [(a, 1), (b, 3), (c, 1), (a, 3), (c, 3)]:
+            self._answer(sid, card_id, rating)
+        res = self.client.post(reverse("custom-review-retry", args=[sid]))
+        self.assertEqual(res.status_code, 201)
+        self.assertEqual(res.data["queue"], [a, c])
+        self.assertEqual(res.data["retry_of"], sid)
+
+    def test_deleted_cards_drop_out_of_a_resumed_round(self):
+        sid = self._start()["id"]
+        self.cards[1].delete()
+        data = self.client.get(reverse("custom-review-detail", args=[sid])).data
+        self.assertEqual(data["queue"], [self.cards[0].id, self.cards[2].id])
+
+    def test_discard_keeps_the_activity_and_others_cannot_touch_it(self):
+        sid = self._start()["id"]
+        self._answer(sid, self.cards[0].id, 3)
+        stranger = User.objects.create_user(email="other@example.com")
+        self.client.force_authenticate(stranger)
+        self.assertEqual(self.client.get(reverse("custom-review-detail", args=[sid])).status_code, 404)
+        self.assertEqual(self._answer(sid, self.cards[1].id, 3).status_code, 404)
+        self.client.force_authenticate(self.user)
+        res = self.client.delete(reverse("custom-review-detail", args=[sid]))
+        self.assertEqual(res.status_code, 204)
+        self.assertFalse(CustomReviewSession.objects.exists())
+        self.assertEqual(CustomReviewLog.objects.count(), 1)

@@ -23,6 +23,8 @@ import LibraryBook from "./pages/LibraryBook";
 import Study from "./pages/Study";
 import StudyCard from "./pages/StudyCard";
 import CustomReview from "./pages/CustomReview";
+import CustomReviewSession from "./pages/CustomReviewSession";
+import CustomReviews from "./pages/CustomReviews";
 import PlacementTest from "./pages/PlacementTest";
 import PlacementTestRun from "./pages/PlacementTestRun";
 import Practice from "./pages/Practice";
@@ -78,6 +80,7 @@ export default function App() {
             <Route path="/app/study/:deckId" element={<Study />} />
             <Route path="/app/study/card/:cardId" element={<StudyCard />} />
             <Route path="/app/study/:deckId/custom" element={<CustomReview />} />
+            <Route path="/app/custom-review/:sessionId" element={<CustomReviewSession />} />
             {/* The quiz itself is full-screen too; its setup page lives in the
                 shell as a main page (see PlacementTest). */}
             <Route path="/app/placement-test/run" element={<PlacementTestRun />} />
@@ -96,6 +99,7 @@ export default function App() {
               <Route path="/app/import" element={<ImportPage />} />
               <Route path="/app/practice" element={<Practice />} />
               <Route path="/app/practice/:tab" element={<Practice />} />
+              <Route path="/app/custom-reviews" element={<CustomReviews />} />
               {/* Writing and Conversation merged into Practice. Keep the old
                   paths working — they're bookmarked, and an installed PWA can
                   hold a stale link for a while. */}
