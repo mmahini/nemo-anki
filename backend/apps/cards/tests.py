@@ -14,7 +14,7 @@ from apps.subscriptions.plans import TRIAL_DAILY_AI_LIMIT
 
 from . import scheduler
 from .activity import streak_summary
-from .models import Card, ReviewLog
+from .models import Card, CustomReviewLog, ReviewLog
 
 User = get_user_model()
 
@@ -858,3 +858,114 @@ class LanguageLimitQueueTests(TestCase):
             counts = deck_counts(d, self.now)
             self.assertEqual((counts["new"], counts["due"]), self._queue(d), d.name)
             self.assertEqual((bulk[d.id]["new"], bulk[d.id]["due"]), self._queue(d), d.name)
+
+
+class CustomReviewTests(APITestCase):
+    """Custom review: a filtered extra pass over a deck that never touches the
+    cards' schedules or the normal routine's logs."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(email="learner@example.com")
+        self.client.force_authenticate(self.user)
+        self.config = DeckConfig.objects.create(user=self.user)
+        self.deck = Deck.objects.create(user=self.user, name="German", config=self.config)
+        self.sub = Deck.objects.create(
+            user=self.user, name="Kapitel 1", parent=self.deck, config=self.config
+        )
+        self.now = timezone.now()
+        self.url = reverse("deck-custom-review", args=[self.deck.id])
+
+    def _card(self, deck=None, **kw):
+        return Card.objects.create(deck=deck or self.deck, front=kw.pop("front", "x"), **kw)
+
+    def _ids(self, **params):
+        res = self.client.get(self.url, params)
+        self.assertEqual(res.status_code, 200)
+        return {c["id"] for c in res.data["cards"]}
+
+    def test_default_is_every_unsuspended_card_in_the_subtree(self):
+        a = self._card(state="new")
+        b = self._card(deck=self.sub, state="review", due=self.now)
+        c = self._card(state="learning")
+        self._card(state="suspended")
+        other = Deck.objects.create(user=self.user, name="Other", config=self.config)
+        self._card(deck=other)
+        self.assertEqual(self._ids(), {a.id, b.id, c.id})
+
+    def test_type_filter_with_nouns(self):
+        noun = self._card(card_type="vocab", article="der", front="Tisch")
+        word = self._card(card_type="vocab", front="schnell")
+        verb = self._card(card_type="verb", front="gehen")
+        self._card(card_type="sentence", front="Ich gehe.")
+        self.assertEqual(self._ids(types="noun"), {noun.id})
+        self.assertEqual(self._ids(types="noun,verb"), {noun.id, verb.id})
+        self.assertEqual(self._ids(types="vocab"), {noun.id, word.id})
+        # Unknown types are ignored rather than matching nothing.
+        self.assertEqual(self._ids(types="bogus,verb"), {verb.id})
+
+    def test_due_after_keeps_cards_far_from_their_next_review(self):
+        far = self._card(state="review", due=self.now + timedelta(days=45))
+        self._card(state="review", due=self.now + timedelta(days=3))
+        self._card(state="new")
+        self.assertEqual(self._ids(due_after=30), {far.id})
+
+    def test_state_lapsed_and_direction_filters(self):
+        fwd = self._card(state="review", due=self.now, lapses=2)
+        rev = self._card(state="review", due=self.now, direction="reverse", reverse_of=fwd)
+        new = self._card(state="new")
+        sus = self._card(state="suspended")
+        self.assertEqual(self._ids(states="new"), {new.id})
+        self.assertEqual(self._ids(states="suspended"), {sus.id})
+        self.assertEqual(self._ids(lapsed=1), {fwd.id})
+        self.assertEqual(self._ids(direction="reverse"), {rev.id})
+
+    def test_count_only_and_limit(self):
+        for i in range(5):
+            self._card(front=f"w{i}")
+        res = self.client.get(self.url, {"count": 1})
+        self.assertEqual(res.data, {"total": 5})
+        res = self.client.get(self.url, {"limit": 2, "order": "deck"})
+        self.assertEqual(res.data["total"], 5)
+        self.assertEqual(len(res.data["cards"]), 2)
+
+    def test_answer_logs_without_touching_schedule_or_review_log(self):
+        due = self.now + timedelta(days=60)
+        card = self._card(state="review", due=due, interval_days=60, ease=2300, reps=7)
+        res = self.client.post(
+            reverse("card-custom-answer", args=[card.id]), {"rating": 1, "time_ms": 1500}
+        )
+        self.assertEqual(res.status_code, 201)
+        card.refresh_from_db()
+        self.assertEqual(
+            (card.state, card.due, card.interval_days, card.ease, card.reps, card.lapses),
+            ("review", due, 60, 2300, 7, 0),
+        )
+        self.assertFalse(ReviewLog.objects.exists())
+        self.assertEqual(CustomReviewLog.objects.get().rating, 1)
+        # The routine's streak and today's count don't see it…
+        self.assertEqual(streak_summary(self.user), {"today": 0, "streak": 0})
+        act = self.client.get(reverse("stats-activity")).data
+        self.assertEqual(act["today"]["count"], 0)
+        # …but the activity panel reports it as custom practice.
+        self.assertEqual(act["custom"]["today"], 1)
+        self.assertEqual(act["custom"]["total"], 1)
+
+    def test_custom_undo_drops_only_the_latest_custom_answer(self):
+        card = self._card()
+        answer = reverse("card-custom-answer", args=[card.id])
+        self.client.post(answer, {"rating": 3})
+        self.client.post(answer, {"rating": 1})
+        res = self.client.post(reverse("card-custom-undo"))
+        self.assertEqual(res.data, {"card": card.id})
+        self.assertEqual(list(CustomReviewLog.objects.values_list("rating", flat=True)), [3])
+
+    def test_other_users_decks_and_cards_are_off_limits(self):
+        stranger = User.objects.create_user(email="other@example.com")
+        cfg = DeckConfig.objects.create(user=stranger)
+        deck = Deck.objects.create(user=stranger, name="Theirs", config=cfg)
+        card = Card.objects.create(deck=deck, front="geheim")
+        self.assertEqual(
+            self.client.get(reverse("deck-custom-review", args=[deck.id])).status_code, 404
+        )
+        res = self.client.post(reverse("card-custom-answer", args=[card.id]), {"rating": 3})
+        self.assertEqual(res.status_code, 404)

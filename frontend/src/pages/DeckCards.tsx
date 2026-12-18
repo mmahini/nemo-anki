@@ -291,6 +291,14 @@ export default function DeckCards() {
             {colourBusy ? t("deckCards.colouring") : t("deckCards.colouringBtn")}
           </button>
           <button
+            className="btn btn--ghost"
+            disabled={count === 0 && !search}
+            onClick={() => navigate(`/app/study/${id}/custom`)}
+            title={t("deckCards.customReviewHint")}
+          >
+            {t("deckCards.customReview")}
+          </button>
+          <button
             className="btn btn--primary"
             disabled={!deck || deck.counts.new + deck.counts.learning + deck.counts.due === 0}
             onClick={() => navigate(`/app/study/${id}`)}

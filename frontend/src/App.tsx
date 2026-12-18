@@ -22,6 +22,7 @@ import Library from "./pages/Library";
 import LibraryBook from "./pages/LibraryBook";
 import Study from "./pages/Study";
 import StudyCard from "./pages/StudyCard";
+import CustomReview from "./pages/CustomReview";
 import PlacementTest from "./pages/PlacementTest";
 import PlacementTestRun from "./pages/PlacementTestRun";
 import Practice from "./pages/Practice";
@@ -76,6 +77,7 @@ export default function App() {
             {/* Study runs full-screen, outside the shell chrome. */}
             <Route path="/app/study/:deckId" element={<Study />} />
             <Route path="/app/study/card/:cardId" element={<StudyCard />} />
+            <Route path="/app/study/:deckId/custom" element={<CustomReview />} />
             {/* The quiz itself is full-screen too; its setup page lives in the
                 shell as a main page (see PlacementTest). */}
             <Route path="/app/placement-test/run" element={<PlacementTestRun />} />

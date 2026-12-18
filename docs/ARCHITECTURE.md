@@ -35,6 +35,8 @@ Three Docker services, same shape as the sibling nemo-* projects.
 | `POST /api/cards/<id>/answer/` | grade a card (1-4) → reschedule |
 | `POST /api/cards/bulk/` | bulk-create (import "Proceed") |
 | `POST /api/cards/undo/` | undo last answer |
+| `GET /api/decks/<id>/custom-review/` | custom review: a deck's cards narrowed by filters (`types`, `states`, `due_after`, `lapsed`, `direction`, `order`, `limit`; `count=1` for just the total) |
+| `POST /api/cards/<id>/custom-answer/` · `/cards/custom-undo/` | log / unlog a custom-review answer — never reschedules, kept out of ReviewLog (streak, limits, stats) |
 | `POST /api/import/parse/` | text → draft cards |
 | `GET /api/health/` | liveness |
 

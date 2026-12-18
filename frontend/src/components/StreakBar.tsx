@@ -62,6 +62,11 @@ export default function StreakBar({
           </span>
         )}
       </span>
+      {(activity?.custom?.today ?? 0) > 0 && (
+        <span className="streakbar__custom" title={t("activity.customHint")}>
+          🎯 {t("activity.customToday", { count: activity!.custom!.today })}
+        </span>
+      )}
       {atRisk && <span className="streakbar__freeze">❄️ {t("activity.frozenWarn")}</span>}
       <span className="streakbar__days" dir="ltr" role="img" aria-label={t("activity.heatmapAria")}>
         {days.map((d, i) => (

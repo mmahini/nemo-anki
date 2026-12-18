@@ -19,10 +19,12 @@ from core import cdp
 
 from . import scheduler
 from .activity import longest_streak, streak_detail
+from .custom_review import filter_cards, order_cards, parse_filters
 from .models import (
     Card,
     CardImage,
     CardState,
+    CustomReviewLog,
     ReviewLog,
     add_reverse_cards,
     sync_card_group,
@@ -461,6 +463,66 @@ class AnswerView(APIView):
         return Response(CardSerializer(card).data)
 
 
+class CustomReviewView(APIView):
+    """The cards of a custom review: a deck's subtree narrowed by the filters
+    in apps/cards/custom_review.py. `?count=1` returns just how many match,
+    for the live count on the setup screen."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, pk):
+        deck = Deck.objects.filter(id=pk, user=request.user).first()
+        if not deck:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        filters = parse_filters(request.query_params)
+        qs = filter_cards(deck, filters, timezone.now())
+        total = qs.count()
+        if request.query_params.get("count") in ("1", "true"):
+            return Response({"total": total})
+        cards = list(
+            order_cards(qs, filters["order"])
+            .select_related("deck", "reverse_of")
+            .prefetch_related("images", "reverses", "reverse_of__images")[: filters["limit"]]
+        )
+        return Response({"total": total, "cards": CardSerializer(cards, many=True).data})
+
+
+class CustomAnswerView(APIView):
+    """Record an answer given in a custom review. The card's schedule is left
+    exactly as it was — this only logs that the practice happened."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        card = Card.objects.filter(id=pk, deck__user=request.user).first()
+        if not card:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        serializer = AnswerSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        log = CustomReviewLog.objects.create(
+            card=card,
+            user=request.user,
+            rating=serializer.validated_data["rating"],
+            time_ms=serializer.validated_data["time_ms"],
+        )
+        return Response({"id": log.id}, status=status.HTTP_201_CREATED)
+
+
+class CustomUndoView(APIView):
+    """Forget the user's latest custom-review answer (its card is untouched
+    either way, so there is nothing else to restore)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        log = CustomReviewLog.objects.filter(user=request.user).order_by("-reviewed_at", "-id").first()
+        if not log:
+            return Response({"detail": "Nothing to undo."}, status=status.HTTP_404_NOT_FOUND)
+        card_id = log.card_id
+        log.delete()
+        return Response({"card": card_id})
+
+
 class ReviewActivityView(APIView):
     """Per-day review activity for the motivational panel: counts + time spent
     over a trailing window, plus current/longest streaks. One missed day is a
@@ -491,6 +553,11 @@ class ReviewActivityView(APIView):
         longest = longest_streak(active)
 
         tc, tms = by_date.get(today, (0, 0))
+        # Custom reviews (extra practice, see CustomReviewLog) are reported on
+        # their own: they don't feed the streak or the heatmap above.
+        custom_today = CustomReviewLog.objects.filter(
+            user=request.user, reviewed_at__date=today
+        ).aggregate(count=Count("id"), ms=Sum("time_ms"))
         return Response(
             {
                 "days": days,
@@ -501,6 +568,11 @@ class ReviewActivityView(APIView):
                 "active_days": len(active),
                 "today": {"count": tc, "seconds": round(tms / 1000)},
                 "total_reviews": ReviewLog.objects.filter(user=request.user).count(),
+                "custom": {
+                    "today": custom_today["count"],
+                    "today_seconds": round((custom_today["ms"] or 0) / 1000),
+                    "total": CustomReviewLog.objects.filter(user=request.user).count(),
+                },
             }
         )
 

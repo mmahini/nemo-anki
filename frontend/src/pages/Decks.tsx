@@ -362,6 +362,7 @@ export default function Decks() {
                               <button onClick={() => { setOpenMenu(null); setMovingDeck(d.id); }}>{t("decks.move")}</button>
                               <button onClick={() => { setOpenMenu(null); openAdd(d.id); }}>{t("decks.addSubdeck")}</button>
                               {subCount === 0 && <button onClick={() => { setOpenMenu(null); navigate(`/app/decks/${d.id}/add`); }}>{t("decks.addCard")}</button>}
+                              <button onClick={() => { setOpenMenu(null); navigate(`/app/study/${d.id}/custom`); }}>{t("decks.customReview")}</button>
                               <button onClick={() => { setOpenMenu(null); onBookmark(d); }}>{t(d.bookmarked ? "decks.unbookmark" : "decks.bookmark")}</button>
                               <button onClick={() => { setOpenMenu(null); openShare(d.id); }}>{t("decks.shareBtn")}</button>
                               <button className="deckmenu__danger" onClick={() => { setOpenMenu(null); onDelete(d); }}>{t("decks.delete")}</button>
