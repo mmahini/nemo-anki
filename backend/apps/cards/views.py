@@ -19,12 +19,14 @@ from core import cdp
 
 from . import scheduler
 from .activity import longest_streak, streak_detail
+from . import custom_review
 from .custom_review import filter_cards, order_cards, parse_filters
 from .models import (
     Card,
     CardImage,
     CardState,
     CustomReviewLog,
+    CustomReviewSession,
     ReviewLog,
     add_reverse_cards,
     sync_card_group,
@@ -485,6 +487,183 @@ class CustomReviewView(APIView):
             .prefetch_related("images", "reverses", "reverse_of__images")[: filters["limit"]]
         )
         return Response({"total": total, "cards": CardSerializer(cards, many=True).data})
+
+    @transaction.atomic
+    def post(self, request, pk):
+        """Start a saved round: the matching cards are dealt now and fixed,
+        so the round can be left and resumed (CustomReviewSessionView)."""
+        deck = Deck.objects.filter(id=pk, user=request.user).first()
+        if not deck:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        filters = parse_filters(request.data)
+        ids = list(
+            order_cards(filter_cards(deck, filters, timezone.now()), filters["order"])
+            .values_list("id", flat=True)[: filters["limit"]]
+        )
+        if not ids:
+            return Response(
+                {"detail": "No cards match these filters."}, status=status.HTTP_400_BAD_REQUEST
+            )
+        session = CustomReviewSession.objects.create(
+            user=request.user, deck=deck, filters=filters, card_ids=ids, queue=ids
+        )
+        return Response(_session_detail(session), status=status.HTTP_201_CREATED)
+
+
+def _own_session(request, pk, lock=False):
+    qs = CustomReviewSession.objects.filter(id=pk, user=request.user).select_related("deck")
+    return (qs.select_for_update(of=("self",)) if lock else qs).first()
+
+
+def _session_detail(session) -> dict:
+    """The round's summary plus its remaining cards, in queue order. Cards
+    deleted since the round started are dropped from it on the way."""
+    cards = {
+        c.id: c
+        for c in Card.objects.filter(id__in=set(session.queue), deck__user=session.user_id)
+        .select_related("deck", "reverse_of")
+        .prefetch_related("images", "reverses", "reverse_of__images")
+    }
+    queue = [i for i in session.queue if i in cards]
+    if queue != session.queue:
+        session.queue = queue
+        if not queue and session.finished_at is None:
+            session.finished_at = timezone.now()
+        session.save(update_fields=["queue", "finished_at", "updated_at"])
+    return {
+        **custom_review.summary(session),
+        "queue": queue,
+        "cards": CardSerializer([cards[i] for i in dict.fromkeys(queue)], many=True).data,
+    }
+
+
+class CustomReviewSessionListView(APIView):
+    """The user's custom review rounds, latest activity first.
+    `?status=active|finished`, `?deck=<id>`, `?limit=` (default 30, max 100)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        qs = CustomReviewSession.objects.filter(user=request.user).select_related("deck")
+        state = request.query_params.get("status")
+        if state == "active":
+            qs = qs.filter(finished_at__isnull=True)
+        elif state == "finished":
+            qs = qs.filter(finished_at__isnull=False).order_by("-finished_at")
+        deck_id = request.query_params.get("deck")
+        if deck_id:
+            qs = qs.filter(deck_id=deck_id)
+        limit = CardListView._int_param(request, "limit", 30, 1, 100)
+        return Response([custom_review.summary(s) for s in qs[:limit]])
+
+
+class CustomReviewSessionView(APIView):
+    """One round: GET to resume it, DELETE to discard it."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, pk):
+        session = _own_session(request, pk)
+        if not session:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        return Response(_session_detail(session))
+
+    def delete(self, request, pk):
+        session = _own_session(request, pk)
+        if not session:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        session.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class CustomReviewSessionAnswerView(APIView):
+    """Answer the round's card `card` (1-4). Logs it and moves the queue on;
+    the card's own schedule is never touched."""
+
+    permission_classes = [IsAuthenticated]
+
+    @transaction.atomic
+    def post(self, request, pk):
+        session = _own_session(request, pk, lock=True)
+        if not session:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        serializer = AnswerSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            card_id = int(request.data.get("card"))
+        except (TypeError, ValueError):
+            return Response({"card": "Required."}, status=status.HTTP_400_BAD_REQUEST)
+        if card_id not in session.queue:
+            return Response(
+                {"detail": "That card isn't waiting in this round."},
+                status=status.HTTP_409_CONFLICT,
+            )
+        rating = serializer.validated_data["rating"]
+        now = timezone.now()
+        card = Card.objects.filter(id=card_id, deck__user=request.user).first()
+        if card is None:
+            # Deleted since the round started: just take it out.
+            session.queue = [i for i in session.queue if i != card_id]
+            session.finished_at = None if session.queue else now
+        else:
+            custom_review.apply_answer(session, card_id, rating, now)
+            CustomReviewLog.objects.create(
+                card=card,
+                user=request.user,
+                session=session,
+                rating=rating,
+                time_ms=serializer.validated_data["time_ms"],
+            )
+        session.save()
+        return Response(custom_review.summary(session))
+
+
+class CustomReviewSessionUndoView(APIView):
+    """Take back the round's latest answer: its card is back at the front."""
+
+    permission_classes = [IsAuthenticated]
+
+    @transaction.atomic
+    def post(self, request, pk):
+        session = _own_session(request, pk, lock=True)
+        if not session:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        log = session.logs.order_by("-reviewed_at", "-id").first()
+        if not log:
+            return Response({"detail": "Nothing to undo."}, status=status.HTTP_404_NOT_FOUND)
+        others = session.logs.filter(card_id=log.card_id).exclude(id=log.id).exists()
+        custom_review.undo_answer(session, log, others)
+        log.delete()
+        session.save()
+        return Response({**custom_review.summary(session), "card": log.card_id})
+
+
+class CustomReviewSessionRetryView(APIView):
+    """Start a new round of just the cards this one's first try missed."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        session = _own_session(request, pk)
+        if not session:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        alive = set(
+            Card.objects.filter(
+                id__in=custom_review.missed_ids(session), deck__user=request.user
+            ).values_list("id", flat=True)
+        )
+        ids = [i for i in custom_review.missed_ids(session) if i in alive]
+        if not ids:
+            return Response({"detail": "Nothing was missed."}, status=status.HTTP_400_BAD_REQUEST)
+        retry = CustomReviewSession.objects.create(
+            user=request.user,
+            deck=session.deck,
+            filters=session.filters,
+            card_ids=ids,
+            queue=ids,
+            retry_of=session,
+        )
+        return Response(_session_detail(retry), status=status.HTTP_201_CREATED)
 
 
 class CustomAnswerView(APIView):

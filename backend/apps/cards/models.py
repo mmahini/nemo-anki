@@ -258,6 +258,44 @@ class ReviewLog(models.Model):
         indexes = [models.Index(fields=["user", "-reviewed_at"])]
 
 
+class CustomReviewSession(models.Model):
+    """A custom review round, saved so it survives closing the app: started
+    from a deck with some filters (see apps/cards/custom_review.py), worked
+    through over any number of visits, then kept as history once finished.
+
+    Like CustomReviewLog it never touches a card's schedule.
+    """
+
+    user = models.ForeignKey(
+        "accounts.User", on_delete=models.CASCADE, related_name="custom_review_sessions"
+    )
+    deck = models.ForeignKey(
+        "decks.Deck", on_delete=models.CASCADE, related_name="custom_review_sessions"
+    )
+    # The filters the round was started with (parse_filters' output), shown
+    # in the history so a finished round says what it covered.
+    filters = models.JSONField(default=dict, blank=True)
+    # Every card of the round, in the order it was dealt.
+    card_ids = models.JSONField(default=list, blank=True)
+    # Still to go, front first. "Again" sends a card to the back, so an id can
+    # appear more than once while it is being relearned.
+    queue = models.JSONField(default=list, blank=True)
+    # str(card id) -> the rating given the first time it came up this round.
+    first_ratings = models.JSONField(default=dict, blank=True)
+    answers = models.PositiveIntegerField(default=0)
+    # Set for a "go over the ones I missed" round: the round it came from.
+    retry_of = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="retries"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+        indexes = [models.Index(fields=["user", "finished_at", "-updated_at"])]
+
+
 class CustomReviewLog(models.Model):
     """One answer given in a *custom review* — an extra pass over a filtered
     set of a deck's cards (see apps/cards/custom_review.py).
@@ -271,6 +309,12 @@ class CustomReviewLog(models.Model):
     card = models.ForeignKey(Card, on_delete=models.CASCADE, related_name="custom_review_logs")
     user = models.ForeignKey(
         "accounts.User", on_delete=models.CASCADE, related_name="custom_review_logs"
+    )
+    # The saved round this answer belongs to (null for answers given before
+    # rounds were saved). Kept when a round is discarded: the practice still
+    # happened, so it stays in the activity count.
+    session = models.ForeignKey(
+        CustomReviewSession, null=True, blank=True, on_delete=models.SET_NULL, related_name="logs"
     )
     rating = models.PositiveSmallIntegerField(choices=ReviewLog.RATING_CHOICES)
     time_ms = models.PositiveIntegerField(default=0)

@@ -754,22 +754,94 @@ export function countCustomReview(deckId: number, f: CustomReviewFilters): Promi
   });
 }
 
-export function fetchCustomReview(
-  deckId: number,
-  f: CustomReviewFilters,
-): Promise<{ total: number; cards: Card[] }> {
-  return jsonRequest(`/api/decks/${deckId}/custom-review/?${customReviewQuery(f)}`, { method: "GET" });
-}
+// ---- Saved rounds: a started custom review is kept on the server so it can be
+// left (app closed, another page) and resumed, and stays as history after.
 
-export function answerCustomReview(cardId: number, rating: 1 | 2 | 3 | 4, timeMs = 0): Promise<{ id: number }> {
-  return jsonRequest(`/api/cards/${cardId}/custom-answer/`, {
+export type CustomReviewSummary = {
+  id: number;
+  deck: number;
+  deck_name: string;
+  /** The filters it was started with, as the server normalised them. */
+  filters: {
+    types?: string[];
+    states?: string[];
+    due_after?: number | null;
+    lapsed?: boolean;
+    direction?: string;
+    order?: string;
+    limit?: number;
+  };
+  total: number;
+  remaining: number;
+  /** Distinct cards answered at least once. */
+  answered: number;
+  /** Of those, known on the first try / missed ("Again") on the first try. */
+  knew: number;
+  missed: number;
+  answers: number;
+  retry_of: number | null;
+  created_at: string;
+  updated_at: string;
+  finished_at: string | null;
+};
+
+export type CustomReviewDetail = CustomReviewSummary & {
+  /** Card ids still to go, front first (an id repeats after an "Again"). */
+  queue: number[];
+  cards: Card[];
+};
+
+export function startCustomReview(deckId: number, f: CustomReviewFilters): Promise<CustomReviewDetail> {
+  return jsonRequest(`/api/decks/${deckId}/custom-review/`, {
     method: "POST",
-    body: JSON.stringify({ rating, time_ms: timeMs }),
+    body: JSON.stringify({
+      types: f.types,
+      states: f.states,
+      due_after: f.dueAfter,
+      lapsed: f.lapsed,
+      direction: f.direction,
+      order: f.order,
+      ...(f.limit != null ? { limit: f.limit } : {}),
+    }),
   });
 }
 
-export function undoCustomReview(): Promise<{ card: number }> {
-  return jsonRequest("/api/cards/custom-undo/", { method: "POST" });
+export function fetchCustomReviews(
+  opts: { status?: "active" | "finished"; deck?: number; limit?: number } = {},
+): Promise<CustomReviewSummary[]> {
+  const p = new URLSearchParams();
+  if (opts.status) p.set("status", opts.status);
+  if (opts.deck) p.set("deck", String(opts.deck));
+  if (opts.limit) p.set("limit", String(opts.limit));
+  return jsonRequest(`/api/custom-reviews/?${p}`, { method: "GET" });
+}
+
+export function fetchCustomReviewSession(id: number): Promise<CustomReviewDetail> {
+  return jsonRequest(`/api/custom-reviews/${id}/`, { method: "GET" });
+}
+
+export function answerCustomSession(
+  id: number,
+  cardId: number,
+  rating: 1 | 2 | 3 | 4,
+  timeMs = 0,
+): Promise<CustomReviewSummary> {
+  return jsonRequest(`/api/custom-reviews/${id}/answer/`, {
+    method: "POST",
+    body: JSON.stringify({ card: cardId, rating, time_ms: timeMs }),
+  });
+}
+
+export function undoCustomSession(id: number): Promise<CustomReviewSummary & { card: number }> {
+  return jsonRequest(`/api/custom-reviews/${id}/undo/`, { method: "POST" });
+}
+
+export function retryCustomSession(id: number): Promise<CustomReviewDetail> {
+  return jsonRequest(`/api/custom-reviews/${id}/retry/`, { method: "POST" });
+}
+
+export async function deleteCustomSession(id: number): Promise<void> {
+  await jsonRequest(`/api/custom-reviews/${id}/`, { method: "DELETE" });
 }
 
 // ====== Activity / stats ======

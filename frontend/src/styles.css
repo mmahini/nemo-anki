@@ -3392,3 +3392,36 @@ body.reels-immersive .reels-feed__pill {
 @media (max-width: 640px) {
   .creview__start .btn { flex: 1; justify-content: center; }
 }
+
+/* Custom review rounds — saved, resumable (components/CustomReviewRounds.tsx). */
+.crounds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cround {
+  position: relative; display: flex; align-items: stretch;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.cround:hover { border-color: var(--ink-faint); }
+.cround__main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; color: inherit; text-decoration: none;
+}
+.cround__text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.cround__deck { font-weight: 700; color: var(--ink); }
+.cround__filters { font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cround__meta { font-size: 0.8rem; color: var(--ink-faint); }
+.cround__bar { display: block; height: 4px; border-radius: 999px; background: var(--line-soft); overflow: hidden; margin-top: 4px; max-width: 220px; }
+.cround__bar > span { display: block; height: 100%; background: var(--brand); border-radius: inherit; }
+.cround__cta { flex: none; }
+.cround__discard {
+  flex: none; border: none; background: none; cursor: pointer;
+  color: var(--ink-faint); font-size: 1.2rem; padding: 0 14px;
+}
+.cround__discard:hover { color: var(--again); }
+.cround--done .cround__deck { font-weight: 600; }
+
+.creview--done { padding-top: 32px; }
+.creview--done .study__done { flex: none; }
+.creviews { display: grid; gap: 22px; }
+.creviews h1 { margin: 0; }
+.creviews .practice__sub { margin: -14px 0 0; }
+.creviews__pick { display: flex; flex-wrap: wrap; gap: 10px; }
+.creviews__pick .input { flex: 1; min-width: 200px; max-width: 420px; }

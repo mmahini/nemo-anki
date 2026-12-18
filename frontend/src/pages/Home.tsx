@@ -4,17 +4,20 @@ import { useTranslation } from "react-i18next";
 
 import {
   fetchActivity,
+  fetchCustomReviews,
   fetchBooks,
   fetchPodcastSummary,
   fetchDecks,
   fetchReelsUnseenCount,
   fetchSharedBooks,
   updateDeck,
+  type CustomReviewSummary,
   type Deck,
   type ReviewActivity,
 } from "../auth/api";
 import { useAuth } from "../auth/AuthContext";
 import ContinueDecks from "../components/ContinueDecks";
+import CustomReviewRounds from "../components/CustomReviewRounds";
 import StreakBar from "../components/StreakBar";
 import StudyBuddyCard from "../components/StudyBuddyCard";
 
@@ -34,6 +37,8 @@ export default function Home() {
   const [hasBooks, setHasBooks] = useState(false);
   // Podcasts: the doorway shows whenever there's a source card to see (most
   // need an access request first); the badge counts unheard episodes.
+  // Custom review rounds left half-way, so they can be picked up again.
+  const [rounds, setRounds] = useState<CustomReviewSummary[]>([]);
   const [podcasts, setPodcasts] = useState<{ sources: number; episodes: number; listened: number } | null>(null);
 
   useEffect(() => {
@@ -52,6 +57,9 @@ export default function Home() {
       .catch(() => {});
     fetchPodcastSummary()
       .then(setPodcasts)
+      .catch(() => {});
+    fetchCustomReviews({ status: "active", limit: 3 })
+      .then(setRounds)
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -105,6 +113,18 @@ export default function Home() {
         </div>
       ) : (
         <ContinueDecks decks={decks} onUnbookmark={onUnbookmark} />
+      )}
+
+      {rounds.length > 0 && (
+        <section className="continue">
+          <div className="continue__head">
+            <h2 className="continue__title">🎯 {t("customReview.unfinished")}</h2>
+            <Link className="continue__all" to="/app/custom-reviews">
+              {t("customReview.seeAll")}
+            </Link>
+          </div>
+          <CustomReviewRounds rounds={rounds} />
+        </section>
       )}
 
       <nav className="home__shortcuts" aria-label={t("home.shortcutsAria")}>

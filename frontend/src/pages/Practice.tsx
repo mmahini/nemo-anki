@@ -15,6 +15,7 @@ const TAB_ICON: Record<Tab, string> = { write: "✎", speak: "🎙", read: "📖
 
 /* Menu-only entries: they open their own pages, not a tab here. */
 const MENU_EXTRAS = [
+  { key: "custom", icon: "🎯", to: "/app/custom-reviews" },
   { key: "quiz", icon: "🎓", to: "/app/placement-test" },
 ] as const;
 
