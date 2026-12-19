@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separable verbs: the prefix is a direction</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; max-width: 150px; height: auto; display: block; direction: ltr; margin: 0 auto; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--sep) 7%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.fig svg text { font-family: var(--de); text-anchor: middle; dominant-baseline: middle; }
+#labBox, #verbBox { display: flex; flex-direction: column; gap: 12px; }
+#labOut { display: flex; flex-direction: column; gap: 10px; }
+#labPre button { font-family: var(--de); }
+.eq { display: flex; align-items: stretch; justify-content: center; gap: 4px; direction: ltr; flex-wrap: wrap; }
+.eqbox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--bg); border-radius: 12px; padding: 6px 8px; min-width: 0; text-align: center; }
+.eqbox svg { width: 46px; height: auto; }
+.eqbox small { font-family: var(--ui); color: var(--muted); font-size: .76rem; }
+.eqbase b { font-size: 1.05rem; }
+.eqres { background: color-mix(in srgb, var(--sep) 10%, var(--surface)); }
+.eqres .de { font-size: 1.15rem; font-weight: 700; }
+.eqop { align-self: center; font-weight: 700; color: var(--muted); font-size: 1.2rem; }
+#labOut .ex, .vlist .ex { font-family: var(--de); direction: ltr; text-align: left; }
+.qopts { flex-direction: column; align-items: stretch; direction: ltr; }
+.qopts button { font-family: var(--de); text-align: left; }
+.pairs td { font-family: var(--de); }
+.pairs td.m { font-family: var(--ui); }
+:root[dir="rtl"] .pairs td.m { direction: rtl; text-align: right; }
+:root[dir="rtl"] #labBase, :root[dir="rtl"] #labPre, :root[dir="rtl"] #vfilter { direction: ltr; }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">German grammar · Separable verbs (trennbare Verben)</p>
+<h1>anmachen, aufmachen, ausmachen: the prefix is a direction</h1>
+<p class="lead"><span class="de">anmachen, aufmachen, ausmachen, zumachen, mitmachen…</span> They all look like <span class="de">machen</span>, so most learners memorise them as five unrelated words. A week later they say <span class="de">Mach bitte das Fenster an</span>, which asks someone to switch the window on. But the first part isn't random. <strong>Each prefix is a small picture of a direction</strong>: towards, out, up, shut, into, away. Learn fourteen pictures, and hundreds of verbs start to explain themselves.</p>
+</header>
+
+<section>
+<h2>The whole picture in one image</h2>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<g style="stroke:var(--line);stroke-width:2">
+<path d="M160 100L66 34M160 100L254 34M160 100L54 100M160 100L266 100M160 100L66 166M160 100L254 166"/>
+</g>
+<rect x="118" y="80" width="84" height="40" rx="12" style="fill:var(--ink)"/>
+<text x="160" y="100" style="fill:var(--surface);font-weight:700;font-size:16px">machen</text>
+<g style="font-size:15px;font-weight:700;fill:var(--sep)">
+<text x="66" y="24">an</text><text x="254" y="24">aus</text><text x="44" y="92">auf</text><text x="276" y="92">zu</text><text x="66" y="156">mit</text><text x="254" y="156">nach</text>
+</g>
+<g style="font-size:11px;fill:var(--muted);font-family:var(--ui)">
+<text x="66" y="42">switch on</text><text x="254" y="42">switch off</text><text x="44" y="110">open</text><text x="276" y="110">close</text><text x="66" y="174">join in</text><text x="254" y="174">copy</text>
+</g>
+</svg>
+<figcaption>One verb, six directions. <span class="de">machen</span> is the action; the purple prefix says <strong>which way</strong> it goes: <span class="de">an</span> = contact (on), <span class="de">aus</span> = out (off), <span class="de">auf</span> = up and open, <span class="de">zu</span> = shut, <span class="de">mit</span> = along with others, <span class="de">nach</span> = after someone.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>1. The formula</h2>
+<div class="note">
+<p><strong><span class="ppP">prefix</span> (which way?) + verb (what do you do?) = meaning</strong></p>
+</div>
+<div class="pair"><b class="ppP">aus</b> + steigen (climb) = <b>aussteigen</b> <span class="muted tr">climb out: get off the bus</span><br><b class="ppP">ein</b> + steigen = <b>einsteigen</b> <span class="muted tr">climb in: get on the bus</span><br><b class="ppP">um</b> + steigen = <b>umsteigen</b> <span class="muted tr">climb around: change trains</span></div>
+<p>The prefixes aren't strange syllables. Almost all of them are <strong>little words you already know</strong>: prepositions (<span class="de">an, auf, aus, mit, nach, vor, zu</span>) or adverbs (<span class="de">zurück</span> back, <span class="de">weg</span> away, <span class="de">los</span> off). That's why they can break away from the verb: they're words in their own right.</p>
+<p>English does exactly the same with phrasal verbs: <em>turn on, turn off, get up, come back, take off</em>. German just writes the two parts together in the dictionary, <span class="de">anmachen</span>, and pulls them apart in the sentence: <span class="de">Mach das Licht <b class="ppP">an</b>.</span> = "Turn the light <em>on</em>."</p>
+</section>
+
+<section>
+<h2>2. Fourteen pictures</h2>
+<p>In each picture the dark dot is the thing that moves, the <b class="ppP">purple arrow</b> is the prefix, and grey is the place. Read the picture, then the verbs under it.</p>
+<div class="pics" id="pics"></div>
+</section>
+
+<section>
+<h2>3. Three layers: how far can you guess?</h2>
+<p>Not every verb is equally easy to read. Think of three layers. The dots appear next to every verb in this topic.</p>
+<ul class="rules">
+<li><h3><span class="lvl">●●●</span> Layer 1: the literal direction</h3>
+<p>The prefix means exactly what the picture shows. <span class="de">aussteigen</span> (climb out), <span class="de">zurückgeben</span> (give back), <span class="de">mitnehmen</span> (take along). You can guess these on first sight.</p></li>
+<li><h3><span class="lvl">●●○</span> Layer 2: the picture carries on</h3>
+<p>The direction becomes a state. Once you see the step, it's obvious:</p>
+<div class="pair"><b class="ppP">an</b> contact → switched on, started: <span class="de">anmachen, anfangen</span><br><b class="ppP">aus</b> out → off, empty, to the end: <span class="de">ausmachen, austrinken, ausschlafen</span><br><b class="ppP">auf</b> up → open; all up = finished: <span class="de">aufmachen, aufessen</span><br><b class="ppP">zu</b> shut, and towards someone: <span class="de">zumachen, zuhören</span><br><b class="ppP">ein</b> into a place → into a state: <span class="de">einschlafen</span><br><b class="ppP">ab</b> off, away from → called off: <span class="de">absagen, abnehmen</span><br><b class="ppP">vor</b> in front, ahead: <span class="de">vorstellen, vorbereiten</span><br><b class="ppP">nach</b> after, behind → copying, following up: <span class="de">nachmachen, nachdenken</span></div></li>
+<li><h3><span class="lvl">●○○</span> Layer 3: idioms</h3>
+<p>The picture is there historically, but you can't guess the meaning from it today: <span class="de">aufhören</span> (stop), <span class="de">aussehen</span> (look like). Learn these as chunks with an example (section 9).</p></li>
+</ul>
+<p>The good news: most everyday separable verbs are layer 1 or 2.</p>
+</section>
+
+<section>
+<h2>4. The lab: build a verb</h2>
+<p>Pick a plain verb, then a prefix. You'll see the sum, why it means what it means, and a sentence.</p>
+<div class="card" id="labBox">
+<div class="seg" id="labBase" role="group" aria-label="Verb"></div>
+<div class="seg" id="labPre" role="group" aria-label="Prefix"></div>
+<div id="labOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<h2>5. Opposite directions, opposite meanings</h2>
+<p>Because the prefix is a direction, the opposite direction gives the opposite verb. Learn them in pairs: one picture, two ways.</p>
+<div class="scroll"><table class="pairs" style="min-width:300px">
+<tbody>
+<tr><td><b class="ppP">an</b>machen</td><td><b class="ppP">aus</b>machen</td><td class="m">switch on / off</td></tr>
+<tr><td><b class="ppP">an</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">put on / take off (clothes)</td></tr>
+<tr><td><b class="ppP">ein</b>steigen</td><td><b class="ppP">aus</b>steigen</td><td class="m">get on / get off</td></tr>
+<tr><td><b class="ppP">ein</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">move in / move out</td></tr>
+<tr><td><b class="ppP">auf</b>machen</td><td><b class="ppP">zu</b>machen</td><td class="m">open / close</td></tr>
+<tr><td><b class="ppP">an</b>kommen</td><td><b class="ppP">ab</b>fahren</td><td class="m">arrive / depart</td></tr>
+<tr><td><b class="ppP">zu</b>nehmen</td><td><b class="ppP">ab</b>nehmen</td><td class="m">put on / lose weight</td></tr>
+</tbody></table></div>
+<p class="muted">Notice <span class="de">ausziehen</span> twice: you pull yourself <em>out</em> of your clothes, or <em>out</em> of a flat. Same picture, different container.</p>
+</section>
+
+<section>
+<h2>6. Where the prefix goes</h2>
+<p>In a normal sentence the verb stands in position 2 and the prefix jumps to the very end. Together they make a bracket around the rest, the same frame as in <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">the sentence-frame topic</a>.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 84" aria-hidden="true">
+<rect x="8" y="14" width="40" height="32" rx="8" style="fill:var(--bg)"/><text x="28" y="31" style="fill:var(--ink);font-size:14px">Ich</text>
+<rect x="56" y="14" width="64" height="32" rx="8" style="fill:color-mix(in srgb, var(--kl) 14%, var(--surface))"/><text x="88" y="31" style="fill:var(--kl);font-size:14px;font-weight:700">mache</text>
+<rect x="128" y="14" width="120" height="32" rx="8" style="fill:var(--bg)"/><text x="188" y="31" style="fill:var(--ink);font-size:14px">das Licht</text>
+<rect x="256" y="14" width="52" height="32" rx="8" style="fill:color-mix(in srgb, var(--sep) 16%, var(--surface))"/><text x="282" y="31" style="fill:var(--sep);font-size:14px;font-weight:700">an</text>
+<path d="M88 50V64H282V50" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<text x="185" y="76" style="fill:var(--muted);font-size:10px;font-family:var(--ui)">one verb, two halves</text>
+</svg>
+</figure>
+<p>Whenever the verb itself moves to the end, the two halves join up again. And the little extras of the Perfekt and the infinitive go <strong>in between</strong>:</p>
+<div class="pair">Ich mache das Licht <b class="ppP">an</b>. <span class="muted tr">main clause: split</span><br>Wann kommt der Zug <b class="ppP">an</b>? <span class="muted tr">question: split</span><br>…, weil ich das Licht <b class="ppP">an</b>mache. <span class="muted tr">subordinate clause: together</span><br>Ich will das Licht <b class="ppP">an</b>machen. <span class="muted tr">after a modal: together</span><br>Ich habe das Licht <b class="ppP">an</b><b class="ppG">ge</b>macht. <span class="muted tr">Perfekt: ge in the middle</span><br>Vergiss nicht, das Licht <b class="ppP">an</b><b class="ppG">zu</b>machen. <span class="muted tr">zu in the middle</span></div>
+<p class="muted">More on the participle in <a class="topic-link" href="/app/learn/de/perfekt" target="_top">the Perfekt topic</a>.</p>
+</section>
+
+<section>
+<h2>7. Separable or not? Two tests</h2>
+<div class="card">
+<h3>Test 1: can the prefix stand alone as a word?</h3>
+<p><span class="de">an, auf, aus, mit, zurück…</span> are words, so they split off. <span class="de">be-, ver-, er-, ent-, ge-, zer-, emp-, miss-</span> are not words, so they never split and never take <span class="de">ge-</span>:</p>
+<p class="ok">Ich stehe um sieben <b class="ppP">auf</b>. &nbsp; Ich verstehe dich.</p>
+<p class="no">Ich stehe dich ver.</p>
+</div>
+<div class="card">
+<h3>Test 2: listen for the stress</h3>
+<p>A separable prefix carries the stress: <span class="de"><b>AN</b>-machen, <b>AUF</b>-stehen</span>. An inseparable one never does: <span class="de">ver-<b>STEH</b>-en, be-<b>ZAHL</b>-en</span>.</p>
+</div>
+<div class="card">
+<h3>Five double agents: über, um, durch, unter, wieder</h3>
+<p>These can go either way, and the meaning tells you which. As a tendency, <strong>literal movement splits, a figurative meaning stays together</strong>:</p>
+<div class="pair">Der Fährmann setzt uns <b class="ppP">über</b>. <span class="muted tr">The ferryman takes us across. (literal: separable)</span><br>Sie übersetzt den Text. <span class="muted tr">She translates the text. (figurative: inseparable)</span><br>Er hat den Baum <b class="ppP">um</b>gefahren. <span class="muted tr">He knocked the tree over with his car. (separable)</span><br>Er hat den Stau umfahren. <span class="muted tr">He drove around the traffic jam. (inseparable)</span></div>
+</div>
+</section>
+
+<section>
+<h2>8. English traps</h2>
+<p>English phrasal verbs help a lot: <em>get up</em> = <span class="de">aufstehen</span>, <em>come back</em> = <span class="de">zurückkommen</span>, <em>go out</em> = <span class="de">ausgehen</span>, <em>put on</em> = <span class="de">anziehen</span>. Even the word order matches: <em>turn the light on</em> = <span class="de">mach das Licht an</span>. But the particles don't always line up:</p>
+<ul class="rules">
+<li><h3><em>open</em> is auf, not an</h3><p><span class="de">Mach das Fenster <b class="ppP">auf</b>.</span> <span class="de">anmachen</span> is for things that switch on: lights, radio, heating.</p></li>
+<li><h3><em>pick someone up</em> is abholen</h3><p>You fetch them <em>away from</em> a place: <span class="de">Ich hole dich am Bahnhof <b class="ppP">ab</b>.</span> <span class="de">aufheben</span> is picking something up off the floor.</p></li>
+<li><h3><em>make up</em>, <em>make out</em> aren't aufmachen, ausmachen</h3><p><span class="de">aufmachen</span> = open, <span class="de">ausmachen</span> = switch off. Read the German picture, not the English one.</p></li>
+<li><h3><em>look up</em> a word is nachschlagen</h3><p>You look it up <em>after</em> meeting it: <span class="de">Schlag das Wort im Wörterbuch <b class="ppP">nach</b>.</span></p></li>
+<li><h3><em>call someone</em>: no "to", no "an + noun"</h3><p><span class="de">Ich rufe <b class="cA">dich</b> <b class="ppP">an</b>.</span> The <span class="de">an</span> is the prefix; the person is a plain accusative.</p></li>
+<li><h3>A prefix is not a preposition</h3><p>Some sentences have both: <span class="de">Ich passe auf das Kind <b class="ppP">auf</b>.</span> The first <span class="de">auf</span> belongs to <span class="de">das Kind</span>; the last one is the prefix, at the end of the frame.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>9. Where the picture stops</h2>
+<div class="note">
+<p>The pictures are a key, not a law. They open most everyday verbs, and they help you guess well when you meet a new one. But some verbs have travelled far from their picture, and some have a second, idiomatic meaning. Learn these as <strong>chunks, with an example sentence</strong>.</p>
+</div>
+<div class="pair"><span class="lvl">●○○</span> aufhören <span class="muted tr">stop (once: stop to listen)</span><br><span class="lvl">●○○</span> aufpassen <span class="muted tr">watch out, look after</span><br><span class="lvl">●○○</span> aussehen <span class="muted tr">look (like)</span><br><span class="lvl">●○○</span> zugeben <span class="muted tr">admit</span><br><span class="lvl">●○○</span> umbringen <span class="muted tr">kill (literally "bring round"!)</span></div>
+<p>And second meanings of verbs you already know:</p>
+<div class="pair">Wir machen einen Termin <b class="ppP">aus</b>. <span class="muted tr">We agree on an appointment.</span><br>Das macht mir nichts <b class="ppP">aus</b>. <span class="muted tr">I don't mind.</span><br>Er hat sie in der Bar <b class="ppP">an</b>gemacht. <span class="muted tr">He chatted her up in the bar.</span><br>Ich gebe das Paket bei der Post <b class="ppP">auf</b>. <span class="muted tr">I'm posting the parcel. (also: aufgeben = give up)</span></div>
+</section>
+
+<section>
+<h2>10. All the verbs, each with its why</h2>
+<p class="muted">Search, or pick a prefix. Tap a verb to see why it means what it means, with an example.</p>
+<div class="card" id="verbBox">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="anmachen, switch…" aria-label="Search verbs" autocomplete="off">
+<div class="seg" id="vfilter" role="group" aria-label="Prefix"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+</section>
+
+<section>
+<h2>11. Drill: which prefix?</h2>
+<p>Don't reach for a list. Picture the scene: which way is it going? On or off, in or out, open or shut?</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>12. Check yourself: where does the prefix go?</h2>
+<p>Ask: is the verb in position 2 (split), or at the end (together)? And can this prefix split at all?</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>The whole map:</strong> the <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">sentence frame</a> tells you where the two halves go, <a class="topic-link" href="/app/learn/de/perfekt" target="_top">the Perfekt</a> puts ge in the middle, and the prefix tells you which way the action goes. Fourteen pictures, not hundreds of words.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  prefixes: {
+    an: { pic: "towards, touching", core: "Contact: you reach something. Then: switched on, started." },
+    aus: { pic: "out of", core: "Out of a container. Then: off, empty, to the end." },
+    auf: { pic: "up", core: "Up. Then: open, and all up = finished." },
+    zu: { pic: "shut, towards", core: "The lid comes down: closed. Also: turned towards someone." },
+    ein: { pic: "into", core: "Into a place. Then: into a state." },
+    ab: { pic: "off, away from", core: "Off a surface or away from a place. Then: called off, less." },
+    mit: { pic: "along with", core: "Together with others." },
+    vor: { pic: "in front, ahead", core: "In front of someone, or ahead of time." },
+    nach: { pic: "after, behind", core: "Following someone: copying, following up, checking." },
+    "zurück": { pic: "back", core: "Back to where it came from." },
+    weg: { pic: "away", core: "Away and gone." },
+    los: { pic: "off, loose", core: "Setting off: the start of movement." },
+    um: { pic: "around, over", core: "Turning round, or changing from one thing to another." },
+    fern: { pic: "far", core: "Far away. Only really in fernsehen." }
+  },
+  bases: { machen: "make, do", ziehen: "pull, move", steigen: "climb", nehmen: "take", kommen: "come", gehen: "go", geben: "give", sehen: "see" },
+  vmean: {
+    anmachen: "switch on", ankommen: "arrive", anrufen: "phone, call", anziehen: "put on (clothes)", anfangen: "begin",
+    ansehen: "look at", annehmen: "accept",
+    ausmachen: "switch off", aussteigen: "get off/out", ausgehen: "go out", ausziehen: "take off (clothes); move out",
+    austrinken: "drink up", ausschlafen: "sleep in", ausgeben: "spend (money)", aussehen: "look (like)",
+    aufstehen: "get up", aufmachen: "open", aufwachen: "wake up", aufraeumen: "tidy up", aufessen: "eat up",
+    aufschreiben: "write down", aufhoeren: "stop", aufpassen: "watch out, look after",
+    zumachen: "close", zuhoeren: "listen (to)", zuschauen: "watch", zunehmen: "put on weight", zugeben: "admit",
+    einsteigen: "get on/in", einkaufen: "go shopping", einladen: "invite", einschlafen: "fall asleep", einpacken: "pack",
+    einziehen: "move in",
+    abfahren: "depart, leave", abholen: "pick up, collect", abnehmen: "lose weight; take off", absagen: "cancel",
+    abschreiben: "copy (from someone)", abwaschen: "wash up", abgeben: "hand in",
+    mitkommen: "come along", mitbringen: "bring along", mitnehmen: "take along", mitmachen: "join in",
+    vorstellen: "introduce oneself", "vorstellen-bild": "imagine", vorbereiten: "prepare", vorlesen: "read aloud",
+    vorschlagen: "suggest", vorhaben: "plan, intend",
+    nachmachen: "copy, imitate", nachdenken: "think (it) over", nachsehen: "check, look up", nachfragen: "ask again, follow up",
+    zurueckkommen: "come back", zurueckgeben: "give back", zurueckrufen: "call back",
+    weggehen: "go away, leave", wegwerfen: "throw away", wegnehmen: "take away",
+    losfahren: "set off", losgehen: "start, get going",
+    umsteigen: "change (trains, buses)", umziehen: "move house", umdrehen: "turn around",
+    fernsehen: "watch TV"
+  },
+  vwhy: {
+    anmachen: "<b class=\"ppP\">an</b> = contact: the switch makes contact, so the light comes on.",
+    ankommen: "kommen + <b class=\"ppP\">an</b>: you come and touch the place you were heading for.",
+    anrufen: "rufen (call) + <b class=\"ppP\">an</b>: your call reaches someone. No preposition: the person is accusative, <span class=\"de\">ich rufe dich an</span>.",
+    anziehen: "ziehen (pull) + <b class=\"ppP\">an</b>: you pull the clothes onto your body.",
+    anfangen: "fangen (catch) + <b class=\"ppP\">an</b>: you catch hold of the start. Contact becomes \"start\".",
+    ansehen: "sehen + <b class=\"ppP\">an</b>: your look lands on something and stays there.",
+    annehmen: "nehmen + <b class=\"ppP\">an</b>: you take something and let it attach to you: you accept it.",
+    ausmachen: "<b class=\"ppP\">aus</b> = out: the light goes out, so it's off. The opposite of anmachen.",
+    aussteigen: "steigen (climb) + <b class=\"ppP\">aus</b>: you climb out of the bus or train.",
+    ausgehen: "gehen + <b class=\"ppP\">aus</b>: you go out of the house for the evening.",
+    ausziehen: "ziehen (pull) + <b class=\"ppP\">aus</b>: you pull yourself out of your clothes, or move out of a flat. One picture, two containers.",
+    austrinken: "<b class=\"ppP\">aus</b> = out until empty: you drink until the glass is empty.",
+    ausschlafen: "<b class=\"ppP\">aus</b> = to the end: you sleep until sleep runs out by itself.",
+    ausgeben: "geben + <b class=\"ppP\">aus</b>: money goes out of your pocket.",
+    aussehen: "Literally \"look out\": how you look to the outside. The link is weak, so learn it as a chunk: <span class=\"de\">Du siehst gut aus.</span>",
+    aufstehen: "stehen + <b class=\"ppP\">auf</b> = up: you stand up, out of bed.",
+    aufmachen: "<b class=\"ppP\">auf</b> = up, open: the lid goes up, the window opens. The opposite of zumachen.",
+    aufwachen: "wachen (be awake) + <b class=\"ppP\">auf</b>: you come up out of sleep.",
+    aufraeumen: "räumen (clear) + <b class=\"ppP\">auf</b>: everything is cleared up until it's done.",
+    aufessen: "<b class=\"ppP\">auf</b> = all up, finished: you eat until nothing is left.",
+    aufschreiben: "schreiben + <b class=\"ppP\">auf</b>: you put it up on paper so it stays.",
+    aufhoeren: "Once \"hear up\": you stop what you're doing to listen. Today it just means stop. Learn it as a chunk.",
+    aufpassen: "Literally \"fit up\". Think \"be up and alert\". A chunk; for a person or thing: <span class=\"de\">auf + Akk</span>.",
+    zumachen: "<b class=\"ppP\">zu</b> = shut: the lid comes down, the door is closed. The opposite of aufmachen.",
+    zuhoeren: "hören + <b class=\"ppP\">zu</b> = towards: your ears are turned towards someone.",
+    zuschauen: "schauen + <b class=\"ppP\">zu</b>: your eyes are turned towards what someone is doing.",
+    zunehmen: "nehmen + <b class=\"ppP\">zu</b>: you take more onto your body. The opposite of abnehmen.",
+    zugeben: "Literally \"give to\": you hand the truth over. A weak link; learn it.",
+    einsteigen: "steigen (climb) + <b class=\"ppP\">ein</b> = in: you climb into the bus. The opposite of aussteigen.",
+    einkaufen: "kaufen + <b class=\"ppP\">ein</b>: you buy things in, into your home and fridge.",
+    einladen: "laden (load) + <b class=\"ppP\">ein</b>: you \"load\" someone in, into your home or to a meal.",
+    einschlafen: "schlafen + <b class=\"ppP\">ein</b>: you go into sleep. ein moves you into a state.",
+    einpacken: "packen + <b class=\"ppP\">ein</b>: you pack it into the bag.",
+    einziehen: "ziehen (move) + <b class=\"ppP\">ein</b>: you move into a flat. The opposite of ausziehen.",
+    abfahren: "fahren + <b class=\"ppP\">ab</b> = away from: the train leaves the platform. The opposite of ankommen.",
+    abholen: "holen (fetch) + <b class=\"ppP\">ab</b>: you fetch someone away from a place.",
+    abnehmen: "nehmen + <b class=\"ppP\">ab</b> = off: take a hat off, or take kilos off your body. The opposite of zunehmen.",
+    absagen: "sagen + <b class=\"ppP\">ab</b> = off: you say the plan off: you call it off.",
+    abschreiben: "schreiben + <b class=\"ppP\">ab</b> = off: you write it off someone else's page.",
+    abwaschen: "waschen + <b class=\"ppP\">ab</b> = off: you wash the dirt off the dishes.",
+    abgeben: "geben + <b class=\"ppP\">ab</b>: you give it away from you, to the person in charge.",
+    mitkommen: "kommen + <b class=\"ppP\">mit</b> = with: you come along with others.",
+    mitbringen: "bringen + <b class=\"ppP\">mit</b>: you bring something along with you.",
+    mitnehmen: "nehmen + <b class=\"ppP\">mit</b>: you take something along with you.",
+    mitmachen: "machen + <b class=\"ppP\">mit</b>: you do it along with others: you join in.",
+    vorstellen: "stellen (put) + <b class=\"ppP\">vor</b> = in front: you put yourself in front of someone.",
+    "vorstellen-bild": "You put a picture in front of your mind's eye. With a dative: <span class=\"de\">Stell dir vor!</span>",
+    vorbereiten: "bereiten (make ready) + <b class=\"ppP\">vor</b> = before: you make it ready ahead of time.",
+    vorlesen: "lesen + <b class=\"ppP\">vor</b> = in front of: you read in front of someone, out loud.",
+    vorschlagen: "schlagen (strike) + <b class=\"ppP\">vor</b> = forward: you put an idea forward.",
+    vorhaben: "haben + <b class=\"ppP\">vor</b> = ahead: you have something ahead of you, in your plans.",
+    nachmachen: "machen + <b class=\"ppP\">nach</b> = after: you do it after someone, the same way.",
+    nachdenken: "denken + <b class=\"ppP\">nach</b>: your thoughts go after the question and follow it.",
+    nachsehen: "sehen + <b class=\"ppP\">nach</b>: you go after it and look: you check.",
+    nachfragen: "fragen + <b class=\"ppP\">nach</b>: you ask afterwards: a follow-up question.",
+    zurueckkommen: "kommen + <b class=\"ppP\">zurück</b> = back. Layer 1: exactly what it says.",
+    zurueckgeben: "geben + <b class=\"ppP\">zurück</b>: you give it back.",
+    zurueckrufen: "rufen + <b class=\"ppP\">zurück</b>: you call back.",
+    weggehen: "gehen + <b class=\"ppP\">weg</b> = away: you go away.",
+    wegwerfen: "werfen (throw) + <b class=\"ppP\">weg</b>: you throw it away.",
+    wegnehmen: "nehmen + <b class=\"ppP\">weg</b>: you take it away from someone.",
+    losfahren: "fahren + <b class=\"ppP\">los</b> = off, loose: you set off, like a dog let off the lead.",
+    losgehen: "gehen + <b class=\"ppP\">los</b>: things set off: it starts. <span class=\"de\">Es geht los!</span> = Here we go!",
+    umsteigen: "steigen + <b class=\"ppP\">um</b> = over, a change: you climb over from one train into another.",
+    umziehen: "ziehen (move) + <b class=\"ppP\">um</b> = change: you change homes. (<span class=\"de\">sich umziehen</span> = change clothes.)",
+    umdrehen: "drehen (turn) + <b class=\"ppP\">um</b> = around: you turn around.",
+    fernsehen: "sehen + <b class=\"ppP\">fern</b> = far: \"far-seeing\", the German copy of tele-vision (Greek <em>tele</em> = far)."
+  },
+  vtr: {
+    anmachen: "It's dark. Please switch on the light.", ankommen: "The train arrives at eight.", anrufen: "I'll call you tomorrow.",
+    anziehen: "Put a jacket on!", anfangen: "The film starts at eight.", ansehen: "Look at the photo!", annehmen: "I accept the offer.",
+    ausmachen: "Please switch off the TV.", aussteigen: "We get off at the station.", ausgehen: "Shall we go out tonight?",
+    ausziehen: "Please take your shoes off.", austrinken: "Drink up your tea, it's getting cold.", ausschlafen: "On Sundays I sleep in.",
+    ausgeben: "I spend too much money on clothes.", aussehen: "You look tired.",
+    aufstehen: "I get up at seven every day.", aufmachen: "Please open the window.", aufwachen: "I often wake up at five.",
+    aufraeumen: "Today I'm tidying my room.", aufessen: "Please eat up what's on your plate!", aufschreiben: "Write the number down.",
+    aufhoeren: "Stop bothering me!", aufpassen: "Watch out, there's a car coming!",
+    zumachen: "Close the door, it's cold.", zuhoeren: "Please listen to me.", zuschauen: "I watch the children playing.",
+    zunehmen: "I always put on weight in winter.", zugeben: "Admit it: you ate the cake!",
+    einsteigen: "Get on quickly, the bus is about to leave!", einkaufen: "I go shopping after work.", einladen: "I'm inviting you for a meal.",
+    einschlafen: "I often fall asleep in front of the TV.", einpacken: "Pack a warm jumper!", einziehen: "We're moving into the new flat next month.",
+    abfahren: "The train leaves at nine.", abholen: "I'll pick you up at the station.", abnehmen: "I've lost three kilos.",
+    absagen: "Sadly I have to cancel the appointment.", abschreiben: "He copied my homework.", abwaschen: "Who's washing up today?",
+    abgeben: "Please hand in your tests.",
+    mitkommen: "We're going to the cinema. Are you coming along?", mitbringen: "Please bring some bread.", mitnehmen: "Take an umbrella, it's raining.",
+    mitmachen: "We're playing football. Do you want to join in?",
+    vorstellen: "May I introduce myself? My name is Sara.", "vorstellen-bild": "Imagine, we're flying to Japan!", vorbereiten: "I'm already getting the food ready.",
+    vorlesen: "I read the children a story.", vorschlagen: "I suggest we go for a walk.", vorhaben: "What are you planning for the weekend?",
+    nachmachen: "The child copies everything.", nachdenken: "I'm still thinking it over.", nachsehen: "I'll check in the calendar.",
+    nachfragen: "I'll ask the doctor again.",
+    zurueckkommen: "When are you coming back?", zurueckgeben: "Please give me my book back.", zurueckrufen: "I'll call you right back.",
+    weggehen: "Don't go away, I'll be right there.", wegwerfen: "Don't throw that away!", wegnehmen: "Take the knife away from him!",
+    losfahren: "When are we setting off?", losgehen: "The film's about to start.",
+    umsteigen: "We have to change in Cologne.", umziehen: "We're moving to Berlin.", umdrehen: "Turn around!",
+    fernsehen: "We often watch TV in the evening."
+  },
+  drillWhy: [
+    "It's dark, so you want contact: <b class=\"ppP\">an</b> = on.",
+    "The opposite of an: the light goes out → <b class=\"ppP\">aus</b>.",
+    "Windows and doors open up: <b class=\"ppP\">auf</b>. With an you'd be switching the window on!",
+    "A draught: shut it. <b class=\"ppP\">zu</b> is the opposite of auf.",
+    "Into the bus: <b class=\"ppP\">ein</b>.",
+    "Out of the bus: <b class=\"ppP\">aus</b>.",
+    "Clothes onto your body: <b class=\"ppP\">an</b>.",
+    "The train leaves the platform: <b class=\"ppP\">ab</b>, away from.",
+    "Coming along with us: <b class=\"ppP\">mit</b>.",
+    "Calling back: <b class=\"ppP\">zurück</b>.",
+    "Rubbish goes away and is gone: <b class=\"ppP\">weg</b>.",
+    "You put your brother in front of someone: <b class=\"ppP\">vor</b>.",
+    "Eat it all up: <b class=\"ppP\">auf</b> = finished.",
+    "The trousers are tight, so you took kilos onto yourself: <b class=\"ppP\">zu</b>. ab would mean you lost them."
+  ],
+  drillTr: ["It's dark. Please switch on the light.", "I'm going to bed. Please switch off the TV.", "It's so warm in here. Please open the window.",
+    "There's a draught! Please close the door.", "The bus is here. Get on quickly!", "This is my stop. I'm getting off here.",
+    "It's cold. Put a jacket on!", "Hurry up! The train's about to leave.", "We're going to the cinema. Are you coming along?",
+    "I'm busy right now. I'll call you back later.", "That's old rubbish. Throw it away!", "This is my brother. Let me introduce him to you.",
+    "Your plate's still full. Please eat up!", "I put on three kilos on holiday. My trousers are too tight."],
+  quizWhy: [
+    "In a main clause the prefix goes to the very end, the second half of the bracket.",
+    "In the Perfekt, ge sits between the prefix and the verb: an-ge-rufen.",
+    "In a subordinate clause the verb goes to the end, and there the prefix joins it again.",
+    "After a modal verb the infinitive goes to the end in one piece.",
+    "zu goes in the middle too: auf-zu-räumen, all one word.",
+    "A question word, then the verb in position 2, and the prefix still at the end.",
+    "In a command the verb comes first, and the prefix still goes to the end.",
+    "ge goes in the middle: ein-ge-kauft.",
+    "ver- isn't a word on its own and isn't stressed, so it never splits off.",
+    "übersetzen = translate is inseparable (stress on -setz-), so there's no ge-: übersetzt."
+  ],
+  quizTr: ["I'll call you tomorrow.", "I called you yesterday.", "…, because I get up early every day.", "I have to get up early tomorrow.",
+    "I don't feel like tidying up.", "When does the train arrive?", "Please close the door!", "I've already done the shopping.",
+    "I don't understand you.", "She translated the text into German."],
+  ui: {
+    all: "All", count: "{n} verbs", next: "Next", again: "Start over", drillCount: "{i} of {n} · correct: {s}",
+    final: "Score: {s} of {n}", pick: "Pick one.", which: "Which sentence is right?",
+    tryAgain: "Not quite. Is the verb in position 2 or at the end?"
+  }
+};
+</script>
+<script src="/topics/de/separable-verbs.js"></script>
+</body>
+</html>

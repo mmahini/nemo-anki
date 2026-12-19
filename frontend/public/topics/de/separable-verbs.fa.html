@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فعل‌های جداشدنی: پیشوند یعنی جهت</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; max-width: 150px; height: auto; display: block; direction: ltr; margin: 0 auto; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--sep) 7%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.fig svg text { font-family: var(--de); text-anchor: middle; dominant-baseline: middle; }
+#labBox, #verbBox { display: flex; flex-direction: column; gap: 12px; }
+#labOut { display: flex; flex-direction: column; gap: 10px; }
+#labPre button { font-family: var(--de); }
+.eq { display: flex; align-items: stretch; justify-content: center; gap: 4px; direction: ltr; flex-wrap: wrap; }
+.eqbox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--bg); border-radius: 12px; padding: 6px 8px; min-width: 0; text-align: center; }
+.eqbox svg { width: 46px; height: auto; }
+.eqbox small { font-family: var(--ui); color: var(--muted); font-size: .76rem; }
+.eqbase b { font-size: 1.05rem; }
+.eqres { background: color-mix(in srgb, var(--sep) 10%, var(--surface)); }
+.eqres .de { font-size: 1.15rem; font-weight: 700; }
+.eqop { align-self: center; font-weight: 700; color: var(--muted); font-size: 1.2rem; }
+#labOut .ex, .vlist .ex { font-family: var(--de); direction: ltr; text-align: left; }
+.qopts { flex-direction: column; align-items: stretch; direction: ltr; }
+.qopts button { font-family: var(--de); text-align: left; }
+.pairs td { font-family: var(--de); }
+.pairs td.m { font-family: var(--ui); }
+:root[dir="rtl"] .pairs td.m { direction: rtl; text-align: right; }
+:root[dir="rtl"] #labBase, :root[dir="rtl"] #labPre, :root[dir="rtl"] #vfilter { direction: ltr; }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">گرامر آلمانی · فعل‌های جداشدنی (trennbare Verben)</p>
+<h1>anmachen، aufmachen، ausmachen: پیشوند یعنی جهت</h1>
+<p class="lead"><span class="de">anmachen, aufmachen, ausmachen, zumachen, mitmachen…</span> همه شبیه <span class="de">machen</span> هستند، و بیشتر زبان‌آموزها آن‌ها را مثل پنج کلمه‌ی بی‌ربط حفظ می‌کنند. یک هفته بعد می‌گویند <span class="de">Mach bitte das Fenster an</span>، یعنی «لطفاً پنجره را روشن کن!». ولی تکه‌ی اول تصادفی نیست. <strong>هر پیشوند تصویر کوچکی از یک جهت است</strong>: به سمتِ، بیرون، بالا، بسته، تو، دور. چهارده تصویر یاد بگیر، تا صدها فعل خودشان معنای خودشان را بگویند.</p>
+</header>
+
+<section>
+<h2>نقشه‌ی کلی در یک تصویر</h2>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<g style="stroke:var(--line);stroke-width:2">
+<path d="M160 100L66 34M160 100L254 34M160 100L54 100M160 100L266 100M160 100L66 166M160 100L254 166"/>
+</g>
+<rect x="118" y="80" width="84" height="40" rx="12" style="fill:var(--ink)"/>
+<text x="160" y="100" style="fill:var(--surface);font-weight:700;font-size:16px">machen</text>
+<g style="font-size:15px;font-weight:700;fill:var(--sep)">
+<text x="66" y="24">an</text><text x="254" y="24">aus</text><text x="44" y="92">auf</text><text x="276" y="92">zu</text><text x="66" y="156">mit</text><text x="254" y="156">nach</text>
+</g>
+<g style="font-size:11px;fill:var(--muted);font-family:var(--ui);direction:rtl;unicode-bidi:embed">
+<text x="66" y="42">روشن کردن</text><text x="254" y="42">خاموش کردن</text><text x="44" y="110">باز کردن</text><text x="276" y="110">بستن</text><text x="66" y="174">همراهی کردن</text><text x="254" y="174">تقلید کردن</text>
+</g>
+</svg>
+<figcaption>یک فعل، شش جهت. <span class="de">machen</span> کار است؛ پیشوند بنفش می‌گوید این کار <strong>به کدام سمت</strong> می‌رود: <span class="de">an</span> = تماس (روشن)، <span class="de">aus</span> = بیرون (خاموش)، <span class="de">auf</span> = بالا و باز، <span class="de">zu</span> = بسته، <span class="de">mit</span> = همراه دیگران، <span class="de">nach</span> = پشت سر کسی.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>۱. فرمول</h2>
+<div class="note">
+<p><strong><span class="ppP">پیشوند</span> (به کدام سمت؟) + فعل (چه کاری؟) = معنا</strong></p>
+</div>
+<div class="pair"><b class="ppP">aus</b> + steigen = <b>aussteigen</b> <span class="muted tr">بیرون بالا رفتن ← پیاده شدن از اتوبوس</span><b class="ppP">ein</b> + steigen = <b>einsteigen</b> <span class="muted tr">تو بالا رفتن ← سوار شدن</span><b class="ppP">um</b> + steigen = <b>umsteigen</b> <span class="muted tr">آن‌طرف بالا رفتن ← عوض کردن قطار</span></div>
+<p class="muted"><span class="de">steigen</span> یعنی «بالا رفتن، پا گذاشتن». همان کار، سه جهت.</p>
+<p>پیشوندها هجاهای عجیبی نیستند. تقریباً همه <strong>کلمه‌های کوچکی هستند که از قبل می‌شناسی</strong>: حرف اضافه (<span class="de">an, auf, aus, mit, nach, vor, zu</span>) یا قید (<span class="de">zurück</span> برگشت، <span class="de">weg</span> دور، <span class="de">los</span> راه افتادن). برای همین می‌توانند از فعل جدا شوند: خودشان کلمه‌اند.</p>
+<p>فارسی هم دقیقاً همین را دارد: <strong>بر</strong>داشتن، <strong>در</strong>آوردن، <strong>باز</strong>گشتن، <strong>پس</strong> دادن، <strong>فرو</strong> رفتن. «بر» یعنی بالا، «در» یعنی تو/بیرون، «باز» و «پس» یعنی برگشت. آلمانی همین ایده را خیلی منظم‌تر و با پیشوندهای بیشتری به کار می‌برد.</p>
+</section>
+
+<section>
+<h2>۲. چهارده تصویر</h2>
+<p>در هر تصویر، نقطه‌ی تیره چیزی است که حرکت می‌کند، <b class="ppP">فلش بنفش</b> پیشوند است و خاکستری، مکان. اول تصویر را بخوان، بعد فعل‌های زیرش را.</p>
+<div class="pics" id="pics"></div>
+</section>
+
+<section>
+<h2>۳. سه لایه: معنا را تا کجا می‌شود حدس زد؟</h2>
+<p>همه‌ی فعل‌ها به یک اندازه شفاف نیستند. سه لایه را در نظر بگیر. این نقطه‌ها کنار همه‌ی فعل‌های این صفحه آمده‌اند.</p>
+<ul class="rules">
+<li><h3><span class="lvl">●●●</span> لایه‌ی ۱: همان جهتِ واقعی</h3>
+<p>پیشوند دقیقاً همان چیزی است که تصویر نشان می‌دهد. <span class="de">aussteigen</span> (پیاده شدن)، <span class="de">zurückgeben</span> (پس دادن)، <span class="de">mitnehmen</span> (با خود بردن). این‌ها را اولین بار هم می‌شود حدس زد.</p></li>
+<li><h3><span class="lvl">●●○</span> لایه‌ی ۲: تصویر ادامه پیدا می‌کند</h3>
+<p>جهت تبدیل به یک حالت می‌شود. وقتی این قدم را ببینی، معنا روشن است:</p>
+<div class="pair"><b class="ppP">an</b> anmachen, anfangen<span class="muted tr">تماس ← روشن، شروع</span><b class="ppP">aus</b> ausmachen, austrinken, ausschlafen<span class="muted tr">بیرون ← خاموش، خالی، تا آخر</span><b class="ppP">auf</b> aufmachen, aufessen<span class="muted tr">بالا ← باز؛ و «تا ته» یعنی تمام</span><b class="ppP">zu</b> zumachen, zuhören<span class="muted tr">بسته؛ و رو به سوی کسی</span><b class="ppP">ein</b> einschlafen<span class="muted tr">به داخل یک جا ← به داخل یک حالت</span><b class="ppP">ab</b> absagen, abnehmen<span class="muted tr">کنده شدن، دور شدن ← لغو، کم شدن</span><b class="ppP">vor</b> vorstellen, vorbereiten<span class="muted tr">جلو، از قبل</span><b class="ppP">nach</b> nachmachen, nachdenken<span class="muted tr">پشت سر، بعد از ← تقلید، دنبال کردن</span></div></li>
+<li><h3><span class="lvl">●○○</span> لایه‌ی ۳: اصطلاح</h3>
+<p>تصویر از نظر تاریخی هست، ولی امروز نمی‌شود معنا را از آن حدس زد: <span class="de">aufhören</span> (دست کشیدن)، <span class="de">aussehen</span> (به نظر رسیدن). این‌ها را با یک جمله‌ی نمونه، یک‌جا حفظ کن (بخش ۹).</p></li>
+</ul>
+<p>خبر خوب: بیشتر فعل‌های جداشدنیِ روزمره در لایه‌ی ۱ یا ۲ هستند.</p>
+</section>
+
+<section>
+<h2>۴. آزمایشگاه: یک فعل بساز</h2>
+<p>یک فعل ساده انتخاب کن، بعد یک پیشوند. حاصل جمع را می‌بینی، اینکه چرا این معنا را می‌دهد، و یک جمله.</p>
+<div class="card" id="labBox">
+<div class="seg" id="labBase" role="group" aria-label="فعل"></div>
+<div class="seg" id="labPre" role="group" aria-label="پیشوند"></div>
+<div id="labOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<h2>۵. جهت مخالف، معنای مخالف</h2>
+<p>چون پیشوند جهت است، جهتِ مخالف فعلِ مخالف را می‌سازد. این‌ها را جفتی یاد بگیر: یک تصویر، دو سو.</p>
+<div class="scroll"><table class="pairs" style="min-width:300px">
+<tbody>
+<tr><td><b class="ppP">an</b>machen</td><td><b class="ppP">aus</b>machen</td><td class="m">روشن / خاموش کردن</td></tr>
+<tr><td><b class="ppP">an</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">پوشیدن / درآوردن (لباس)</td></tr>
+<tr><td><b class="ppP">ein</b>steigen</td><td><b class="ppP">aus</b>steigen</td><td class="m">سوار / پیاده شدن</td></tr>
+<tr><td><b class="ppP">ein</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">به خانه‌ی تازه رفتن / از خانه رفتن</td></tr>
+<tr><td><b class="ppP">auf</b>machen</td><td><b class="ppP">zu</b>machen</td><td class="m">باز کردن / بستن</td></tr>
+<tr><td><b class="ppP">an</b>kommen</td><td><b class="ppP">ab</b>fahren</td><td class="m">رسیدن / حرکت کردن</td></tr>
+<tr><td><b class="ppP">zu</b>nehmen</td><td><b class="ppP">ab</b>nehmen</td><td class="m">چاق شدن / لاغر شدن</td></tr>
+</tbody></table></div>
+<p class="muted"><span class="de">ausziehen</span> دو بار آمده: خودت را از لباس <em>بیرون</em> می‌کشی، یا از خانه. یک تصویر، دو ظرف.</p>
+</section>
+
+<section>
+<h2>۶. پیشوند کجای جمله می‌رود؟</h2>
+<p>در جمله‌ی معمولی، فعل در جایگاه ۲ می‌ایستد و پیشوند می‌پرد به آخرِ جمله. این دو با هم دور بقیه‌ی جمله قاب می‌سازند، همان قابی که در <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">موضوع قاب جمله</a> دیدی.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 84" aria-hidden="true">
+<rect x="8" y="14" width="40" height="32" rx="8" style="fill:var(--bg)"/><text x="28" y="31" style="fill:var(--ink);font-size:14px">Ich</text>
+<rect x="56" y="14" width="64" height="32" rx="8" style="fill:color-mix(in srgb, var(--kl) 14%, var(--surface))"/><text x="88" y="31" style="fill:var(--kl);font-size:14px;font-weight:700">mache</text>
+<rect x="128" y="14" width="120" height="32" rx="8" style="fill:var(--bg)"/><text x="188" y="31" style="fill:var(--ink);font-size:14px">das Licht</text>
+<rect x="256" y="14" width="52" height="32" rx="8" style="fill:color-mix(in srgb, var(--sep) 16%, var(--surface))"/><text x="282" y="31" style="fill:var(--sep);font-size:14px;font-weight:700">an</text>
+<path d="M88 50V64H282V50" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<text x="185" y="76" style="fill:var(--muted);font-size:10px;font-family:var(--ui);direction:rtl;unicode-bidi:embed">یک فعل، دو نیمه</text>
+</svg>
+</figure>
+<p>هر وقت خودِ فعل به آخر جمله برود، دو نیمه دوباره به هم می‌چسبند. و تکه‌های کوچک پرفکت و مصدر <strong>وسطشان</strong> می‌نشینند:</p>
+<div class="pair">Ich mache das Licht <b class="ppP">an</b>. <span class="muted tr">جمله‌ی اصلی: جدا</span>Wann kommt der Zug <b class="ppP">an</b>? <span class="muted tr">سؤال: جدا</span>…, weil ich das Licht <b class="ppP">an</b>mache. <span class="muted tr">جمله‌ی وابسته: چسبیده</span>Ich will das Licht <b class="ppP">an</b>machen. <span class="muted tr">بعد از فعل وجهی: چسبیده</span>Ich habe das Licht <b class="ppP">an</b><b class="ppG">ge</b>macht. <span class="muted tr">پرفکت: ge در وسط</span>Vergiss nicht, das Licht <b class="ppP">an</b><b class="ppG">zu</b>machen. <span class="muted tr">zu در وسط</span></div>
+<p>یک نکته‌ی آشنا برای فارسی‌زبان: در جمله‌ی وابسته ترتیب آلمانی همان ترتیب فارسی است. <span class="de">…, dass ich das Licht anmache</span> = «… که چراغ را روشن کنم». «روشن» هم مثل <span class="de">an</span> درست کنار فعل در آخر جمله نشسته است.</p>
+<p class="muted">درباره‌ی اسم مفعول بیشتر در <a class="topic-link" href="/app/learn/de/perfekt" target="_top">موضوع پرفکت</a>.</p>
+</section>
+
+<section>
+<h2>۷. جداشدنی یا نه؟ دو آزمون</h2>
+<div class="card">
+<h3>آزمون ۱: پیشوند به‌تنهایی کلمه است؟</h3>
+<p><span class="de">an, auf, aus, mit, zurück…</span> کلمه‌اند، پس جدا می‌شوند. <span class="de">be-, ver-, er-, ent-, ge-, zer-, emp-, miss-</span> کلمه نیستند، پس هیچ‌وقت جدا نمی‌شوند و <span class="de">ge-</span> هم نمی‌گیرند:</p>
+<p class="ok">Ich stehe um sieben <b class="ppP">auf</b>. &nbsp; Ich verstehe dich.</p>
+<p class="no">Ich stehe dich ver.</p>
+</div>
+<div class="card">
+<h3>آزمون ۲: به تکیه گوش کن</h3>
+<p>پیشوند جداشدنی تکیه دارد: <span class="de"><b>AN</b>-machen, <b>AUF</b>-stehen</span>. پیشوند جدانشدنی هیچ‌وقت: <span class="de">ver-<b>STEH</b>-en, be-<b>ZAHL</b>-en</span>.</p>
+</div>
+<div class="card">
+<h3>پنج پیشوند دوگانه: über، um، durch، unter، wieder</h3>
+<p>این‌ها هر دو جور می‌شوند و معنا تعیین می‌کند کدام. یک گرایش کلی: <strong>حرکتِ واقعی جدا می‌شود، معنای مجازی چسبیده می‌ماند</strong>:</p>
+<div class="pair">Der Fährmann setzt uns <b class="ppP">über</b>. <span class="muted tr">قایقران ما را به آن طرف می‌برد. (حرکت واقعی: جداشدنی)</span>Sie übersetzt den Text. <span class="muted tr">او متن را ترجمه می‌کند. (مجازی: جدانشدنی)</span>Er hat den Baum <b class="ppP">um</b>gefahren. <span class="muted tr">با ماشین درخت را انداخت. (جداشدنی)</span>Er hat den Stau umfahren. <span class="muted tr">ترافیک را دور زد. (جدانشدنی)</span></div>
+</div>
+</section>
+
+<section>
+<h2>۸. تله‌ها برای فارسی‌زبان‌ها</h2>
+<div class="card">
+<h3>«کردن» فارسی، «machen» آلمانی</h3>
+<p>فارسی با صفت + کردن فعل می‌سازد؛ آلمانی با جهت + machen. نقشه‌اش این است:</p>
+<div class="scroll"><table class="pairs" style="min-width:260px">
+<tbody>
+<tr><td class="m">روشن کردن</td><td><b class="ppP">an</b>machen</td></tr>
+<tr><td class="m">خاموش کردن</td><td><b class="ppP">aus</b>machen</td></tr>
+<tr><td class="m">باز کردن</td><td><b class="ppP">auf</b>machen</td></tr>
+<tr><td class="m">بستن</td><td><b class="ppP">zu</b>machen</td></tr>
+</tbody></table></div>
+<p>تله این است که «باز کردن پنجره» را با «روشن کردن» قاطی کنی. پنجره <span class="de"><b class="ppP">auf</b></span> می‌شود، چراغ <span class="de"><b class="ppP">an</b></span>.</p>
+</div>
+<ul class="rules">
+<li><h3>«زنگ زدن به کسی»: بدون «به»</h3><p><span class="de">Ich rufe <b class="cA">dich</b> <b class="ppP">an</b>.</span> این <span class="de">an</span> پیشوند است، نه حرف اضافه؛ و کسی که به او زنگ می‌زنی آکوزاتیو است. «an dich» غلط است.</p></li>
+<li><h3>«سوار شدن» و «پیاده شدن» با شدن نیستند</h3><p>آلمانی جهت را می‌گوید: تو رفتن (<span class="de">einsteigen</span>) و بیرون آمدن (<span class="de">aussteigen</span>). اگر جا را هم بگویی: <span class="de">in den Bus einsteigen</span>، <span class="de">aus dem Bus aussteigen</span>.</p></li>
+<li><h3>«پوشیدن» و «درآوردن»</h3><p>فارسی دو فعل جدا دارد؛ آلمانی یک فعل با دو جهت: <span class="de">anziehen / ausziehen</span>. و «درآوردن» فارسی هم دقیقاً همان «در» (بیرون) + «آوردن» است، یعنی همان منطق.</p></li>
+<li><h3>«دنبال کسی رفتن» در ایستگاه: abholen</h3><p>«می‌آیم دنبالت» = <span class="de">Ich hole dich <b class="ppP">ab</b>.</span> تو را <em>از</em> آن‌جا برمی‌داری و می‌بری.</p></li>
+<li><h3>پیشوند با حرف اضافه فرق دارد</h3><p>گاهی جمله هر دو را دارد: <span class="de">Ich passe auf das Kind <b class="ppP">auf</b>.</span> («مراقب بچه هستم») اولی مال <span class="de">das Kind</span> است؛ آخری پیشوند است، در انتهای قاب.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>۹. جایی که تصویر کم می‌آورد</h2>
+<div class="note">
+<p>تصویرها کلیدند، نه قانون. بیشتر فعل‌های روزمره را باز می‌کنند و کمک می‌کنند فعل تازه را خوب حدس بزنی. ولی بعضی فعل‌ها از تصویرشان دور شده‌اند، و بعضی یک معنای دوم اصطلاحی هم دارند. این‌ها را <strong>یک‌جا، همراه یک جمله‌ی نمونه</strong> یاد بگیر.</p>
+</div>
+<div class="pair"><span class="lvl">●○○</span> aufhören <span class="muted tr">دست کشیدن، تمام کردن (در اصل: دست کشیدن تا گوش بدهی)</span><span class="lvl">●○○</span> aufpassen <span class="muted tr">مراقب بودن، حواس جمع بودن</span><span class="lvl">●○○</span> aussehen <span class="muted tr">به نظر رسیدن</span><span class="lvl">●○○</span> zugeben <span class="muted tr">اعتراف کردن</span><span class="lvl">●○○</span> umbringen <span class="muted tr">کشتن (به‌معنای لفظی «دور آوردن»!)</span></div>
+<p>و معناهای دوم فعل‌هایی که بلدی:</p>
+<div class="pair">Wir machen einen Termin <b class="ppP">aus</b>. <span class="muted tr">یک قرار می‌گذاریم.</span>Das macht mir nichts <b class="ppP">aus</b>. <span class="muted tr">برایم مهم نیست، اشکالی ندارد.</span>Er hat sie in der Bar <b class="ppP">an</b>gemacht. <span class="muted tr">در بار سر صحبت را با او باز کرد (مخ زد).</span>Ich gebe das Paket bei der Post <b class="ppP">auf</b>. <span class="muted tr">بسته را پست می‌کنم. (aufgeben یعنی «دست کشیدن» هم هست)</span></div>
+</section>
+
+<section>
+<h2>۱۰. همه‌ی فعل‌ها، هرکدام با دلیلش</h2>
+<p class="muted">جست‌وجو کن یا یک پیشوند را انتخاب کن. روی فعل بزن تا ببینی چرا این معنا را می‌دهد، با یک مثال.</p>
+<div class="card" id="verbBox">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="anmachen، روشن…" aria-label="جست‌وجوی فعل" autocomplete="off">
+<div class="seg" id="vfilter" role="group" aria-label="پیشوند"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+</section>
+
+<section>
+<h2>۱۱. تمرین: کدام پیشوند؟</h2>
+<p>سراغ فهرست نرو. صحنه را تصور کن: کار به کدام سمت می‌رود؟ روشن یا خاموش، تو یا بیرون، باز یا بسته؟</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>۱۲. خودآزمایی: پیشوند کجا می‌رود؟</h2>
+<p>بپرس: فعل در جایگاه ۲ است (جدا) یا در آخر (چسبیده)؟ و اصلاً این پیشوند جدا می‌شود؟</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>نقشه‌ی کامل:</strong> <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">قاب جمله</a> می‌گوید دو نیمه کجا می‌روند، <a class="topic-link" href="/app/learn/de/perfekt" target="_top">پرفکت</a> ge را وسطشان می‌گذارد، و پیشوند می‌گوید کار به کدام سمت می‌رود. چهارده تصویر، نه صدها کلمه.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  prefixes: {
+    an: { pic: "به سمتِ، تماس", core: "به چیزی می‌رسی و لمسش می‌کنی. بعد: روشن، شروع." },
+    aus: { pic: "بیرون از", core: "بیرون از یک ظرف. بعد: خاموش، خالی، تا آخر." },
+    auf: { pic: "بالا", core: "بالا. بعد: باز؛ و «تا ته» یعنی تمام." },
+    zu: { pic: "بسته، رو به سوی", core: "در بسته می‌شود. و نیز: رو به سوی کسی." },
+    ein: { pic: "به داخل", core: "به داخل یک جا. بعد: به داخل یک حالت." },
+    ab: { pic: "کنده شدن، دور از", core: "جدا شدن از یک سطح یا یک جا. بعد: لغو، کم شدن." },
+    mit: { pic: "همراه", core: "همراه دیگران." },
+    vor: { pic: "جلو، از قبل", core: "جلوی کسی، یا جلوتر از وقتش." },
+    nach: { pic: "پشت سر، بعد از", core: "دنبال کسی: تقلید، پیگیری، بررسی." },
+    "zurück": { pic: "برگشت", core: "برگشت به همان جا که بود." },
+    weg: { pic: "دور", core: "دور و ناپدید." },
+    los: { pic: "رها، راه افتادن", core: "راه افتادن: شروع حرکت." },
+    um: { pic: "دور، این‌رو به آن‌رو", core: "چرخیدن، یا عوض شدن از یک چیز به چیز دیگر." },
+    fern: { pic: "دور (فاصله)", core: "خیلی دور. عملاً فقط در fernsehen." }
+  },
+  bases: { machen: "کردن، ساختن", ziehen: "کشیدن، نقل مکان", steigen: "بالا رفتن، پا گذاشتن", nehmen: "گرفتن، برداشتن", kommen: "آمدن", gehen: "رفتن", geben: "دادن", sehen: "دیدن" },
+  vmean: {
+    anmachen: "روشن کردن", ankommen: "رسیدن", anrufen: "زنگ زدن", anziehen: "پوشیدن (لباس)", anfangen: "شروع کردن",
+    ansehen: "نگاه کردن به", annehmen: "پذیرفتن",
+    ausmachen: "خاموش کردن", aussteigen: "پیاده شدن", ausgehen: "بیرون رفتن (برای تفریح)", ausziehen: "درآوردن (لباس)؛ از خانه رفتن",
+    austrinken: "تا ته نوشیدن", ausschlafen: "سیر خوابیدن", ausgeben: "خرج کردن", aussehen: "به نظر رسیدن",
+    aufstehen: "بلند شدن، پا شدن", aufmachen: "باز کردن", aufwachen: "بیدار شدن", aufraeumen: "مرتب کردن", aufessen: "تا ته خوردن",
+    aufschreiben: "یادداشت کردن", aufhoeren: "دست کشیدن، تمام کردن", aufpassen: "مراقب بودن",
+    zumachen: "بستن", zuhoeren: "گوش دادن", zuschauen: "تماشا کردن", zunehmen: "چاق شدن", zugeben: "اعتراف کردن",
+    einsteigen: "سوار شدن", einkaufen: "خرید کردن", einladen: "دعوت کردن", einschlafen: "خواب رفتن", einpacken: "بسته‌بندی کردن، توی کیف گذاشتن",
+    einziehen: "به خانه‌ی تازه رفتن",
+    abfahren: "حرکت کردن (قطار، اتوبوس)", abholen: "دنبال کسی رفتن", abnehmen: "لاغر شدن؛ برداشتن", absagen: "لغو کردن",
+    abschreiben: "رونویسی کردن، تقلب کردن", abwaschen: "ظرف شستن", abgeben: "تحویل دادن",
+    mitkommen: "همراه آمدن", mitbringen: "با خود آوردن", mitnehmen: "با خود بردن", mitmachen: "شرکت کردن، همراهی کردن",
+    vorstellen: "خود را معرفی کردن", "vorstellen-bild": "تصور کردن", vorbereiten: "آماده کردن", vorlesen: "بلند خواندن برای کسی",
+    vorschlagen: "پیشنهاد دادن", vorhaben: "قصد داشتن، برنامه داشتن",
+    nachmachen: "تقلید کردن", nachdenken: "فکر کردن (عمیق)", nachsehen: "نگاه کردن، چک کردن", nachfragen: "دوباره پرسیدن، پیگیری کردن",
+    zurueckkommen: "برگشتن", zurueckgeben: "پس دادن", zurueckrufen: "دوباره زنگ زدن",
+    weggehen: "رفتن، دور شدن", wegwerfen: "دور انداختن", wegnehmen: "گرفتن (از کسی)",
+    losfahren: "راه افتادن", losgehen: "شروع شدن",
+    umsteigen: "عوض کردن (قطار، اتوبوس)", umziehen: "اسباب‌کشی کردن", umdrehen: "برگشتن، رو برگرداندن",
+    fernsehen: "تلویزیون دیدن"
+  },
+  vwhy: {
+    anmachen: "<b class=\"ppP\">an</b> = تماس: کلید تماس برقرار می‌کند، پس چراغ روشن می‌شود.",
+    ankommen: "kommen + <b class=\"ppP\">an</b>: می‌آیی و به جایی که مقصدت بود می‌رسی و لمسش می‌کنی.",
+    anrufen: "rufen (صدا زدن) + <b class=\"ppP\">an</b>: صدایت به کسی می‌رسد. بدون حرف اضافه؛ آن شخص آکوزاتیو است: <span class=\"de\">ich rufe dich an</span>.",
+    anziehen: "ziehen (کشیدن) + <b class=\"ppP\">an</b>: لباس را روی بدنت می‌کشی.",
+    anfangen: "fangen (گرفتن) + <b class=\"ppP\">an</b>: ابتدای کار را می‌گیری. تماس تبدیل به «شروع» می‌شود.",
+    ansehen: "sehen + <b class=\"ppP\">an</b>: نگاهت روی چیزی می‌نشیند و می‌ماند.",
+    annehmen: "nehmen + <b class=\"ppP\">an</b>: چیزی را می‌گیری و می‌گذاری به تو بچسبد: می‌پذیری‌اش.",
+    ausmachen: "<b class=\"ppP\">aus</b> = بیرون: نور بیرون می‌رود، پس خاموش است. برعکسِ anmachen.",
+    aussteigen: "steigen (پا گذاشتن) + <b class=\"ppP\">aus</b>: از اتوبوس یا قطار بیرون می‌آیی.",
+    ausgehen: "gehen + <b class=\"ppP\">aus</b>: شب از خانه بیرون می‌روی.",
+    ausziehen: "ziehen (کشیدن) + <b class=\"ppP\">aus</b>: خودت را از لباس بیرون می‌کشی، یا از خانه. یک تصویر، دو ظرف.",
+    austrinken: "<b class=\"ppP\">aus</b> = بیرون تا خالی شدن: می‌نوشی تا لیوان خالی شود.",
+    ausschlafen: "<b class=\"ppP\">aus</b> = تا آخر: می‌خوابی تا خوابت خودش تمام شود.",
+    ausgeben: "geben + <b class=\"ppP\">aus</b>: پول از جیبت بیرون می‌رود.",
+    aussehen: "به‌معنای لفظی «بیرون دیدن»: اینکه از بیرون چطور دیده می‌شوی. ارتباطش ضعیف است، یک‌جا حفظش کن: <span class=\"de\">Du siehst gut aus.</span>",
+    aufstehen: "stehen + <b class=\"ppP\">auf</b> = بالا: بلند می‌شوی، از تخت بیرون.",
+    aufmachen: "<b class=\"ppP\">auf</b> = بالا، باز: در ظرف بالا می‌رود، پنجره باز می‌شود. برعکسِ zumachen.",
+    aufwachen: "wachen (بیدار بودن) + <b class=\"ppP\">auf</b>: از خواب بالا می‌آیی.",
+    aufraeumen: "räumen (جمع کردن) + <b class=\"ppP\">auf</b>: همه‌چیز را جمع می‌کنی تا کار تمام شود.",
+    aufessen: "<b class=\"ppP\">auf</b> = تا ته، تمام: می‌خوری تا چیزی نماند.",
+    aufschreiben: "schreiben + <b class=\"ppP\">auf</b>: آن را روی کاغذ می‌آوری که بماند.",
+    aufhoeren: "در اصل «بالا شنیدن»: کارت را رها می‌کنی تا گوش بدهی. امروز فقط یعنی «دست کشیدن». یک‌جا حفظش کن.",
+    aufpassen: "به‌معنای لفظی «بالا جور شدن». فکر کن «سرپا و هوشیار باش». یک‌جا حفظش کن؛ برای کسی یا چیزی: <span class=\"de\">auf + Akk</span>.",
+    zumachen: "<b class=\"ppP\">zu</b> = بسته: در پایین می‌آید و بسته می‌شود. برعکسِ aufmachen.",
+    zuhoeren: "hören + <b class=\"ppP\">zu</b> = رو به سوی: گوشت رو به کسی است.",
+    zuschauen: "schauen + <b class=\"ppP\">zu</b>: چشمت رو به کاری است که کسی می‌کند.",
+    zunehmen: "nehmen + <b class=\"ppP\">zu</b>: بیشتر روی بدنت می‌گیری. برعکسِ abnehmen.",
+    zugeben: "به‌معنای لفظی «به کسی دادن»: حقیقت را تحویل می‌دهی. ارتباطش ضعیف است؛ حفظش کن.",
+    einsteigen: "steigen (پا گذاشتن) + <b class=\"ppP\">ein</b> = به داخل: پا به داخل اتوبوس می‌گذاری. برعکسِ aussteigen.",
+    einkaufen: "kaufen + <b class=\"ppP\">ein</b>: چیزها را می‌خری و به داخل خانه و یخچال می‌آوری.",
+    einladen: "laden (بار زدن) + <b class=\"ppP\">ein</b>: کسی را به داخل خانه یا سر سفره «بار می‌زنی»: دعوتش می‌کنی.",
+    einschlafen: "schlafen + <b class=\"ppP\">ein</b>: به داخل خواب می‌روی. ein تو را به یک حالت می‌برد.",
+    einpacken: "packen + <b class=\"ppP\">ein</b>: آن را داخل کیف می‌گذاری.",
+    einziehen: "ziehen (نقل مکان) + <b class=\"ppP\">ein</b>: به داخل یک خانه می‌روی. برعکسِ ausziehen.",
+    abfahren: "fahren + <b class=\"ppP\">ab</b> = دور از: قطار از سکو جدا می‌شود. برعکسِ ankommen.",
+    abholen: "holen (آوردن) + <b class=\"ppP\">ab</b>: کسی را از یک جا برمی‌داری و می‌بری.",
+    abnehmen: "nehmen + <b class=\"ppP\">ab</b> = کندن: کلاه را برمی‌داری، یا کیلوها را از بدنت. برعکسِ zunehmen.",
+    absagen: "sagen + <b class=\"ppP\">ab</b> = کندن: برنامه را با یک حرف از تقویم می‌کنی: لغوش می‌کنی.",
+    abschreiben: "schreiben + <b class=\"ppP\">ab</b>: از روی کاغذ کس دیگری می‌نویسی.",
+    abwaschen: "waschen + <b class=\"ppP\">ab</b>: کثیفی را از روی ظرف می‌شویی.",
+    abgeben: "geben + <b class=\"ppP\">ab</b>: از خودت جدایش می‌کنی و به مسئول می‌دهی.",
+    mitkommen: "kommen + <b class=\"ppP\">mit</b> = همراه: با دیگران می‌آیی.",
+    mitbringen: "bringen + <b class=\"ppP\">mit</b>: چیزی را همراه خودت می‌آوری.",
+    mitnehmen: "nehmen + <b class=\"ppP\">mit</b>: چیزی را همراه خودت می‌بری.",
+    mitmachen: "machen + <b class=\"ppP\">mit</b>: همراه دیگران انجامش می‌دهی: شرکت می‌کنی.",
+    vorstellen: "stellen (گذاشتن) + <b class=\"ppP\">vor</b> = جلو: خودت را جلوی کسی می‌گذاری.",
+    "vorstellen-bild": "تصویری را جلوی چشم ذهنت می‌گذاری. با داتیو: <span class=\"de\">Stell dir vor!</span>",
+    vorbereiten: "bereiten (آماده کردن) + <b class=\"ppP\">vor</b> = از قبل: پیش از وقتش آماده‌اش می‌کنی.",
+    vorlesen: "lesen + <b class=\"ppP\">vor</b> = جلوی: جلوی کسی، با صدای بلند می‌خوانی.",
+    vorschlagen: "schlagen (زدن) + <b class=\"ppP\">vor</b> = جلو: ایده‌ای را جلو می‌گذاری.",
+    vorhaben: "haben + <b class=\"ppP\">vor</b> = پیش رو: چیزی را پیش رویت داری، در برنامه‌ات.",
+    nachmachen: "machen + <b class=\"ppP\">nach</b> = بعد از: پشت سر کسی، همان‌طور انجامش می‌دهی.",
+    nachdenken: "denken + <b class=\"ppP\">nach</b>: فکرت دنبال سؤال می‌رود و پیگیرش می‌شود.",
+    nachsehen: "sehen + <b class=\"ppP\">nach</b>: دنبالش می‌روی و نگاه می‌کنی: چک می‌کنی.",
+    nachfragen: "fragen + <b class=\"ppP\">nach</b>: بعداً دوباره می‌پرسی: پیگیری.",
+    zurueckkommen: "kommen + <b class=\"ppP\">zurück</b> = برگشت. لایه‌ی ۱: دقیقاً همان که می‌گوید.",
+    zurueckgeben: "geben + <b class=\"ppP\">zurück</b>: پس می‌دهی.",
+    zurueckrufen: "rufen + <b class=\"ppP\">zurück</b>: دوباره (در جواب) زنگ می‌زنی.",
+    weggehen: "gehen + <b class=\"ppP\">weg</b> = دور: دور می‌شوی.",
+    wegwerfen: "werfen (پرت کردن) + <b class=\"ppP\">weg</b>: دور می‌اندازی.",
+    wegnehmen: "nehmen + <b class=\"ppP\">weg</b>: از کسی می‌گیری و دور می‌کنی.",
+    losfahren: "fahren + <b class=\"ppP\">los</b> = رها: راه می‌افتی، مثل سگی که قلاده‌اش را باز کرده‌اند.",
+    losgehen: "gehen + <b class=\"ppP\">los</b>: کار راه می‌افتد: شروع می‌شود. <span class=\"de\">Es geht los!</span> = «شروع شد!»",
+    umsteigen: "steigen + <b class=\"ppP\">um</b> = عوض شدن: از یک قطار پا به قطار دیگر می‌گذاری.",
+    umziehen: "ziehen (نقل مکان) + <b class=\"ppP\">um</b> = عوض شدن: خانه‌ات را عوض می‌کنی. (<span class=\"de\">sich umziehen</span> = لباس عوض کردن.)",
+    umdrehen: "drehen (چرخاندن) + <b class=\"ppP\">um</b> = دور: برمی‌گردی.",
+    fernsehen: "sehen + <b class=\"ppP\">fern</b> = دور: «دور دیدن»، ترجمه‌ی آلمانیِ tele-vision (tele در یونانی یعنی دور)."
+  },
+  vtr: {
+    anmachen: "هوا تاریک است. لطفاً چراغ را روشن کن.", ankommen: "قطار ساعت هشت می‌رسد.", anrufen: "فردا بهت زنگ می‌زنم.",
+    anziehen: "یک کاپشن بپوش!", anfangen: "فیلم ساعت هشت شروع می‌شود.", ansehen: "این عکس را ببین!", annehmen: "پیشنهاد را می‌پذیرم.",
+    ausmachen: "لطفاً تلویزیون را خاموش کن.", aussteigen: "در ایستگاه پیاده می‌شویم.", ausgehen: "امشب برویم بیرون؟",
+    ausziehen: "لطفاً کفش‌هایت را دربیاور.", austrinken: "چایت را تا ته بخور، دارد سرد می‌شود.", ausschlafen: "یکشنبه‌ها سیر می‌خوابم.",
+    ausgeben: "برای لباس زیادی پول خرج می‌کنم.", aussehen: "خسته به نظر می‌رسی.",
+    aufstehen: "هر روز ساعت هفت بلند می‌شوم.", aufmachen: "لطفاً پنجره را باز کن.", aufwachen: "اغلب ساعت پنج بیدار می‌شوم.",
+    aufraeumen: "امروز اتاقم را مرتب می‌کنم.", aufessen: "لطفاً بشقابت را تا ته بخور!", aufschreiben: "شماره را یادداشت کن.",
+    aufhoeren: "بس کن، مزاحمم نشو!", aufpassen: "مواظب باش، یک ماشین دارد می‌آید!",
+    zumachen: "در را ببند، سرد است.", zuhoeren: "لطفاً به من گوش کن.", zuschauen: "بازی بچه‌ها را تماشا می‌کنم.",
+    zunehmen: "زمستان‌ها همیشه چاق می‌شوم.", zugeben: "اعتراف کن: کیک را تو خوردی!",
+    einsteigen: "زود سوار شو، اتوبوس الان راه می‌افتد!", einkaufen: "بعد از کار خرید می‌کنم.", einladen: "برای شام دعوتت می‌کنم.",
+    einschlafen: "اغلب جلوی تلویزیون خوابم می‌برد.", einpacken: "یک پلیور گرم بردار (توی کیفت بگذار)!", einziehen: "ماه بعد به آپارتمان جدید می‌رویم.",
+    abfahren: "قطار ساعت نه حرکت می‌کند.", abholen: "می‌آیم ایستگاه دنبالت.", abnehmen: "سه کیلو لاغر شده‌ام.",
+    absagen: "متأسفانه باید قرار را لغو کنم.", abschreiben: "تکلیفش را از روی من نوشت.", abwaschen: "امروز کی ظرف‌ها را می‌شوید؟",
+    abgeben: "لطفاً برگه‌های امتحان را تحویل بدهید.",
+    mitkommen: "داریم می‌رویم سینما. تو هم می‌آیی؟", mitbringen: "لطفاً نان بیاور.", mitnehmen: "چتر ببر، باران می‌آید.",
+    mitmachen: "داریم فوتبال بازی می‌کنیم. تو هم هستی؟",
+    vorstellen: "اجازه هست خودم را معرفی کنم؟ اسمم سارا است.", "vorstellen-bild": "تصور کن، داریم به ژاپن پرواز می‌کنیم!", vorbereiten: "دارم غذا را از الان آماده می‌کنم.",
+    vorlesen: "برای بچه‌ها قصه می‌خوانم.", vorschlagen: "پیشنهاد می‌کنم برویم قدم بزنیم.", vorhaben: "آخر هفته چه برنامه‌ای داری؟",
+    nachmachen: "بچه همه‌چیز را تقلید می‌کند.", nachdenken: "هنوز دارم درباره‌اش فکر می‌کنم.", nachsehen: "یک نگاه به تقویم می‌اندازم.",
+    nachfragen: "یک بار دیگر از دکتر می‌پرسم.",
+    zurueckkommen: "کی برمی‌گردی؟", zurueckgeben: "لطفاً کتابم را پس بده.", zurueckrufen: "الان دوباره بهت زنگ می‌زنم.",
+    weggehen: "نرو، الان می‌آیم.", wegwerfen: "این را دور نینداز!", wegnehmen: "چاقو را از دستش بگیر!",
+    losfahren: "کی راه می‌افتیم؟", losgehen: "فیلم الان شروع می‌شود.",
+    umsteigen: "در کلن باید قطار عوض کنیم.", umziehen: "داریم به برلین اسباب‌کشی می‌کنیم.", umdrehen: "یک لحظه برگرد!",
+    fernsehen: "عصرها اغلب تلویزیون می‌بینیم."
+  },
+  drillWhy: [
+    "هوا تاریک است، پس تماس می‌خواهی: <b class=\"ppP\">an</b> = روشن.",
+    "برعکسِ an: نور بیرون می‌رود ← <b class=\"ppP\">aus</b>.",
+    "پنجره و در باز می‌شوند: <b class=\"ppP\">auf</b>. با an پنجره را «روشن» می‌کردی!",
+    "باد می‌آید: ببندش. <b class=\"ppP\">zu</b> برعکسِ auf است.",
+    "به داخل اتوبوس: <b class=\"ppP\">ein</b>.",
+    "بیرون از اتوبوس: <b class=\"ppP\">aus</b>.",
+    "لباس روی بدن: <b class=\"ppP\">an</b>.",
+    "قطار از سکو جدا می‌شود: <b class=\"ppP\">ab</b>، دور از.",
+    "همراه ما آمدن: <b class=\"ppP\">mit</b>.",
+    "دوباره، در جواب، زنگ زدن: <b class=\"ppP\">zurück</b>.",
+    "زباله دور می‌رود و دیگر نیست: <b class=\"ppP\">weg</b>.",
+    "برادرت را جلوی کسی می‌گذاری: <b class=\"ppP\">vor</b>.",
+    "تا ته بخور: <b class=\"ppP\">auf</b> = تمام.",
+    "شلوار تنگ شده، پس کیلوها را روی خودت گرفتی: <b class=\"ppP\">zu</b>. ab یعنی آن‌ها را از دست داده‌ای."
+  ],
+  drillTr: ["هوا تاریک است. لطفاً چراغ را روشن کن.", "دارم می‌روم بخوابم. لطفاً تلویزیون را خاموش کن.", "این‌جا خیلی گرم است. لطفاً پنجره را باز کن.",
+    "باد می‌آید! لطفاً در را ببند.", "اتوبوس آمد. زود سوار شو!", "این ایستگاه من است. این‌جا پیاده می‌شوم.",
+    "سرد است. یک کاپشن بپوش!", "عجله کن! قطار الان حرکت می‌کند.", "داریم می‌رویم سینما. تو هم می‌آیی؟",
+    "الان سرم شلوغ است. بعداً بهت زنگ می‌زنم.", "این زباله‌ی کهنه است. دورش بینداز!", "این برادرم است. معرفی‌اش می‌کنم.",
+    "بشقابت هنوز پر است. لطفاً تا ته بخور!", "در تعطیلات سه کیلو چاق شدم. شلوارم تنگ شده."],
+  quizWhy: [
+    "در جمله‌ی اصلی پیشوند به آخرِ آخر می‌رود: نیمه‌ی دوم قاب.",
+    "در پرفکت، ge بین پیشوند و فعل می‌نشیند: an-ge-rufen.",
+    "در جمله‌ی وابسته فعل به آخر می‌رود و آن‌جا پیشوند دوباره به آن می‌چسبد.",
+    "بعد از فعل وجهی، مصدر یک‌تکه به آخر جمله می‌رود.",
+    "zu هم وسط می‌آید: auf-zu-räumen، همه یک کلمه.",
+    "کلمه‌ی پرسشی، بعد فعل در جایگاه ۲، و پیشوند باز در آخر.",
+    "در امری فعل اول می‌آید و پیشوند باز هم به آخر می‌رود.",
+    "ge وسط می‌آید: ein-ge-kauft.",
+    "ver- به‌تنهایی کلمه نیست و تکیه ندارد، پس هیچ‌وقت جدا نمی‌شود.",
+    "übersetzen به‌معنای «ترجمه کردن» جدانشدنی است (تکیه روی ‎-setz-)، پس ge نمی‌گیرد: übersetzt."
+  ],
+  quizTr: ["فردا بهت زنگ می‌زنم.", "دیروز بهت زنگ زدم.", "…، چون هر روز زود بیدار می‌شوم.", "فردا باید زود بلند شوم.",
+    "حوصله‌ی مرتب کردن ندارم.", "قطار کی می‌رسد؟", "لطفاً در را ببند!", "خرید را کرده‌ام.",
+    "حرفت را نمی‌فهمم.", "او متن را به آلمانی ترجمه کرد."],
+  ui: {
+    all: "همه", count: "{n} فعل", next: "بعدی", again: "دوباره از اول", drillCount: "{i} از {n} · درست: {s}",
+    final: "نتیجه: {s} از {n}", pick: "یکی را انتخاب کن.", which: "کدام جمله درست است؟",
+    tryAgain: "نه کاملاً. فعل در جایگاه ۲ است یا در آخر؟"
+  }
+};
+</script>
+<script src="/topics/de/separable-verbs.js"></script>
+</body>
+</html>

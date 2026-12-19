@@ -6,7 +6,7 @@ one. It sets out the teaching ideas the topics so far are built on, the shape
 every page follows, the parts you can reuse, and the checks a topic must pass
 before it ships.
 
-The five topics written so far are the reference implementations. When this
+The topics written so far are the reference implementations. When this
 document and a topic disagree, fix whichever one is wrong.
 
 | Slug | Central model (the one idea the page hangs on) |
@@ -16,6 +16,7 @@ document and a topic disagree, fix whichever one is wrong.
 | `gender` | Learn the article and noun as one chunk, the way German children do, and read the clues (endings, meaning groups, the last word of a compound), each marked with how reliable it is. |
 | `perfekt` | How Germans actually speak about the past. Build any participle from its parts. haben or sein follows the A→B picture: movement or a change of state takes sein. |
 | `verb-prepositions` | Every preposition is a picture (auf = arrow at a target, an = touching, über = hovering over, vor = standing in front of you). The picture gives the meaning, and the movement gives the case, by the same dot/arrow rule as `cases`. |
+| `separable-verbs` | A separable prefix is a direction (an = contact, aus = out, auf = up/open, zu = shut, ein = into, ab = away…). Prefix + verb = meaning, read in three layers: the literal direction, the picture carried on to a state (on/off, open/closed, finished), and idioms to learn as chunks. |
 
 ---
 
@@ -170,7 +171,8 @@ everything else with `esc()`; never put raw data into `innerHTML`.
 | Detective | type a word and the page names the clue that decides it | `gender` |
 | Guessing game | `.drill.game` | `gender` |
 | Glossary | `#gloss` (built by the script, coloured by slot); `.gloss dl` for a static one | `sentence-frame`, `gender` |
-| Reliability | `.lvl` dots | `gender` |
+| Reliability | `.lvl` dots | `gender`, `separable-verbs` (layers) |
+| Equation lab | `.eq` of `.eqbox` (part + part = result, each with a small picture and meaning) | `separable-verbs` |
 
 Reuse these before inventing new ones. If a topic needs something new, put its
 CSS in a `<style>` block in the page when only that page uses it, or in a
@@ -211,6 +213,9 @@ accusative and teal is dative").
   class (`b.cA`, `b.gF` …).
 - In a topic about gender, colour **every** article by its gender.
 - Dark mode: only use the variables, never fixed hex values in markup.
+- When a topic adds a new colour class, also add it to the `.pair` / `.sentence`
+  override rules at the end of `topic.css`, or `.pair b` turns it red inside
+  example boxes (this happened to `.ppP` in `separable-verbs`).
 
 ---
 
@@ -373,6 +378,8 @@ Technical
 - [ ] No console errors from the topic page.
 - [ ] `npm run build` passes in `frontend/`.
 - [ ] Share-preview image generated (`public/og/topics/<lang>-<slug>.png`).
+- [ ] Before testing a new build, unregister the service worker and clear
+      caches in the browser, or you may be looking at the old files.
 - [ ] With `vite preview`, open `/learn/<lang>/<slug>` and `/en` on a phone
       size and a desktop size: header, share sheet, end panel and links
       between topics all work.

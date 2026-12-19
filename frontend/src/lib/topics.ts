@@ -88,6 +88,19 @@ export const TOPICS: Topic[] = [
       fa: "اسم مفعول هر فعل چطور ساخته می‌شود، haben یا sein و چرا، و جای پرفکت کنار بقیه‌ی زمان‌ها؛ با آزمایشگاه فعل و تمرین.",
     },
   },
+  {
+    slug: "separable-verbs",
+    language: "de",
+    level: "A1–B1",
+    title: {
+      en: "Separable verbs: the prefix is a direction",
+      fa: "فعل‌های جداشدنی: پیشوند یعنی جهت",
+    },
+    summary: {
+      en: "anmachen, aufmachen, ausmachen: fourteen pictures of direction explain hundreds of separable verbs. A verb lab, opposite pairs, where the prefix goes, and 67 verbs, each with its why.",
+      fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. آزمایشگاه فعل، جفت‌های متضاد، جای پیشوند در جمله و ۶۷ فعل، هرکدام با دلیلش.",
+    },
+  },
 ];
 
 export function findTopic(language: string, slug: string): Topic | undefined {
