@@ -1,0 +1,313 @@
+/* Interactive parts of the "separable verbs" topic, shared by the fa and en
+ * pages. German data lives here once; each page sets window.TOPIC with:
+ *   prefixes {p: {pic, core}}      the picture and core idea of each prefix
+ *   bases {base: meaning}          the plain verbs used in the lab
+ *   layers {1, 2, 3}               how far the meaning can be guessed
+ *   vmean {id}, vwhy {id}, vtr {id}  meaning, why, translation of each verb
+ *   drillWhy [], drillTr [], quizWhy [], quizTr [], ui {…small labels}
+ *
+ * Example markup: |x| renders x as the separable prefix (purple).
+ */
+(function () {
+  var T = window.TOPIC;
+  function esc(x) { var d = document.createElement("span"); d.textContent = x; return d.innerHTML; }
+  function mark(s) { return esc(s).replace(/\|([^|]+)\|/g, '<b class="ppP">$1</b>'); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function dots(l) { var n = 4 - l; return '<span class="lvl" aria-hidden="true">' + "●●●".slice(0, n) + "○○○".slice(0, 3 - n) + "</span>"; }
+  function seg(box, items, onPick, start) {
+    items.forEach(function (it, i) {
+      var b = el("button", null, null);
+      b.type = "button";
+      b.textContent = it[1];
+      b.setAttribute("aria-pressed", i === start ? "true" : "false");
+      b.addEventListener("click", function () {
+        [].forEach.call(box.children, function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        onPick(it[0]);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  var PREFIXES = ["an", "aus", "auf", "zu", "ein", "ab", "mit", "vor", "nach", "zurück", "weg", "los", "um", "fern"];
+
+  /* Small pictures: the dark dot is the thing that moves, the purple arrow is
+   * the prefix, grey is the place. */
+  function pic(p) {
+    var id = "m" + PREFIXES.indexOf(p);
+    var A = 'style="fill:none;stroke:var(--sep);stroke-width:2.5" marker-end="url(#' + id + ')"';
+    var G = 'style="fill:none;stroke:var(--muted);stroke-width:2"';
+    var D = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--ink)"/>'; };
+    var s = {
+      an: '<rect x="96" y="8" width="7" height="48" rx="2" style="fill:var(--muted)"/><path d="M12 32H76" ' + A + '/>' + D(88, 32),
+      aus: '<rect x="8" y="14" width="44" height="36" rx="5" ' + G + '/>' + D(30, 32) + '<path d="M40 32H108" ' + A + '/>',
+      auf: '<path d="M16 56H104" ' + G + '/>' + D(60, 48) + '<path d="M60 40V10" ' + A + '/>',
+      zu: '<rect x="34" y="26" width="52" height="30" rx="3" ' + G + '/><path d="M34 26H86" style="stroke:var(--sep);stroke-width:4"/><path d="M30 10Q62 -2 84 16" ' + A + '/>',
+      ein: '<rect x="68" y="14" width="44" height="36" rx="5" ' + G + '/><path d="M10 32H78" ' + A + '/>' + D(92, 32),
+      ab: '<rect x="12" y="20" width="54" height="6" rx="2" style="fill:var(--muted)"/>' + D(38, 13) + '<path d="M58 20Q88 24 102 50" ' + A + '/>',
+      mit: D(18, 22) + D(18, 44) + '<path d="M28 22H100" ' + A + '/><path d="M28 44H100" ' + A + '/>',
+      vor: D(24, 32) + '<path d="M34 32H56" ' + A + '/><rect x="64" y="16" width="40" height="32" rx="5" style="fill:color-mix(in srgb, var(--sep) 14%, var(--surface));stroke:var(--sep);stroke-width:1.5;stroke-dasharray:4 3"/>',
+      nach: '<circle cx="34" cy="32" r="6" style="fill:var(--sep)"/><path d="M44 32H76" ' + A + '/>' + D(96, 32),
+      "zurück": D(18, 20) + '<path d="M28 20H82Q102 20 102 35Q102 50 82 50H30" ' + A + '/>',
+      weg: D(16, 32) + '<path d="M26 32H108" style="fill:none;stroke:var(--sep);stroke-width:2.5;stroke-dasharray:6 5" marker-end="url(#' + id + ')"/>',
+      los: '<path d="M18 10V54" ' + G + '/>' + D(30, 32) + '<path d="M42 32H104" ' + A + '/><path d="M44 22H70M44 42H70" style="stroke:var(--sep);stroke-width:1.5;opacity:.5"/>',
+      um: '<path d="M60 12A20 20 0 1 1 40 32" ' + A + '/>' + D(60, 32),
+      fern: '<circle cx="16" cy="32" r="7" ' + G + '/><circle cx="16" cy="32" r="2.5" style="fill:var(--ink)"/><path d="M28 32H96" style="fill:none;stroke:var(--sep);stroke-width:2;stroke-dasharray:3 4" marker-end="url(#' + id + ')"/><rect x="102" y="28" width="9" height="9" rx="2" style="fill:var(--muted)"/>'
+    }[p];
+    return '<svg viewBox="0 0 120 64" aria-hidden="true"><defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--sep)"/></marker></defs>' + s + "</svg>";
+  }
+
+  // [id, verb as shown, prefix, base verb, layer 1-3, example]
+  var VERBS = [
+    ["anmachen", "anmachen", "an", "machen", 2, "Es ist dunkel. Mach bitte das Licht |an|."],
+    ["ankommen", "ankommen", "an", "kommen", 1, "Der Zug kommt um acht |an|."],
+    ["anrufen", "anrufen", "an", "rufen", 2, "Ich rufe dich morgen |an|."],
+    ["anziehen", "anziehen", "an", "ziehen", 1, "Zieh dir eine Jacke |an|!"],
+    ["anfangen", "anfangen", "an", "fangen", 2, "Der Film fängt um acht |an|."],
+    ["ansehen", "ansehen", "an", "sehen", 1, "Sieh mal das Foto |an|!"],
+    ["annehmen", "annehmen", "an", "nehmen", 2, "Ich nehme das Angebot |an|."],
+    ["ausmachen", "ausmachen", "aus", "machen", 2, "Mach bitte den Fernseher |aus|."],
+    ["aussteigen", "aussteigen", "aus", "steigen", 1, "Wir steigen am Bahnhof |aus|."],
+    ["ausgehen", "ausgehen", "aus", "gehen", 1, "Gehen wir heute Abend |aus|?"],
+    ["ausziehen", "ausziehen", "aus", "ziehen", 1, "Zieh bitte die Schuhe |aus|."],
+    ["austrinken", "austrinken", "aus", "trinken", 2, "Trink deinen Tee |aus|, er wird kalt."],
+    ["ausschlafen", "ausschlafen", "aus", "schlafen", 2, "Am Sonntag schlafe ich |aus|."],
+    ["ausgeben", "ausgeben", "aus", "geben", 2, "Ich gebe zu viel Geld für Kleidung |aus|."],
+    ["aussehen", "aussehen", "aus", "sehen", 3, "Du siehst müde |aus|."],
+    ["aufstehen", "aufstehen", "auf", "stehen", 1, "Ich stehe jeden Tag um sieben |auf|."],
+    ["aufmachen", "aufmachen", "auf", "machen", 2, "Mach bitte das Fenster |auf|."],
+    ["aufwachen", "aufwachen", "auf", "wachen", 2, "Ich wache oft um fünf |auf|."],
+    ["aufraeumen", "aufräumen", "auf", "räumen", 2, "Heute räume ich mein Zimmer |auf|."],
+    ["aufessen", "aufessen", "auf", "essen", 2, "Iss bitte deinen Teller |auf|!"],
+    ["aufschreiben", "aufschreiben", "auf", "schreiben", 2, "Schreib dir die Nummer |auf|."],
+    ["aufhoeren", "aufhören", "auf", "hören", 3, "Hör |auf|, mich zu stören!"],
+    ["aufpassen", "aufpassen", "auf", "passen", 3, "Pass |auf|, da kommt ein Auto!"],
+    ["zumachen", "zumachen", "zu", "machen", 2, "Mach die Tür |zu|, es ist kalt."],
+    ["zuhoeren", "zuhören", "zu", "hören", 1, "Hör mir bitte |zu|."],
+    ["zuschauen", "zuschauen", "zu", "schauen", 1, "Ich schaue den Kindern beim Spielen |zu|."],
+    ["zunehmen", "zunehmen", "zu", "nehmen", 2, "Im Winter nehme ich immer |zu|."],
+    ["zugeben", "zugeben", "zu", "geben", 3, "Gib es |zu|: Du hast den Kuchen gegessen!"],
+    ["einsteigen", "einsteigen", "ein", "steigen", 1, "Steig schnell |ein|, der Bus fährt gleich!"],
+    ["einkaufen", "einkaufen", "ein", "kaufen", 2, "Ich kaufe nach der Arbeit |ein|."],
+    ["einladen", "einladen", "ein", "laden", 1, "Ich lade dich zum Essen |ein|."],
+    ["einschlafen", "einschlafen", "ein", "schlafen", 2, "Ich schlafe oft vor dem Fernseher |ein|."],
+    ["einpacken", "einpacken", "ein", "packen", 1, "Pack einen warmen Pulli |ein|!"],
+    ["einziehen", "einziehen", "ein", "ziehen", 1, "Wir ziehen nächsten Monat in die neue Wohnung |ein|."],
+    ["abfahren", "abfahren", "ab", "fahren", 1, "Der Zug fährt um neun |ab|."],
+    ["abholen", "abholen", "ab", "holen", 1, "Ich hole dich am Bahnhof |ab|."],
+    ["abnehmen", "abnehmen", "ab", "nehmen", 2, "Ich habe drei Kilo |ab|genommen."],
+    ["absagen", "absagen", "ab", "sagen", 2, "Ich muss den Termin leider |ab|sagen."],
+    ["abschreiben", "abschreiben", "ab", "schreiben", 2, "Er hat die Hausaufgaben von mir |ab|geschrieben."],
+    ["abwaschen", "abwaschen", "ab", "waschen", 2, "Wer wäscht heute |ab|?"],
+    ["abgeben", "abgeben", "ab", "geben", 1, "Gebt bitte die Tests |ab|."],
+    ["mitkommen", "mitkommen", "mit", "kommen", 1, "Wir gehen ins Kino. Kommst du |mit|?"],
+    ["mitbringen", "mitbringen", "mit", "bringen", 1, "Bring bitte Brot |mit|."],
+    ["mitnehmen", "mitnehmen", "mit", "nehmen", 1, "Nimm einen Schirm |mit|, es regnet."],
+    ["mitmachen", "mitmachen", "mit", "machen", 2, "Wir spielen Fußball. Machst du |mit|?"],
+    ["vorstellen", "sich vorstellen", "vor", "stellen", 2, "Darf ich mich |vor|stellen? Ich heiße Sara."],
+    ["vorstellen-bild", "sich etwas vorstellen", "vor", "stellen", 2, "Stell dir |vor|, wir fliegen nach Japan!"],
+    ["vorbereiten", "vorbereiten", "vor", "bereiten", 2, "Ich bereite das Essen schon |vor|."],
+    ["vorlesen", "vorlesen", "vor", "lesen", 1, "Ich lese den Kindern eine Geschichte |vor|."],
+    ["vorschlagen", "vorschlagen", "vor", "schlagen", 2, "Ich schlage |vor|, wir gehen spazieren."],
+    ["vorhaben", "vorhaben", "vor", "haben", 2, "Was hast du am Wochenende |vor|?"],
+    ["nachmachen", "nachmachen", "nach", "machen", 2, "Das Kind macht alles |nach|."],
+    ["nachdenken", "nachdenken", "nach", "denken", 2, "Ich denke noch darüber |nach|."],
+    ["nachsehen", "nachsehen", "nach", "sehen", 2, "Ich sehe mal im Kalender |nach|."],
+    ["nachfragen", "nachfragen", "nach", "fragen", 2, "Ich frage beim Arzt noch einmal |nach|."],
+    ["zurueckkommen", "zurückkommen", "zurück", "kommen", 1, "Wann kommst du |zurück|?"],
+    ["zurueckgeben", "zurückgeben", "zurück", "geben", 1, "Gib mir bitte mein Buch |zurück|."],
+    ["zurueckrufen", "zurückrufen", "zurück", "rufen", 1, "Ich rufe dich gleich |zurück|."],
+    ["weggehen", "weggehen", "weg", "gehen", 1, "Geh nicht |weg|, ich bin gleich da."],
+    ["wegwerfen", "wegwerfen", "weg", "werfen", 1, "Wirf das nicht |weg|!"],
+    ["wegnehmen", "wegnehmen", "weg", "nehmen", 1, "Nimm ihm das Messer |weg|!"],
+    ["losfahren", "losfahren", "los", "fahren", 1, "Wann fahren wir |los|?"],
+    ["losgehen", "losgehen", "los", "gehen", 2, "Gleich geht der Film |los|."],
+    ["umsteigen", "umsteigen", "um", "steigen", 2, "In Köln müssen wir |um|steigen."],
+    ["umziehen", "umziehen", "um", "ziehen", 2, "Wir ziehen nach Berlin |um|."],
+    ["umdrehen", "sich umdrehen", "um", "drehen", 1, "Dreh dich mal |um|!"],
+    ["fernsehen", "fernsehen", "fern", "sehen", 2, "Abends sehen wir oft |fern|."]
+  ];
+  function verbHtml(v) {
+    var w = v[1], i = w.indexOf(v[2] + v[3]);
+    return '<span class="de">' + esc(w.slice(0, i)) + '<b class="ppP">' + esc(v[2]) + "</b>" + esc(w.slice(i + v[2].length)) + "</span>";
+  }
+  function why(v) {
+    return '<div class="why">' + dots(v[4]) + " " + T.vwhy[v[0]] + "</div>";
+  }
+
+  /* ---------- 1. Picture cards ---------- */
+  var pics = document.getElementById("pics");
+  if (pics) {
+    PREFIXES.forEach(function (p) {
+      var c = el("div", "pic");
+      c.innerHTML = pic(p) + '<p><b class="ppP de" style="font-size:1.1rem">' + esc(p) + "</b> " + T.prefixes[p].pic + "</p>" +
+        '<p class="muted">' + T.prefixes[p].core + "</p>" +
+        '<p class="de">' + VERBS.filter(function (v) { return v[2] === p; }).slice(0, 3).map(function (v) { return esc(v[1]); }).join(" · ") + "</p>";
+      pics.appendChild(c);
+    });
+  }
+
+  /* ---------- 2. Lab: prefix + verb ---------- */
+  var BASES = ["machen", "ziehen", "steigen", "nehmen", "kommen", "gehen", "geben", "sehen"];
+  var labBase = document.getElementById("labBase"), labPre = document.getElementById("labPre"), labOut = document.getElementById("labOut");
+  var curBase = "machen";
+  function showCombo(v) {
+    labOut.innerHTML =
+      '<div class="eq">' + '<span class="eqbox">' + pic(v[2]) + '<b class="ppP de">' + esc(v[2]) + "</b></span>" +
+      '<span class="eqop">+</span><span class="eqbox eqbase"><b class="de">' + esc(v[3]) + '</b><small>' + esc(T.bases[v[3]] || "") + "</small></span>" +
+      '<span class="eqop">=</span><span class="eqbox eqres">' + verbHtml(v) + "<small>" + esc(T.vmean[v[0]]) + "</small></span></div>" +
+      why(v) + '<p class="ex">' + mark(v[5]) + '</p><p class="muted tr">' + esc(T.vtr[v[0]]) + "</p>";
+    [].forEach.call(labPre.children, function (b) { b.setAttribute("aria-pressed", b.dataset.id === v[0] ? "true" : "false"); });
+  }
+  function drawLab() {
+    labPre.textContent = "";
+    var first = null;
+    VERBS.filter(function (v) { return v[3] === curBase; }).forEach(function (v) {
+      var b = el("button", null, null);
+      b.type = "button";
+      b.dataset.id = v[0];
+      b.innerHTML = '<b class="ppP">' + esc(v[2]) + "</b>" + esc(curBase);
+      b.addEventListener("click", function () { showCombo(v); });
+      labPre.appendChild(b);
+      if (!first) first = v;
+    });
+    showCombo(first);
+  }
+  if (labBase) {
+    seg(labBase, BASES.map(function (b) { return [b, b]; }), function (b) { curBase = b; drawLab(); }, 0);
+    drawLab();
+  }
+
+  /* ---------- 3. Reference list ---------- */
+  var vList = document.getElementById("vlist"), vSearch = document.getElementById("vsearch"), vFilter = document.getElementById("vfilter"), vCount = document.getElementById("vcount");
+  var vGroup = "all";
+  function drawVerbs() {
+    var q = (vSearch.value || "").trim().toLowerCase();
+    vList.textContent = "";
+    var n = 0;
+    VERBS.forEach(function (v) {
+      if (vGroup !== "all" && v[2] !== vGroup) return;
+      var m = T.vmean[v[0]] || "";
+      if (q && v[1].toLowerCase().indexOf(q) < 0 && m.toLowerCase().indexOf(q) < 0) return;
+      n++;
+      var d = el("details", null, null);
+      d.appendChild(el("summary", null, verbHtml(v) + ' <span class="mean">' + esc(m) + "</span>"));
+      d.insertAdjacentHTML("beforeend", why(v) + '<p class="ex">' + mark(v[5]) + '</p><p class="muted tr">' + esc(T.vtr[v[0]]) + "</p>");
+      vList.appendChild(d);
+    });
+    vCount.textContent = T.ui.count.replace("{n}", n);
+  }
+  if (vList) {
+    seg(vFilter, [["all", T.ui.all]].concat(PREFIXES.map(function (p) { return [p, p]; })), function (g) { vGroup = g; drawVerbs(); }, 0);
+    vSearch.addEventListener("input", drawVerbs);
+    drawVerbs();
+  }
+
+  /* ---------- 4. Drill: which prefix? ---------- */
+  // [sentence, options, answer, the answer marked up]
+  var DRILL = [
+    ["Es ist dunkel. Mach bitte das Licht ___.", ["an", "aus", "auf"], "an", "Es ist dunkel. Mach bitte das Licht |an|."],
+    ["Ich gehe ins Bett. Mach bitte den Fernseher ___.", ["an", "aus", "zu"], "aus", "Ich gehe ins Bett. Mach bitte den Fernseher |aus|."],
+    ["Es ist so warm hier. Mach bitte das Fenster ___.", ["an", "zu", "auf"], "auf", "Es ist so warm hier. Mach bitte das Fenster |auf|."],
+    ["Es zieht! Mach bitte die Tür ___.", ["zu", "aus", "ab"], "zu", "Es zieht! Mach bitte die Tür |zu|."],
+    ["Der Bus ist da. Steig schnell ___!", ["aus", "ein", "um"], "ein", "Der Bus ist da. Steig schnell |ein|!"],
+    ["Das ist meine Haltestelle. Ich steige hier ___.", ["ein", "aus", "ab"], "aus", "Das ist meine Haltestelle. Ich steige hier |aus|."],
+    ["Es ist kalt. Zieh dir eine Jacke ___!", ["aus", "ein", "an"], "an", "Es ist kalt. Zieh dir eine Jacke |an|!"],
+    ["Beeil dich! Der Zug fährt gleich ___.", ["ab", "an", "zu"], "ab", "Beeil dich! Der Zug fährt gleich |ab|."],
+    ["Wir gehen ins Kino. Kommst du ___?", ["nach", "mit", "zu"], "mit", "Wir gehen ins Kino. Kommst du |mit|?"],
+    ["Ich bin gerade beschäftigt. Ich rufe dich später ___.", ["an", "ab", "zurück"], "zurück", "Ich bin gerade beschäftigt. Ich rufe dich später |zurück|."],
+    ["Das ist alter Müll. Wirf ihn ___!", ["weg", "ab", "aus"], "weg", "Das ist alter Müll. Wirf ihn |weg|!"],
+    ["Das ist mein Bruder. Ich stelle ihn dir ___.", ["an", "vor", "zu"], "vor", "Das ist mein Bruder. Ich stelle ihn dir |vor|."],
+    ["Der Teller ist noch voll. Iss bitte ___!", ["ab", "aus", "auf"], "auf", "Der Teller ist noch voll. Iss bitte |auf|!"],
+    ["Im Urlaub habe ich drei Kilo ___genommen. Die Hose ist zu eng.", ["ab", "zu", "mit"], "zu", "Im Urlaub habe ich drei Kilo |zu|genommen. Die Hose ist zu eng."]
+  ];
+  var dBox = document.getElementById("drill");
+  if (dBox) {
+    var deck, di, score, answered;
+    var say = el("p", "say"), opts = el("div", "opts"), fb = el("p", "fb"), meta = el("div", "meta");
+    var cnt = el("span", "muted"), next = el("button", "next", "");
+    next.type = "button";
+    meta.appendChild(cnt); meta.appendChild(next);
+    dBox.appendChild(say); dBox.appendChild(opts); dBox.appendChild(fb); dBox.appendChild(meta);
+    function count() { cnt.textContent = T.ui.drillCount.replace("{i}", di + 1).replace("{n}", deck.length).replace("{s}", score); }
+    function start() { deck = shuffle(DRILL.map(function (d, i) { return i; })); di = 0; score = 0; drawDrill(); }
+    function drawDrill() {
+      answered = false;
+      var k = deck[di], d = DRILL[k];
+      say.innerHTML = esc(d[0]).replace("___", '<span class="muted">___</span>');
+      opts.textContent = "";
+      fb.textContent = "";
+      next.style.visibility = "hidden";
+      count();
+      d[1].forEach(function (w) {
+        var b = el("button", null, null);
+        b.type = "button";
+        b.textContent = w;
+        b.addEventListener("click", function () {
+          if (answered) return;
+          answered = true;
+          var ok = w === d[2];
+          if (ok) score++;
+          b.classList.add(ok ? "right" : "wrong");
+          if (!ok) [].forEach.call(opts.children, function (x) { if (x.textContent === d[2]) x.classList.add("right"); });
+          say.innerHTML = mark(d[3]);
+          fb.innerHTML = (ok ? "✓ " : "✗ ") + T.drillWhy[k] + '<br><span class="muted">' + esc(T.drillTr[k]) + "</span>";
+          var last = di === deck.length - 1;
+          next.textContent = last ? T.ui.again : T.ui.next;
+          next.style.visibility = "visible";
+          count();
+          if (last) fb.innerHTML += "<br><strong>" + esc(T.ui.final.replace("{s}", score).replace("{n}", deck.length)) + "</strong>";
+        });
+        opts.appendChild(b);
+      });
+    }
+    next.addEventListener("click", function () { if (di === deck.length - 1) start(); else { di++; drawDrill(); } });
+    start();
+  }
+
+  /* ---------- 5. Self-check: where does the prefix go? ---------- */
+  // [right, wrong]
+  var QUIZ = [
+    ["Ich rufe dich morgen |an|.", "Ich anrufe dich morgen."],
+    ["Ich habe dich gestern |an|gerufen.", "Ich habe dich gestern geanruft."],
+    ["…, weil ich jeden Tag früh |auf|stehe.", "…, weil ich stehe jeden Tag früh auf."],
+    ["Ich muss morgen früh |auf|stehen.", "Ich muss morgen früh stehe auf."],
+    ["Ich habe keine Lust, |auf|zuräumen.", "Ich habe keine Lust, zu aufräumen."],
+    ["Wann kommt der Zug |an|?", "Wann ankommt der Zug?"],
+    ["Mach bitte die Tür |zu|!", "Zumach bitte die Tür!"],
+    ["Ich habe schon |ein|gekauft.", "Ich habe schon geeinkauft."],
+    ["Ich verstehe dich nicht.", "Ich stehe dich nicht ver."],
+    ["Sie hat den Text ins Deutsche übersetzt.", "Sie hat den Text ins Deutsche übergesetzt."]
+  ];
+  var qBox = document.getElementById("quiz");
+  if (qBox) {
+    QUIZ.forEach(function (q, i) {
+      var box = el("div", "q");
+      var o = el("div", "opts qopts");
+      var f = el("p", "fb muted", esc(T.ui.pick));
+      shuffle([0, 1]).forEach(function (k) {
+        var b = el("button", null, null);
+        b.type = "button";
+        b.innerHTML = k === 0 ? mark(q[0]) : esc(q[1]);
+        b.addEventListener("click", function () {
+          [].forEach.call(o.children, function (x) { x.classList.remove("wrong"); });
+          if (k === 0) {
+            b.classList.add("right");
+            f.className = "fb";
+            f.innerHTML = "✓ " + T.quizWhy[i] + '<br><span class="muted">' + esc(T.quizTr[i]) + "</span>";
+          } else {
+            b.classList.add("wrong");
+            f.className = "fb muted";
+            f.textContent = T.ui.tryAgain;
+          }
+        });
+        o.appendChild(b);
+      });
+      box.appendChild(el("p", null, esc(T.ui.which)));
+      box.appendChild(o);
+      box.appendChild(f);
+      qBox.appendChild(box);
+    });
+  }
+})();

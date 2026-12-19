@@ -298,3 +298,5 @@ b.cN, b.cA, b.cD { font-weight: 700; }
 .nf-block { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
 .nf-code { font-size: 3rem; font-weight: 800; color: var(--brand); line-height: 1; font-family: var(--de); }
 .nf-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.pair .ppP, .sentence .ppP, .ex .ppP, .say .ppP { color: var(--sep); }
+.pair .ppG, .sentence .ppG { color: var(--kl); }
