@@ -173,6 +173,7 @@ everything else with `esc()`; never put raw data into `innerHTML`.
 | Glossary | `#gloss` (built by the script, coloured by slot); `.gloss dl` for a static one | `sentence-frame`, `gender` |
 | Reliability | `.lvl` dots | `gender`, `separable-verbs` (layers) |
 | Equation lab | `.eq` of `.eqbox` (part + part = result, each with a small picture and meaning) | `separable-verbs` |
+| Worked scene | One everyday object drawn in SVG (a form) with each verb pointing at what it does, then a card per verb | `separable-verbs` (ausfüllen, ankreuzen) |
 
 Reuse these before inventing new ones. If a topic needs something new, put its
 CSS in a `<style>` block in the page when only that page uses it, or in a
