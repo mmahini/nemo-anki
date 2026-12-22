@@ -67,11 +67,13 @@
     ["anfangen", "anfangen", "an", "fangen", 2, "Der Film fängt um acht |an|."],
     ["ansehen", "ansehen", "an", "sehen", 1, "Sieh mal das Foto |an|!"],
     ["annehmen", "annehmen", "an", "nehmen", 2, "Ich nehme das Angebot |an|."],
+    ["ankreuzen", "ankreuzen", "an", "kreuzen", 1, "Kreuzen Sie bitte die richtige Antwort |an|."],
     ["ausmachen", "ausmachen", "aus", "machen", 2, "Mach bitte den Fernseher |aus|."],
     ["aussteigen", "aussteigen", "aus", "steigen", 1, "Wir steigen am Bahnhof |aus|."],
     ["ausgehen", "ausgehen", "aus", "gehen", 1, "Gehen wir heute Abend |aus|?"],
     ["ausziehen", "ausziehen", "aus", "ziehen", 1, "Zieh bitte die Schuhe |aus|."],
     ["austrinken", "austrinken", "aus", "trinken", 2, "Trink deinen Tee |aus|, er wird kalt."],
+    ["ausfuellen", "ausfüllen", "aus", "füllen", 2, "Bitte füllen Sie das Formular |aus|."],
     ["ausschlafen", "ausschlafen", "aus", "schlafen", 2, "Am Sonntag schlafe ich |aus|."],
     ["ausgeben", "ausgeben", "aus", "geben", 2, "Ich gebe zu viel Geld für Kleidung |aus|."],
     ["aussehen", "aussehen", "aus", "sehen", 3, "Du siehst müde |aus|."],
@@ -80,6 +82,7 @@
     ["aufwachen", "aufwachen", "auf", "wachen", 2, "Ich wache oft um fünf |auf|."],
     ["aufraeumen", "aufräumen", "auf", "räumen", 2, "Heute räume ich mein Zimmer |auf|."],
     ["aufessen", "aufessen", "auf", "essen", 2, "Iss bitte deinen Teller |auf|!"],
+    ["auffuellen", "auffüllen", "auf", "füllen", 2, "Füll bitte mein Glas |auf|."],
     ["aufschreiben", "aufschreiben", "auf", "schreiben", 2, "Schreib dir die Nummer |auf|."],
     ["aufhoeren", "aufhören", "auf", "hören", 3, "Hör |auf|, mich zu stören!"],
     ["aufpassen", "aufpassen", "auf", "passen", 3, "Pass |auf|, da kommt ein Auto!"],
@@ -93,6 +96,7 @@
     ["einladen", "einladen", "ein", "laden", 1, "Ich lade dich zum Essen |ein|."],
     ["einschlafen", "einschlafen", "ein", "schlafen", 2, "Ich schlafe oft vor dem Fernseher |ein|."],
     ["einpacken", "einpacken", "ein", "packen", 1, "Pack einen warmen Pulli |ein|!"],
+    ["einfuellen", "einfüllen", "ein", "füllen", 1, "Ich fülle das Wasser in die Flasche |ein|."],
     ["einziehen", "einziehen", "ein", "ziehen", 1, "Wir ziehen nächsten Monat in die neue Wohnung |ein|."],
     ["abfahren", "abfahren", "ab", "fahren", 1, "Der Zug fährt um neun |ab|."],
     ["abholen", "abholen", "ab", "holen", 1, "Ich hole dich am Bahnhof |ab|."],
@@ -149,7 +153,7 @@
   }
 
   /* ---------- 2. Lab: prefix + verb ---------- */
-  var BASES = ["machen", "ziehen", "steigen", "nehmen", "kommen", "gehen", "geben", "sehen"];
+  var BASES = ["machen", "ziehen", "steigen", "nehmen", "kommen", "gehen", "geben", "sehen", "füllen"];
   var labBase = document.getElementById("labBase"), labPre = document.getElementById("labPre"), labOut = document.getElementById("labOut");
   var curBase = "machen";
   function showCombo(v) {
@@ -220,7 +224,9 @@
     ["Das ist alter Müll. Wirf ihn ___!", ["weg", "ab", "aus"], "weg", "Das ist alter Müll. Wirf ihn |weg|!"],
     ["Das ist mein Bruder. Ich stelle ihn dir ___.", ["an", "vor", "zu"], "vor", "Das ist mein Bruder. Ich stelle ihn dir |vor|."],
     ["Der Teller ist noch voll. Iss bitte ___!", ["ab", "aus", "auf"], "auf", "Der Teller ist noch voll. Iss bitte |auf|!"],
-    ["Im Urlaub habe ich drei Kilo ___genommen. Die Hose ist zu eng.", ["ab", "zu", "mit"], "zu", "Im Urlaub habe ich drei Kilo |zu|genommen. Die Hose ist zu eng."]
+    ["Im Urlaub habe ich drei Kilo ___genommen. Die Hose ist zu eng.", ["ab", "zu", "mit"], "zu", "Im Urlaub habe ich drei Kilo |zu|genommen. Die Hose ist zu eng."],
+    ["Bitte füllen Sie das Formular ___.", ["ein", "auf", "aus"], "aus", "Bitte füllen Sie das Formular |aus|."],
+    ["Kreuzen Sie bitte die richtige Antwort ___.", ["aus", "an", "zu"], "an", "Kreuzen Sie bitte die richtige Antwort |an|."]
   ];
   var dBox = document.getElementById("drill");
   if (dBox) {
@@ -278,7 +284,8 @@
     ["Mach bitte die Tür |zu|!", "Zumach bitte die Tür!"],
     ["Ich habe schon |ein|gekauft.", "Ich habe schon geeinkauft."],
     ["Ich verstehe dich nicht.", "Ich stehe dich nicht ver."],
-    ["Sie hat den Text ins Deutsche übersetzt.", "Sie hat den Text ins Deutsche übergesetzt."]
+    ["Sie hat den Text ins Deutsche übersetzt.", "Sie hat den Text ins Deutsche übergesetzt."],
+    ["Ich habe das Formular |aus|gefüllt.", "Ich habe das Formular geausfüllt."]
   ];
   var qBox = document.getElementById("quiz");
   if (qBox) {

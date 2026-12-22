@@ -97,8 +97,8 @@ export const TOPICS: Topic[] = [
       fa: "فعل‌های جداشدنی: پیشوند یعنی جهت",
     },
     summary: {
-      en: "anmachen, aufmachen, ausmachen: fourteen pictures of direction explain hundreds of separable verbs. A verb lab, opposite pairs, where the prefix goes, and 67 verbs, each with its why.",
-      fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. آزمایشگاه فعل، جفت‌های متضاد، جای پیشوند در جمله و ۶۷ فعل، هرکدام با دلیلش.",
+      en: "anmachen, aufmachen, ausmachen: fourteen pictures of direction explain hundreds of separable verbs. A verb lab, opposite pairs, where the prefix goes, and 71 verbs, each with its why.",
+      fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. آزمایشگاه فعل، جفت‌های متضاد، جای پیشوند در جمله و ۷۱ فعل، هرکدام با دلیلش.",
     },
   },
 ];
