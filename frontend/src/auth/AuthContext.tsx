@@ -199,7 +199,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     updateMe({ analytics_consent: toSave })
       .then((fresh) => {
-        if (!cancelled) applyUser(fresh);
+        // A backend that doesn't know the field yet (mid-deploy) ignores it.
+        // Applying that reply would start this over at once, without end.
+        if (!cancelled && fresh.analytics_consent === toSave) applyUser(fresh);
       })
       .catch(() => {});
     return () => {
