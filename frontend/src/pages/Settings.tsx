@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import AnalyticsChoice from "../components/AnalyticsChoice";
+import { IMPRINT_URL } from "../lib/privacyPolicy";
 import {
   MAX_NEW_PER_DAY,
   REVIEWS_PER_DAY_CHOICES,
@@ -249,7 +252,7 @@ function LanguageLimitsRow({ row, onSaved }: { row: LanguageLimitRow; onSaved: (
   );
 }
 
-/** Settings: daily study limits per language and per deck. */
+/** Settings: daily study limits per language and per deck, and privacy. */
 export default function Settings() {
   const { t } = useTranslation();
   const [decks, setDecks] = useState<Deck[]>([]);
@@ -323,6 +326,15 @@ export default function Settings() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="settings__section" id="privacy">
+        <h2>{t("privacy.title")}</h2>
+        <AnalyticsChoice />
+        <p className="settings__links">
+          <Link to="/privacy">{t("privacy.link")}</Link>
+          <a href={IMPRINT_URL}>{t("privacy.imprint")}</a>
+        </p>
       </section>
     </div>
   );

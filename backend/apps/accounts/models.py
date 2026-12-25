@@ -74,6 +74,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     # which is what routes a fresh account into it. A timestamp rather than a
     # boolean so we can tell *when* someone joined the flow as it changes.
     onboarded_at = models.DateTimeField(null=True, blank=True)
+    # Permission to send usage events to the analytics service (core.cdp and the
+    # browser pixel). Null means "not asked yet" and counts as no: nothing is
+    # sent until the user has said yes. See the /privacy page.
+    analytics_consent = models.BooleanField(null=True, blank=True, default=None)
     # This user's own invite code — the `?ref=` value in the links they share.
     referral_code = models.CharField(
         max_length=12, unique=True, default=generate_referral_code

@@ -16,14 +16,14 @@
         email: "ایمیل", close: "بستن",
         endTitle: "این درس به کارت آمد؟", endText: "برای کسی که آلمانی یاد می‌گیرد بفرستش.",
         ctaTitle: "با Nemo Anki تمرین کن", ctaText: "فلش‌کارت با تکرار فاصله‌دار واقعی، کتاب با ترجمه‌ی کنار متن، و ویدیوهای کوتاه آموزشی. رایگان شروع کن.",
-        cta: "شروع رایگان", more: "درس‌های دیگر"
+        cta: "شروع رایگان", more: "درس‌های دیگر", privacy: "حریم خصوصی", imprint: "مشخصات قانونی"
       }
     : {
         share: "Share", topics: "All topics", other: "فارسی", copy: "Copy link", copied: "Link copied",
         email: "Email", close: "Close",
         endTitle: "Found this useful?", endText: "Send it to someone who's learning German.",
         ctaTitle: "Practise it with Nemo Anki", ctaText: "Flashcards with real spaced repetition, books with inline translations, and short teaching videos. Free to start.",
-        cta: "Start free", more: "More topics"
+        cta: "Start free", more: "More topics", privacy: "Privacy", imprint: "Imprint"
       };
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -175,5 +175,13 @@
   } else row.appendChild(shareButton());
   cta.appendChild(row);
   end.appendChild(cta);
+  var legal = el("p", "pub-legal");
+  var priv = el("a", null, S.privacy);
+  priv.href = "/privacy?lang=" + (fa ? "fa" : "en");
+  var imp = el("a", null, S.imprint);
+  imp.href = "https://nemowise.com/impressum.html";
+  legal.appendChild(priv);
+  legal.appendChild(imp);
+  end.appendChild(legal);
   main.appendChild(end);
 })();

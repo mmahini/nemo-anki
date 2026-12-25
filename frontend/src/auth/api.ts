@@ -230,6 +230,8 @@ export type AuthUser = {
   study_reminder_channel: "push" | "telegram";
   /** Has the Telegram "Connect" handshake completed (a linked chat_id)? Read-only. */
   telegram_connected: boolean;
+  /** Agreed to usage analytics? null means not asked yet — see lib/consent.ts. */
+  analytics_consent: boolean | null;
 };
 
 export type RequestOtpResponse = {
@@ -431,6 +433,7 @@ export function verifyOtp(
   otpId: string,
   code: string,
   referralCode?: string | null,
+  analyticsConsent?: boolean | null,
 ): Promise<VerifyOtpResponse> {
   return jsonRequest<VerifyOtpResponse>("/api/auth/verify-otp", {
     method: "POST",
@@ -438,6 +441,7 @@ export function verifyOtp(
       otp_id: otpId,
       code,
       ...(referralCode ? { referral_code: referralCode } : {}),
+      ...(analyticsConsent != null ? { analytics_consent: analyticsConsent } : {}),
     }),
   });
 }
@@ -458,6 +462,7 @@ export function updateMe(
       | "study_reminder_time"
       | "study_reminder_timezone"
       | "study_reminder_channel"
+      | "analytics_consent"
     >
   >,
 ): Promise<AuthUser> {

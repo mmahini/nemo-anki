@@ -287,6 +287,7 @@ export function sitemap(): string {
   const entry = (loc: string, alts: Record<UiLang, string>) =>
     `<url><loc>${loc}</loc>${UIS.map((u) => `<xhtml:link rel="alternate" hreflang="${u}" href="${alts[u]}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${alts.fa}"/></url>`;
   urls.push(`<url><loc>${SITE_URL}/</loc></url>`);
+  urls.push(`<url><loc>${SITE_URL}/privacy</loc></url>`);
   for (const lang of [...new Set(TOPICS.map((t) => t.language))]) {
     const alts = { fa: SITE_URL + hubPath(lang, "fa"), en: SITE_URL + hubPath(lang, "en") };
     for (const ui of UIS) urls.push(entry(alts[ui], alts));

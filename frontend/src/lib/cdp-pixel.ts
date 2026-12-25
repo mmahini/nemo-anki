@@ -8,6 +8,9 @@
  *
  * No-ops unless BOTH are set, so dev/preview builds without them emit nothing.
  *
+ * Consent: no-ops, and keeps nothing in the browser's storage, until the visitor
+ * has said yes to usage analytics (lib/consent.ts). Withdrawing wipes what was kept.
+ *
  * Identity: a stable `anonymousId` (localStorage) rides on every event, and once
  * `cdpIdentify` runs, `external_id` (the nemo-anki user id) + `email` ride on every
  * event too — so a user folds into a single CDP profile (no split).
@@ -22,6 +25,8 @@
  * `X-CDP-Write-Key` header) — the documented equivalent that survives unload.
  */
 
+import { analyticsConsent, subscribeConsent } from "./consent";
+
 const WRITE_KEY = (import.meta as any).env?.VITE_CDP_WRITE_KEY ?? "";
 const INGEST_URL = (import.meta as any).env?.VITE_CDP_INGEST_URL ?? "";
 const ANON_KEY = "wcdp_anon";
@@ -29,6 +34,14 @@ const IDENT_KEY = "wcdp_ident";
 const SESSION_KEY = "wcdp_session";
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // matches the backend SessionConfig default (1800s)
 const MIN_LEAVE_MS = 1000; // don't beacon a sub-second tab-flick (debounce + load guard)
+
+/** Is analytics set up in this build at all? If not, there's nothing to ask about. */
+export const cdpConfigured = Boolean(WRITE_KEY && INGEST_URL);
+
+/** Every send goes through this: configured, in a browser, and agreed to. */
+function mayTrack(): boolean {
+  return cdpConfigured && typeof window !== "undefined" && analyticsConsent() === true;
+}
 
 type EventType = "page" | "identify" | "track" | "page_leave";
 type Identifiers = { external_id?: string; email?: string };
@@ -49,7 +62,31 @@ function loadIdentifiers(): Identifiers {
   }
 }
 
-let identifiers: Identifiers = loadIdentifiers();
+/** Remove everything this pixel keeps in the browser, and forget the identity. */
+function wipeStored(): void {
+  identifiers = {};
+  try {
+    localStorage.removeItem(IDENT_KEY);
+    localStorage.removeItem(ANON_KEY);
+  } catch {
+    // best effort
+  }
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    // best effort
+  }
+}
+
+let identifiers: Identifiers = analyticsConsent() === true ? loadIdentifiers() : {};
+
+// Without a yes, nothing stays behind — including what earlier versions of the
+// app stored before they asked. Time on page from before a yes isn't counted.
+if (analyticsConsent() !== true) wipeStored();
+subscribeConsent(() => {
+  if (analyticsConsent() === true) flushEngagementMs();
+  else wipeStored();
+});
 
 function anonymousId(): string {
   try {
@@ -183,7 +220,7 @@ function buildEvent(type: EventType, extra: Record<string, unknown>, contextExtr
 }
 
 function send(type: EventType, extra: Record<string, unknown> = {}): void {
-  if (!WRITE_KEY || !INGEST_URL || typeof window === "undefined") return; // no-op when unconfigured
+  if (!mayTrack()) return;
   const { id, isNew } = touchSession();
   const ctx: Record<string, unknown> = { engagement_time_ms: flushEngagementMs() };
   if (id) ctx.session_id = id;
@@ -193,7 +230,7 @@ function send(type: EventType, extra: Record<string, unknown> = {}): void {
 
 /** Terminal page-leave beacon — flushes remaining engagement; debounced by the flush. */
 function sendLeave(): void {
-  if (!WRITE_KEY || !INGEST_URL || typeof window === "undefined") return;
+  if (!mayTrack()) return;
   const ms = flushEngagementMs();
   if (ms < MIN_LEAVE_MS) return; // sub-second flick / nothing accrued → don't beacon
   const ctx: Record<string, unknown> = { engagement_time_ms: ms };
@@ -206,6 +243,7 @@ function sendLeave(): void {
  * identity is also persisted so the NEXT page load's very first events carry
  * it too (see loadIdentifiers). */
 export function cdpIdentify(traits: { external_id?: string; email?: string; name?: string }): void {
+  if (!mayTrack()) return;
   if (traits.external_id) identifiers.external_id = traits.external_id;
   if (traits.email) identifiers.email = traits.email;
   try {
@@ -242,16 +280,5 @@ export function cdpReset(): void {
   if (identifiers.external_id || identifiers.email) {
     send("track", { event: "logout" });
   }
-  identifiers = {};
-  try {
-    localStorage.removeItem(IDENT_KEY);
-    localStorage.removeItem(ANON_KEY); // next event mints a fresh anonymousId
-  } catch {
-    // best effort
-  }
-  try {
-    sessionStorage.removeItem(SESSION_KEY); // next event starts a new session
-  } catch {
-    // best effort
-  }
+  wipeStored();
 }

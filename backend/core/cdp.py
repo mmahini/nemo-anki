@@ -15,7 +15,8 @@ covers the moments the client cannot see or cannot be trusted to report:
 Events fold into the same CDP profile as the pixel's via ``external_id`` /
 ``email``. Fire-and-forget on a daemon thread with a short timeout: analytics
 must never block or break a request. No-ops unless both env vars are set —
-dev, CI and the test suite emit nothing.
+dev, CI and the test suite emit nothing — and unless the user has agreed to
+usage analytics (``User.analytics_consent``).
 
 Config (Render env): CDP_INGEST_URL, CDP_WRITE_KEY.
 """
@@ -48,10 +49,13 @@ def _post(body: dict) -> None:
 
 def track(user, event: str, properties: dict | None = None) -> None:
     """Emit one behavioural event for ``user``. Silently does nothing when the
-    CDP env vars are absent or the user is anonymous."""
+    CDP env vars are absent, the user is anonymous, or they haven't agreed to
+    usage analytics (never asked counts as no)."""
     if not settings.CDP_INGEST_URL or not settings.CDP_WRITE_KEY:
         return
     if user is None or not getattr(user, "pk", None):
+        return
+    if getattr(user, "analytics_consent", None) is not True:
         return
     body = {
         "type": "track",
