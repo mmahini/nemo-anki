@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import { cdpPage, initCdpPixel } from "./lib/cdp-pixel";
+import { useAnalyticsConsent } from "./lib/consent";
 import { captureReferralCode } from "./lib/referral";
 import { AuthProvider } from "./auth/AuthContext";
 import LandingPage from "./components/LandingPage";
@@ -37,20 +38,25 @@ import PodcastEpisode from "./pages/PodcastEpisode";
 import Settings from "./pages/Settings";
 import Learn from "./pages/Learn";
 import Topic from "./pages/Topic";
+import Privacy from "./pages/Privacy";
 import BackendStatus from "./components/BackendStatus";
 import UpdateToast from "./components/UpdateToast";
 import SpeechHelp from "./components/SpeechHelp";
+import ConsentBanner from "./components/ConsentBanner";
 
 // Emit a Wiser CDP pageview on every route change (no-op unless the pixel is configured).
 function CdpRouteTracker() {
   const location = useLocation();
+  // A page view goes out as soon as the visitor agrees, not only on the next
+  // route change.
+  const consent = useAnalyticsConsent();
   // Start engagement-time tracking + the page_leave beacon once (CDP-9.1).
   useEffect(() => {
     initCdpPixel();
   }, []);
   useEffect(() => {
-    cdpPage({ path: location.pathname });
-  }, [location.pathname]);
+    if (consent) cdpPage({ path: location.pathname });
+  }, [location.pathname, consent]);
   return null;
 }
 
@@ -68,8 +74,10 @@ export default function App() {
         <BackendStatus />
         <UpdateToast />
         <SpeechHelp />
+        <ConsentBanner />
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/auth/sign-in" element={<SignIn />} />
           <Route path="/auth/verify" element={<Verify />} />
           <Route element={<ProtectedRoute />}>

@@ -227,3 +227,73 @@ class SignupCdpTests(TestCase):
         events = [c.args[1] for c in track.call_args_list]
         # First verification: the account is born and signed in. Second: just a login.
         self.assertEqual(events, ["signup", "login", "login"])
+
+
+class AnalyticsConsentTests(TestCase):
+    """No usage event leaves the server unless the user said yes."""
+
+    def setUp(self):
+        from django.core.cache import cache
+
+        # Sign-in is rate-limited per IP through the cache, which outlives a
+        # test: start clean and leave nothing behind for the next one.
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def _verify(self, email, **extra):
+        from rest_framework.test import APIClient
+
+        otp = EmailOTP.issue(email=email)
+        body = {"otp_id": str(otp.id), "code": otp.code, **extra}
+        return APIClient().post(reverse("auth-verify-otp"), body, format="json")
+
+    def _sent(self, user):
+        from unittest.mock import patch
+
+        from core import cdp
+
+        with self.settings(CDP_INGEST_URL="https://cdp.test/ingest", CDP_WRITE_KEY="k"):
+            with patch("core.cdp.threading.Thread") as thread:
+                cdp.track(user, "anything")
+        return thread.called
+
+    def test_events_are_sent_only_after_a_yes(self):
+        user = User.objects.create_user("consent@x.com")
+        for answer, expected in ((None, False), (False, False), (True, True)):
+            user.analytics_consent = answer
+            self.assertEqual(self._sent(user), expected, answer)
+
+    def test_not_asked_by_default(self):
+        res = self._verify("fresh@x.com")
+        self.assertIsNone(res.data["user"]["analytics_consent"])
+
+    def test_device_answer_is_stored_before_the_signup_event(self):
+        from unittest.mock import patch
+
+        with self.settings(CDP_INGEST_URL="https://cdp.test/ingest", CDP_WRITE_KEY="k"):
+            with patch("core.cdp.threading.Thread") as thread:
+                res = self._verify("yes@x.com", analytics_consent=True)
+        self.assertTrue(res.data["user"]["analytics_consent"])
+        self.assertEqual(thread.call_count, 2)  # signup + login
+
+    def test_a_refusal_is_not_undone_by_another_device(self):
+        self._verify("both@x.com", analytics_consent=False)
+        res = self._verify("both@x.com", analytics_consent=True)
+        self.assertIs(res.data["user"]["analytics_consent"], False)
+
+    def test_a_refusal_on_a_device_overrides_an_earlier_yes(self):
+        self._verify("later@x.com", analytics_consent=True)
+        res = self._verify("later@x.com", analytics_consent=False)
+        self.assertIs(res.data["user"]["analytics_consent"], False)
+
+    def test_user_can_change_it(self):
+        from rest_framework.test import APIClient
+
+        user = User.objects.create_user("change@x.com")
+        client = APIClient()
+        client.force_authenticate(user=user)
+        for answer in (True, False):
+            res = client.patch(reverse("me"), {"analytics_consent": answer}, format="json")
+            self.assertEqual(res.status_code, 200)
+            user.refresh_from_db()
+            self.assertIs(user.analytics_consent, answer)

@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -13,10 +14,18 @@ import {
   configureAuth,
   fetchMe,
   refreshAccessToken,
+  updateMe,
   NetworkError,
   ServerError,
 } from "./api";
 import { cdpIdentify, cdpReset } from "../lib/cdp-pixel";
+import {
+  forgetGrantedConsent,
+  hasUnsyncedConsent,
+  reconcileConsent,
+  setAnalyticsConsent,
+  useAnalyticsConsent,
+} from "../lib/consent";
 import { applyLanguage } from "../i18n";
 
 const STORAGE_KEY = "nemo-anki.auth";
@@ -30,6 +39,8 @@ type AuthContextValue = {
   signIn: (payload: StoredAuth, opts?: { isNewUser?: boolean }) => void;
   signOut: () => void;
   refreshUser: () => Promise<void>;
+  /** Answer the usage-analytics question, here and on the account. */
+  answerAnalytics: (granted: boolean) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -47,14 +58,22 @@ function saveStored(payload: StoredAuth) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
 }
 
+/** Tokens were refreshed: keep whatever user is stored *now*. The copy from when
+ * the session began may be out of date (language, analytics answer…). */
+function saveTokens(tokens: AuthTokens, fallback: AuthUser) {
+  saveStored({ ...tokens, user: loadStored()?.user ?? fallback });
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setLoading] = useState(true);
+  const consent = useAnalyticsConsent();
 
   const signOut = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY);
     configureAuth({ tokens: null });
     cdpReset(); // Wiser CDP: clear identity for the next user on this device
+    forgetGrantedConsent();
     setUser(null);
   }, []);
 
@@ -65,9 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       saveStored(payload);
       configureAuth({
         tokens: { access: payload.access, refresh: payload.refresh },
-        onTokensChange: (updated) => {
-          saveStored({ ...updated, user: payload.user });
-        },
+        onTokensChange: (updated) => saveTokens(updated, payload.user),
         onAuthFailed: () => signOut(),
       });
       setUser(payload.user);
@@ -81,12 +98,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [signOut],
   );
 
-  const refreshUser = useCallback(async () => {
-    const fresh = await fetchMe();
+  const applyUser = useCallback((fresh: AuthUser) => {
     setUser(fresh);
     const stored = loadStored();
     if (stored) saveStored({ ...stored, user: fresh });
   }, []);
+
+  const refreshUser = useCallback(async () => applyUser(await fetchMe()), [applyUser]);
+
+  const answerAnalytics = useCallback(
+    async (granted: boolean) => {
+      if (granted && user?.analytics_consent === false) {
+        // Taking back a refusal has to reach the account first: until then the
+        // account's "no" wins. The effect below then updates this device.
+        applyUser(await updateMe({ analytics_consent: true }));
+      } else {
+        // Takes effect here at once; the effect below saves it on the account.
+        setAnalyticsConsent(granted);
+      }
+    },
+    [user, applyUser],
+  );
 
   useEffect(() => {
     const stored = loadStored();
@@ -96,7 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     configureAuth({
       tokens: { access: stored.access, refresh: stored.refresh },
-      onTokensChange: (updated) => saveStored({ ...updated, user: stored.user }),
+      onTokensChange: (updated) => saveTokens(updated, stored.user),
       onAuthFailed: () => signOut(),
     });
 
@@ -151,12 +183,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     applyLanguage(user.ui_language ?? "en");
   }, [user]);
 
-  // Wiser CDP: attach the signed-in user to events whenever it becomes available
-  // (sign-in or restored session), so every event folds into one profile.
+  // Keep this device's analytics answer and the account's in step. A failed
+  // save (offline) is retried on the next load, because it stays unsynced.
+  // Runs before the identify below, so a refusal given on another device is
+  // applied here before anything identifying is sent.
+  const settledFor = useRef<AuthUser | null>(null);
   useEffect(() => {
     if (!user) return;
+    // Another tab may have changed the answer and this tab's `user` is older
+    // than that: only an unsaved answer or a freshly loaded user needs settling.
+    if (settledFor.current === user && !hasUnsyncedConsent()) return;
+    settledFor.current = user;
+    const toSave = reconcileConsent(user.analytics_consent);
+    if (toSave === null) return;
+    let cancelled = false;
+    updateMe({ analytics_consent: toSave })
+      .then((fresh) => {
+        if (!cancelled) applyUser(fresh);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [user, consent, applyUser]);
+
+  // Wiser CDP: attach the signed-in user to events whenever it becomes available
+  // (sign-in or restored session), so every event folds into one profile.
+  // Does nothing without consent; runs again the moment it's given.
+  useEffect(() => {
+    if (!user || !consent) return;
     cdpIdentify({ external_id: String(user.id), email: user.email, name: user.display_name });
-  }, [user]);
+  }, [user, consent]);
 
   useEffect(() => {
     if (!user) return;
@@ -167,8 +224,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, isLoading, signIn, signOut, refreshUser }),
-    [user, isLoading, signIn, signOut, refreshUser],
+    () => ({ user, isLoading, signIn, signOut, refreshUser, answerAnalytics }),
+    [user, isLoading, signIn, signOut, refreshUser, answerAnalytics],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

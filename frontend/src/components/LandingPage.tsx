@@ -1,6 +1,7 @@
 import { Link, Navigate } from "react-router-dom";
 
 import { useAuth } from "../auth/AuthContext";
+import { IMPRINT_URL } from "../lib/privacyPolicy";
 import { publicTopicPath, TOPICS } from "../lib/topics";
 
 /* Small icons stay inline SVG; the scene illustrations live in
@@ -485,6 +486,10 @@ export default function LandingPage() {
 
       <footer className="landing__footer">
         German (Menschen) · English (Oxford Word Skills) · faithful SM-2 · Reels from Instagram creators · works offline (PWA)
+        <span className="landing__legal">
+          <Link to="/privacy">Privacy policy</Link>
+          <a href={IMPRINT_URL}>Imprint</a>
+        </span>
       </footer>
     </main>
   );

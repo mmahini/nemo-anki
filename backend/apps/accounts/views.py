@@ -98,6 +98,13 @@ class VerifyOTPView(APIView):
 
         otp.mark_used()
         user, created = User.objects.get_or_create(email=otp.email)
+        # A "no" given on this device always wins; a "yes" only fills in an
+        # account that was never asked, so an old device can't undo a refusal.
+        # Settled before the first cdp.track below, which depends on it.
+        consent = serializer.validated_data.get("analytics_consent")
+        if consent is False or (consent and user.analytics_consent is None):
+            user.analytics_consent = consent
+            user.save(update_fields=["analytics_consent"])
         # Referral only counts at account creation — signing back in through an
         # invite link must not hand out another month.
         referral_applied = created and _apply_referral(

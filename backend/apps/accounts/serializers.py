@@ -19,6 +19,11 @@ class VerifyOTPSerializer(serializers.Serializer):
     referral_code = serializers.CharField(
         max_length=32, required=False, allow_blank=True, default=""
     )
+    # What this device answered on the analytics banner before signing in.
+    # Absent when it hasn't been asked.
+    analytics_consent = serializers.BooleanField(
+        required=False, allow_null=True, default=None
+    )
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -54,7 +59,7 @@ class UserSerializer(serializers.ModelSerializer):
             "feature_flags", "subscription", "onboarded", "is_staff",
             "referral_code",
             "study_reminder_time", "study_reminder_timezone", "study_reminder_channel",
-            "telegram_connected",
+            "telegram_connected", "analytics_consent",
         ]
         read_only_fields = [
             "id", "email", "date_joined", "feature_flags", "subscription", "is_staff",

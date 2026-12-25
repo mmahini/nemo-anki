@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { requestOtp } from "../auth/api";
+import { IMPRINT_URL } from "../lib/privacyPolicy";
 
 export default function SignIn() {
   const navigate = useNavigate();
@@ -53,6 +54,10 @@ export default function SignIn() {
         </form>
         <p className="auth__hint">
           {t("signIn.hint")}
+        </p>
+        <p className="auth__legal">
+          <Link to="/privacy">{t("privacy.link")}</Link>
+          <a href={IMPRINT_URL}>{t("privacy.imprint")}</a>
         </p>
       </div>
     </main>

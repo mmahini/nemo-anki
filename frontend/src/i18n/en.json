@@ -1025,5 +1025,21 @@
     "chooseCards": "Choose cards →",
     "noneUnfinished": "Nothing half-done — start one above.",
     "noDecks": "Make a deck first, then you can review any part of it here."
+  },
+  "consent": {
+    "title": "May we collect usage statistics?",
+    "text": "With your permission we record which parts of the app you use, linked to your account, so we can improve it. No advertising. The app works the same either way, and you can change your answer in Settings.",
+    "more": "Details",
+    "yes": "Yes, that's fine",
+    "no": "No, thanks",
+    "switch": "Allow usage statistics",
+    "switchHint": "Shows us which parts of the app are used. Off means nothing is sent."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "link": "Privacy policy",
+    "imprint": "Imprint",
+    "contact": "Contact",
+    "updated": "Last updated: {{date}}"
   }
 }

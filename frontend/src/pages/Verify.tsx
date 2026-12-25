@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { verifyOtp } from "../auth/api";
 import { useAuth } from "../auth/AuthContext";
+import { analyticsConsent } from "../lib/consent";
 import { clearReferralCode, markReferralGift, storedReferralCode } from "../lib/referral";
 
 type VerifyLocationState = {
@@ -33,7 +34,12 @@ export default function Verify() {
     setError(null);
     setSubmitting(true);
     try {
-      const r = await verifyOtp(state.otpId, code.trim(), storedReferralCode());
+      const r = await verifyOtp(
+        state.otpId,
+        code.trim(),
+        storedReferralCode(),
+        analyticsConsent(),
+      );
       // One shot either way: applied (reward granted) or ignored (existing
       // account / bad code) — don't let a stale code tag along forever.
       clearReferralCode();

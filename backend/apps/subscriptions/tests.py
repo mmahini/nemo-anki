@@ -49,6 +49,7 @@ class SubscriptionCdpTests(TestCase):
         CI and tests all run without the env vars."""
         from core import cdp
 
+        self.user.analytics_consent = True
         with patch("core.cdp.threading.Thread") as thread:
             cdp.track(self.user, "anything")
         thread.assert_not_called()
