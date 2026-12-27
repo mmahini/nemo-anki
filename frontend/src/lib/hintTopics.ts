@@ -14,11 +14,16 @@ const RULES: { test: RegExp; language: string; slug: string }[] = [
     slug: "infinitive-zu",
   },
   {
-    test: /^(ab|an|auf|aus|bei|da|dar|durch|ein|entgegen|fern|fertig|fest|fort|frei|heim|(her|hin|r)(auf|aus|ein|unter|über)|her|herum|hin|hoch|kaputt|kennen|krank|leid|los|mit|nach|statt|teil|über|um|unter|voll|vor|vorbei|weg|weiter|wider|wieder|zu|zurück|zusammen) \+ [a-zäöüß]+n$/,
+    test: /^(ab|an|auf|aus|bei|da|dar|durch|ein|entgegen|fern|fertig|fest|fort|frei|heim|(her|hin|r)(auf|aus|ein|unter|über)|her|herum|hin|hoch|kaputt|kennen|krank|leid|los|mit|nach|statt|teil|über|um|unter|voll|vor|vorbei|weg|weiter|wider|wieder|zu|zurück|zusammen)\s*\+\s*[a-zäöüß]+n$/,
     language: "de",
     slug: "separable-verbs",
   },
 ];
+
+/** The first half of a separable verb named by a hint: "auf + machen" -> "auf". */
+export function separablePrefix(pattern: string): string | undefined {
+  return topicForHint(pattern)?.slug === "separable-verbs" ? pattern.split("+")[0].trim() : undefined;
+}
 
 export function topicForHint(pattern: string): Topic | undefined {
   const rule = RULES.find((r) => r.test.test(pattern));

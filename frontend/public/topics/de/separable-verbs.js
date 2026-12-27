@@ -35,7 +35,10 @@
   var HERHIN = ["her", "hin", "raus", "rein", "rauf", "runter", "rüber", "herum"];
   var MORE = ["zusammen", "weiter", "vorbei", "bei", "fest", "hoch", "fort", "da", "dar", "entgegen"];
   // The full forms share the picture of the short ones.
-  var LONG = { heraus: "raus", herunter: "runter" };
+  var LONG = {
+    heraus: "raus", hinaus: "raus", herein: "rein", hinein: "rein", herauf: "rauf", hinauf: "rauf",
+    herunter: "runter", hinunter: "runter", "herüber": "rüber", "hinüber": "rüber"
+  };
   // List filter: the fourteen get a button each, the rest one per family.
   var FAMILIES = [
     ["herhin", HERHIN.concat(["heraus", "herunter"])],
@@ -45,16 +48,34 @@
   ];
 
   /* Small pictures: the dark dot is the thing that moves, the purple arrow is
-   * the prefix, grey is the place. */
+   * the prefix, grey is the place. Cards show the same pictures on their back:
+   * after a change run frontend/scripts/export_separable_verbs.mjs. */
+  var picCount = 0;
   function pic(p) {
     p = LONG[p] || p;
-    var id = "m" + PREFIXES.concat(HERHIN, MORE).indexOf(p);
+    var id = "m" + (++picCount);
     var A = 'style="fill:none;stroke:var(--sep);stroke-width:2.5" marker-end="url(#' + id + ')"';
     var G = 'style="fill:none;stroke:var(--muted);stroke-width:2"';
     var D = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--ink)"/>'; };
     var ME = function (x) { return '<circle cx="' + x + '" cy="24" r="7" ' + G + '/><path d="M' + (x - 10) + " 52Q" + x + " 26 " + (x + 10) + ' 52" ' + G + "/>"; };
     var STAIRS = '<path d="M14 58H40V44H66V30H92V16H112" ' + G + "/>";
+    var P = 'style="fill:none;stroke:var(--sep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"';
     var s = {
+      durch: '<path d="M60 4V22M60 42V60" style="fill:none;stroke:var(--muted);stroke-width:7"/>' + D(16, 32) + '<path d="M28 32H106" ' + A + "/>",
+      "über": '<rect x="46" y="30" width="28" height="28" rx="3" style="fill:var(--muted)"/>' + D(14, 50) + '<path d="M20 40Q60 -22 102 48" ' + A + "/>",
+      unter: '<path d="M12 28H108" ' + G + "/>" + D(60, 12) + '<path d="M60 22V56" ' + A + "/>",
+      wieder: '<path d="M8 54H112" ' + G + "/>" + D(14, 44) + '<path d="M20 34Q38 0 56 42" ' + A + '/><path d="M64 34Q82 0 100 42" ' + A + "/>",
+      wider: '<rect x="98" y="6" width="7" height="52" rx="2" style="fill:var(--muted)"/>' + D(16, 18) + '<path d="M28 18L92 32" ' + G + '/><path d="M92 32L26 48" ' + A + "/>",
+      voll: '<path d="M42 14H78L74 56H46Z" style="fill:color-mix(in srgb, var(--sep) 45%, transparent)"/><path d="M40 8L46 56H74L80 8" ' + G + '/><path d="M42 14H78" ' + P + "/>",
+      teil: '<circle cx="60" cy="32" r="24" ' + G + '/><path d="M60 32V8A24 24 0 0 1 84 32Z" style="fill:var(--sep)"/>',
+      statt: '<path d="M20 56H100" ' + G + '/><path d="M60 54C50 40 44 33 44 23A16 16 0 0 1 76 23C76 33 70 40 60 54Z" ' + P + "/>" + D(60, 23),
+      heim: '<path d="M70 58V30L91 12L112 30V58Z" ' + G + '/><path d="M91 50C82 43 80 40 80 36A5.5 5.5 0 0 1 91 34A5.5 5.5 0 0 1 102 36C102 40 100 43 91 50Z" style="fill:var(--sep)"/>' + D(14, 44) + '<path d="M26 44H64" ' + A + "/>",
+      frei: '<g style="fill:var(--muted);opacity:.55"><rect x="22" y="10" width="20" height="18" rx="3"/><rect x="50" y="10" width="20" height="18" rx="3"/><rect x="78" y="10" width="20" height="18" rx="3"/><rect x="22" y="36" width="20" height="18" rx="3"/><rect x="78" y="36" width="20" height="18" rx="3"/></g><rect x="50" y="36" width="20" height="18" rx="3" ' + P + "/>",
+      kennen: ME(24) + ME(96) + '<path d="M60 36H42" ' + A + '/><path d="M60 36H78" ' + A + "/>",
+      leid: '<circle cx="60" cy="32" r="24" ' + G + '/><circle cx="51" cy="26" r="2.5" style="fill:var(--ink)"/><circle cx="69" cy="26" r="2.5" style="fill:var(--ink)"/><path d="M49 45Q60 34 71 45" ' + P + "/>",
+      fertig: '<rect x="38" y="10" width="44" height="44" rx="6" ' + G + '/><path d="M48 33L57 42L78 16" ' + P + "/>",
+      kaputt: '<rect x="34" y="10" width="52" height="44" rx="6" ' + G + '/><path d="M62 10L53 24L67 33L56 43L61 54" ' + P + "/>",
+      krank: '<rect x="38" y="4" width="44" height="56" rx="4" ' + G + '/><path d="M60 13V31M51 22H69" ' + P + '/><path d="M47 42H73M47 50H65" ' + G + "/>",
       her: D(14, 32) + '<path d="M26 32H84" ' + A + "/>" + ME(102),
       hin: ME(18) + D(40, 32) + '<path d="M52 32H108" ' + A + "/>",
       raus: '<path d="M8 58V28L30 10L52 28V58Z" ' + G + "/>" + D(30, 42) + '<path d="M40 42H108" ' + A + "/>",
@@ -281,7 +302,7 @@
       n++;
       var d = el("details", null, null);
       d.appendChild(el("summary", null, verbHtml(v) + ' <span class="mean">' + esc(m) + "</span>"));
-      d.insertAdjacentHTML("beforeend", why(v) + '<p class="ex">' + mark(v[5]) + '</p><p class="muted tr">' + esc(T.vtr[v[0]]) + "</p>");
+      d.insertAdjacentHTML("beforeend", '<div class="vpic">' + pic(v[2]) + "</div>" + why(v) + '<p class="ex">' + mark(v[5]) + '</p><p class="muted tr">' + esc(T.vtr[v[0]]) + "</p>");
       vList.appendChild(d);
     });
     vCount.textContent = T.ui.count.replace("{n}", n);

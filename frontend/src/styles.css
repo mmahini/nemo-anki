@@ -735,6 +735,12 @@ kbd {
 .face__grammarrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .face__grammarpattern { font-weight: 700; font-size: 0.9rem; color: #0d9488; background: color-mix(in srgb, #14b8a6 12%, transparent); padding: 1px 8px; border-radius: 6px; }
 .face__grammarwhy { font-size: 0.86rem; color: var(--ink-soft); flex: 1 1 14rem; }
+/* Separable verbs: the prefix's picture from the Learn topic; the purple arrow
+ * and the purple prefix are the same thing. */
+.face__prefixpic { --sep: #8a63d2; --muted: var(--ink-soft); flex: 0 0 auto; width: 150px; height: 80px; direction: ltr; }
+.face__prefixpic { margin: 4px calc(50% - 75px); }
+.face__grammarpattern--sep { color: var(--ink); background: color-mix(in srgb, #8a63d2 12%, transparent); }
+.face__grammarpattern--sep b { color: #8a63d2; }
 .face__grammarlink { flex-basis: 100%; font-size: 0.84rem; font-weight: 600; color: #0d9488; }
 
 /* Connector cards: one colour per word-order group (Position 0 / Position 1 /
