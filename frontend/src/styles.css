@@ -735,6 +735,7 @@ kbd {
 .face__grammarrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .face__grammarpattern { font-weight: 700; font-size: 0.9rem; color: #0d9488; background: color-mix(in srgb, #14b8a6 12%, transparent); padding: 1px 8px; border-radius: 6px; }
 .face__grammarwhy { font-size: 0.86rem; color: var(--ink-soft); flex: 1 1 14rem; }
+.face__grammarlink { flex-basis: 100%; font-size: 0.84rem; font-weight: 600; color: #0d9488; }
 
 /* Connector cards: one colour per word-order group (Position 0 / Position 1 /
  * subordinate clause), the verb boxed, the clause as numbered slots. */

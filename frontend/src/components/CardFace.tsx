@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth/AuthContext";
 import type { Card, DraftCard, GrammarHint, WordOrder } from "../auth/api";
 import { articleClass, articlePillClass, articleLabel } from "../lib/article";
+import { topicForHint } from "../lib/hintTopics";
 import { speakableFront, speakablePerfekt } from "../lib/cardSpeech";
 import { isWordOrder, leadingConnector, type Slot, wordOrderView } from "../lib/wordOrder";
 import CaseTable from "./CaseTable";
@@ -116,7 +117,9 @@ function PerfektAnswer({ text }: { text: string }) {
 }
 
 /** The "(zu + Person)" hints from the import text, each with a one-line
- * explanation — a small grammar box on the back. */
+ * explanation — a small grammar box on the back. A structure that has its own
+ * Learn topic links to it, in a new tab so a review or an unsaved import
+ * isn't lost. */
 function GrammarHints({ hints }: { hints: GrammarHint[] }) {
   const { t } = useTranslation();
   const rows = hints.filter((h) => h.pattern || h.explanation);
@@ -124,12 +127,25 @@ function GrammarHints({ hints }: { hints: GrammarHint[] }) {
   return (
     <div className="face__grammar">
       <div className="face__grammartitle">{t("cardFace.grammarTitle")}</div>
-      {rows.map((h, i) => (
-        <div key={i} className="face__grammarrow">
-          {h.pattern && <span className="face__grammarpattern" dir="ltr">{h.pattern}</span>}
-          {h.explanation && <span className="face__grammarwhy" dir="auto">{h.explanation}</span>}
-        </div>
-      ))}
+      {rows.map((h, i) => {
+        const topic = topicForHint(h.pattern);
+        return (
+          <div key={i} className="face__grammarrow">
+            {h.pattern && <span className="face__grammarpattern" dir="ltr">{h.pattern}</span>}
+            {h.explanation && <span className="face__grammarwhy" dir="auto">{h.explanation}</span>}
+            {topic && (
+              <a
+                className="face__grammarlink"
+                href={`/app/learn/${topic.language}/${topic.slug}`}
+                target="_blank"
+                rel="noopener"
+              >
+                {t("cardFace.grammarTopic")}
+              </a>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }

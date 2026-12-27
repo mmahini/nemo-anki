@@ -763,6 +763,7 @@
     "perfektCue": "Perfekt form?",
     "perfektCueTitle": "Recall this verb's Perfekt: haben/sein + Partizip II",
     "grammarTitle": "Grammar",
+    "grammarTopic": "Read the topic",
     "connectorJoin": "Join with “{{join}}”",
     "connectorStart": "Start with “{{word}} …”",
     "connectorOrder": "Word order?",
