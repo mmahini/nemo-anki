@@ -163,6 +163,24 @@ def answer(card, rating: int, config, now: datetime) -> None:
     card.last_reviewed_at = now
 
 
+def forget(card, config, now: datetime) -> bool:
+    """Send a card back to the start of its steps, as "Again" would, without
+    it being a review (so `last_reviewed_at` stays). For a word the user
+    imports again: they want to study it, so a suspended card comes back and
+    the leech rule never suspends one here. A new card is already at the
+    start and is left alone. Returns whether the card changed."""
+    if card.state == "new":
+        return False
+    if card.state == "suspended":
+        card.state = "review"
+    _transition(card, AGAIN, config, now, fuzz=False)
+    if card.state == "suspended":
+        card.state = "relearning"
+        card.step_index = 0
+        card.due = now + timedelta(minutes=_steps(config.relearning_steps)[0])
+    return True
+
+
 def preview_intervals(card, config, now: datetime) -> dict[str, str]:
     """Return the interval label each button would produce, without mutating
     the card and without fuzz (matches Anki's button hints)."""

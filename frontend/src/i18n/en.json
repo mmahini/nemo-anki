@@ -238,6 +238,7 @@
     "ankiChooseBtn": "Choose a file to import",
     "ankiImporting": "Importing…",
     "ankiSuccess": "✓ Imported {{cards}} cards ({{notes}} notes, {{reversed}} reversed) across {{decks}} deck(s).",
+    "ankiRepeated": "Already in your decks, skipped with their progress unchanged: {{n}}.",
     "ankiTruncated": "Note: only the first {{max}} notes were imported (the rest were skipped to stay within limits).",
     "goStudy": "Go study →",
     "addBookDecksUnder": "Add book decks under",
@@ -277,6 +278,7 @@
     "perfektHint": "Perfekt cards: write the verb and its Perfekt form — kaufen — habe…gekauft. The card asks for the Perfekt form and adds an example sentence.",
     "grammarHint": "Grammar hints: put them in parentheses — Ich komme zu dir. (zu + Person). They move to the back of the card with a one-line explanation.",
     "addedNotice": "✓ {{count}} cards added to {{deck}}. Paste the next batch below.",
+    "repeatedNotice": "Already in \"{{deck}}\", so review starts over: {{n}}.",
     "openDeck": "Open deck →",
     "connectorHint": "Connector cards: add the word order in parentheses — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) or (weil = Nebensatz, Verb bin am Ende). The card asks you to join the two clauses and shows where the verb goes."
   },

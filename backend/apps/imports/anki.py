@@ -49,6 +49,10 @@ class AnkiImportError(Exception):
     """Raised for an unreadable / unsupported package."""
 
 
+# Front of a note that has only a picture there.
+IMAGE_FRONT = "(image)"
+
+
 def clean(text: str) -> str:
     """Strip Anki HTML / media markup down to plain text."""
     if not text:
@@ -259,7 +263,7 @@ def parse_apkg(data: bytes) -> dict:
                 "deck": deck_name,
                 "kind": kind,
                 "two_sided": two_sided,
-                "front": front or "(image)",
+                "front": front or IMAGE_FRONT,
                 "back": back,
                 "tags": g["tags"],
                 "cards": g["cards"],

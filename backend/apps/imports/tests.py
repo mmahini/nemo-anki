@@ -1155,3 +1155,44 @@ class ConnectorCardTests(APITestCase):
         self.assertEqual(card.card_type, "connector")
         self.assertEqual(card.word_order["clause1"], "Ich bleibe zu Hause.")
         self.assertEqual(card.word_order["clause2"], "Ich bin krank.")
+
+
+class AnkiRepeatTests(APITestCase):
+    """Uploading a package again skips the notes a deck already has and leaves
+    their progress alone."""
+
+    def _upload(self, *notes):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        base = {"deck": "Deutsch", "kind": "basic", "two_sided": False, "back": "x", "tags": [], "cards": [{}]}
+        parsed = {"crt": 0, "truncated": False, "notes": [{**base, **n} for n in notes]}
+        with patch("apps.imports.views.anki.parse_apkg", return_value=parsed):
+            res = self.client.post(
+                "/api/import/anki/", {"file": SimpleUploadedFile("d.apkg", b"x")}, format="multipart"
+            )
+        self.assertEqual(res.status_code, 201, res.content)
+        return res.data["notes"], res.data["repeated"]
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(email="anki-repeat@example.com")
+        self.client.force_authenticate(self.user)
+
+    def test_known_notes_are_skipped_and_keep_their_progress(self):
+        from apps.cards.models import Card
+
+        tisch = {"front": "der Tisch", "two_sided": True, "cards": [{}, {}]}
+        self.assertEqual(self._upload(tisch), (1, 0))
+        Card.objects.update(state="review", interval_days=30, reps=5)
+        self.assertEqual(self._upload(tisch, {"front": "der Stuhl"}), (1, 1))
+        cards = Card.objects.filter(deck__user=self.user, front="der Tisch")
+        self.assertEqual(
+            list(cards.values_list("state", "interval_days", "lapses")), [("review", 30, 0)] * 2
+        )
+        self.assertEqual(self._upload({**tisch, "deck": "Other"}), (1, 0))
+
+    def test_same_front_inside_a_package_and_picture_notes(self):
+        self.assertEqual(self._upload({"front": "Bank", "back": "a"}, {"front": "Bank", "back": "b"}), (2, 0))
+        self.assertEqual(self._upload({"front": "(image)", "back": "Hund"}), (1, 0))
+        self.assertEqual(
+            self._upload({"front": "(image)", "back": "Hund"}, {"front": "(image)", "back": "Katze"}), (1, 1)
+        )

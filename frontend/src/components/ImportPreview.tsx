@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { DraftCard } from "../auth/api";
-import { isWordType } from "../lib/cardTypes";
+import { isReversible } from "../lib/cardTypes";
 import CardEditor from "./CardEditor";
 import { CardBack, CardFront } from "./CardFace";
 
@@ -94,7 +94,7 @@ export default function ImportPreview({ drafts, backLanguage, onChange, onRemove
       >
         <span className="ipreview__type">
           {card.card_type}
-          {isWordType(card.card_type) && <span className="ipreview__rev"> · ⇄ {t("import.previewReverse")}</span>}
+          {isReversible(card.card_type) && <span className="ipreview__rev"> · ⇄ {t("import.previewReverse")}</span>}
         </span>
         <CardFront card={card} />
         {flipped ? (

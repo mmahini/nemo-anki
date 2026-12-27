@@ -22,3 +22,9 @@ const WORD_TYPES = new Set<CardType>(["vocab", "verb", "adjective", "adverb", "p
 export function isWordType(t: CardType): boolean {
   return WORD_TYPES.has(t);
 }
+
+/** Words that also get a reverse card (meaning → word), reviewed on its own.
+ * Mirrors REVERSIBLE_TYPES in backend/apps/cards/models.py. */
+export function isReversible(t: CardType): boolean {
+  return t === "vocab" || t === "adjective" || t === "adverb" || t === "preposition";
+}

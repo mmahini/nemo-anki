@@ -54,7 +54,7 @@ export default function ImportPage() {
   const [error, setError] = useState<string | null>(null);
   // Set after a confirmed import: the paste step reopens empty with this
   // success note on top, so the next batch can be pasted right away.
-  const [justAdded, setJustAdded] = useState<{ count: number; deck: number; name: string } | null>(null);
+  const [justAdded, setJustAdded] = useState<{ count: number; repeated: number; deck: number; name: string } | null>(null);
 
   const [books, setBooks] = useState<Book[]>([]);
   const [bookParent, setBookParent] = useState<number | "">("");
@@ -143,7 +143,7 @@ export default function ImportPage() {
     setError(null);
     try {
       const res = await bulkCreateCards(Number(deckId), drafts);
-      setJustAdded({ count: res.created, deck: res.deck, name: selectedDeck?.name ?? "" });
+      setJustAdded({ count: res.created, repeated: res.repeated ?? 0, deck: res.deck, name: selectedDeck?.name ?? "" });
       setText("");
       setDrafts([]);
       setSource("");
@@ -235,7 +235,11 @@ export default function ImportPage() {
       {error && <div className="panel panel--error">{error}</div>}
       {justAdded && tab === "paste" && stage === "input" && (
         <div className="panel panel--success import__added" role="status">
-          <span>{t("import.addedNotice", { count: justAdded.count, deck: justAdded.name })}</span>
+          <span>
+            {(justAdded.count > 0 || justAdded.repeated === 0) &&
+              t("import.addedNotice", { count: justAdded.count, deck: justAdded.name })}{" "}
+            {justAdded.repeated > 0 && t("import.repeatedNotice", { n: justAdded.repeated, deck: justAdded.name })}
+          </span>
           <Link className="btn btn--ghost btn--sm" to={`/app/decks/${justAdded.deck}`}>
             {t("import.openDeck")}
           </Link>
@@ -505,6 +509,9 @@ export default function ImportPage() {
                   decks: ankiResult.decks,
                 })}{" "}
                 <Link to="/app/decks">{t("import.goStudy")}</Link>
+                {(ankiResult.repeated ?? 0) > 0 && (
+                  <div>{t("import.ankiRepeated", { n: ankiResult.repeated })}</div>
+                )}
                 {ankiResult.truncated && (
                   <div className="import__ankiwarn">
                     {t("import.ankiTruncated", { max: ankiResult.max_notes.toLocaleString() })}

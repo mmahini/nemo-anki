@@ -21,6 +21,7 @@ from . import scheduler
 from .activity import longest_streak, streak_detail
 from . import custom_review
 from .custom_review import filter_cards, order_cards, parse_filters
+from .duplicates import CardIndex
 from .models import (
     Card,
     CardImage,
@@ -155,7 +156,12 @@ class CardDetailView(APIView):
 
 
 class BulkCardView(APIView):
-    """The import "proceed" action: create many edited cards in one deck."""
+    """The import "proceed" action: create many edited cards in one deck.
+
+    A card the deck already has isn't added again. Importing it means the user
+    has forgotten it, so the existing card (both directions) goes back to the
+    start of its steps, see `scheduler.forget`. No ReviewLog is written: it
+    isn't an answer and must not count towards limits, streaks or stats."""
 
     permission_classes = [IsAuthenticated]
 
@@ -164,19 +170,45 @@ class BulkCardView(APIView):
         serializer = BulkCardSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         deck = serializer.validated_data["deck"]
+        # One import into a deck at a time, so a double submit can't add twice.
+        Deck.objects.select_for_update().get(id=deck.id)
+        in_deck = CardIndex(Card.objects.filter(deck=deck, reverse_of__isnull=True))
+        in_batch = CardIndex()
+        forgotten: set[int] = set()
+        repeated = 0
         pos = _next_position(deck)
         created = []
-        for i, item in enumerate(serializer.validated_data["cards"]):
+        for item in serializer.validated_data["cards"]:
             item.pop("deck", None)
             if not item.get("language"):
                 item["language"] = deck.language
-            created.append(Card(deck=deck, position=pos + i, **item))
+            card = Card(deck=deck, position=pos + len(created), **item)
+            existing = in_deck.matches(card)
+            if existing:
+                repeated += 1
+                forgotten.update(c.id for c in existing)
+            elif not in_batch.matches(card):
+                in_batch.add(card)
+                created.append(card)
         Card.objects.bulk_create(created)
         add_reverse_cards(created)  # vocab cards get their reverse direction
+        self._forget(deck, forgotten)
         cdp.track(request.user, "feature_used", {"feature": "import", "count": len(created)})
         return Response(
-            {"created": len(created), "deck": deck.id},
+            {"created": len(created), "repeated": repeated, "deck": deck.id},
             status=status.HTTP_201_CREATED,
+        )
+
+    @staticmethod
+    def _forget(deck: Deck, primary_ids: set[int]) -> None:
+        now = timezone.now()
+        cards = Card.objects.select_for_update().filter(
+            Q(id__in=primary_ids) | Q(reverse_of_id__in=primary_ids)
+        )
+        changed = [c for c in cards if scheduler.forget(c, deck.config, now)]
+        Card.objects.bulk_update(
+            changed,
+            ["state", "due", "interval_days", "ease", "lapses", "step_index", "is_leech"],
         )
 
 
