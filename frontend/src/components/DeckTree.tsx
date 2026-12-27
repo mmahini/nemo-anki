@@ -189,7 +189,7 @@ export default function DeckTree({
                     }}
                   />
                 ) : (
-                  <Link to={`/app/decks/${d.id}`} className="decklist__link">
+                  <Link to={`/app/decks/${d.id}`} className="decklist__link" dir="auto">
                     {d.name}
                   </Link>
                 )}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -18,6 +18,8 @@ export default function JoinShared({ kind }: { kind: ShareKind }) {
   const { user, isLoading } = useAuth();
   const [preview, setPreview] = useState<Preview | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
+  // One request, however often the effect below runs.
+  const joining = useRef<Promise<[string, boolean]> | null>(null);
   const signedIn = !!user;
   const onboarded = !!user?.onboarded;
   const home = kind === "deck" ? "/app/decks" : "/app/podcasts";
@@ -48,13 +50,14 @@ export default function JoinShared({ kind }: { kind: ShareKind }) {
         rememberPendingShare(kind, token);
         navigate("/welcome", { replace: true });
       } else if (signedIn) {
-        const [to, joined] = await join();
+        const [to, joined] = await (joining.current ??= join());
         clearPendingShare();
         navigate(to, { replace: true, state: { joined } });
       } else {
         setPreview(await look());
       }
     } catch (err) {
+      joining.current = null;
       const status = err instanceof ApiError ? err.status : 0;
       if (status === 404 || status === 410) clearPendingShare();
       setProblem(status === 404 ? "invalid" : status === 410 ? "off" : "failed");

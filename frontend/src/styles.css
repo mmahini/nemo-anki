@@ -1011,7 +1011,8 @@ kbd {
 .deckhero::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--deck-accent); }
 .deckhero__top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 18px; }
 .deckhero__path { font-size: 0.8rem; font-weight: 600; color: var(--ink-faint); overflow-wrap: anywhere; }
-.deckhero__name { margin: 6px 0 4px; font-size: clamp(1.45rem, 4.5vw, 1.95rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.deckhero__name { margin: 6px 0 4px; text-align: left; font-size: clamp(1.45rem, 4.5vw, 1.95rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+[dir="rtl"] .deckhero__name { text-align: right; }
 .deckhero__meta { margin: 0; font-size: 0.88rem; font-weight: 500; color: var(--ink-soft); }
 .deckhero__counts { display: flex; gap: 10px; margin: 18px 0 0; }
 .deckstat {
@@ -1062,7 +1063,7 @@ kbd {
 .sharepeople ul { max-height: 38vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
 .sharepeople li { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
 .sharepeople__face { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--line-soft); color: var(--ink-soft); font-weight: 700; }
-.sharepeople__who { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.92rem; line-height: 1.4; overflow-wrap: anywhere; }
+.sharepeople__who { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; font-size: 0.92rem; line-height: 1.4; overflow-wrap: anywhere; }
 .sharepeople__mail:not(:only-child) { font-size: 0.8rem; color: var(--ink-faint); }
 .sharepeople p.sharepeople__note { font-size: 0.8rem; color: var(--ink-faint); }
 /* Share link landing (JoinShared.tsx). */
@@ -1083,8 +1084,11 @@ kbd {
 .cardrow__view { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; border-radius: inherit; }
 .cardrow__view:hover { background: var(--line-soft); }
 .cardrow__text { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2px 14px; align-items: baseline; }
-.cardrow__front { font-weight: 600; overflow-wrap: anywhere; text-align: start; }
+.cardrow__front { font-weight: 600; overflow-wrap: anywhere; }
 .cardrow__back { color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Both sides line up with the page, whichever way their own text runs. */
+.cardrow__text > span { text-align: left; }
+[dir="rtl"] .cardrow__text > span { text-align: right; }
 .cardrow__tags { display: flex; align-items: center; gap: 6px; }
 .cardrow__acts { display: flex; gap: 2px; }
 .cardrow__act { width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: none; font: inherit; font-size: 0.92rem; line-height: 1; color: var(--ink-faint); cursor: pointer; }
@@ -1470,7 +1474,7 @@ kbd {
   .decklink__row { flex-direction: column; }
   .decklink__copy { padding-block: 13px; }
   .cardrow__view { flex-wrap: wrap; gap: 6px 10px; padding: 11px 12px 6px; }
-  .cardrow__text { flex: 1 1 60%; grid-template-columns: minmax(0, 1fr); }
+  .cardrow__text { flex: 1 1 calc(100% - 60px); grid-template-columns: minmax(0, 1fr); }
   .cardrow__back { white-space: normal; }
   .cardrow__tags { flex: 1; order: 1; }
   .cardrow__acts { order: 2; }
@@ -1775,6 +1779,7 @@ kbd {
   border: none; background: var(--line-soft); color: var(--ink-soft);
   font: inherit; font-size: 0.9rem; line-height: 1; cursor: pointer;
 }
+[dir="rtl"] .modal__close { text-align: center; }
 .modal__close:hover { background: var(--line); color: var(--ink); }
 .modal__body {
   flex: 1 1 auto; min-height: 0; overflow-y: auto;
@@ -3568,7 +3573,7 @@ button.podvideo:hover .podvideo__play { background: var(--brand-dark); }
 .podform__row .input { flex: 1; min-width: 0; }
 .podform__row .btn { flex: none; }
 .podform__help { margin: 0; color: var(--ink-soft); font-size: 0.83rem; line-height: 1.6; }
-.podform__ok { color: var(--good); }
+.podform__ok { margin: 0; color: var(--good); }
 .podmanage { list-style: none; margin: 0 0 14px; padding: 0; }
 .podmanage li {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
