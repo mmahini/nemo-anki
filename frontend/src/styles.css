@@ -1052,7 +1052,6 @@ kbd {
 .decklink__copy.is-done { background: var(--good); }
 .decklink__status { min-height: 1.5em; margin: 0; font-size: 0.88rem; }
 .decklink__ok { font-weight: 600; color: #177a43; }
-.decklink__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 0.85rem; }
 .decklink__text { padding: 6px 0; background: none; border: none; font: inherit; font-weight: 600; color: var(--brand-dark); cursor: pointer; }
 .decklink__text--off { color: var(--again); }
 .decklink__copyby { padding-top: 12px; border-top: 1px solid var(--line-soft); }
