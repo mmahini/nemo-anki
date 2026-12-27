@@ -56,6 +56,12 @@
     "addBtn": "افزودن کارت",
     "addManual": "یا دستی در {{deck}} بنویس",
     "addManualNoDeck": "یا خودت یک دسته بساز",
+    "exploreTitle": "یاد بگیر، ببین، گوش کن",
+    "reelsTitle": "ریلز",
+    "reelsNew": "{{count}} جدید",
+    "reelsBody": "ویدئوهای کوتاه از مدرس‌های زبان، متناسب با زبان‌های تو.",
+    "podcastsTitle": "پادکست‌ها",
+    "podcastsBody": "پادکست‌های آلمانی، مرتب‌شده در مجموعه‌ها.",
     "learnTopics_one": "{{count}} موضوع",
     "learnTopics_other": "{{count}} موضوع"
   },

@@ -2237,7 +2237,7 @@ kbd {
 .welcome__actions .btn--primary { min-width: 140px; justify-content: center; }
 
 /* Home — greeting + streak strip, the decks to continue, adding cards, then
-   the doorways (the Learn card, the collapsed Study Buddy). */
+   the doorways (Learn / Reels / Podcasts tiles, the collapsed Study Buddy). */
 .home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
 .home__top { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; }
 .home__greeting { margin: 0; }
@@ -2333,7 +2333,7 @@ kbd {
 .addcta__btn { justify-content: center; background: rgba(76, 110, 245, 0.12); color: var(--brand-dark); }
 .addcta__btn:hover { background: rgba(76, 110, 245, 0.2); text-decoration: none; }
 .addcta__manual { max-width: 240px; padding: 9px 6px; font-size: 0.8rem; font-weight: 600; text-align: center; color: var(--ink-soft); overflow-wrap: anywhere; }
-.addcta__btn:focus-visible, .addcta__manual:focus-visible, .learncard:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.addcta__btn:focus-visible, .addcta__manual:focus-visible, .exptile:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 .addcta--lead { background: linear-gradient(135deg, rgba(76, 110, 245, 0.10), rgba(112, 72, 232, 0.07)), var(--surface); }
 .addcta--lead .addcta__btn { background: var(--brand-dark); color: #fff; }
 .addcta--lead .addcta__btn:hover { background: var(--sr-4); }
@@ -2361,27 +2361,32 @@ kbd {
   .addcta--hero .addcta__actions { width: 100%; }
 }
 
-/* Learn — one card, one link, to the Learn tab. Violet from the deck accents,
-   not the article colours, which mean gender. */
-.learncard {
+/* Explore — Learn / Reels / Podcasts, always one row of equal tiles. Tints come
+   from the deck accents, not the article colours, which mean gender. */
+.explore { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.explore__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.exptile {
   --tint: #7048e8;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
-  padding: 18px 20px; text-decoration: none; color: var(--ink);
-  background: linear-gradient(135deg, rgba(112, 72, 232, 0.11), rgba(76, 110, 245, 0.05)), var(--surface);
-  border: 1px solid rgba(112, 72, 232, 0.22); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 8px 12px;
+  padding: 16px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 10%, transparent), transparent 70%), var(--surface);
+  border: 1px solid color-mix(in srgb, var(--tint) 22%, var(--line)); border-radius: var(--radius); box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.learncard:hover { border-color: var(--tint); box-shadow: var(--shadow-md); text-decoration: none; }
-.learncard__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; color: #fff; background: var(--tint); }
-.learncard__icon svg { width: 28px; height: 28px; }
-.learncard__text { display: grid; gap: 3px; min-width: 0; }
-.learncard__head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
-.learncard__title { font-size: 1.12rem; font-weight: 700; }
-.learncard__badge { padding: 1px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #5f3dc4; background: rgba(112, 72, 232, 0.14); }
-.learncard__body { font-size: 0.86rem; line-height: 1.6; color: var(--ink-soft); }
-.learncard__chev { width: 20px; height: 20px; color: var(--tint); }
-[dir="rtl"] .learncard__chev { transform: scaleX(-1); }
-@media (max-width: 640px) { .learncard { padding: 16px; gap: 13px; } }
+.exptile--reels { --tint: #0b7285; }
+.exptile--podcasts { --tint: #c2410c; }
+.exptile:hover { border-color: var(--tint); box-shadow: var(--shadow-md); text-decoration: none; }
+.exptile__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: #fff; background: var(--tint); }
+.exptile__icon svg { width: 24px; height: 24px; }
+.exptile__title { font-weight: 700; }
+.exptile__badge { padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; color: var(--tint); background: color-mix(in srgb, var(--tint) 13%, transparent); }
+.exptile__body { grid-column: 1 / -1; font-size: 0.82rem; line-height: 1.6; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .explore__grid { gap: 8px; }
+  .exptile { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 7px; padding: 14px 6px 12px; }
+  .exptile__title { font-size: 0.9rem; }
+  .exptile__body { display: none; }
+}
 
 /* Study Buddy — one collapsed line on Home; opens to the pairing controls
    (invite / pending / paired stats). */

@@ -6,6 +6,7 @@ import {
   fetchActivity,
   fetchCustomReviews,
   fetchDecks,
+  fetchReelsUnseenCount,
   updateDeck,
   type CustomReviewSummary,
   type Deck,
@@ -15,21 +16,22 @@ import { useAuth } from "../auth/AuthContext";
 import AddCardsCta from "../components/AddCardsCta";
 import ContinueDecks from "../components/ContinueDecks";
 import CustomReviewRounds from "../components/CustomReviewRounds";
-import LearnCard from "../components/LearnCard";
+import ExploreTiles from "../components/ExploreTiles";
 import StreakBar from "../components/StreakBar";
 import StudyBuddyCard from "../components/StudyBuddyCard";
 
 /** Home is for getting back into a session fast: a small streak strip beside
  * the greeting, then the user's bookmarked decks with a Continue button each.
  * Adding cards comes next, louder the less there is to study: someone with no
- * cards at all gets it as the whole top of the page. Learn and Study Buddy are
- * the doorways underneath. */
+ * cards at all gets it as the whole top of the page. Learn, Reels, Podcasts
+ * and Study Buddy are the doorways underneath. */
 export default function Home() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [decks, setDecks] = useState<Deck[] | null>(null);
   const [activity, setActivity] = useState<ReviewActivity | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [newReels, setNewReels] = useState(0);
   // Custom review rounds left half-way, so they can be picked up again.
   const [rounds, setRounds] = useState<CustomReviewSummary[]>([]);
 
@@ -39,6 +41,10 @@ export default function Home() {
       .catch((err) => setError(err instanceof Error ? err.message : t("common.error")));
     fetchActivity()
       .then(setActivity)
+      .catch(() => {});
+    // Only a badge: the tile is a doorway either way.
+    fetchReelsUnseenCount()
+      .then((r) => setNewReels(r.count))
       .catch(() => {});
     fetchCustomReviews({ status: "active", limit: 3 })
       .then(setRounds)
@@ -112,7 +118,7 @@ export default function Home() {
         <AddCardsCta decks={decks ?? []} variant={remaining === 0 ? "lead" : "quiet"} />
       )}
 
-      <LearnCard />
+      <ExploreTiles newReels={newReels} />
 
       <StudyBuddyCard />
     </div>
