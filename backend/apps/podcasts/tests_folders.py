@@ -99,7 +99,9 @@ class FolderTests(TestCase):
             c.delete(self.url("podcast-folder")),
             c.post(self.url("podcast-folder-podcasts"), {"url": FEED}, format="json"),
             c.delete(self.url("podcast-folder-podcast", series)),
-            c.post(self.url("podcast-folder-shares"), {"email": user.email}, format="json"),
+            c.get(self.url("podcast-folder-link")),
+            c.post(self.url("podcast-folder-link")),
+            c.delete(self.url("podcast-folder-link")),
             c.delete(self.url("podcast-folder-shares"), {"email": user.email}, format="json"),
             c.get(reverse("podcast-episode", args=[self.ep.id])),
             c.post(reverse("podcast-progress", args=[self.ep.id]), {"listened": True}, format="json"),
@@ -148,60 +150,120 @@ class FolderTests(TestCase):
         PodcastAccessRequest.objects.create(user=self.other, source=self.folder, status=APPROVED)
         self.assert_no_trace(self.other)
 
-    def share(self, email, method="post"):
-        return getattr(self.api(self.owner), method)(
-            self.url("podcast-folder-shares"), {"email": email}, format="json"
-        )
+    def link(self, method="post", user=None):
+        return getattr(self.api(user or self.owner), method)(self.url("podcast-folder-link"))
 
-    def test_sharing_opens_it_to_that_person_only_and_can_be_undone(self):
-        r = self.share(" Other@Example.com ")
-        self.assertEqual((r.status_code, r.json()["shared_with"], r.json()["is_public"]),
-                         (200, ["other@example.com"], False))
-        self.assertEqual(self.share("other@example.com").json()["shared_with"], ["other@example.com"])
+    def join(self, user, token=None):
+        token = token or self.link().json()["token"]
+        return self.api(user).post(reverse("podcast-shared-folder-join", args=[token]))
+
+    def emails(self):
+        return [p["email"] for p in self.link("get").json()["people"]]
+
+    def test_link_opens_the_folder_to_whoever_joins_and_only_them(self):
+        self.assertEqual(self.link("get").json(), {"token": None, "turned_off": False, "people": []})
+        token = self.link().json()["token"]
+        self.assertEqual(self.link().json()["token"], token)  # stays the same
+        self.assertGreaterEqual(len(token), 20)
+        r = self.join(self.other, token)
+        self.assertEqual((r.status_code, r.json()), (200, {"folder": self.slug, "is_owner": False, "created": True}))
+        self.assertFalse(self.join(self.other, token).json()["created"])
+        self.assertEqual(self.emails(), ["other@example.com"])
 
         c = self.api(self.other)
         (card,) = c.get(reverse("podcast-list")).json()["folders"]
         self.assertEqual(
-            (card["name"], card["is_owner"], card["is_public"], card["owner_email"], card["shared_with"]),
-            (NAME, False, False, "owner@example.com", []),
+            (card["name"], card["is_owner"], card["is_public"], card["shared_with_me"], card["people_count"]),
+            (NAME, False, False, True, 0),
         )
         self.assertEqual(len(c.get(self.url("podcast-folder")).json()["episodes"]), 2)
         url = c.get(reverse("podcast-episode", args=[self.ep.id])).json()["audio_url"]
         self.assertEqual(APIClient().get(url).status_code, 302)
-        # They can listen, not change it or pass it on.
+        # They can listen, not change it, pass it on or see who else is in it.
         third = get_user_model().objects.create_user(email="third@example.com", password="x")
         for r in (
             c.patch(self.url("podcast-folder"), {"is_public": True}, format="json"),
             c.delete(self.url("podcast-folder")),
-            c.post(self.url("podcast-folder-shares"), {"email": "third@example.com"}, format="json"),
+            c.post(self.url("podcast-folder-podcasts"), {"url": FEED}, format="json"),
+            *(self.link(method, self.other) for method in ("get", "post", "delete")),
         ):
             self.assertEqual(r.status_code, 404)
         self.assert_no_trace(third)
         self.assert_no_trace(self.staff)
 
-        self.assertEqual(self.share("other@example.com", "delete").json()["shared_with"], [])
+        r = self.api(self.owner).delete(
+            self.url("podcast-folder-shares"), {"email": "other@example.com"}, format="json"
+        )
+        self.assertEqual(r.json()["people"], [])
         self.assertEqual(APIClient().get(url).status_code, 404)
         self.assert_no_trace(self.other)
 
-    def test_share_needs_another_existing_user(self):
-        self.assertEqual(self.share("nobody@example.com").json(), {"detail": "no_such_user"})
-        self.assertEqual(self.share("").json(), {"detail": "no_such_user"})
-        self.assertEqual(self.share("owner@example.com").json(), {"detail": "thats_you"})
-        self.assertEqual(self.folder.allowed_users.count(), 0)
+    def test_only_the_owner_learns_who_is_in_it(self):
+        third = get_user_model().objects.create_user(email="third@example.com", password="x")
+        self.join(self.other)
+        self.join(third)
+        self.assertEqual(self.emails(), ["other@example.com", "third@example.com"])
+        self.assertEqual(self.api(self.owner).get(self.url("podcast-folder")).json()["people_count"], 2)
+        c = self.api(self.other)
+        for url in (reverse("podcast-list"), self.url("podcast-folder")):
+            page = c.get(url).content.decode()
+            for email in ("owner@example.com", "third@example.com"):
+                self.assertNotIn(email, page)
+
+    def test_preview_is_public_and_doesnt_name_the_owner(self):
+        r = APIClient().get(reverse("podcast-shared-folder", args=[self.link().json()["token"]]))
+        self.assertEqual((r.status_code, r.json()), (200, {"name": NAME, "episode_count": 2}))
+
+    def test_joining_needs_an_account(self):
+        self.assertEqual(self.join(None).status_code, 401)
+
+    def test_owner_opening_their_own_link(self):
+        self.assertEqual(
+            self.join(self.owner).json(), {"folder": self.slug, "is_owner": True, "created": False}
+        )
+        self.assertEqual(self.emails(), [])
+
+    def test_link_turned_off_keeps_who_joined_and_a_new_one_replaces_it(self):
+        third = get_user_model().objects.create_user(email="third@example.com", password="x")
+        old = self.link().json()["token"]
+        self.join(self.other, old)
+        off = self.link("delete").json()
+        self.assertEqual((off["token"], off["turned_off"], len(off["people"])), (None, True, 1))
+        self.assertEqual(self.join(third, old).status_code, 410)
+        self.assertEqual(APIClient().get(reverse("podcast-shared-folder", args=[old])).status_code, 410)
+        self.assertEqual(self.api(self.other).get(self.url("podcast-folder")).status_code, 200)
+        self.assertNotEqual(self.link().json()["token"], old)
+        self.assertEqual(self.join(third, old).status_code, 404)
+        self.assertEqual(self.join(third).status_code, 200)
+
+    def test_link_of_a_folder_taken_down_doesnt_work(self):
+        token = self.link().json()["token"]
+        PodcastSource.objects.filter(id=self.folder.id).update(is_published=False)
+        self.assertEqual(self.join(self.other, token).status_code, 404)
+
+    def test_leaving_removes_only_yourself(self):
+        third = get_user_model().objects.create_user(email="third@example.com", password="x")
+        self.join(self.other)
+        self.join(third)
+        r = self.api(self.other).delete(
+            self.url("podcast-folder-shares"), {"email": "third@example.com"}, format="json"
+        )
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(self.emails(), ["third@example.com"])
+        self.assert_no_trace(self.other)
 
     def test_public_viewers_dont_see_the_owner_or_the_people_shared_with(self):
-        self.share("other@example.com")
+        self.join(self.other)
         self.publish(True)
         page = self.api(self.staff).get(reverse("podcast-list")).content.decode()
         self.assertIn(NAME, page)
         self.assertNotIn("owner@example.com", page)
         self.assertNotIn("other@example.com", page)
         self.publish(False)  # the list is kept
-        self.assertEqual(self.api(self.owner).get(self.url("podcast-folder")).json()["shared_with"],
-                         ["other@example.com"])
+        self.assertEqual(self.emails(), ["other@example.com"])
 
     def test_shared_with_staff_shows_in_the_app_once_and_never_in_the_admin(self):
-        self.share("staff@example.com")
+        self.join(self.staff)
         self.assertEqual(len(self.api(self.staff).get(reverse("podcast-list")).json()["folders"]), 1)
         self.client.force_login(self.staff)
         self.assertNotContains(self.client.get(reverse("admin:podcasts_podcastsource_changelist")), NAME)
@@ -264,7 +326,7 @@ class FolderTests(TestCase):
 
     @patch("apps.podcasts.notifications.notify_report")
     def test_reporting_a_private_folder_doesnt_alert_the_admins(self, alert):
-        self.share("other@example.com")  # nor does someone it's shared with
+        self.join(self.other)  # nor does someone it's shared with
         for user in (self.owner, self.other):
             r = self.api(user).post(reverse("podcast-report"), {"source": self.slug}, format="json")
             self.assertEqual(r.status_code, 404)

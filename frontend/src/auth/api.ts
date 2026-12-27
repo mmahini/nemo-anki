@@ -576,26 +576,19 @@ export function importDeck(id: number): Promise<{ deck: number }> {
   return jsonRequest(`/api/decks/${id}/import/`, { method: "POST" });
 }
 
-/** A deck's share link, as its owner sees it. */
-export type DeckLink = {
+/** Something's share link and who joined through it, as only its owner sees it. */
+export type ShareLinkState = {
   /** null while there is no working link. */
   token: string | null;
   turned_off: boolean;
-  /** How many people have the deck through the link. */
-  viewers: number;
+  people: { name: string; email: string }[];
 };
 
-export function fetchDeckLink(id: number): Promise<DeckLink> {
-  return jsonRequest<DeckLink>(`/api/decks/${id}/link/`, { method: "GET" });
-}
+/** GET shows the link, POST makes it (or a new one, after turning it off), DELETE turns it off. */
+export type ShareLinkMethod = "GET" | "POST" | "DELETE";
 
-/** Get the link, making it (or a new one, after turning it off) if needed. */
-export function createDeckLink(id: number): Promise<DeckLink> {
-  return jsonRequest<DeckLink>(`/api/decks/${id}/link/`, { method: "POST" });
-}
-
-export function disableDeckLink(id: number): Promise<DeckLink> {
-  return jsonRequest<DeckLink>(`/api/decks/${id}/link/`, { method: "DELETE" });
+export function deckLink(id: number, method: ShareLinkMethod): Promise<ShareLinkState> {
+  return jsonRequest<ShareLinkState>(`/api/decks/${id}/link/`, { method });
 }
 
 export type SharedDeckPreview = {
@@ -1690,16 +1683,16 @@ export type PodcastEpisode = {
   position: number;
 };
 
-/** A user's own collection of podcasts: private to them and whoever they share it with, or public. */
+/** A user's own collection of podcasts: private to them and whoever joins through its link, or public. */
 export type PodcastFolderCard = {
   slug: string;
   name: string;
   is_owner: boolean;
   is_public: boolean;
-  /** Emails; filled in for the owner only. */
-  shared_with: string[];
-  /** Filled in only when the owner shared it with you. */
-  owner_email: string;
+  /** How many people joined through the link; always 0 for anyone but the owner. */
+  people_count: number;
+  /** You joined it through its link. */
+  shared_with_me: boolean;
   podcasts: { slug: string; title: string; description: string; publisher: string; url: string; feed_url: string }[];
   episode_count: number;
   listened_count: number;
@@ -1738,10 +1731,6 @@ export function fetchPodcasts(): Promise<{
 
 const folderPath = (slug: string) => `/api/podcasts/folders/${encodeURIComponent(slug)}/`;
 
-export function createPodcastFolder(name: string): Promise<PodcastFolderCard> {
-  return jsonRequest("/api/podcasts/folders/", { method: "POST", body: JSON.stringify({ name }) });
-}
-
 export function fetchPodcastFolder(slug: string): Promise<PodcastFolderDetail> {
   return jsonRequest(folderPath(slug), { method: "GET" });
 }
@@ -1757,12 +1746,28 @@ export function deletePodcastFolder(slug: string): Promise<void> {
   return jsonRequest(folderPath(slug), { method: "DELETE" });
 }
 
-export function sharePodcastFolder(slug: string, email: string): Promise<PodcastFolderCard> {
-  return jsonRequest(`${folderPath(slug)}shares/`, { method: "POST", body: JSON.stringify({ email }) });
+export function podcastFolderLink(slug: string, method: ShareLinkMethod): Promise<ShareLinkState> {
+  return jsonRequest(`${folderPath(slug)}link/`, { method });
 }
 
-export function unsharePodcastFolder(slug: string, email: string): Promise<PodcastFolderCard> {
+/** The owner takes someone out of the folder. */
+export function removeFromPodcastFolder(slug: string, email: string): Promise<ShareLinkState> {
   return jsonRequest(`${folderPath(slug)}shares/`, { method: "DELETE", body: JSON.stringify({ email }) });
+}
+
+/** Take yourself out of a folder you joined. */
+export function leavePodcastFolder(slug: string): Promise<void> {
+  return jsonRequest(`${folderPath(slug)}shares/`, { method: "DELETE" });
+}
+
+/** What a folder's link leads to. No account needed; 404 = no such link, 410 = turned off. */
+export function fetchSharedFolder(token: string): Promise<{ name: string; episode_count: number }> {
+  return jsonRequest(`/api/podcasts/shared/${encodeURIComponent(token)}/`, { method: "GET" });
+}
+
+/** Get access to the link's folder. Safe to repeat. */
+export function joinSharedFolder(token: string): Promise<{ folder: string; is_owner: boolean; created: boolean }> {
+  return jsonRequest(`/api/podcasts/shared/${encodeURIComponent(token)}/join/`, { method: "POST" });
 }
 
 /** Adds the podcast behind an RSS feed, or refreshes it if the folder has it. */

@@ -1,5 +1,6 @@
 import re
 
+from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
@@ -10,17 +11,14 @@ from rest_framework.views import APIView
 
 from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
+from core.share_links import find_link, link_state
 
 from .access import ensure_editable
 from .bookmarks import set_bookmarked
+from .defaults import default_config
 from .mirrors import join, own_deck, refresh_all
-from .models import Deck, DeckConfig, DeckShare, DeckShareLink, LanguageLimit, new_share_token
+from .models import Deck, DeckConfig, DeckShare, DeckShareLink, LanguageLimit
 from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
-
-
-def _default_config(user) -> DeckConfig:
-    cfg, _ = DeckConfig.objects.get_or_create(user=user, name="Default")
-    return cfg
 
 
 def _with_counts(deck, now):
@@ -86,7 +84,7 @@ class DeckListView(APIView):
         if parent and parent.user_id != request.user.id:
             return Response({"detail": "Invalid parent."}, status=status.HTTP_400_BAD_REQUEST)
         ensure_editable(parent)
-        config = serializer.validated_data.get("config") or _default_config(request.user)
+        config = serializer.validated_data.get("config") or default_config(request.user)
         deck = serializer.save(user=request.user, config=config)
         _with_counts(deck, timezone.now())
         cdp.track(request.user, "feature_used", {"feature": "deck_create"})
@@ -124,8 +122,6 @@ class DeckSharesView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
-        from django.contrib.auth import get_user_model
-
         deck = _deck_for(request, pk, owner_only=True)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
@@ -171,7 +167,8 @@ class DeckImportView(APIView):
 
 
 class DeckLinkView(APIView):
-    """The owner's side of a deck's share link: GET shows it, POST turns it on
+    """The owner's side of a deck's share link: GET shows it and who has
+    joined, POST turns it on
     (creating it the first time), DELETE turns it off. People who already
     joined keep the deck either way; an off link only stops new ones."""
 
@@ -179,12 +176,9 @@ class DeckLinkView(APIView):
 
     @staticmethod
     def _state(deck, link) -> dict:
-        return {
-            "token": link.token if link and link.active else None,
-            # Off by the owner's choice, as opposed to never made.
-            "turned_off": bool(link and not link.active),
-            "viewers": Deck.objects.filter(source=deck, view_only=True, parent=None).count(),
-        }
+        # Including people who got it as part of a larger deck.
+        joined = Deck.objects.filter(source=deck, view_only=True)
+        return link_state(link, get_user_model().objects.filter(id__in=joined.values("user_id")))
 
     def _deck(self, request, pk):
         deck = _deck_for(request, pk, owner_only=True)
@@ -202,33 +196,17 @@ class DeckLinkView(APIView):
         deck = self._deck(request, pk)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
-        link, _ = DeckShareLink.objects.get_or_create(deck=deck)
-        if not link.active:
-            link.token, link.active = new_share_token(), True
-            link.save(update_fields=["token", "active"])
-        return Response(self._state(deck, link))
+        return Response(self._state(deck, DeckShareLink.turn_on(deck=deck)))
 
     def delete(self, request, pk):
         deck = self._deck(request, pk)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
-        DeckShareLink.objects.filter(deck=deck).update(active=False)
-        return Response(self._state(deck, DeckShareLink.objects.filter(deck=deck).first()))
+        return Response(self._state(deck, DeckShareLink.turn_off(deck=deck)))
 
 
 def _shared_link(token):
-    """(link, None) or (None, the error response) — 404 for a token that never
-    was (or was replaced), 410 for a link its owner turned off."""
-    link = DeckShareLink.objects.filter(token=token).select_related("deck").first()
-    if link is None:
-        return None, Response(
-            {"detail": "This link isn't valid."}, status=status.HTTP_404_NOT_FOUND
-        )
-    if not link.active:
-        return None, Response(
-            {"detail": "The owner turned this link off."}, status=status.HTTP_410_GONE
-        )
-    return link, None
+    return find_link(DeckShareLink.objects.select_related("deck"), token)
 
 
 class SharedDeckView(APIView):
@@ -647,8 +625,11 @@ class DeckProfileView(APIView):
         )
         # A deck saved as "Other" still has per-card languages — use the most
         # common one so the import doesn't fall back to guessing.
-        front_language = deck.language
-        if not front_language:
+        # The import only tells German and English apart; a deck in any other
+        # language is "" there (see apps.imports.views.CardLanguageField).
+        language = deck.language if deck.language in ("de", "en") else ""
+        front_language = language
+        if not deck.language:
             from django.db.models import Count
 
             top = (
@@ -659,7 +640,7 @@ class DeckProfileView(APIView):
         return Response(
             {
                 "id": deck.id,
-                "language": deck.language,
+                "language": language,
                 "front_language": front_language,
                 "back_language": guess_back_language([c["back"] for c in cards], deck.language),
                 "card_count": Card.objects.filter(deck=deck, reverse_of__isnull=True).count(),

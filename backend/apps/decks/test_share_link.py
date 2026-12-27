@@ -78,7 +78,7 @@ class LinkTests(ShareLinkCase):
     def test_link_is_unguessable_and_stable(self):
         self.assertEqual(
             self.as_owner.get(f"/api/decks/{self.deck.id}/link/").data,
-            {"token": None, "turned_off": False, "viewers": 0},
+            {"token": None, "turned_off": False, "people": []},
         )
         token = self._link()
         self.assertGreaterEqual(len(token), 22)
@@ -116,7 +116,7 @@ class LinkTests(ShareLinkCase):
         token, copy = self._link(), self._join()
         late, as_late = _user("late@example.com")
         res = self.as_owner.delete(f"/api/decks/{self.deck.id}/link/")
-        self.assertEqual(res.data, {"token": None, "turned_off": True, "viewers": 1})
+        self.assertEqual((res.data["token"], res.data["turned_off"], len(res.data["people"])), (None, True, 1))
         self.assertEqual(APIClient().get(f"/api/shared-decks/{token}/").status_code, 410)
         self.assertEqual(as_late.post(f"/api/shared-decks/{token}/join/").status_code, 410)
         self.assertFalse(Deck.objects.filter(user=late).exists())
@@ -185,6 +185,22 @@ class JoinTests(ShareLinkCase):
         mine = next(d for d in self.as_owner.get("/api/decks/").data if d["id"] == self.deck.id)
         self.assertEqual((mine["view_only"], mine["is_owner"]), (False, True))
 
+    def test_owner_alone_sees_who_joined(self):
+        self.viewer.display_name = "Vi"
+        self.viewer.save()
+        copy = self._join()
+        _, as_other = _user("other@example.com")
+        self._join(as_other)
+        both = [{"name": "", "email": "other@example.com"}, {"name": "Vi", "email": "viewer@example.com"}]
+        # The sub-deck came along, so they have that too.
+        for deck in (self.deck, self.sub):
+            self.assertEqual(self.as_owner.get(f"/api/decks/{deck.id}/link/").data["people"], both)
+        for client, deck in ((as_other, self.deck), (self.as_viewer, self.deck), (self.as_viewer, copy)):
+            res = client.get(f"/api/decks/{deck.id}/link/")
+            self.assertIn(res.status_code, (403, 404))
+            self.assertNotIn(b"@example.com", res.content)
+        self.assertNotIn(b"other@example.com", self.as_viewer.get("/api/decks/").content)
+
     def test_leaving_affects_nobody_else(self):
         copy = self._join()
         _, as_other = _user("other@example.com")
@@ -193,7 +209,7 @@ class JoinTests(ShareLinkCase):
         self.assertFalse(Deck.objects.filter(user=self.viewer).exists())
         self.assertEqual(Card.objects.filter(deck__user=self.owner).count(), 4)
         self.assertEqual(len(self._open(other_copy, as_other)), 2)
-        self.assertEqual(self.as_owner.get(f"/api/decks/{self.deck.id}/link/").data["viewers"], 1)
+        self.assertEqual(self.as_owner.get(f"/api/decks/{self.deck.id}/link/").data["people"], [{"name": "", "email": "other@example.com"}])
         # and they can come back
         self.assertNotEqual(self._join().id, copy.id)
 

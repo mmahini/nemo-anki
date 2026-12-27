@@ -1,5 +1,6 @@
 import zoneinfo
 
+from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
 
@@ -92,6 +93,7 @@ class UserSerializer(serializers.ModelSerializer):
         data["onboarded"] = obj.onboarded_at is not None
         return data
 
+    @transaction.atomic
     def update(self, instance, validated_data):
         onboarded = validated_data.pop("onboarded", None)
         if onboarded is not None:
@@ -102,7 +104,13 @@ class UserSerializer(serializers.ModelSerializer):
             elif not onboarded:
                 instance.onboarded_at = None
             instance.save(update_fields=["onboarded_at"])
-        return super().update(instance, validated_data)
+        instance = super().update(instance, validated_data)
+        # Imported lazily to keep accounts decoupled from the decks app. Last,
+        # so the decks are named in the interface language saved just above.
+        from apps.decks.defaults import ensure_default_decks
+
+        ensure_default_decks(instance)
+        return instance
 
     def get_subscription(self, obj) -> dict:
         # Imported lazily to keep accounts decoupled from the subscriptions app.

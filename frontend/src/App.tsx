@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 
-import { cdpPage, initCdpPixel, withoutDeckToken } from "./lib/cdp-pixel";
+import { cdpPage, initCdpPixel } from "./lib/cdp-pixel";
+import { withoutShareToken } from "./lib/shareLink";
 import { useAnalyticsConsent } from "./lib/consent";
 import { captureReferralCode } from "./lib/referral";
 import { AuthProvider } from "./auth/AuthContext";
@@ -9,7 +10,7 @@ import LandingPage from "./components/LandingPage";
 import ProtectedRoute from "./pages/ProtectedRoute";
 import SignIn from "./pages/SignIn";
 import Verify from "./pages/Verify";
-import JoinDeck from "./pages/JoinDeck";
+import JoinShared from "./pages/JoinShared";
 import Welcome from "./pages/Welcome";
 import AppShell from "./pages/AppShell";
 import Home from "./pages/Home";
@@ -37,6 +38,7 @@ import Reels from "./pages/Reels";
 import Podcasts from "./pages/Podcasts";
 import PodcastEpisode from "./pages/PodcastEpisode";
 import PodcastFolder from "./pages/PodcastFolder";
+import PodcastSource from "./pages/PodcastSource";
 import Settings from "./pages/Settings";
 import Learn from "./pages/Learn";
 import Topic from "./pages/Topic";
@@ -57,7 +59,7 @@ function CdpRouteTracker() {
     initCdpPixel();
   }, []);
   useEffect(() => {
-    if (consent) cdpPage({ path: withoutDeckToken(location.pathname) });
+    if (consent) cdpPage({ path: withoutShareToken(location.pathname) });
   }, [location.pathname, consent]);
   return null;
 }
@@ -83,7 +85,8 @@ export default function App() {
           <Route path="/auth/sign-in" element={<SignIn />} />
           <Route path="/auth/verify" element={<Verify />} />
           {/* A deck share link; works signed in or out. */}
-          <Route path="/d/:token" element={<JoinDeck />} />
+          <Route path="/d/:token" element={<JoinShared kind="deck" />} />
+          <Route path="/p/:token" element={<JoinShared kind="folder" />} />
           <Route element={<ProtectedRoute />}>
             {/* First-run walkthrough: full-screen, no nav — there's nothing to
                 navigate to until it's done. */}
@@ -128,6 +131,7 @@ export default function App() {
               <Route path="/app/reels" element={<Reels />} />
               <Route path="/app/podcasts" element={<Podcasts />} />
               <Route path="/app/podcasts/folders/:slug" element={<PodcastFolder />} />
+              <Route path="/app/podcasts/sources/:slug" element={<PodcastSource />} />
               <Route path="/app/podcasts/:episodeId" element={<PodcastEpisode />} />
               <Route path="/app/learn" element={<Learn />} />
               <Route path="/app/learn/:language/:slug" element={<Topic />} />

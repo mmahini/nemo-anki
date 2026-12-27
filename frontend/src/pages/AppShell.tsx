@@ -40,7 +40,7 @@ function IconReels() {
     </svg>
   );
 }
-function IconLearn() {
+export function IconLearn() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden>
       <path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
@@ -49,8 +49,8 @@ function IconLearn() {
   );
 }
 
-/* Home carries the daily dashboard plus the Books/Import doorways, so neither
-   needs a nav slot; Support lives in the account menu, and Writing +
+/* Home carries the daily dashboard plus the Import doorway, and Books is in the
+   account menu, so neither needs a nav slot; Support lives in the account menu, and Writing +
    Conversation merged into Practice. Quiz (the placement test) now sits in
    the Practice menu beside Write / Speak / Read aloud, which freed this slot
    for Learn — the in-depth topic pages.

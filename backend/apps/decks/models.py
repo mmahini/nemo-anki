@@ -1,6 +1,8 @@
-import secrets
 
 from django.db import models
+
+from apps.accounts.languages import LANGUAGE_CHOICES
+from core.share_links import ShareLink
 
 
 class DeckConfig(models.Model):
@@ -55,11 +57,8 @@ class Deck(models.Model):
     (Anki's `::` separation); `full_name` joins the chain for display.
     """
 
-    LANGUAGE_CHOICES = [
-        ("de", "German"),
-        ("en", "English"),
-        ("", "Other"),
-    ]
+    # Every language a user can pick as one they're learning.
+    LANGUAGE_CHOICES = [*LANGUAGE_CHOICES, ("", "Other")]
 
     class Bookmark(models.TextChoices):
         """Whether Home lists this deck — see apps.decks.bookmarks."""
@@ -178,17 +177,8 @@ class DeckShare(models.Model):
         ]
 
 
-def new_share_token() -> str:
-    return secrets.token_urlsafe(16)  # 128 random bits
-
-
-class DeckShareLink(models.Model):
+class DeckShareLink(ShareLink):
     """The link that lets anyone holding it add the deck to their own list,
-    view-only (see apps.decks.mirrors). Turning it off keeps the row, so the
-    page can say so; turning it on again issues a new token, so a link that got
-    around stays dead."""
+    view-only (see apps.decks.mirrors)."""
 
     deck = models.OneToOneField(Deck, on_delete=models.CASCADE, related_name="share_link")
-    token = models.CharField(max_length=43, unique=True, default=new_share_token)
-    active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)

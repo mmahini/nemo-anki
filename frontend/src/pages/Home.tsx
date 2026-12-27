@@ -5,41 +5,33 @@ import { useTranslation } from "react-i18next";
 import {
   fetchActivity,
   fetchCustomReviews,
-  fetchBooks,
-  fetchPodcastSummary,
   fetchDecks,
-  fetchReelsUnseenCount,
-  fetchSharedBooks,
   updateDeck,
   type CustomReviewSummary,
   type Deck,
   type ReviewActivity,
 } from "../auth/api";
 import { useAuth } from "../auth/AuthContext";
+import AddCardsCta from "../components/AddCardsCta";
 import ContinueDecks from "../components/ContinueDecks";
 import CustomReviewRounds from "../components/CustomReviewRounds";
+import LearnCard from "../components/LearnCard";
 import StreakBar from "../components/StreakBar";
 import StudyBuddyCard from "../components/StudyBuddyCard";
 
 /** Home is for getting back into a session fast: a small streak strip beside
- * the greeting, then the user's bookmarked decks with a Continue button
- * each. Everything else — Reels, Import, Books, Study Buddy — is a compact
- * doorway underneath. */
+ * the greeting, then the user's bookmarked decks with a Continue button each.
+ * Adding cards comes next, louder the less there is to study: someone with no
+ * cards at all gets it as the whole top of the page. Learn and Study Buddy are
+ * the doorways underneath. */
 export default function Home() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [decks, setDecks] = useState<Deck[] | null>(null);
   const [activity, setActivity] = useState<ReviewActivity | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [newReels, setNewReels] = useState(0);
-  // Books is a doorway most users never need — it only earns a slot once they
-  // actually have a book (their own or shared with them).
-  const [hasBooks, setHasBooks] = useState(false);
-  // Podcasts: the doorway shows whenever there's a source card to see (most
-  // need an access request first); the badge counts unheard episodes.
   // Custom review rounds left half-way, so they can be picked up again.
   const [rounds, setRounds] = useState<CustomReviewSummary[]>([]);
-  const [podcasts, setPodcasts] = useState<{ sources: number; episodes: number; listened: number } | null>(null);
 
   useEffect(() => {
     fetchDecks()
@@ -47,16 +39,6 @@ export default function Home() {
       .catch((err) => setError(err instanceof Error ? err.message : t("common.error")));
     fetchActivity()
       .then(setActivity)
-      .catch(() => {});
-    // Best-effort badge; the chip is a doorway either way.
-    fetchReelsUnseenCount()
-      .then((r) => setNewReels(r.count))
-      .catch(() => {});
-    Promise.all([fetchBooks().catch(() => []), fetchSharedBooks().catch(() => [])])
-      .then(([own, shared]) => setHasBooks(own.length > 0 || shared.length > 0))
-      .catch(() => {});
-    fetchPodcastSummary()
-      .then(setPodcasts)
       .catch(() => {});
     fetchCustomReviews({ status: "active", limit: 3 })
       .then(setRounds)
@@ -71,6 +53,10 @@ export default function Home() {
     decks
       .filter((d) => d.parent === null)
       .reduce((sum, d) => sum + d.counts.new + d.counts.learning + d.counts.due, 0);
+
+  // An account can have decks and still have nothing to study (a fresh one gets
+  // an empty deck), so what counts as "new here" is cards, not decks.
+  const noCards = decks !== null && decks.every((d) => d.card_count === 0);
 
   // Taking a deck off Home: drop it from the list straight away, and put it
   // back if the server didn't take the change.
@@ -93,7 +79,7 @@ export default function Home() {
         <h1 className="home__greeting">
           {firstName ? t("home.greeting", { name: firstName }) : t("home.greetingNoName")}
         </h1>
-        {decks !== null && decks.length > 0 && (
+        {decks !== null && !noCards && (
           <StreakBar activity={activity} remaining={remaining} />
         )}
       </div>
@@ -103,14 +89,8 @@ export default function Home() {
         error ? null : (
           <div className="panel">{t("common.loading")}</div>
         )
-      ) : decks.length === 0 ? (
-        <div className="panel decks__empty">
-          <h2>{t("home.noDecksTitle")}</h2>
-          <p>{t("home.noDecksHint")}</p>
-          <Link className="btn btn--primary" to="/app/decks">
-            {t("home.goDecksBtn")}
-          </Link>
-        </div>
+      ) : noCards ? (
+        <AddCardsCta decks={decks} variant="hero" />
       ) : (
         <ContinueDecks decks={decks} onUnbookmark={onUnbookmark} />
       )}
@@ -127,42 +107,12 @@ export default function Home() {
         </section>
       )}
 
-      <nav className="home__shortcuts" aria-label={t("home.shortcutsAria")}>
-        <Link
-          className="homechip"
-          to="/app/reels"
-          title={newReels > 0 ? t("home.reelsBodyNew") : t("home.reelsBody")}
-        >
-          <span aria-hidden>🎬</span>
-          {t("home.reelsTitle")}
-          {newReels > 0 && (
-            <span className="homechip__badge">
-              {t("home.reelsNew", { count: Math.min(newReels, 99) })}
-            </span>
-          )}
-        </Link>
-        <Link className="homechip" to="/app/import" title={t("home.importBody")}>
-          <span aria-hidden>↓</span>
-          {t("home.importTitle")}
-        </Link>
-        {podcasts && podcasts.sources > 0 && (
-          <Link className="homechip" to="/app/podcasts" title={t("home.podcastsBody")}>
-            <span aria-hidden>🎧</span>
-            {t("home.podcastsTitle")}
-            {podcasts.episodes > podcasts.listened && (
-              <span className="homechip__badge">
-                {t("home.podcastsNew", { count: Math.min(podcasts.episodes - podcasts.listened, 99) })}
-              </span>
-            )}
-          </Link>
-        )}
-        {hasBooks && (
-          <Link className="homechip" to="/app/books" title={t("home.booksBody")}>
-            <span aria-hidden>📖</span>
-            {t("home.booksTitle")}
-          </Link>
-        )}
-      </nav>
+      {/* Still offered when the decks didn't load: Import doesn't need them. */}
+      {!noCards && (decks !== null || error) && (
+        <AddCardsCta decks={decks ?? []} variant={remaining === 0 ? "lead" : "quiet"} />
+      )}
+
+      <LearnCard />
 
       <StudyBuddyCard />
     </div>

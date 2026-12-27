@@ -6,7 +6,7 @@ import { useAuth } from "../auth/AuthContext";
 import { updateMe } from "../auth/api";
 import { applyLanguage } from "../i18n";
 import LanguagePicker from "../components/LanguagePicker";
-import { pendingDeckPath } from "../lib/deckLink";
+import { pendingSharePath } from "../lib/shareLink";
 import { hasReferralGift } from "../lib/referral";
 
 /** Nemo — the guide. Rendered in a circle, which is also what keeps the source
@@ -91,7 +91,7 @@ export default function Welcome() {
         onboarded: true,
       });
       await refreshUser();
-      navigate(pendingDeckPath() ?? "/app", { replace: true });
+      navigate(pendingSharePath() ?? "/app", { replace: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : t("common.error"));
       setSaving(false);

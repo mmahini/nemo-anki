@@ -9,15 +9,16 @@ from __future__ import annotations
 
 import uuid
 
-from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from core.share_links import find_link, link_state
+
 from . import feeds
-from .models import OPEN, PRIVATE, PodcastSource, listed_sources, visible_episodes
+from .models import OPEN, PRIVATE, Episode, PodcastFolderLink, PodcastSource, listed_sources, visible_episodes
 from .serializers import EpisodeListSerializer, FolderSerializer
 from .views import _progress_map
 
@@ -38,6 +39,10 @@ def _error(code: str) -> Response:
 
 def _card(request, folder) -> dict:
     return FolderSerializer(folder, context={"request": request}).data
+
+
+def _link_state(folder, link) -> dict:
+    return link_state(link, folder.allowed_users)
 
 
 class FolderListView(APIView):
@@ -94,29 +99,79 @@ class FolderView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class FolderSharesView(APIView):
-    """POST / DELETE /api/podcasts/folders/<slug>/shares/ {email} — the owner adds or
-    removes someone who may see and play the folder while it stays private."""
+class FolderLinkView(APIView):
+    """/api/podcasts/folders/<slug>/link/ — the owner's side of the share link: GET
+    shows it and who has joined, POST turns it on, DELETE turns it off. People who
+    already joined keep the folder either way."""
 
     permission_classes = [IsAuthenticated]
 
-    def _email(self, request) -> str:
-        return str(request.data.get("email") or "").strip()
+    def get(self, request, slug):
+        folder = _own_folder(request, slug)
+        return Response(_link_state(folder, PodcastFolderLink.objects.filter(folder=folder).first()))
 
     def post(self, request, slug):
         folder = _own_folder(request, slug)
-        target = get_user_model().objects.filter(email__iexact=self._email(request), is_active=True).first()
-        if target is None:
-            return _error("no_such_user")
-        if target == request.user:
-            return _error("thats_you")
-        folder.allowed_users.add(target)
-        return Response(_card(request, folder))
+        return Response(_link_state(folder, PodcastFolderLink.turn_on(folder=folder)))
 
     def delete(self, request, slug):
         folder = _own_folder(request, slug)
-        folder.allowed_users.remove(*folder.allowed_users.filter(email__iexact=self._email(request)))
-        return Response(_card(request, folder))
+        return Response(_link_state(folder, PodcastFolderLink.turn_off(folder=folder)))
+
+
+class FolderSharesView(APIView):
+    """DELETE /api/podcasts/folders/<slug>/shares/ — the owner takes someone out of
+    the folder {email}; anyone else leaves it."""
+
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, slug):
+        folder = get_object_or_404(listed_sources(request.user).filter(owner__isnull=False), slug=slug)
+        if folder.owner_id != request.user.id:
+            folder.allowed_users.remove(request.user)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        email = str(request.data.get("email") or "").strip()
+        folder.allowed_users.remove(*folder.allowed_users.filter(email__iexact=email))
+        return Response(_link_state(folder, PodcastFolderLink.objects.filter(folder=folder).first()))
+
+
+def _shared_link(token: str):
+    # A folder taken down in the admin has no working link.
+    links = PodcastFolderLink.objects.filter(folder__is_published=True)
+    return find_link(links.select_related("folder"), token)
+
+
+class SharedFolderView(APIView):
+    """GET /api/podcasts/shared/<token>/ — what a visitor sees before signing in.
+    Public, so nothing about who owns it."""
+
+    permission_classes = [AllowAny]
+    authentication_classes: list = []
+
+    def get(self, request, token):
+        link, error = _shared_link(token)
+        if error:
+            return error
+        episodes = Episode.objects.filter(series__source=link.folder, is_published=True)
+        return Response({"name": link.folder.name, "episode_count": episodes.count()})
+
+
+class SharedFolderJoinView(APIView):
+    """POST /api/podcasts/shared/<token>/join/ — share the folder with this user.
+    Safe to repeat; the owner just gets their own folder back."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, token):
+        link, error = _shared_link(token)
+        if error:
+            return error
+        folder, user = link.folder, request.user
+        is_owner = folder.owner_id == user.id
+        created = not is_owner and not folder.allowed_users.filter(id=user.id).exists()
+        if created:
+            folder.allowed_users.add(user)
+        return Response({"folder": folder.slug, "is_owner": is_owner, "created": created})
 
 
 class FolderPodcastsView(APIView):

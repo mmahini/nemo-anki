@@ -155,6 +155,7 @@ kbd {
   outline: none;
 }
 .input:focus { border-color: var(--brand); }
+.input--invalid, .input--invalid:focus { border-color: var(--again); box-shadow: 0 0 0 1px var(--again); }
 .input--sm { padding: 5px 9px; font-size: 0.85rem; }
 .mono { font-family: var(--mono); }
 
@@ -1041,7 +1042,7 @@ kbd {
 .viewonly { padding: 2px 8px; border-radius: 999px; background: rgba(28, 34, 48, 0.07); color: var(--ink-soft); font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
 .deckempty { text-align: center; }
 [dir="rtl"] .deckempty :is(h2, p) { text-align: center; }
-/* Share sheet (ShareDeck.tsx). */
+/* Share sheet (ShareLink.tsx). */
 .decklink { display: flex; flex-direction: column; gap: 10px; }
 .decklink__lede { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); }
 .decklink__row { display: flex; gap: 8px; }
@@ -1050,13 +1051,21 @@ kbd {
 .decklink__copy.is-done { background: var(--good); }
 .decklink__status { min-height: 1.5em; margin: 0; font-size: 0.88rem; }
 .decklink__ok { font-weight: 600; color: #177a43; }
-.decklink__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 0.85rem; color: var(--ink-faint); }
-.decklink__foot > span { flex: 1; }
+.decklink__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 0.85rem; }
 .decklink__text { padding: 6px 0; background: none; border: none; font: inherit; font-weight: 600; color: var(--brand-dark); cursor: pointer; }
 .decklink__text--off { color: var(--again); }
 .decklink__copyby { padding-top: 12px; border-top: 1px solid var(--line-soft); }
 .decklink__copyby summary { padding: 4px 0; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
-/* Share link landing (JoinDeck.tsx). */
+.sharepeople { padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.sharepeople h3 { margin: 0 0 4px; font-size: 0.95rem; }
+.sharepeople p { margin: 4px 0; font-size: 0.88rem; color: var(--ink-soft); }
+.sharepeople ul { max-height: 38vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.sharepeople li { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.sharepeople__face { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--line-soft); color: var(--ink-soft); font-weight: 700; }
+.sharepeople__who { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.92rem; line-height: 1.4; overflow-wrap: anywhere; }
+.sharepeople__mail:not(:only-child) { font-size: 0.8rem; color: var(--ink-faint); }
+.sharepeople p.sharepeople__note { font-size: 0.8rem; color: var(--ink-faint); }
+/* Share link landing (JoinShared.tsx). */
 .joindeck { text-align: center; }
 [dir="rtl"] .joindeck :is(h1, p) { text-align: center; }
 .joindeck h1 { overflow-wrap: anywhere; }
@@ -1102,7 +1111,12 @@ kbd {
 .import__sub { color: var(--ink-soft); max-width: 60ch; }
 /* Target deck picker + what that deck's cards look like. */
 .import__target { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-.import__deckpick { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); max-width: 460px; }
+.import__target .deckpick { max-width: 520px; }
+.import__step {
+  display: inline-grid; place-items: center; flex: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 0.8rem; font-weight: 700;
+}
 .import__deckinfo {
   display: flex; flex-direction: column; gap: 10px;
   padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius);
@@ -1343,7 +1357,9 @@ kbd {
 
 /* Import "From books" tab */
 .import__parentbar { margin: 4px 0 18px; }
-.import__parentbar label { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); max-width: 360px; }
+.modal__title .import__step { margin-inline-end: 8px; }
+.import__ankiform > .btn { justify-content: center; }
+.import__file--invalid { border-radius: var(--radius-sm); outline: 2px solid var(--again); outline-offset: 6px; }
 .import__ankiform { display: flex; flex-direction: column; gap: 16px; }
 .import__ankihelp { margin: 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; }
 .import__ankihelp code { font-family: var(--mono); background: var(--line-soft); padding: 1px 5px; border-radius: 4px; }
@@ -1799,6 +1815,80 @@ kbd {
 }
 
 /* ============================================================
+   Deck picker  (DeckPicker.tsx)
+   The field reads as an open question until a deck is chosen (dashed, brand
+   colour), as an answer once it is, and turns red when it was skipped. The
+   list is a dropdown under the field; phones get it in the Modal sheet.
+   ============================================================ */
+.deckpick { position: relative; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 8px; }
+.deckpick__heading { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.deckpick__trigger {
+  width: 100%; min-height: 56px; padding: 9px 14px;
+  display: flex; align-items: center; gap: 10px;
+  font: inherit; font-weight: 600; text-align: start; cursor: pointer;
+  color: var(--brand-dark); background: rgba(76, 110, 245, 0.06);
+  border: 2px dashed var(--brand); border-radius: var(--radius-sm);
+}
+.deckpick__trigger:hover:not(:disabled) { background: rgba(76, 110, 245, 0.11); }
+.deckpick__trigger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.deckpick__trigger:disabled { cursor: progress; opacity: 0.6; }
+.deckpick__trigger--set { color: var(--ink); background: var(--surface); border: 2px solid var(--brand); }
+.deckpick__trigger--set:hover:not(:disabled) { background: var(--surface); border-color: var(--brand-dark); }
+.deckpick__trigger--invalid, .deckpick__trigger--invalid:hover:not(:disabled) {
+  color: var(--again); border: 2px solid var(--again); background: rgba(226, 59, 84, 0.06);
+}
+.deckpick__trigger--invalid:focus, .deckpick__trigger--invalid:focus-visible { outline: 3px solid rgba(226, 59, 84, 0.25); outline-offset: 0; }
+.deckpick__value { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.deckpick__label { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: start; }
+.deckpick__path, .deckpick__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deckpick__path { font-size: 0.76rem; font-weight: 500; color: var(--ink-soft); }
+.deckpick__change { flex: none; font-size: 0.85rem; color: var(--brand-dark); }
+.deckpick__chev { flex: none; }
+.deckpick__error { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--again); }
+.deckpick__empty {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap;
+  padding: 14px 16px; border: 2px dashed var(--brand); border-radius: var(--radius-sm);
+  background: rgba(76, 110, 245, 0.06); font-size: 0.92rem; line-height: 1.6;
+}
+.deckpick__empty .btn { white-space: nowrap; }
+.deckpick__empty > span { flex: 1 1 220px; }
+.deckpick__empty--invalid { border: 2px solid var(--again); background: rgba(226, 59, 84, 0.06); }
+
+.deckpick__pop {
+  position: absolute; z-index: 20; top: calc(100% + 6px); inset-inline: 0;
+  display: flex; flex-direction: column; gap: 10px; padding: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-md); scroll-margin-bottom: 16px;
+}
+.deckpick__pop .deckpick__list { max-height: 300px; overflow-y: auto; }
+.deckpick__title { margin: 4px 6px 0; font-size: 1.05rem; }
+.deckpick__foot { display: flex; justify-content: flex-end; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.deckpick__new { flex: 1; justify-content: center; color: var(--brand-dark); }
+.deckpick__search { width: 100%; flex: none; }
+.deckpick__list { list-style: none; margin: 0; padding: 0; outline: none; }
+.deckpick__list:focus-visible .deckpick__row--active { box-shadow: inset 0 0 0 2px var(--brand); }
+.deckpick__row {
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 10px;
+  border-radius: var(--radius-sm); cursor: pointer; font-weight: 600;
+}
+.deckpick__row--active { background: var(--line-soft); }
+.deckpick__row[aria-selected="true"] { color: var(--brand-dark); }
+.deckpick__count { flex: none; font-size: 0.78rem; font-weight: 500; color: var(--ink-soft); }
+.deckpick__check { flex: none; width: 1em; color: var(--brand); }
+.deckpick__none { margin: 0; padding: 6px 10px; color: var(--ink-soft); font-size: 0.9rem; }
+.deckpick__form { display: flex; flex-direction: column; gap: 14px; }
+.deckpick__pop .deckpick__form { padding: 0 6px 4px; }
+
+@media (max-width: 640px) {
+  .deckpick, .import__target .deckpick { max-width: none; }
+  .deckpick__row { min-height: 54px; scroll-margin-top: 64px; }
+  .deckpick__search { position: sticky; top: 0; z-index: 1; box-shadow: 0 0 0 6px var(--surface); }
+  .deckpick__empty .btn { flex: 1 0 100%; justify-content: center; }
+  /* iOS zooms the page into any field set smaller than this. */
+  .deckpick .input { font-size: 16px; }
+}
+
+/* ============================================================
    Performance page  (Stats.tsx + charts.tsx)
    ============================================================ */
 .stats { transition: opacity 0.15s ease; }
@@ -2142,8 +2232,8 @@ kbd {
 .welcome__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .welcome__actions .btn--primary { min-width: 140px; justify-content: center; }
 
-/* Home — greeting + streak strip, the decks to continue, then compact
-   doorways (Reels / Import / Books chips and the collapsed Study Buddy). */
+/* Home — greeting + streak strip, the decks to continue, adding cards, then
+   the doorways (the Learn card, the collapsed Study Buddy). */
 .home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
 .home__top { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; }
 .home__greeting { margin: 0; }
@@ -2223,21 +2313,71 @@ kbd {
 .contdeck--lead .contdeck__main:last-child { padding-inline-end: 20px; }
 .contdeck--lead .contdeck__name { font-size: 1.15rem; }
 
-/* Doorway chips — icon + name only; the descriptions live in the tooltip. */
-.home__shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
-.homechip {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 13px; text-decoration: none;
-  font-size: 0.88rem; font-weight: 600; color: var(--ink-soft);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-  transition: border-color 0.15s ease;
+/* Add cards — quiet while cards are due, lead once the day is done, hero when
+   the user has no cards at all (see AddCardsCta). */
+.addcta {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 16px;
+  padding: 16px 20px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
-.homechip:hover { border-color: var(--brand); color: var(--ink); }
-.homechip__badge {
-  padding: 1px 8px; border-radius: 999px;
-  background: var(--brand); color: #fff;
-  font-size: 0.7rem; font-weight: 700;
+.addcta__art { width: 48px; height: 48px; color: var(--brand); }
+.addcta__artplus { stroke: var(--surface); }
+.addcta__title { margin: 0 0 2px; font-size: 1.05rem; }
+.addcta__body { margin: 0; font-size: 0.86rem; line-height: 1.6; color: var(--ink-soft); }
+.addcta__actions { display: grid; justify-items: center; gap: 2px; }
+.addcta__btn { justify-content: center; background: rgba(76, 110, 245, 0.12); color: var(--brand-dark); }
+.addcta__btn:hover { background: rgba(76, 110, 245, 0.2); text-decoration: none; }
+.addcta__manual { max-width: 240px; padding: 9px 6px; font-size: 0.8rem; font-weight: 600; text-align: center; color: var(--ink-soft); overflow-wrap: anywhere; }
+.addcta__btn:focus-visible, .addcta__manual:focus-visible, .learncard:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.addcta--lead { background: linear-gradient(135deg, rgba(76, 110, 245, 0.10), rgba(112, 72, 232, 0.07)), var(--surface); }
+.addcta--lead .addcta__btn { background: var(--brand-dark); color: #fff; }
+.addcta--lead .addcta__btn:hover { background: var(--sr-4); }
+.addcta--hero {
+  padding: 32px; gap: 20px 28px; color: #fff; border: 0;
+  background: linear-gradient(135deg, var(--sr-4), var(--brand-dark));
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
 }
+.addcta--hero .addcta__art { width: 104px; height: 104px; color: #fff; }
+.addcta--hero .addcta__artplus { stroke: var(--brand-dark); }
+.addcta--hero .addcta__title { font-size: 1.5rem; margin-bottom: 6px; }
+.addcta--hero .addcta__body { font-size: 0.98rem; color: rgba(255, 255, 255, 0.88); }
+.addcta--hero .addcta__btn { background: #fff; color: var(--brand-dark); }
+.addcta--hero .addcta__btn:hover { background: #e9edff; }
+.addcta--hero .addcta__manual { color: #fff; }
+.addcta--hero :focus-visible { outline-color: #fff; }
+@media (max-width: 640px) {
+  .addcta { grid-template-columns: auto minmax(0, 1fr); padding: 16px; }
+  .addcta__actions { grid-column: 1 / -1; justify-items: stretch; }
+  .addcta__manual { max-width: none; }
+  .addcta--hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 26px 20px 18px; gap: 16px; }
+  /* Out-specifies the blanket `[dir="rtl"] h1, p` alignment. */
+  .addcta--hero .addcta__text :is(h2, p) { text-align: center; }
+  .addcta--hero .addcta__art { width: 88px; height: 88px; }
+  .addcta--hero .addcta__actions { width: 100%; }
+}
+
+/* Learn — one card, one link, to the Learn tab. Violet from the deck accents,
+   not the article colours, which mean gender. */
+.learncard {
+  --tint: #7048e8;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 18px 20px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(135deg, rgba(112, 72, 232, 0.11), rgba(76, 110, 245, 0.05)), var(--surface);
+  border: 1px solid rgba(112, 72, 232, 0.22); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.learncard:hover { border-color: var(--tint); box-shadow: var(--shadow-md); text-decoration: none; }
+.learncard__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; color: #fff; background: var(--tint); }
+.learncard__icon svg { width: 28px; height: 28px; }
+.learncard__text { display: grid; gap: 3px; min-width: 0; }
+.learncard__head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.learncard__title { font-size: 1.12rem; font-weight: 700; }
+.learncard__badge { padding: 1px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #5f3dc4; background: rgba(112, 72, 232, 0.14); }
+.learncard__body { font-size: 0.86rem; line-height: 1.6; color: var(--ink-soft); }
+.learncard__chev { width: 20px; height: 20px; color: var(--tint); }
+[dir="rtl"] .learncard__chev { transform: scaleX(-1); }
+@media (max-width: 640px) { .learncard { padding: 16px; gap: 13px; } }
 
 /* Study Buddy — one collapsed line on Home; opens to the pairing controls
    (invite / pending / paired stats). */
@@ -3402,7 +3542,6 @@ body.reels-immersive .reels-feed__pill {
   background: var(--line-soft); color: var(--ink-soft); font-size: 0.78rem; font-weight: 600;
 }
 .podfolder__badge--public { color: var(--good); }
-.podfolder__new { justify-self: start; }
 .podvideo {
   position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; overflow: hidden;
   border-radius: var(--radius); background: #14202e; color: #fff;
@@ -3435,9 +3574,6 @@ button.podvideo:hover .podvideo__play { background: var(--brand-dark); }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
   padding: 10px 0; border-top: 1px solid var(--line-soft);
 }
-.podshare__title { margin: 0 0 8px; font-size: 0.95rem; }
-.podshare__who { overflow-wrap: anywhere; min-width: 0; }
-.podowner__by { margin: 4px 0 0; overflow-wrap: anywhere; }
 .podmanage__actions { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
 /* ---------- Custom review (pages/CustomReview.tsx) ----------

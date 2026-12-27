@@ -53,9 +53,21 @@ undo and stats.
 
 ## Data scoping
 
-Everything is per-user. Decks/cards are filtered by `request.user`. New accounts
-start empty; the Menschen + Oxford trees can be loaded on demand with
-`manage.py seed_decks` (`apps.cards.seeding.seed_for_user`).
+Everything is per-user. Decks/cards are filtered by `request.user`. Finishing
+onboarding gives a user one empty deck per language they're learning ("My
+German"), and a language added later gets one too — once per language, never
+again after that (`apps.decks.defaults`). The Menschen + Oxford trees come with
+the placement test, or on demand with `manage.py seed_decks`
+(`apps.cards.seeding.seed_for_user`).
+
+Decks and podcast folders can be shared by link (`core.share_links`); only the
+owner sees who joined. Joining a folder adds the user to its `allowed_users`.
+Joining a deck gives the user a view-only copy (`Deck.view_only`), because a
+card's schedule is stored on the card row: `apps.decks.mirrors` brings the
+copy's content in line with the original when it is opened, and never writes the
+schedule. Anything that writes to a deck must call
+`apps.decks.access.ensure_editable`, and anything that looks a deck up by name
+to add to it must filter `view_only=False`.
 
 ## Production
 

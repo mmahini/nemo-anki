@@ -41,20 +41,20 @@ class SourceSerializer(serializers.ModelSerializer):
 
 
 class FolderSerializer(serializers.ModelSerializer):
-    """A folder card. `shared_with` is only for the owner, and `owner_email` only for
-    people the owner shared it with; viewers of a public folder get neither."""
+    """A folder card. Who it is shared with is for the owner alone, who gets their
+    number here and the list from FolderLinkView; nobody else is told who owns it."""
 
     is_owner = serializers.SerializerMethodField()
     is_public = serializers.SerializerMethodField()
-    shared_with = serializers.SerializerMethodField()
-    owner_email = serializers.SerializerMethodField()
+    people_count = serializers.SerializerMethodField()
+    shared_with_me = serializers.SerializerMethodField()
     podcasts = serializers.SerializerMethodField()
     episode_count = serializers.SerializerMethodField()
     listened_count = serializers.SerializerMethodField()
 
     class Meta:
         model = PodcastSource
-        fields = ["slug", "name", "is_owner", "is_public", "shared_with", "owner_email",
+        fields = ["slug", "name", "is_owner", "is_public", "people_count", "shared_with_me",
                   "podcasts", "episode_count", "listened_count"]
 
     def get_is_owner(self, obj) -> bool:
@@ -63,11 +63,11 @@ class FolderSerializer(serializers.ModelSerializer):
     def get_is_public(self, obj) -> bool:
         return obj.access == OPEN
 
-    def get_shared_with(self, obj) -> list[str]:
-        return sorted(u.email for u in obj.allowed_users.all()) if self.get_is_owner(obj) else []
+    def get_people_count(self, obj) -> int:
+        return len(obj.allowed_users.all()) if self.get_is_owner(obj) else 0
 
-    def get_owner_email(self, obj) -> str:
-        return obj.owner.email if self.context["request"].user in obj.allowed_users.all() else ""
+    def get_shared_with_me(self, obj) -> bool:
+        return self.context["request"].user in obj.allowed_users.all()
 
     def get_podcasts(self, obj):
         return [
