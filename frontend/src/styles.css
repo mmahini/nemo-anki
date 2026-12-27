@@ -2081,8 +2081,8 @@ kbd {
 .welcome__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .welcome__actions .btn--primary { min-width: 140px; justify-content: center; }
 
-/* Home — greeting + streak strip, the decks to continue, then compact
-   doorways (Reels / Import / Books chips and the collapsed Study Buddy). */
+/* Home — greeting + streak strip, the decks to continue, adding cards, then
+   the doorways (Reels / Podcasts / Books tiles, the collapsed Study Buddy). */
 .home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
 .home__top { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; }
 .home__greeting { margin: 0; }
@@ -2162,20 +2162,75 @@ kbd {
 .contdeck--lead .contdeck__main:last-child { padding-inline-end: 20px; }
 .contdeck--lead .contdeck__name { font-size: 1.15rem; }
 
-/* Doorway chips — icon + name only; the descriptions live in the tooltip. */
-.home__shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
-.homechip {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 13px; text-decoration: none;
-  font-size: 0.88rem; font-weight: 600; color: var(--ink-soft);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-  transition: border-color 0.15s ease;
+/* Add cards — quiet while cards are due, lead once the day is done, hero when
+   the user has no cards at all (see AddCardsCta). */
+.addcta {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 16px;
+  padding: 16px 20px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
-.homechip:hover { border-color: var(--brand); color: var(--ink); }
-.homechip__badge {
-  padding: 1px 8px; border-radius: 999px;
-  background: var(--brand); color: #fff;
-  font-size: 0.7rem; font-weight: 700;
+.addcta__art { width: 48px; height: 48px; color: var(--brand); }
+.addcta__artplus { stroke: var(--surface); }
+.addcta__title { margin: 0 0 2px; font-size: 1.05rem; }
+.addcta__body { margin: 0; font-size: 0.86rem; line-height: 1.6; color: var(--ink-soft); }
+.addcta__actions { display: grid; justify-items: center; gap: 2px; }
+.addcta__btn { justify-content: center; background: rgba(76, 110, 245, 0.12); color: var(--brand-dark); }
+.addcta__btn:hover { background: rgba(76, 110, 245, 0.2); text-decoration: none; }
+.addcta__manual { max-width: 240px; padding: 9px 6px; font-size: 0.8rem; font-weight: 600; text-align: center; color: var(--ink-soft); overflow-wrap: anywhere; }
+.addcta__btn:focus-visible, .addcta__manual:focus-visible, .exptile:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.addcta--lead { background: linear-gradient(135deg, rgba(76, 110, 245, 0.10), rgba(112, 72, 232, 0.07)), var(--surface); }
+.addcta--lead .addcta__btn { background: var(--brand-dark); color: #fff; }
+.addcta--lead .addcta__btn:hover { background: var(--sr-4); }
+.addcta--hero {
+  padding: 32px; gap: 20px 28px; color: #fff; border: 0;
+  background: linear-gradient(135deg, var(--sr-4), var(--brand-dark));
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.addcta--hero .addcta__art { width: 104px; height: 104px; color: #fff; }
+.addcta--hero .addcta__artplus { stroke: var(--brand-dark); }
+.addcta--hero .addcta__title { font-size: 1.5rem; margin-bottom: 6px; }
+.addcta--hero .addcta__body { font-size: 0.98rem; color: rgba(255, 255, 255, 0.88); }
+.addcta--hero .addcta__btn { background: #fff; color: var(--brand-dark); }
+.addcta--hero .addcta__btn:hover { background: #e9edff; }
+.addcta--hero .addcta__manual { color: #fff; }
+.addcta--hero :focus-visible { outline-color: #fff; }
+@media (max-width: 640px) {
+  .addcta { grid-template-columns: auto minmax(0, 1fr); padding: 16px; }
+  .addcta__actions { grid-column: 1 / -1; justify-items: stretch; }
+  .addcta__manual { max-width: none; }
+  .addcta--hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 26px 20px 18px; gap: 16px; }
+  /* Out-specifies the blanket `[dir="rtl"] h1, p` alignment. */
+  .addcta--hero .addcta__text :is(h2, p) { text-align: center; }
+  .addcta--hero .addcta__art { width: 88px; height: 88px; }
+  .addcta--hero .addcta__actions { width: 100%; }
+}
+
+/* Explore — Reels / Podcasts / Books, always one row of equal tiles. Tints come
+   from the deck accents, not the article colours, which mean gender. */
+.explore { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.explore__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.exptile {
+  --tint: #7048e8;
+  height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 8px 12px;
+  padding: 16px; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.exptile--podcasts { --tint: #c2410c; }
+.exptile--books { --tint: #0b7285; }
+.exptile:hover { border-color: var(--tint); box-shadow: var(--shadow-md); text-decoration: none; }
+.exptile__icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--tint); background: color-mix(in srgb, var(--tint) 12%, transparent); }
+.exptile__icon svg { width: 23px; height: 23px; }
+.exptile__title { font-weight: 700; }
+.exptile__badge { padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; color: #fff; background: var(--tint); }
+.exptile__body { grid-column: 1 / -1; font-size: 0.82rem; line-height: 1.6; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .explore__grid { gap: 8px; }
+  .exptile { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 7px; padding: 14px 6px 12px; }
+  .exptile__title { font-size: 0.9rem; }
+  .exptile__body { display: none; }
 }
 
 /* Study Buddy — one collapsed line on Home; opens to the pairing controls

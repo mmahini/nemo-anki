@@ -31,7 +31,7 @@ function IconPractice() {
     </svg>
   );
 }
-function IconReels() {
+export function IconReels() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden>
       <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" strokeWidth="2" />
