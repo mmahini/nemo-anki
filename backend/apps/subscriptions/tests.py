@@ -1,15 +1,15 @@
-"""Subscription tests — currently the Wiser CDP server-side events: the two
-money moments must be reported from the backend, where they actually happen
-and where no ad-blocker can eat them."""
+"""Subscription tests — the Wiser CDP server-side events and the daily AI limit."""
 
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
-from django.urls import reverse
+from rest_framework.exceptions import Throttled
 from rest_framework.test import APIClient
 
 from .models import Subscription
+from .plans import TRIAL_DAILY_AI_LIMIT
+from .quota import consume_ai_quota
 
 User = get_user_model()
 
@@ -19,21 +19,6 @@ class SubscriptionCdpTests(TestCase):
         self.user = User.objects.create_user("payer@x.com")
         self.client = APIClient()
         self.client.force_authenticate(user=self.user)
-
-    def test_claim_emits_subscription_requested(self):
-        with patch("apps.subscriptions.views.cdp.track") as track:
-            res = self.client.post(
-                reverse("subscription-claim"),
-                {"plan": "basic_monthly", "tx_reference": "0xabc"},
-            )
-        self.assertEqual(res.status_code, 201)
-        track.assert_called_once()
-        user, event = track.call_args.args[:2]
-        self.assertEqual((user, event), (self.user, "subscription_requested"))
-        self.assertEqual(
-            track.call_args.args[2],
-            {"plan": "basic_monthly", "has_tx_reference": True},
-        )
 
     def test_activate_emits_subscription_activated(self):
         sub = Subscription.for_user(self.user)
@@ -55,25 +40,18 @@ class SubscriptionCdpTests(TestCase):
         thread.assert_not_called()
 
 
-class SubscriptionRequestTests(TestCase):
+class AiLimitTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user("asker@x.com")
         self.client = APIClient()
         self.client.force_authenticate(user=self.user)
 
-    def test_plans_do_not_expose_payment_details(self):
-        res = self.client.get(reverse("subscription-plans"))
-        self.assertEqual(res.status_code, 200)
-        self.assertNotIn("payment", res.json())
+    def test_nothing_is_sold(self):
+        for path in ("plans", "claim"):
+            self.assertEqual(self.client.get(f"/api/subscription/{path}").status_code, 404)
 
-    def test_request_alerts_admin_group_once(self):
-        with patch("core.telegram.send_telegram_message") as send:
-            first = self.client.post(reverse("subscription-claim"), {"plan": "pro_yearly"})
-            again = self.client.post(reverse("subscription-claim"), {"plan": "pro_yearly"})
-        self.assertEqual((first.status_code, again.status_code), (201, 201))
-        send.assert_called_once()
-        text = send.call_args.args[0]
-        self.assertIn("asker@x.com", text)
-        self.assertIn("Pro · 12 months", text)
-        self.assertIn("$45.00", text)
-
+    def test_over_the_limit_points_to_support(self):
+        with self.assertRaises(Throttled) as caught:
+            consume_ai_quota(self.user, units=TRIAL_DAILY_AI_LIMIT + 1)
+        self.assertIn("message support", str(caught.exception.detail))
+        self.assertNotIn("upgrade", str(caught.exception.detail))

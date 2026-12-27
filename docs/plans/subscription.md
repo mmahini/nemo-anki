@@ -1,5 +1,11 @@
 # Subscription — plan
 
+> **Not sold since 2026-12-27.** The app no longer offers a subscription or shows
+> prices. Users see their daily AI limit at `/app/ai-limit` and can ask support for
+> more; the request arrives as a support message. To raise someone's limit, use the
+> "Activate" actions on their Subscription in the Django admin (Basic is 80 a day,
+> Pro is 500). The limits below still apply; the pricing and payment parts are history.
+
 ## Summary
 
 A subscription in **two tiers** — **Basic** and **Pro**. A user either has an

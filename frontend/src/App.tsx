@@ -30,7 +30,7 @@ import PlacementTest from "./pages/PlacementTest";
 import PlacementTestRun from "./pages/PlacementTestRun";
 import Practice from "./pages/Practice";
 import Support from "./pages/Support";
-import Subscribe from "./pages/Subscribe";
+import AiLimit from "./pages/AiLimit";
 import Classroom from "./pages/Classroom";
 import Reels from "./pages/Reels";
 import Podcasts from "./pages/Podcasts";
@@ -118,7 +118,9 @@ export default function App() {
                 element={<Navigate to="/app/practice/speak" replace />}
               />
               <Route path="/app/support" element={<Support />} />
-              <Route path="/app/subscribe" element={<Subscribe />} />
+              <Route path="/app/ai-limit" element={<AiLimit />} />
+              {/* The old purchase page. */}
+              <Route path="/app/subscribe" element={<Navigate to="/app/ai-limit" replace />} />
               <Route path="/app/classroom" element={<Classroom />} />
               <Route path="/app/reels" element={<Reels />} />
               <Route path="/app/podcasts" element={<Podcasts />} />

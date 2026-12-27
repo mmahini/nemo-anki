@@ -67,7 +67,7 @@ export default function Reels() {
   /** The "suggest an Instagram account" bottom sheet. */
   const [suggestOpen, setSuggestOpen] = useState(false);
 
-  /** Today's reel quota is spent — the feed gives way to the upgrade panel.
+  /** Today's reel quota is spent — the feed gives way to the limit panel.
    * Replaying already-watched reels stays free (the server only charges the
    * first view), so the Saved tab and the library remain usable. */
   const [quotaOver, setQuotaOver] = useState(false);
@@ -344,7 +344,7 @@ export default function Reels() {
           <span className="reels-quota__icon" aria-hidden>⚡</span>
           <h2 className="reels-quota__title">{t("reels.quotaTitle")}</h2>
           <p className="reels-quota__body">{t("reels.quotaBody")}</p>
-          <Link className="btn btn--primary reels-quota__cta" to="/app/subscribe">
+          <Link className="btn btn--primary reels-quota__cta" to="/app/ai-limit">
             {t("reels.quotaCta")}
           </Link>
           <p className="reels-quota__note">{t("reels.quotaNote")}</p>

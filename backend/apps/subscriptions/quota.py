@@ -57,8 +57,8 @@ def consume_ai_quota(user, units: int = 1) -> None:
         if limit is not None and usage.count + units > limit:
             raise Throttled(
                 detail=(
-                    f"You've reached today's AI limit ({limit}). It resets tomorrow — "
-                    "upgrade your plan for a higher limit."
+                    f"You've reached today's AI limit ({limit}). It resets tomorrow. "
+                    "If you need more, message support in the app."
                 )
             )
         usage.count += units

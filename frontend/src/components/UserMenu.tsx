@@ -7,12 +7,12 @@ import { telegramConnect, telegramDisconnect, telegramStatus, updateMe } from ".
 import { applyLanguage } from "../i18n";
 import { subscribeToPush } from "../lib/pushNotifications";
 import { disableSupportPush, enableSupportPush, isSubscribedToPush, pushSupported } from "../push";
-import { useSubscription } from "../subscription/SubscriptionContext";
+import { aiLimitReached, useSubscription } from "../subscription/SubscriptionContext";
 
 const TELEGRAM_POLL_INTERVAL_MS = 2000;
 const TELEGRAM_POLL_MAX_ATTEMPTS = 60; // ~2 minutes
 
-/** Top-right account menu: subscription, language and sign-out. Opens as a
+/** Top-right account menu: AI limit, language and sign-out. Opens as a
  * dropdown on desktop and a bottom sheet on mobile (styled in styles.css). */
 export default function UserMenu() {
   const { user, signOut, refreshUser } = useAuth();
@@ -196,15 +196,6 @@ export default function UserMenu() {
 
   // Prefer the name they gave during onboarding; fall back to the email.
   const initial = (user?.display_name?.trim()?.[0] || user?.email?.[0] || "?").toUpperCase();
-  const subTone = sub?.pending ? "pending" : sub?.state ?? "expired";
-  const tierLabel = sub?.tier === "pro" ? t("subscription.tierPro") : t("subscription.tierBasic");
-  const subLabel = sub?.pending
-    ? t("subscription.pendingBanner")
-    : sub?.state === "active"
-      ? t("subscription.activeTier", { tier: tierLabel, days: sub.days_left })
-      : sub?.state === "trial"
-        ? t("subscription.trial", { days: sub.days_left })
-        : t("subscription.expired");
 
   return (
     <div className="usermenu" ref={ref}>
@@ -228,13 +219,19 @@ export default function UserMenu() {
             </div>
 
             <Link
-              to="/app/subscribe"
+              to="/app/ai-limit"
               className="usermenu__item usermenu__item--stacked"
               role="menuitem"
               onClick={() => setOpen(false)}
             >
-              <span className="usermenu__itemlabel">{t("nav.subscription")}</span>
-              <span className={`usermenu__badge usermenu__badge--${subTone}`}>{subLabel}</span>
+              <span className="usermenu__itemlabel">{t("nav.aiLimit")}</span>
+              {sub && (
+                <span className={`usermenu__badge${aiLimitReached(sub) ? " usermenu__badge--over" : ""}`}>
+                  {sub.ai_limit == null
+                    ? t("aiLimit.unlimited", { used: sub.ai_used })
+                    : t("aiLimit.today", { used: sub.ai_used, limit: sub.ai_limit })}
+                </span>
+              )}
             </Link>
 
             <Link
