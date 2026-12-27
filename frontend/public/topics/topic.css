@@ -302,3 +302,5 @@ b.cN, b.cA, b.cD { font-weight: 700; }
 .nf-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .pair .ppP, .sentence .ppP, .ex .ppP, .say .ppP { color: var(--sep); }
 .pair .ppG, .sentence .ppG { color: var(--kl); }
+/* Linker words (zu, um, ohne, statt) in the infinitive-zu topic */
+.pair .c0, .sentence .c0, .ex .c0, .say .c0 { color: var(--k0); }

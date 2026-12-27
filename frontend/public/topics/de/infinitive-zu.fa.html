@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zu + مصدر: قلابِ فعل دوم</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--k0) 8%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.lab { display: flex; flex-direction: column; gap: 12px; }
+.lab .out { display: flex; flex-direction: column; gap: 10px; min-height: 9em; }
+.ex { font-family: var(--de); direction: ltr; text-align: left; }
+.ex.big { font-size: 1.15rem; font-weight: 600; }
+.center, :root[dir="rtl"] .tr.center { text-align: center; }
+.pair .tr { display: block; font-family: var(--ui); }
+.pair b.c2, .ex b.c2, .say b.c2 { color: var(--kl); }
+.qopts { flex-direction: column; align-items: stretch; direction: ltr; }
+.q .qopts button { font-family: var(--de); text-align: left; }
+.drill .opts { flex-wrap: wrap; }
+.fig .nodriver { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.fig .driver { fill: var(--ink); }
+.fig .hook { stroke: var(--k0); stroke-width: 3; }
+#vfilter { direction: ltr; }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">گرامر آلمانی · فعل دوم در جمله (Infinitiv mit zu)</p>
+<h1>فعل دوم کی zu می‌خواهد؟</h1>
+<p class="lead">در فارسی می‌گوییم «می‌خواهم یاد بگیرم» و «سعی می‌کنم یاد بگیرم»؛ ساخت هر دو یکی است. ولی آلمانی اولی را بدون <span class="de">zu</span> می‌گوید و دومی را با <span class="de">zu</span>، و نتیجه‌اش اشتباهی مثل <span class="de">Ich will zu lernen</span> است. فهرستِ «فعل‌های zu‌دار» زود فراموش می‌شود، ولی یک تصویر می‌ماند: <strong>فعل دوم یک تریلیِ بی‌راننده است و <span class="de">zu</span> قلابی است که آن را به ماشین وصل می‌کند.</strong></p>
+</header>
+
+<section>
+<h2>نقشه‌ی کلی در سه تصویر</h2>
+<div class="figs">
+<figure class="fig" style="margin:0"><svg viewBox="0 0 320 92" aria-hidden="true"><path class="car" d="M8 66V44q0-6 6-7l22-3 16-16q4-4 10-4h50q6 0 10 5l14 15h8q8 0 8 8v24z"/><circle class="driver" cx="100" cy="26" r="6"/><circle class="wheel" cx="38" cy="68" r="9"/><circle class="wheel" cx="120" cy="68" r="9"/><text class="plate-t" x="80" y="52">Ich muss … üben</text></svg><figcaption><strong>یک ماشین، بدون قلاب.</strong> فعل وجهی، فعل دوم را سوار خودش می‌کند. چیزی یدک کشیده نمی‌شود، پس <span class="de">zu</span> هم نداریم.</figcaption></figure>
+<figure class="fig" style="margin:0"><svg viewBox="0 0 320 92" aria-hidden="true"><path class="car" d="M8 66V44q0-6 6-7l22-3 16-16q4-4 10-4h50q6 0 10 5l14 15h8q8 0 8 8v24z"/><circle class="driver" cx="100" cy="26" r="6"/><circle class="wheel" cx="38" cy="68" r="9"/><circle class="wheel" cx="120" cy="68" r="9"/><text class="plate-t" x="80" y="52">Ich versuche,</text><path class="hook" d="M152 60h34"/><text class="t0" x="169" y="46">zu</text><rect class="trailer" x="186" y="16" width="128" height="50" rx="12"/><circle class="nodriver" cx="204" cy="30" r="6"/><text class="plate-t" x="256" y="31">mehr …</text><text class="t2" x="250" y="52">lesen</text><circle class="wheel" cx="250" cy="68" r="9"/></svg><figcaption><strong class="c0">تریلیِ بی‌راننده.</strong> بخش اول یک ماشین کامل است. کار دوم فاعل جدا ندارد (صندلی خالی)، پس <span class="de">zu</span> آن را قلاب می‌کند: <span class="de">Ich versuche, mehr zu lesen.</span></figcaption></figure>
+<figure class="fig" style="margin:0"><svg viewBox="0 0 320 92" aria-hidden="true"><path class="car" d="M8 66V44q0-6 6-7l22-3 16-16q4-4 10-4h50q6 0 10 5l14 15h8q8 0 8 8v24z"/><circle class="driver" cx="100" cy="26" r="6"/><circle class="wheel" cx="38" cy="68" r="9"/><circle class="wheel" cx="120" cy="68" r="9"/><text class="plate-t" x="80" y="52">Ich hoffe,</text><path class="hitch" d="M152 60h34"/><text class="t2" x="169" y="46">dass</text><rect class="trailer" x="186" y="16" width="128" height="50" rx="12"/><circle class="driver" cx="204" cy="30" r="6"/><text class="plate-t" x="256" y="31">du …</text><text class="t2" x="250" y="52">kommst</text><circle class="wheel" cx="250" cy="68" r="9"/></svg><figcaption><strong class="c2">تریلی با راننده‌ی خودش.</strong> کار دوم را کس دیگری انجام می‌دهد، پس یک جمله‌ی کامل با <span class="de">dass</span> لازم است: <span class="de">Ich hoffe, dass du kommst.</span></figcaption></figure>
+</div>
+<p class="muted">نارنجی قلاب است (<span class="de">zu, um, ohne, statt</span>)، قرمز فعل است و بنفش پیشوند جداشدنی.</p>
+</section>
+
+<section>
+<h2>۱. فرمول</h2>
+<div class="note"><p><strong>بخش اول، … <span class="c0 de">zu</span> + <span class="c2">مصدر</span> در آخرِ آخر.</strong></p></div>
+<div class="pair">Es ist wichtig, regelmäßig <b class="c0">zu</b> <b class="c2">üben</b>.<span class="muted tr">مهم است که مرتب تمرین کنی.</span>Ich versuche, jeden Tag ein bisschen Deutsch <b class="c0">zu</b> <b class="c2">lesen</b>.<span class="muted tr">سعی می‌کنم هر روز کمی آلمانی بخوانم.</span></div>
+<p>دو نتیجه مستقیم از تصویر بیرون می‌آید. فعل <strong>مصدر</strong> می‌ماند، چون راننده‌ای نیست که فعل برایش صرف شود. و فعل <strong>آخر</strong> می‌آید، چون خانه‌ی اصلی فعل در آلمانی آخر جمله است (<a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">قاب جمله</a>). بقیه‌ی چیزها، مثل <span class="de">regelmäßig</span> یا <span class="de">jeden Tag</span>، قبل از <span class="de">zu</span> می‌نشینند.</p>
+</section>
+
+<section>
+<h2>۲. امتحان کن: یک کار، چند شروع</h2>
+<p>فقط بخش اول را عوض کن و ببین قلاب کی پیدا می‌شود و کی ناپدید.</p>
+<div class="card lab"><div class="seg" id="firstPick" role="group" aria-label="بخش اول"></div><div class="out" id="firstOut" aria-live="polite"></div></div>
+</section>
+
+<section>
+<h2>۳. کدام شروع‌ها تریلی می‌کشند؟</h2>
+<p>آن‌هایی که یک سؤال را باز می‌گذارند. <span class="de">Es ist wichtig</span>: <strong>چی</strong> مهم است؟ <span class="de">Ich versuche</span>: <strong>چه کاری</strong> را؟ <span class="de">Ich habe keine Zeit</span>: وقتِ <strong>چی</strong>؟ بخش zu‌دار جواب همین سؤال است. سه نوع رایج دارد:</p>
+<div class="card"><h3><span class="de">es ist</span> + صفت</h3><div class="pair">Es ist schwer, Deutsch <b class="c0">zu</b> <b class="c2">lernen</b>.<span class="muted tr">یاد گرفتن آلمانی سخت است.</span></div><p><span class="de">es</span> فقط جا نگه می‌دارد. فاعل واقعی بخش zu‌دار است: چیزی که سخت است، یاد گرفتن آلمانی است.</p></div>
+<div class="card"><h3>فعل‌های تصمیم، تلاش و احساس</h3><div class="pair">Ich habe vergessen, Brot <b class="c0">zu</b> <b class="c2">kaufen</b>.<span class="muted tr">یادم رفت نان بخرم.</span></div><p><span class="de">versuchen, anfangen, aufhören, vergessen, hoffen, planen, vorhaben</span></p></div>
+<div class="card"><h3>اسم، معمولاً با <span class="de">haben</span></h3><div class="pair">Ich habe keine Lust, heute <b class="c0">zu</b> <b class="c2">kochen</b>.<span class="muted tr">امروز حوصله‌ی آشپزی ندارم.</span></div><p><span class="de">Zeit, Lust, Angst, Probleme, die Möglichkeit, eine Idee</span></p></div>
+</section>
+
+<section>
+<h2>۴. جای zu در خودِ کلمه</h2>
+<p><span class="de">zu</span> همیشه درست قبل از <strong>فعل اصلی</strong> می‌ایستد. پیشوند جداشدنی جلوتر از آن است، پس <span class="de">zu</span> وسط می‌افتد و همه یک کلمه می‌شود. برای همین در <span class="de">aufzustehen</span> ممکن است اصلاً <span class="de">zu</span> را نبینی! این همان جای <span class="de">ge</span> در پرفکت است: <span class="de">an-ge-rufen, an-zu-rufen</span>.</p>
+<div class="card lab"><div class="seg" id="formPick" role="group" aria-label="فعل"></div><div class="out" id="formOut" aria-live="polite" style="min-height:7em"></div></div>
+<p>مطمئن نیستی پیشوند جدا می‌شود یا نه؟ <a class="topic-link" href="/app/learn/de/separable-verbs" target="_top">فعل‌های جداشدنی</a> را ببین.</p>
+</section>
+
+<section>
+<h2>۵. کجا zu نمی‌آید</h2>
+<p>یک گروه کوچک و بسته فعل دوم را بدون قلاب سوار می‌کند. همین فهرست کوتاه را یاد بگیر و برای بقیه <span class="de">zu</span> بگذار.</p>
+<div class="scroll"><table><tbody>
+<tr><th>فعل‌های وجهی</th><td class="de">können, müssen, wollen, sollen, dürfen, möchten<br>Ich will Deutsch <b class="c2">lernen</b>.</td></tr>
+<tr><th>آینده و حالت مؤدبانه</th><td class="de">werden, würde<br>Ich werde dich <b class="c2">anrufen</b>.</td></tr>
+<tr><th>حرکت</th><td class="de">gehen, fahren, kommen<br>Ich gehe <b class="c2">schwimmen</b>.</td></tr>
+<tr><th>حس‌ها</th><td class="de">sehen, hören<br>Ich höre dich <b class="c2">singen</b>.</td></tr>
+<tr><th class="de">lassen, bleiben</th><td class="de">Ich lasse mein Auto <b class="c2">reparieren</b>.<br>Bleib <b class="c2">sitzen</b>!</td></tr>
+</tbody></table></div>
+<p>این جفت مدل را ثابت می‌کند؛ یک خواسته، یک بار بی‌قلاب و یک بار با قلاب:</p>
+<div class="pair">Ich will nach Wien <b class="c2">fahren</b>.<span class="muted tr">می‌خواهم به وین بروم. (وجهی: سوار)</span>Ich habe vor, nach Wien <b class="c0">zu</b> <b class="c2">fahren</b>.<span class="muted tr">قصد دارم به وین بروم. (یدک)</span></div>
+</section>
+
+<section>
+<h2>۶. برچسب روی قلاب: um، ohne، statt</h2>
+<p><span class="de">zu</span> تنها فقط می‌گوید «این به آن وصل است». اگر اول تریلی یک کلمه بگذاری، <strong>نوع رابطه</strong> را هم می‌گوید:</p>
+<div class="pair">Ich lerne Deutsch, <b class="c0">um</b> in Berlin <b class="c0">zu</b> <b class="c2">arbeiten</b>.<span class="muted tr">um = هدف: برای اینکه در برلین کار کنم</span>Er geht, <b class="c0">ohne</b> etwas <b class="c0">zu</b> <b class="c2">sagen</b>.<span class="muted tr">ohne = اتفاق نمی‌افتد: بدون اینکه چیزی بگوید</span><b class="c0">Statt</b> <b class="c0">zu</b> <b class="c2">lernen</b>, schläft er.<span class="muted tr">statt = جایگزین: به‌جای اینکه درس بخواند، می‌خوابد</span></div>
+<p>جوابِ <strong>«چه کاری را؟»</strong> است؟ <span class="de">zu</span> تنها. جوابِ <strong>«برای چه؟»</strong> است؟ <span class="de">um … zu</span>.</p>
+<div class="pair">Ich versuche, Geld <b class="c0">zu</b> <b class="c2">sparen</b>.<span class="muted tr">سعی می‌کنم (چه کاری؟) پول پس‌انداز کنم.</span>Ich koche zu Hause, <b class="c0">um</b> Geld <b class="c0">zu</b> <b class="c2">sparen</b>.<span class="muted tr">در خانه آشپزی می‌کنم (برای چه؟) تا پول پس‌انداز کنم.</span></div>
+</section>
+
+<section>
+<h2>۷. zu یا dass؟ بپرس راننده کیست</h2>
+<p>راننده‌ی هر دو بخش یکی است: <span class="de">zu</span>. راننده‌ی تازه‌ای داریم: جمله‌ی کامل با <span class="de">dass</span> (و برای هدف، <span class="de">damit</span>).</p>
+<div class="pair">Ich hoffe, dich bald <b class="c0">zu</b> <b class="c2">sehen</b>.<span class="muted tr">امیدوارم زود ببینمت. (من امیدوارم، من می‌بینم)</span>Ich hoffe, dass <b>du</b> bald <b class="c2">kommst</b>.<span class="muted tr">امیدوارم زود بیایی. (من امیدوارم، تو می‌آیی)</span></div>
+<div class="pair">Ich spreche langsam, <b class="c0">um</b> keine Fehler <b class="c0">zu</b> <b class="c2">machen</b>.<span class="muted tr">آرام حرف می‌زنم تا اشتباه نکنم. (من، من)</span>Ich spreche langsam, damit <b>du</b> mich <b class="c2">verstehst</b>.<span class="muted tr">آرام حرف می‌زنم تا حرفم را بفهمی. (من، تو)</span></div>
+<p>بعد از <span class="de">es ist wichtig</span> راننده‌ی مشخصی نیست، پس <span class="de">zu</span> یعنی «برای هر کسی». اگر می‌خواهی بگویی چه کسی، <span class="de">dass</span> بیاور: <span class="de">Es ist wichtig, dass du regelmäßig übst.</span></p>
+</section>
+
+<section>
+<h2>۸. تله‌ها برای فارسی‌زبان‌ها</h2>
+<div class="card"><h3>فعل دوم را صرف نکن</h3><p class="no">Ich habe keine Zeit, ich koche.</p><p class="ok">Ich habe keine Zeit <b class="c0">zu</b> <b class="c2">kochen</b>.</p><p>در فارسی فعل دوم صرف می‌شود: «وقت ندارم آشپزی کن<strong>م</strong>». در آلمانی، وقتی فاعل یکی است، فعل دوم مصدر می‌ماند.</p></div>
+<div class="card"><h3>«می‌خواهم» و «باید» قلاب ندارند</h3><p class="no">Ich will zu gehen.</p><p class="ok">Ich will <b class="c2">gehen</b>.</p></div>
+<div class="card"><h3>«برای یاد گرفتن» با <span class="de">für</span> نمی‌شود</h3><p class="no">Ich bin hier für Deutsch lernen.</p><p class="ok">Ich bin hier, <b class="c0">um</b> Deutsch <b class="c0">zu</b> <b class="c2">lernen</b>.</p><p><span class="de">für</span> اسم می‌خواهد، نه فعل. برای هدف <span class="de">um … zu</span> بگو.</p></div>
+<div class="card"><h3>هر «که» <span class="de">dass</span> نیست</h3><div class="pair">Es ist wichtig, viel <b class="c0">zu</b> <b class="c2">schlafen</b>.<span class="muted tr">مهم است که زیاد بخوابی.</span></div><p>اول بپرس راننده کیست. اگر راننده‌ی تازه‌ای نداری، <span class="de">zu</span> طبیعی‌تر است.</p></div>
+<div class="card"><h3>جایی که فارسی کمک می‌کند</h3><p>در فارسی هم فعل آخر جمله می‌آید: «سعی می‌کنم هر روز کمی آلمانی <strong>بخوانم</strong>» و <span class="de">… jeden Tag ein bisschen Deutsch zu lesen</span>. ترتیب بخش دوم تقریباً همان است.</p></div>
+</section>
+
+<section>
+<h2>۹. جایی که تصویر کم می‌آورد</h2>
+<div class="card"><h3>گاهی راننده طرف مقابل است</h3><div class="pair">Ich bitte dich, leise <b class="c0">zu</b> <b class="c2">sein</b>.<span class="muted tr">ازت خواهش می‌کنم ساکت باشی.</span></div><p>با <span class="de">bitten, empfehlen, helfen, erlauben, verbieten</span> بخش اول آن شخص را نام می‌برد (<span class="de">dich, mir</span>) و کار دوم را هم او انجام می‌دهد. باز هم از بخش اول معلوم است، پس <span class="de">zu</span> درست است.</p></div>
+<div class="card"><h3 class="de">helfen, lernen, brauchen</h3><p><span class="de">helfen</span> و <span class="de">lernen</span> دوحالته‌اند: کوتاه که باشد معمولاً بدون <span class="de">zu</span> (<span class="de">Ich lerne schwimmen</span>) و بلند که باشد با <span class="de">zu</span>. <span class="de">nicht brauchen</span> در نوشتار <span class="de">zu</span> می‌گیرد، ولی خیلی‌ها در گفتار آن را می‌اندازند.</p></div>
+<div class="card"><h3 class="de">haben + zu, sein + zu</h3><div class="pair">Ich habe viel <b class="c0">zu</b> <b class="c2">tun</b>.<span class="muted tr">خیلی کار دارم.</span>Das ist nicht <b class="c0">zu</b> <b class="c2">glauben</b>.<span class="muted tr">باورکردنی نیست.</span></div><p>این‌ها را یک‌جا یاد بگیر: <span class="de">haben + zu</span> نزدیک به «باید» است و <span class="de">sein + zu</span> نزدیک به «می‌شود» یا «باید انجام شود».</p></div>
+<div class="card"><h3>ویرگول</h3><p>قبل از بخش zu‌دار ویرگول بگذار. اگر بعد از فعل فقط <span class="de">zu</span> و خود فعل آمده باشد (<span class="de">Ich versuche zu schlafen</span>)، می‌توانی نگذاری. با <span class="de">um, ohne, statt</span> همیشه لازم است.</p></div>
+<div class="card"><h3>zu کارهای دیگری هم دارد</h3><p><span class="de">zu dir</span> (پیش تو)، <span class="de">zu teuer</span> (زیادی گران) و <span class="de">Tür zu!</span> (در را ببند!) ربطی به این بحث ندارند. آزمونش: آیا درست بعد از <span class="de">zu</span> یک مصدر، آخرِ آن بخش، آمده است؟</p></div>
+</section>
+
+<section>
+<h2>۱۰. ۳۵ شروع جمله، هرکدام با دلیلش</h2>
+<input class="vsearch" id="vsearch" type="search" placeholder="versuchen, وقت, …" aria-label="جست‌وجو">
+<div class="seg" id="vfilter" role="group" aria-label="فیلتر"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</section>
+
+<section>
+<h2>۱۱. تمرین: قلاب یا بی‌قلاب؟</h2>
+<p>قبل از انتخاب به بخش اول نگاه کن. فعل دوم سوار ماشین است یا یدک کشیده می‌شود؟</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>۱۲. خودآزمایی</h2>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note"><p><strong>کل نقشه:</strong> <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">قاب جمله</a> به هر جمله یک فعل صرف‌شده می‌دهد و بقیه را آخر می‌گذارد. <span class="de">weil</span> و <span class="de">dass</span> تریلیِ راننده‌دار می‌کشند و <span class="de">zu</span> تریلیِ بی‌راننده. <a class="topic-link" href="/app/learn/de/separable-verbs" target="_top">فعل‌های جداشدنی</a> هم نشان می‌دهند <span class="de">zu</span> کجای کلمه جا می‌گیرد.</p></div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+ "first": {
+  "versuche": [
+   "بخش اول کامل است ولی «چه کاری؟» باز مانده، و هر دو کار را من می‌کنم. قلابِ <b class=\"c0 de\">zu</b> لازم است.",
+   "سعی می‌کنم بیشتر آلمانی حرف بزنم."
+  ],
+  "muss": [
+   "فعل وجهی فعل دوم را سوار می‌کند. قلاب نداریم.",
+   "باید بیشتر آلمانی حرف بزنم."
+  ],
+  "wichtig": [
+   "چی مهم است؟ بخش zu‌دار جواب می‌دهد. اسم شخص خاصی هم نیامده.",
+   "مهم است که آدم بیشتر آلمانی حرف بزند."
+  ],
+  "lust": [
+   "حوصله‌ی چی؟ اسم یک سؤال باز می‌گذارد، پس <b class=\"c0 de\">zu</b>.",
+   "دلم می‌خواهد بیشتر آلمانی حرف بزنم."
+  ],
+  "werde": [
+   "werden آینده می‌سازد و مثل فعل وجهی رفتار می‌کند. قلاب نداریم.",
+   "بیشتر آلمانی حرف خواهم زد."
+  ],
+  "um": [
+   "برای چه؟ هدف، اولِ بخش دوم برچسب <b class=\"c0 de\">um</b> می‌گیرد و <b class=\"c0 de\">zu</b> قبل از فعل می‌آید.",
+   "به این دوره می‌روم تا بیشتر آلمانی حرف بزنم."
+  ],
+  "dass": [
+   "من می‌خواهم، ولی تو انجام می‌دهی. راننده‌ی تازه dass و فعل صرف‌شده می‌خواهد. (بدون «تو»، فعل سوار möchte می‌شود: <span class=\"de\">Ich möchte mehr Deutsch sprechen.</span>)",
+   "دلم می‌خواهد تو بیشتر آلمانی حرف بزنی."
+  ]
+ },
+ "formWhy": {
+  "plain": "فعل ساده است: <b class=\"c0 de\">zu</b> جلوی آن و جدا نوشته می‌شود.",
+  "sep": "پیشوند جداشدنی است، پس <b class=\"c0 de\">zu</b> بین پیشوند و فعل می‌نشیند و همه یک کلمه می‌شود.",
+  "insep": "این پیشوندها (<span class=\"de\">be-, ver-, er-, ent-, zer-, ge-</span>) هیچ‌وقت جدا نمی‌شوند، پس <b class=\"c0 de\">zu</b> جلو می‌ماند و جدا نوشته می‌شود.",
+  "two": "دو کلمه است: <b class=\"c0 de\">zu</b> قبل از کلمه‌ی دوم، یعنی فعل اصلی، می‌آید."
+ },
+ "formTr": {
+  "üben": "تمرین کردن",
+  "anrufen": "زنگ زدن",
+  "aufstehen": "بلند شدن، بیدار شدن",
+  "verstehen": "فهمیدن",
+  "einkaufen": "خرید کردن",
+  "bezahlen": "پرداختن",
+  "zuhören": "گوش دادن",
+  "zurückkommen": "برگشتن",
+  "sein": "بودن",
+  "spazieren gehen": "قدم زدن"
+ },
+ "items": {
+  "wichtig": [
+   "مهم است",
+   "چی مهم است؟ کل بخش zu‌دار فاعل واقعی است؛ es فقط جا نگه داشته.",
+   "مهم است که مرتب تمرین کنی."
+  ],
+  "schwer": [
+   "سخت است",
+   "چی سخت است؟ بیدار شدن. aufstehen جداشدنی است، پس zu وسط می‌آید.",
+   "این‌قدر زود بیدار شدن سخت است."
+  ],
+  "schoen": [
+   "قشنگ است، خوب است",
+   "چی خوب است؟ بخش دوم می‌گوید. wiedersehen جداشدنی است.",
+   "چه خوب که دوباره می‌بینمت."
+  ],
+  "moeglich": [
+   "ممکن است",
+   "چی ممکن است؟ راننده‌ای نام برده نشده: هر کسی می‌تواند.",
+   "می‌شود آنلاین پرداخت کرد."
+  ],
+  "verboten": [
+   "ممنوع است",
+   "چی ممنوع است؟ برای همه است، پس فاعل لازم ندارد.",
+   "سیگار کشیدن اینجا ممنوع است."
+  ],
+  "gesund": [
+   "سالم است",
+   "چی سالم است؟ بخش zu‌دار فاعل است.",
+   "زیاد آب خوردن برای سلامتی خوب است."
+  ],
+  "versuchen": [
+   "سعی کردن",
+   "سعی در چه کاری؟ همان کسی که سعی می‌کند، می‌خواند.",
+   "سعی می‌کنم بیشتر بخوانم."
+  ],
+  "anfangen": [
+   "شروع کردن",
+   "شروعِ چه کاری؟ یک نفر، دو کار.",
+   "دارم یادگیری آلمانی را شروع می‌کنم."
+  ],
+  "aufhoeren": [
+   "دست کشیدن، ترک کردن",
+   "دست کشیدن از چه کاری؟ فاعل یکی است. auf مال aufhören است، نه rauchen.",
+   "سیگار را ترک کرده است."
+  ],
+  "vergessen": [
+   "فراموش کردن",
+   "چه کاری را؟ من یادم رفت و من باید زنگ می‌زدم.",
+   "یادم رفت بهت زنگ بزنم."
+  ],
+  "hoffen": [
+   "امیدوار بودن",
+   "امید به چه کاری؟ من امیدوارم و من می‌بینم. اگر کس دیگری انجام دهد، dass.",
+   "امیدوارم زود ببینمت."
+  ],
+  "planen": [
+   "برنامه داشتن",
+   "برنامه‌ی چه کاری؟ ما برنامه داریم و ما می‌رویم.",
+   "برنامه داریم تابستان به وین برویم."
+  ],
+  "vorhaben": [
+   "قصد داشتن",
+   "معنایش نزدیک wollen است، ولی فعل وجهی نیست، پس قلاب می‌خواهد.",
+   "قصد دارم فردا خرید کنم."
+  ],
+  "versprechen": [
+   "قول دادن",
+   "قولِ چه کاری؟ خودش قول می‌دهد و خودش می‌آید.",
+   "قول می‌دهد سر وقت بیاید."
+  ],
+  "freuen": [
+   "خوشحال بودن",
+   "از چه کاری؟ kennenlernen جداشدنی است، پس zu وسط می‌آید.",
+   "از آشنایی با شما خوشحالم."
+  ],
+  "bitten": [
+   "از کسی خواهش کردن",
+   "راننده dich است که در بخش اول نام برده شده.",
+   "ازت خواهش می‌کنم ساکت باشی."
+  ],
+  "empfehlen": [
+   "به کسی توصیه کردن",
+   "راننده mir است: من باید بیشتر بخوابم.",
+   "دکتر به من توصیه می‌کند بیشتر بخوابم."
+  ],
+  "brauchen": [
+   "لازم نبودن",
+   "جای nicht müssen می‌نشیند، ولی در آلمانی معیار zu را نگه می‌دارد. در گفتار خیلی وقت‌ها می‌افتد.",
+   "امروز لازم نیست آشپزی کنی."
+  ],
+  "zeit": [
+   "وقت داشتن",
+   "وقتِ چه کاری؟ اسم سؤال را باز می‌گذارد.",
+   "وقت ندارم هر روز آشپزی کنم."
+  ],
+  "lust": [
+   "حوصله داشتن",
+   "حوصله‌ی چه کاری؟ برای پیشنهاد دادن خیلی رایج است.",
+   "حوصله داری برویم سینما؟"
+  ],
+  "angst": [
+   "ترسیدن",
+   "ترس از چه کاری؟ من می‌ترسم و من ممکن است اشتباه کنم.",
+   "می‌ترسم اشتباه کنم."
+  ],
+  "probleme": [
+   "مشکل داشتن",
+   "مشکل در چه کاری؟ ver- جدا نمی‌شود، پس zu جلو می‌ماند.",
+   "در فهمیدن حرفش مشکل دارم."
+  ],
+  "moeglichkeit": [
+   "امکان داشتن",
+   "امکانِ چه کاری؟ بخش zu‌دار اسم را توضیح می‌دهد.",
+   "اینجا امکانش را داری که آلمانی حرف بزنی."
+  ],
+  "idee": [
+   "فکر خوبی است",
+   "فکرِ چه کاری؟ بخش zu‌دار محتوای فکر است.",
+   "فکر خوبی است که تاکسی بگیریم."
+  ],
+  "um": [
+   "برای اینکه",
+   "جوابِ «برای چه؟». راننده‌ی هر دو بخش یکی است؛ وگرنه damit.",
+   "آلمانی یاد می‌گیرم تا در برلین کار کنم."
+  ],
+  "ohne": [
+   "بدون اینکه",
+   "کار دوم اتفاق نمی‌افتد. راننده یکی است.",
+   "بدون اینکه چیزی بگوید می‌رود."
+  ],
+  "statt": [
+   "به‌جای اینکه",
+   "کار دوم با کار دیگری عوض شده. راننده یکی است.",
+   "به‌جای درس خواندن می‌خوابد."
+  ],
+  "muessen": [
+   "باید، مجبور بودن",
+   "فعل وجهی: فعل دوم سوار است، قلاب نداریم.",
+   "امروز باید کار کنم."
+  ],
+  "koennen": [
+   "توانستن",
+   "فعل وجهی، بدون قلاب.",
+   "خوب شنا بلدم."
+  ],
+  "moechten": [
+   "خواستن (مؤدبانه)",
+   "فعل وجهی، بدون قلاب.",
+   "می‌خواهم یک قهوه بخورم."
+  ],
+  "werden": [
+   "ساختن آینده",
+   "همراه مصدر آینده می‌سازد. anrufen هم یک‌تکه می‌ماند.",
+   "فردا بهت زنگ می‌زنم."
+  ],
+  "gehen": [
+   "رفتن (برای کاری)",
+   "با فعل‌های حرکتی، فعالیت مستقیم می‌چسبد.",
+   "امروز می‌رویم خرید."
+  ],
+  "hoeren": [
+   "دیدن، شنیدن",
+   "خودِ کار را مستقیم حس می‌کنی و شخص آکوزاتیو است (dich).",
+   "صدای آواز خواندنت را می‌شنوم."
+  ],
+  "lassen": [
+   "دادن که کاری انجام شود؛ گذاشتن",
+   "مثل فعل وجهی رفتار می‌کند.",
+   "ماشینم را می‌دهم تعمیر کنند."
+  ],
+  "bleiben": [
+   "ماندن",
+   "با حالت‌هایی مثل sitzen، stehen و liegen بدون zu.",
+   "لطفاً نشسته بمان!"
+  ]
+ },
+ "groups": {
+  "adj": "es ist …",
+  "verb": "فعل‌ها",
+  "noun": "اسم‌ها",
+  "link": "um / ohne / statt",
+  "none": "بدون zu"
+ },
+ "drillWhy": [
+  "muss فعل وجهی است: سوار، بدون قلاب.",
+  "versuchen یدک می‌کشد و aufstehen جداشدنی است: <span class=\"de\">auf-zu-stehen</span>، یک کلمه.",
+  "چی مهم است؟ بخش zu‌دار.",
+  "kannst فعل وجهی است، حتی اگر بینشان کلمه‌های دیگری باشد.",
+  "حوصله‌ی چه کاری؟ ausgehen جداشدنی است، پس zu وسط می‌آید.",
+  "چه کاری را فراموش کردم؟ قلاب لازم است.",
+  "gehen + فعالیت: بدون zu.",
+  "ver- جدا نمی‌شود، پس zu جلو و جدا می‌ماند.",
+  "برای چه؟ هدف um … zu می‌خواهد.",
+  "کار دوم اتفاق نیفتاد: ohne … zu.",
+  "lassen فعل دوم را سوار می‌کند.",
+  "wiedersehen جداشدنی است: <span class=\"de\">wieder-zu-sehen</span>."
+ ],
+ "drillTr": [
+  "فردا باید زود بیدار شوم.",
+  "سعی می‌کنم فردا زود بیدار شوم.",
+  "مهم است که مرتب تمرین کنی.",
+  "می‌شود لطفاً کمکم کنی؟",
+  "حوصله داری امشب برویم بیرون؟",
+  "یادم رفت نان بخرم.",
+  "امروز می‌رویم شنا.",
+  "فهمیدن حرفش سخت است.",
+  "آلمانی یاد می‌گیرم تا در وین درس بخوانم.",
+  "بدون اینکه چیزی بگوید رفت.",
+  "گوشی‌ام را می‌دهم تعمیر کنند.",
+  "خوشحالم که دوباره می‌بینمت."
+ ],
+ "quizWhy": [
+  "دو راننده داریم (من امیدوارم، تو می‌آیی)، پس dass و فعل صرف‌شده.",
+  "will فعل وجهی است: بدون zu.",
+  "aufräumen جداشدنی است: <span class=\"de\">auf-zu-räumen</span>، یک کلمه.",
+  "هدف um … zu می‌خواهد. für اسم می‌خواهد، نه فعل.",
+  "zu + فعل همیشه آخر است؛ jeden Tag قبل از آن می‌آید.",
+  "راننده از بخش اول معلوم است، پس ich تکرار نمی‌شود.",
+  "verstehen جداشدنی نیست: zu verstehen.",
+  "um … zu فاعل جدا نمی‌پذیرد. با du باید damit بیاوری."
+ ],
+ "quizTr": [
+  "امیدوارم زود بیایی.",
+  "می‌خواهم آلمانی یاد بگیرم.",
+  "وقت ندارم اتاق را مرتب کنم.",
+  "اینجا هستم تا آلمانی یاد بگیرم.",
+  "مهم است که هر روز تمرین کنی.",
+  "امیدوارم زود ببینمت.",
+  "سعی می‌کنم حرفت را بفهمم.",
+  "یک بار دیگر توضیح می‌دهم تا بفهمی."
+ ],
+ "ui": {
+  "all": "همه",
+  "count": "{n} مورد",
+  "next": "بعدی",
+  "again": "دوباره از اول",
+  "drillCount": "{i} از {n} · درست: {s}",
+  "final": "نتیجه: {s} از {n}",
+  "pick": "یکی را انتخاب کن.",
+  "which": "کدام جمله درست است؟",
+  "tryAgain": "نه کاملاً. کار دوم را چه کسی انجام می‌دهد و فعل کجا ایستاده؟"
+ }
+};
+</script>
+<script src="/topics/de/infinitive-zu.js"></script>
+</body>
+</html>

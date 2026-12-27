@@ -14,6 +14,7 @@ import {
   type WordOrder,
   type WordOrderGroup,
 } from "../auth/api";
+import { topicForHint } from "../lib/hintTopics";
 import { detectArticle } from "../lib/article";
 import { CARD_TYPES, isWordType } from "../lib/cardTypes";
 import { getTranslateLang, setTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
@@ -170,7 +171,11 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
           return !h.explanation && got ? { ...h, explanation: got.explanation } : h;
         });
         for (const g of r.grammar_hints) {
-          if (!merged.some((h) => h.pattern === g.pattern)) merged.push(g);
+          // The learner's own wording for the same structure is enough.
+          const topic = topicForHint(g.pattern);
+          if (!merged.some((h) => h.pattern === g.pattern || (topic && topicForHint(h.pattern) === topic))) {
+            merged.push(g);
+          }
         }
         hintPatch.grammar_hints = merged;
         if (r.front) hintPatch.front = r.front;

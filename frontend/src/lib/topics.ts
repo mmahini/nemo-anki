@@ -101,6 +101,19 @@ export const TOPICS: Topic[] = [
       fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. آزمایشگاه فعل، جفت‌های متضاد، جای پیشوند در جمله و ۷۱ فعل، هرکدام با دلیلش.",
     },
   },
+  {
+    slug: "infinitive-zu",
+    language: "de",
+    level: "A2–B1",
+    title: {
+      en: "zu + infinitive: the hook for a second verb",
+      fa: "zu + مصدر: قلابِ فعل دوم",
+    },
+    summary: {
+      en: "Es ist wichtig, regelmäßig zu üben: when a second verb needs zu, when it doesn't, where zu sits (anzurufen), and how to choose between zu, um … zu and dass. With 35 sentence openers and drills.",
+      fa: "Es ist wichtig, regelmäßig zu üben: فعل دوم کی zu می‌خواهد و کی نه، جای zu کجاست (anzurufen)، و انتخاب بین zu، um … zu و dass. با ۳۵ شروع جمله و تمرین.",
+    },
+  },
 ];
 
 export function findTopic(language: string, slug: string): Topic | undefined {

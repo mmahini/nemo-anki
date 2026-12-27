@@ -34,6 +34,7 @@ from .gemini import (
     writing_topic,
 )
 from .safe_fetch import ImageFetchError, ImageTooLargeError, UnsafeUrlError, fetch_image_safely, normalize_image
+from .zu_infinitive import add_zu_hint
 
 
 class ParseRequestSerializer(serializers.Serializer):
@@ -105,6 +106,10 @@ class EnrichView(AiQuotaMixin, APIView):
             result["grammar_hints"] = explain_grammar_hints(
                 front, patterns, data["language"], data["back_language"]
             )
+        if data["language"] == "de" and result.get("card_type", data["card_type"]) == "sentence":
+            hints = add_zu_hint(result.get("grammar_hints") or [], front, data["back_language"])
+            if hints:
+                result["grammar_hints"] = hints
         return Response(result, status=status.HTTP_200_OK)
 
 

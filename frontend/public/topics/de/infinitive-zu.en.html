@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zu + infinitive: the hook for a second verb</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--k0) 8%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.lab { display: flex; flex-direction: column; gap: 12px; }
+.lab .out { display: flex; flex-direction: column; gap: 10px; min-height: 9em; }
+.ex { font-family: var(--de); direction: ltr; text-align: left; }
+.ex.big { font-size: 1.15rem; font-weight: 600; }
+.center, :root[dir="rtl"] .tr.center { text-align: center; }
+.pair .tr { display: block; font-family: var(--ui); }
+.pair b.c2, .ex b.c2, .say b.c2 { color: var(--kl); }
+.qopts { flex-direction: column; align-items: stretch; direction: ltr; }
+.q .qopts button { font-family: var(--de); text-align: left; }
+.drill .opts { flex-wrap: wrap; }
+.fig .nodriver { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.fig .driver { fill: var(--ink); }
+.fig .hook { stroke: var(--k0); stroke-width: 3; }
+#vfilter { direction: ltr; }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">German grammar · a second verb (Infinitiv mit zu)</p>
+<h1>When does a second verb need zu?</h1>
+<p class="lead">English says "I want <strong>to</strong> learn" and "I try <strong>to</strong> learn", so learners put <span class="de">zu</span> in both and get <span class="de">Ich will zu lernen</span>, which is wrong. A list of "verbs with zu" doesn't help for long. One picture does: <strong>the second verb is a trailer with no driver, and <span class="de">zu</span> is the hook that couples it to the car.</strong></p>
+</header>
+
+<section>
+<h2>The whole picture in three images</h2>
+<div class="figs">
+<figure class="fig" style="margin:0"><svg viewBox="0 0 320 92" aria-hidden="true"><path class="car" d="M8 66V44q0-6 6-7l22-3 16-16q4-4 10-4h50q6 0 10 5l14 15h8q8 0 8 8v24z"/><circle class="driver" cx="100" cy="26" r="6"/><circle class="wheel" cx="38" cy="68" r="9"/><circle class="wheel" cx="120" cy="68" r="9"/><text class="plate-t" x="80" y="52">Ich muss … üben</text></svg><figcaption><strong>One car, no hook.</strong> A modal verb takes the second verb on board. Nothing is towed, so there is no <span class="de">zu</span>.</figcaption></figure>
+<figure class="fig" style="margin:0"><svg viewBox="0 0 320 92" aria-hidden="true"><path class="car" d="M8 66V44q0-6 6-7l22-3 16-16q4-4 10-4h50q6 0 10 5l14 15h8q8 0 8 8v24z"/><circle class="driver" cx="100" cy="26" r="6"/><circle class="wheel" cx="38" cy="68" r="9"/><circle class="wheel" cx="120" cy="68" r="9"/><text class="plate-t" x="80" y="52">Ich versuche,</text><path class="hook" d="M152 60h34"/><text class="t0" x="169" y="46">zu</text><rect class="trailer" x="186" y="16" width="128" height="50" rx="12"/><circle class="nodriver" cx="204" cy="30" r="6"/><text class="plate-t" x="256" y="31">mehr …</text><text class="t2" x="250" y="52">lesen</text><circle class="wheel" cx="250" cy="68" r="9"/></svg><figcaption><strong class="c0">A trailer with no driver.</strong> The first part is a complete car. The second action has no subject of its own (the empty seat), so <span class="de">zu</span> hooks it on. <span class="de">Ich versuche, mehr zu lesen.</span></figcaption></figure>
+<figure class="fig" style="margin:0"><svg viewBox="0 0 320 92" aria-hidden="true"><path class="car" d="M8 66V44q0-6 6-7l22-3 16-16q4-4 10-4h50q6 0 10 5l14 15h8q8 0 8 8v24z"/><circle class="driver" cx="100" cy="26" r="6"/><circle class="wheel" cx="38" cy="68" r="9"/><circle class="wheel" cx="120" cy="68" r="9"/><text class="plate-t" x="80" y="52">Ich hoffe,</text><path class="hitch" d="M152 60h34"/><text class="t2" x="169" y="46">dass</text><rect class="trailer" x="186" y="16" width="128" height="50" rx="12"/><circle class="driver" cx="204" cy="30" r="6"/><text class="plate-t" x="256" y="31">du …</text><text class="t2" x="250" y="52">kommst</text><circle class="wheel" cx="250" cy="68" r="9"/></svg><figcaption><strong class="c2">A trailer with its own driver.</strong> Someone else does the second action, so it needs a full clause with <span class="de">dass</span>. <span class="de">Ich hoffe, dass du kommst.</span></figcaption></figure>
+</div>
+<p class="muted">Amber is the hook (<span class="de">zu, um, ohne, statt</span>), red is the verb, and purple is a separable prefix.</p>
+</section>
+
+<section>
+<h2>1. The formula</h2>
+<div class="note"><p><strong>First part, … <span class="c0 de">zu</span> + <span class="c2">infinitive</span> at the very end.</strong></p></div>
+<div class="pair">Es ist wichtig, regelmäßig <b class="c0">zu</b> <b class="c2">üben</b>.<span class="muted tr">It's important to practise regularly.</span>Ich versuche, jeden Tag ein bisschen Deutsch <b class="c0">zu</b> <b class="c2">lesen</b>.<span class="muted tr">I try to read a little German every day.</span></div>
+<p>Two things follow from the picture. The verb stays an <strong>infinitive</strong>, because with no driver there is nobody to conjugate it for. And it stands <strong>last</strong>, because that is a German verb's home position (see <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">the sentence frame</a>). Everything else, such as <span class="de">regelmäßig</span> or <span class="de">jeden Tag</span>, goes before <span class="de">zu</span>.</p>
+</section>
+
+<section>
+<h2>2. Try it: same action, different first part</h2>
+<p>Change only the first part and watch the hook appear and disappear.</p>
+<div class="card lab"><div class="seg" id="firstPick" role="group" aria-label="First part"></div><div class="out" id="firstOut" aria-live="polite"></div></div>
+</section>
+
+<section>
+<h2>3. Which first parts tow a trailer?</h2>
+<p>The ones that leave a question open. <span class="de">Es ist wichtig</span>: <em>what</em> is? <span class="de">Ich versuche</span>: <em>what</em>? <span class="de">Ich habe keine Zeit</span>: <em>for what</em>? The zu-part is the answer. There are three common kinds:</p>
+<div class="card"><h3>es ist + adjective</h3><div class="pair">Es ist schwer, Deutsch <b class="c0">zu</b> <b class="c2">lernen</b>.<span class="muted tr">It's hard to learn German.</span></div><p><span class="de">Es</span> only keeps the seat warm. The real subject is the zu-part: learning German is what's hard.</p></div>
+<div class="card"><h3>a verb about plans, tries and feelings</h3><div class="pair">Ich habe vergessen, Brot <b class="c0">zu</b> <b class="c2">kaufen</b>.<span class="muted tr">I forgot to buy bread.</span></div><p><span class="de">versuchen, anfangen, aufhören, vergessen, hoffen, planen, vorhaben</span></p></div>
+<div class="card"><h3>a noun, often with haben</h3><div class="pair">Ich habe keine Lust, heute <b class="c0">zu</b> <b class="c2">kochen</b>.<span class="muted tr">I don't feel like cooking today.</span></div><p><span class="de">Zeit, Lust, Angst, Probleme, die Möglichkeit, eine Idee</span></p></div>
+</section>
+
+<section>
+<h2>4. Where zu sits in the word</h2>
+<p><span class="de">zu</span> always stands directly before the <strong>basic verb</strong>. A separable prefix is in front of that, so <span class="de">zu</span> lands in the middle and it all becomes one word. It is the same slot as <span class="de">ge</span> in the Perfekt: <span class="de">an-ge-rufen, an-zu-rufen</span>.</p>
+<div class="card lab"><div class="seg" id="formPick" role="group" aria-label="Verb"></div><div class="out" id="formOut" aria-live="polite" style="min-height:7em"></div></div>
+<p>Not sure if a prefix is separable? See <a class="topic-link" href="/app/learn/de/separable-verbs" target="_top">separable verbs</a>.</p>
+</section>
+
+<section>
+<h2>5. When there is no zu</h2>
+<p>A small, closed group takes the second verb on board without a hook. Learn this short list, and use <span class="de">zu</span> for the rest.</p>
+<div class="scroll"><table><tbody>
+<tr><th>Modal verbs</th><td class="de">können, müssen, wollen, sollen, dürfen, möchten<br>Ich will Deutsch <b class="c2">lernen</b>.</td></tr>
+<tr><th>Future and polite forms</th><td class="de">werden, würde<br>Ich werde dich <b class="c2">anrufen</b>.</td></tr>
+<tr><th>Movement</th><td class="de">gehen, fahren, kommen<br>Ich gehe <b class="c2">schwimmen</b>.</td></tr>
+<tr><th>Senses</th><td class="de">sehen, hören<br>Ich höre dich <b class="c2">singen</b>.</td></tr>
+<tr><th>lassen, bleiben</th><td class="de">Ich lasse mein Auto <b class="c2">reparieren</b>.<br>Bleib <b class="c2">sitzen</b>!</td></tr>
+</tbody></table></div>
+<p>The contrast that proves it: the same wish, with and without a hook.</p>
+<div class="pair">Ich will nach Wien <b class="c2">fahren</b>.<span class="muted tr">I want to go to Vienna. (modal: on board)</span>Ich habe vor, nach Wien <b class="c0">zu</b> <b class="c2">fahren</b>.<span class="muted tr">I'm planning to go to Vienna. (towed)</span></div>
+</section>
+
+<section>
+<h2>6. A label on the hook: um, ohne, statt</h2>
+<p><span class="de">zu</span> alone only says "this belongs to that". Put a word at the front of the trailer and it also says <em>how</em> they belong together:</p>
+<div class="pair">Ich lerne Deutsch, <b class="c0">um</b> in Berlin <b class="c0">zu</b> <b class="c2">arbeiten</b>.<span class="muted tr">um = the goal: in order to work in Berlin</span>Er geht, <b class="c0">ohne</b> etwas <b class="c0">zu</b> <b class="c2">sagen</b>.<span class="muted tr">ohne = it doesn't happen: without saying anything</span><b class="c0">Statt</b> <b class="c0">zu</b> <b class="c2">lernen</b>, schläft er.<span class="muted tr">statt = the other option: instead of studying, he sleeps</span></div>
+<p>Is it an answer to <strong>what?</strong> Then plain <span class="de">zu</span>. Is it an answer to <strong>what for?</strong> Then <span class="de">um … zu</span>.</p>
+<div class="pair">Ich versuche, Geld <b class="c0">zu</b> <b class="c2">sparen</b>.<span class="muted tr">I'm trying (what?) to save money.</span>Ich koche zu Hause, <b class="c0">um</b> Geld <b class="c0">zu</b> <b class="c2">sparen</b>.<span class="muted tr">I cook at home (what for?) to save money.</span></div>
+</section>
+
+<section>
+<h2>7. zu or dass? Ask who is driving</h2>
+<p>Same driver in both parts: <span class="de">zu</span>. A new driver: a full clause with <span class="de">dass</span> (or <span class="de">damit</span> for a goal).</p>
+<div class="pair">Ich hoffe, dich bald <b class="c0">zu</b> <b class="c2">sehen</b>.<span class="muted tr">I hope to see you soon. (I hope, I see)</span>Ich hoffe, dass <b>du</b> bald <b class="c2">kommst</b>.<span class="muted tr">I hope you come soon. (I hope, you come)</span></div>
+<div class="pair">Ich spreche langsam, <b class="c0">um</b> keine Fehler <b class="c0">zu</b> <b class="c2">machen</b>.<span class="muted tr">I speak slowly so as not to make mistakes. (I, I)</span>Ich spreche langsam, damit <b>du</b> mich <b class="c2">verstehst</b>.<span class="muted tr">I speak slowly so that you understand me. (I, you)</span></div>
+<p>After <span class="de">es ist wichtig</span> there is no particular driver, so <span class="de">zu</span> means "for anyone". To say who, use <span class="de">dass</span>: <span class="de">Es ist wichtig, dass du regelmäßig übst.</span></p>
+</section>
+
+<section>
+<h2>8. Traps for English speakers</h2>
+<div class="card"><h3>"to" is not always zu</h3><p class="no">Ich möchte zu gehen.</p><p class="ok">Ich möchte <b class="c2">gehen</b>.</p><p>"I want to", "I have to" and "I'm going to" are modal verbs or <span class="de">werden</span> in German, so there is no hook.</p></div>
+<div class="card"><h3>English puts "to …" first, German puts it last</h3><p class="no">Es ist wichtig, zu trinken viel Wasser.</p><p class="ok">Es ist wichtig, viel Wasser <b class="c0">zu</b> <b class="c2">trinken</b>.</p></div>
+<div class="card"><h3>"-ing" often becomes zu</h3><p class="ok">Er geht, <b class="c0">ohne</b> etwas <b class="c0">zu</b> <b class="c2">sagen</b>.</p><p class="ok">Ich habe aufgehört <b class="c0">zu</b> <b class="c2">rauchen</b>.</p><p>"without say<strong>ing</strong>", "stopped smok<strong>ing</strong>": German has no -ing form here.</p></div>
+<div class="card"><h3>"I want you to …"</h3><p class="no">Ich will dich zu kommen.</p><p class="ok">Ich will, dass du <b class="c2">kommst</b>.</p><p>There's a new driver, so <span class="de">dass</span>.</p></div>
+</section>
+
+<section>
+<h2>9. Where the picture stops</h2>
+<div class="card"><h3>Sometimes the driver is the other person</h3><div class="pair">Ich bitte dich, leise <b class="c0">zu</b> <b class="c2">sein</b>.<span class="muted tr">I'm asking you to be quiet.</span></div><p>With <span class="de">bitten, empfehlen, helfen, erlauben, verbieten</span> the first part names the person (<span class="de">dich, mir</span>), and that person does the second action. They are still known from the first part, so <span class="de">zu</span> works.</p></div>
+<div class="card"><h3>helfen, lernen, brauchen</h3><p><span class="de">helfen</span> and <span class="de">lernen</span> go both ways: usually no <span class="de">zu</span> when short (<span class="de">Ich lerne schwimmen</span>), and <span class="de">zu</span> when the second part is long. <span class="de">nicht brauchen</span> takes <span class="de">zu</span> in writing, though many people drop it when speaking.</p></div>
+<div class="card"><h3>haben + zu, sein + zu</h3><div class="pair">Ich habe viel <b class="c0">zu</b> <b class="c2">tun</b>.<span class="muted tr">I have a lot to do.</span>Das ist nicht <b class="c0">zu</b> <b class="c2">glauben</b>.<span class="muted tr">That's unbelievable.</span></div><p>Learn these as chunks: <span class="de">haben + zu</span> is close to "must", <span class="de">sein + zu</span> to "can be done" or "must be done".</p></div>
+<div class="card"><h3>The comma</h3><p>Put a comma before the zu-part. With only <span class="de">zu</span> + verb after a verb (<span class="de">Ich versuche zu schlafen</span>) you can leave it out. With <span class="de">um, ohne, statt</span> it is always there.</p></div>
+<div class="card"><h3>zu has other jobs</h3><p><span class="de">zu dir</span> (to you), <span class="de">zu teuer</span> (too expensive) and <span class="de">Tür zu!</span> (shut the door) have nothing to do with this. The test: is there an infinitive right after <span class="de">zu</span>, at the end of its part?</p></div>
+</section>
+
+<section>
+<h2>10. 35 sentence openers, each with its why</h2>
+<input class="vsearch" id="vsearch" type="search" placeholder="versuchen, time, …" aria-label="Search">
+<div class="seg" id="vfilter" role="group" aria-label="Filter"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</section>
+
+<section>
+<h2>11. Practice: hook or no hook?</h2>
+<p>Look at the first part before you choose. Is the second verb on board, or is it being towed?</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>12. Check yourself</h2>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note"><p><strong>The whole map:</strong> <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">the sentence frame</a> gives each clause one conjugated verb and puts the rest at the end. <span class="de">weil</span> and <span class="de">dass</span> tow a trailer with a driver, and <span class="de">zu</span> tows one without. <a class="topic-link" href="/app/learn/de/separable-verbs" target="_top">Separable verbs</a> show you where <span class="de">zu</span> fits inside the word.</p></div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+ "first": {
+  "versuche": [
+   "The first part is complete but leaves “what?” open, and I do both. The hook <b class=\"c0\">zu</b> is needed.",
+   "I try to speak more German."
+  ],
+  "muss": [
+   "A modal verb takes the second verb on board. No hook.",
+   "I have to speak more German."
+  ],
+  "wichtig": [
+   "What is important? The zu-part answers. No particular person is named.",
+   "It's important to speak more German."
+  ],
+  "lust": [
+   "Lust for what? The noun leaves a question open, so <b class=\"c0\">zu</b>.",
+   "I feel like speaking more German."
+  ],
+  "werde": [
+   "werden builds the future and works like a modal verb. No hook.",
+   "I will speak more German."
+  ],
+  "um": [
+   "What for? The goal gets the label <b class=\"c0\">um</b> at the front and <b class=\"c0\">zu</b> before the verb.",
+   "I'm taking the course to speak more German."
+  ],
+  "dass": [
+   "I want it, but you do it. A new driver needs dass and a conjugated verb. (Without “du”, möchte takes the verb on board: Ich möchte mehr Deutsch sprechen.)",
+   "I'd like you to speak more German."
+  ]
+ },
+ "formWhy": {
+  "plain": "A simple verb: <b class=\"c0\">zu</b> stands in front, as a separate word.",
+  "sep": "The prefix is separable, so <b class=\"c0\">zu</b> goes between the prefix and the verb, all in one word.",
+  "insep": "The prefix (be-, ver-, er-, ent-, zer-, ge-) never comes off, so <b class=\"c0\">zu</b> stays in front, as a separate word.",
+  "two": "Two words: <b class=\"c0\">zu</b> stands before the second one, the real verb."
+ },
+ "formTr": {
+  "üben": "to practise",
+  "anrufen": "to call",
+  "aufstehen": "to get up",
+  "verstehen": "to understand",
+  "einkaufen": "to go shopping",
+  "bezahlen": "to pay",
+  "zuhören": "to listen",
+  "zurückkommen": "to come back",
+  "sein": "to be",
+  "spazieren gehen": "to go for a walk"
+ },
+ "items": {
+  "wichtig": [
+   "it's important",
+   "What is important? The whole zu-part is the real subject; es only holds its place.",
+   "It's important to practise regularly."
+  ],
+  "schwer": [
+   "it's hard",
+   "What is hard? Getting up. aufstehen is separable, so zu goes in the middle.",
+   "It's hard to get up so early."
+  ],
+  "schoen": [
+   "it's nice",
+   "What is nice? The zu-part tells you. wieder|sehen is separable.",
+   "It's nice to see you again."
+  ],
+  "moeglich": [
+   "it's possible",
+   "What is possible? No driver is named: anyone can do it.",
+   "It's possible to pay online."
+  ],
+  "verboten": [
+   "it's forbidden",
+   "What is forbidden? It applies to everybody, so no subject is needed.",
+   "It's forbidden to smoke here."
+  ],
+  "gesund": [
+   "it's healthy",
+   "What is healthy? The zu-part is the subject.",
+   "It's healthy to drink a lot of water."
+  ],
+  "versuchen": [
+   "to try",
+   "Try what? The person who tries is also the one who reads.",
+   "I try to read more."
+  ],
+  "anfangen": [
+   "to start",
+   "Start what? One person, two actions.",
+   "I'm starting to learn German."
+  ],
+  "aufhoeren": [
+   "to stop",
+   "Stop what? The same person smokes and stops. The auf belongs to aufhören, not to rauchen.",
+   "He has stopped smoking."
+  ],
+  "vergessen": [
+   "to forget",
+   "Forget what? I forgot, and I should have called.",
+   "I forgot to call you."
+  ],
+  "hoffen": [
+   "to hope",
+   "Hope for what? I hope and I see. If someone else acts, use dass.",
+   "I hope to see you soon."
+  ],
+  "planen": [
+   "to plan",
+   "Plan what? We plan and we travel.",
+   "We're planning to go to Vienna in the summer."
+  ],
+  "vorhaben": [
+   "to intend",
+   "Similar to wollen in meaning, but it isn't a modal verb, so it needs the hook.",
+   "I intend to go shopping tomorrow."
+  ],
+  "versprechen": [
+   "to promise",
+   "Promise what? She promises and she comes.",
+   "She promises to come on time."
+  ],
+  "freuen": [
+   "to be glad",
+   "Glad about what? kennen|lernen is separable, so zu goes in the middle.",
+   "I'm glad to meet you."
+  ],
+  "bitten": [
+   "to ask someone (to do something)",
+   "The driver is dich, named in the first part.",
+   "I'm asking you to be quiet."
+  ],
+  "empfehlen": [
+   "to recommend to someone",
+   "The driver is mir: I'm the one who should sleep.",
+   "The doctor recommends that I sleep more."
+  ],
+  "brauchen": [
+   "to not need to",
+   "It replaces nicht müssen, but keeps zu in standard German. In speech it is often dropped.",
+   "You don't need to cook today."
+  ],
+  "zeit": [
+   "to have time",
+   "Time for what? The noun leaves the question open.",
+   "I don't have time to cook every day."
+  ],
+  "lust": [
+   "to feel like",
+   "Lust for what? This is the everyday way to suggest something.",
+   "Do you feel like going to the cinema?"
+  ],
+  "angst": [
+   "to be afraid",
+   "Afraid of doing what? I'm afraid and I might make the mistake.",
+   "I'm afraid of making a mistake."
+  ],
+  "probleme": [
+   "to have trouble",
+   "Trouble doing what? ver- is inseparable, so zu stays in front.",
+   "I have trouble understanding him."
+  ],
+  "moeglichkeit": [
+   "to have the chance",
+   "The chance to do what? The noun is explained by the zu-part.",
+   "Here you have the chance to speak German."
+  ],
+  "idee": [
+   "a good idea",
+   "An idea to do what? The zu-part is the content of the idea.",
+   "It's a good idea to take a taxi."
+  ],
+  "um": [
+   "in order to",
+   "Answers “what for?”. Same driver in both parts; otherwise damit.",
+   "I'm learning German to work in Berlin."
+  ],
+  "ohne": [
+   "without … -ing",
+   "The second action does not happen. Same driver.",
+   "He leaves without saying anything."
+  ],
+  "statt": [
+   "instead of … -ing",
+   "The second action is swapped for another. Same driver.",
+   "Instead of studying, he sleeps."
+  ],
+  "muessen": [
+   "must, to have to",
+   "A modal verb: the second verb is on board, no hook.",
+   "I have to work today."
+  ],
+  "koennen": [
+   "can",
+   "A modal verb, no hook.",
+   "I can swim well."
+  ],
+  "moechten": [
+   "would like to",
+   "A modal verb, although English says “to”.",
+   "I'd like to drink a coffee."
+  ],
+  "werden": [
+   "will (future)",
+   "It builds the future together with the infinitive. anrufen stays in one piece.",
+   "I'll call you tomorrow."
+  ],
+  "gehen": [
+   "to go (and do something)",
+   "With movement verbs the activity joins directly.",
+   "We're going shopping today."
+  ],
+  "hoeren": [
+   "to see, to hear",
+   "You perceive the action directly, and the person is in the accusative (dich).",
+   "I can hear you singing."
+  ],
+  "lassen": [
+   "to have something done, to let",
+   "It behaves like a modal verb.",
+   "I'm having my car repaired."
+  ],
+  "bleiben": [
+   "to stay",
+   "With positions such as sitzen, stehen and liegen, no zu.",
+   "Please stay seated!"
+  ]
+ },
+ "groups": {
+  "adj": "es ist …",
+  "verb": "verbs",
+  "noun": "nouns",
+  "link": "um / ohne / statt",
+  "none": "no zu"
+ },
+ "drillWhy": [
+  "muss is a modal verb: on board, no hook.",
+  "versuchen tows, and aufstehen is separable: auf-zu-stehen, one word.",
+  "What is important? The zu-part.",
+  "kannst is a modal verb, even when other words stand in between.",
+  "Lust for what? ausgehen is separable, so zu goes in the middle.",
+  "Forget what? Hook needed.",
+  "gehen + activity: no zu.",
+  "ver- is inseparable, so zu stays in front as a separate word.",
+  "What for? The goal takes um … zu.",
+  "The second action didn't happen: ohne … zu.",
+  "lassen takes the verb on board.",
+  "wieder|sehen is separable: wieder-zu-sehen."
+ ],
+ "drillTr": [
+  "I have to get up early tomorrow.",
+  "I'm trying to get up early tomorrow.",
+  "It's important to practise regularly.",
+  "Can you help me, please?",
+  "Do you feel like going out tonight?",
+  "I forgot to buy bread.",
+  "We're going swimming today.",
+  "It's hard to understand him.",
+  "I'm learning German to study in Vienna.",
+  "He left without saying anything.",
+  "I'm having my phone repaired.",
+  "I'm glad to see you again."
+ ],
+ "quizWhy": [
+  "Two drivers (I hope, you come), so dass and a conjugated verb.",
+  "will is a modal verb: no zu.",
+  "aufräumen is separable: auf-zu-räumen, one word.",
+  "The goal is um … zu. für needs a noun, not a verb.",
+  "zu + verb is always last; jeden Tag goes before it.",
+  "The driver is already known from the first part, so ich is not repeated.",
+  "verstehen is inseparable: zu verstehen.",
+  "um … zu can't have its own subject. With du you need damit."
+ ],
+ "quizTr": [
+  "I hope you come soon.",
+  "I want to learn German.",
+  "I don't have time to tidy the room.",
+  "I'm here to learn German.",
+  "It's important to practise every day.",
+  "I hope to see you soon.",
+  "I'm trying to understand you.",
+  "I'll explain it again so that you understand it."
+ ],
+ "ui": {
+  "all": "all",
+  "count": "{n} openers",
+  "next": "Next",
+  "again": "Start over",
+  "drillCount": "{i} of {n} · correct: {s}",
+  "final": "Result: {s} of {n}",
+  "pick": "Pick one.",
+  "which": "Which sentence is right?",
+  "tryAgain": "Not quite. Who does the second action, and where does the verb stand?"
+ }
+};
+</script>
+<script src="/topics/de/infinitive-zu.js"></script>
+</body>
+</html>

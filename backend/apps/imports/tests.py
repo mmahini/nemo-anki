@@ -1034,6 +1034,98 @@ class GrammarHintTests(APITestCase):
         self.assertEqual(Card.objects.get(deck=deck).grammar_hints, [{"pattern": "zu + Person", "explanation": "x"}])
 
 
+class ZuInfinitiveTests(APITestCase):
+    """"Es ist wichtig, regelmäßig zu üben.": the import names the
+    zu + Infinitiv structure on the card's back, hint in the text or not."""
+
+    def test_finds_the_structure(self):
+        from .zu_infinitive import find_zu_infinitive
+
+        cases = {
+            "Es ist wichtig, regelmäßig zu üben.": ("", "", "üben"),
+            "Ich habe vergessen, dich anzurufen.": ("", "an", "rufen"),
+            "Ich versuche, früher aufzustehen.": ("", "auf", "stehen"),
+            "Hast du Lust, mir zuzuhören?": ("", "zu", "hören"),
+            "Ich lerne Deutsch, um in Berlin zu arbeiten.": ("um", "", "arbeiten"),
+            "Er geht, ohne etwas zu sagen.": ("ohne", "", "sagen"),
+            "Statt zu lernen, schläft er.": ("statt", "", "lernen"),
+            "Ich habe viel zu tun.": ("", "", "tun"),
+            "Deutsch zu lernen ist nicht schwer.": ("", "", "lernen"),
+            "Ich versuche, um acht Uhr aufzustehen.": ("", "auf", "stehen"),
+            "Ich habe vor, um sechs Uhr aufzustehen.": ("", "auf", "stehen"),
+            "Es ist schön, ohne Stress zu leben.": ("ohne", "", "leben"),
+        }
+        for sentence, (opener, prefix, verb) in cases.items():
+            with self.subTest(sentence):
+                self.assertEqual(
+                    find_zu_infinitive(sentence), {"opener": opener, "prefix": prefix, "verb": verb}
+                )
+
+    def test_leaves_other_uses_of_zu_alone(self):
+        from .zu_infinitive import find_zu_infinitive
+
+        for sentence in (
+            "Ich komme zu dir.", "Ich gehe zu ihnen.", "Ich bin zu Hause.", "Du kommst zu selten.",
+            "Er spricht zu den Kindern.", "Mach bitte die Tür zu.", "Das ist zu teuer.",
+            "Ich muss heute lernen.", "Ich will Zucker hinzufügen.", "Sie ist nett zu kleinen Kindern.",
+        ):
+            with self.subTest(sentence):
+                self.assertIsNone(find_zu_infinitive(sentence))
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_import_names_the_structure_without_a_hint(self):
+        from .gemini import parse_text
+
+        plain, sep, purpose, other = parse_text(
+            "Es ist wichtig, regelmäßig zu üben.\n"
+            "Ich habe vergessen, dich anzurufen.\n"
+            "Ich lerne Deutsch, um in Berlin zu arbeiten.\n"
+            "Ich muss regelmäßig üben.\n",
+            "de", "Persian",
+        )["cards"]
+        self.assertEqual(plain["grammar_hints"][0]["pattern"], "zu + Infinitiv")
+        self.assertIn("آخر جمله", plain["grammar_hints"][0]["explanation"])
+        self.assertIn("an + zu + rufen", sep["grammar_hints"][0]["explanation"])
+        self.assertEqual(purpose["grammar_hints"][0]["pattern"], "um … zu + Infinitiv")
+        self.assertEqual(other["grammar_hints"], [])
+        # A deck whose language is left on "detect automatically".
+        [auto] = parse_text("Es ist wichtig, regelmäßig zu üben.", "")["cards"]
+        self.assertEqual(auto["grammar_hints"][0]["pattern"], "zu + Infinitiv")
+        [english] = parse_text("I want to learn German, too.", "en")["cards"]
+        self.assertEqual(english["grammar_hints"], [])
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_learners_own_hint_wins(self):
+        from .gemini import parse_text
+
+        [card] = parse_text("Es ist wichtig, regelmäßig zu üben. (es ist + Adjektiv + zu + Infinitiv)", "de")["cards"]
+        self.assertEqual([h["pattern"] for h in card["grammar_hints"]], ["es ist + Adjektiv + zu + Infinitiv"])
+        self.assertTrue(card["grammar_hints"][0]["explanation"])
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_gemini_import_and_translate_button(self, mock_post):
+        from .gemini import parse_text
+
+        mock_post.return_value = _gemini_response(
+            '[{"card_type": "sentence", "front": "Er geht, ohne etwas zu sagen.", "back": "He leaves.", '
+            '"grammar_hints": []}]'
+        )
+        [card] = parse_text("Er geht, ohne etwas zu sagen.", "de")["cards"]
+        self.assertEqual(card["grammar_hints"][0]["pattern"], "ohne … zu + Infinitiv")
+
+        mock_post.return_value = _gemini_response('{"card_type": "sentence", "back": "I forgot to call you."}')
+        user = get_user_model().objects.create_user(email="zu@example.test")
+        self.client.force_authenticate(user)
+        res = self.client.post(
+            "/api/import/enrich/",
+            {"front": "Ich habe vergessen, dich anzurufen.", "language": "de", "card_type": "sentence"},
+            format="json",
+        )
+        self.assertEqual(res.status_code, 200, res.data)
+        self.assertEqual(res.data["grammar_hints"][0]["pattern"], "zu + Infinitiv")
+
+
 class ConnectorCardTests(APITestCase):
     """"Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1,
     Verb gehe = Position 2)": a word-order annotation makes a connector card

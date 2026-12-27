@@ -19,6 +19,8 @@ from django.conf import settings
 from apps.cards.word_order import clean as clean_word_order
 from apps.cards.word_order import parse_annotation as parse_connector_annotation
 
+from .zu_infinitive import add_zu_hint
+
 logger = logging.getLogger(__name__)
 
 
@@ -1345,15 +1347,29 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
     back_language = (back_language or "English").strip()[:40]
 
     annotations = _connector_annotations(text) if language in ("de", "") else {}
+
+    def finish(cards: list[dict]) -> list[dict]:
+        return _apply_zu_hints(_apply_connectors(cards, annotations), back_language)
+
     if settings.GEMINI_API_KEY:
         try:
             cards = _parse_with_gemini(text, language, back_language)
-            return {"cards": _apply_connectors(cards, annotations), "source": "gemini"}
+            return {"cards": finish(cards), "source": "gemini"}
         except Exception as exc:  # noqa: BLE001 — fall back gracefully
             _log_gemini_failure("parse", exc)
-            cards = _apply_connectors(_parse_fallback(text, language), annotations)
+            cards = finish(_parse_fallback(text, language))
             return {"cards": cards, "source": f"fallback:{exc.__class__.__name__}"}
-    return {"cards": _apply_connectors(_parse_fallback(text, language), annotations), "source": "fallback"}
+    return {"cards": finish(_parse_fallback(text, language)), "source": "fallback"}
+
+
+def _apply_zu_hints(cards: list[dict], back_language: str) -> list[dict]:
+    """Name the "zu + Infinitiv" structure on the back of German sentences
+    that use it, with or without a "(…)" hint in the text. An undetected
+    language ("") counts too: the pattern itself is unmistakably German."""
+    for card in cards:
+        if card.get("language") in ("de", "") and card.get("card_type") in ("sentence", "connector"):
+            card["grammar_hints"] = add_zu_hint(card.get("grammar_hints") or [], card["front"], back_language)
+    return cards
 
 
 def _sentence_key(text: str) -> str:
