@@ -3,7 +3,8 @@
  * request can attach the bearer header and transparently refresh + retry
  * on 401. AuthContext is the only writer via `configureAuth(...)`.
  */
-
+import type { UiLanguage } from "../i18n/languages";
+import { apiErrorText, networkErrorText } from "../lib/apiErrors";
 
 export type AuthTokens = { access: string; refresh: string };
 
@@ -91,10 +92,13 @@ export class ServerError extends Error {
 
 export class ApiError extends Error {
   status: number;
-  constructor(message: string, status: number) {
+  /** The server said what was wrong; otherwise `message` is a general one. */
+  explained: boolean;
+  constructor(message: string, status: number, explained = false) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.explained = explained;
     Object.setPrototypeOf(this, ApiError.prototype);
   }
 }
@@ -142,9 +146,8 @@ async function jsonRequest<T>(path: string, init: RequestInit): Promise<T> {
   try {
     res = await fetchResilient(API_BASE_URL + path, { ...init, headers: buildHeaders(getAccessToken()) });
   } catch (err) {
-    throw new NetworkError(
-      "Network error: " + (err instanceof Error ? err.message : String(err)),
-    );
+    console.warn("Request failed:", err);
+    throw new NetworkError(networkErrorText());
   }
 
   if (res.status === 401 && _state.tokens?.refresh && !path.startsWith("/api/auth/")) {
@@ -160,10 +163,10 @@ async function jsonRequest<T>(path: string, init: RequestInit): Promise<T> {
   const body = isNoContent ? ({} as any) : await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401) _state.onAuthFailed?.();
-    const detail =
-      (body as { detail?: string }).detail ?? `Request failed (${res.status})`;
-    if (res.status >= 500) throw new ServerError(detail, res.status);
-    throw new ApiError(detail, res.status);
+    const detail = (body as { detail?: unknown }).detail;
+    const text = apiErrorText(detail, res.status);
+    if (res.status >= 500) throw new ServerError(text, res.status);
+    throw new ApiError(text, res.status, typeof detail === "string" && !!detail);
   }
   return body as T;
 }
@@ -192,7 +195,8 @@ export type AuthUser = {
   id: number;
   email: string;
   display_name: string;
-  ui_language: "en" | "fa";
+  /** What the interface is written in (see i18n/languages.ts). */
+  ui_language: UiLanguage;
   /** What the user wants to learn, and what they already understand. Distinct
    *  from ui_language, which is only the interface. Drive which reels reach
    *  them — see lib/languages.ts. Empty means "not asked yet". */
@@ -428,6 +432,8 @@ export function verifyOtp(
   code: string,
   referralCode?: string | null,
   analyticsConsent?: boolean | null,
+  /** What this device shows. A new account starts in it; an existing one keeps its own. */
+  uiLanguage?: UiLanguage,
 ): Promise<VerifyOtpResponse> {
   return jsonRequest<VerifyOtpResponse>("/api/auth/verify-otp", {
     method: "POST",
@@ -436,6 +442,7 @@ export function verifyOtp(
       code,
       ...(referralCode ? { referral_code: referralCode } : {}),
       ...(analyticsConsent != null ? { analytics_consent: analyticsConsent } : {}),
+      ...(uiLanguage ? { ui_language: uiLanguage } : {}),
     }),
   });
 }

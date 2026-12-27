@@ -365,7 +365,7 @@ export default function DeckCards() {
           />
           {search && (
             <span className="browse__searchcount">
-              {t("deckCards.searchResults_other", { count })}
+              {t("deckCards.searchResults", { count })}
             </span>
           )}
         </div>

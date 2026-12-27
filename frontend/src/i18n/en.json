@@ -490,7 +490,11 @@
     "frozenLegend": "Frozen (one missed day doesn't break a streak)",
     "customHint": "Custom reviews today — extra practice, not counted in the streak",
     "customToday_one": "{{count}} card in custom review today",
-    "customToday_other": "{{count}} cards in custom review today"
+    "customToday_other": "{{count}} cards in custom review today",
+    "dayReviews_one": "{{date}}: {{count}} review",
+    "dayReviews_other": "{{date}}: {{count}} reviews",
+    "streakDays_one": "{{count}} day streak",
+    "streakDays_other": "{{count}} day streak"
   },
   "dashboard": {
     "studySub": "{{new}} new · {{learning}} learning · {{due}} due",
@@ -607,7 +611,8 @@
     "cancel": "Cancel",
     "listen": "Listen",
     "save": "Save",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "englishOnly": "This part isn't available in your language yet, so it's shown in English."
   },
   "aiLimit": {
     "chip": "AI {{used}} / {{limit}} today",
@@ -773,7 +778,9 @@
     "langsTitle": "Which languages?",
     "langsTitleNamed": "{{name}}, which languages?",
     "langsLede": "Tell us what you're learning and what you already understand.",
-    "langsNote": "You can change this any time in your account."
+    "langsNote": "You can change this any time in your account.",
+    "hello": "Hi, I'm Nemo",
+    "appLanguage": "Which language should the app be in?"
   },
   "cardEditor": {
     "articleTitle": "German article (colour-coded)",
@@ -835,7 +842,8 @@
     "wordOrderLabel": "Word order",
     "woConnector": "connector (deshalb)",
     "woVerb": "verb (gehe)",
-    "wordOrderHint": "Front: clause 1 + connector + clause 2 (plain word order). Back: the sentence above with numbered slots."
+    "wordOrderHint": "Front: clause 1 + connector + clause 2 (plain word order). Back: the sentence above with numbered slots.",
+    "noArticle": "no article"
   },
   "cardFace": {
     "perfektCue": "Perfekt form?",
@@ -850,7 +858,13 @@
     "slotEnd": "end",
     "wo_pos0": "Position 0 · word order unchanged",
     "wo_pos1": "Position 1 · verb before the subject",
-    "wo_sub": "Nebensatz · verb goes to the end"
+    "wo_sub": "Nebensatz · verb goes to the end",
+    "recallWord": "recall the word",
+    "completeSentence": "complete the sentence",
+    "plural": "plural:",
+    "caseWord": "Word",
+    "caseName": "Case",
+    "caseWhy": "Why"
   },
   "review": {
     "colourise": "Colourise (German article / genders)",
@@ -1181,5 +1195,47 @@
     "imprint": "Imprint",
     "contact": "Contact",
     "updated": "Last updated: {{date}}"
+  },
+  "units": {
+    "sec": "{{n}}s",
+    "min": "{{n}} min",
+    "hourMin": "{{h}}h {{m}}m",
+    "in_m": "{{n}}m",
+    "in_h": "{{n}}h",
+    "in_d": "{{n}}d",
+    "in_w": "{{n}}w",
+    "in_mo": "{{n}}mo",
+    "in_yr": "{{n}}yr"
+  },
+  "errors": {
+    "requestFailed": "That didn't work ({{status}}). Try again.",
+    "server": "The server had a problem. Try again in a moment.",
+    "network": "Can't reach the server. Check your connection and try again.",
+    "notAllowed": "That isn't possible right now. Wait a minute and try again.",
+    "notFound": "We couldn't find that.",
+    "aiLimit": "You've reached today's AI limit ({{limit}}). It resets tomorrow. If you need more, message support in the app.",
+    "codeGone": "This code no longer works. Ask for a new one.",
+    "codeTries": "Too many tries. Ask for a new code.",
+    "codeWrong": "That code isn't right.",
+    "emailMissing": "Enter an e-mail address.",
+    "ownEmail": "That's your own address.",
+    "noUser": "Nobody with this e-mail uses the app yet.",
+    "alreadyInvited": "You've already invited this student.",
+    "noInvite": "There's no invite to accept.",
+    "buddyHave": "You already have a study buddy or an open invite.",
+    "buddyTaken": "That person already has a study buddy.",
+    "buddyNone": "You don't have a study buddy yet.",
+    "buddyNudged": "You've already nudged your buddy today.",
+    "buddyNoChannel": "Your buddy hasn't turned on notifications yet.",
+    "noMatchingCards": "No cards match these filters.",
+    "nothingToUndo": "Nothing to undo.",
+    "audioTooBig": "That recording is too large (10 MB at most).",
+    "ankiTooBig": "That file is too large (60 MB at most). Export a smaller deck.",
+    "ankiUnreadable": "Couldn't read that file. Export it from Anki again and retry.",
+    "writeFirst": "Write something first.",
+    "notInstagram": "That doesn't look like an Instagram username.",
+    "enoughSuggestions": "That's plenty of suggestions for one day. Thank you!",
+    "deckUnderItself": "A deck can't go under itself or one of its own sub-decks.",
+    "viewOnly": "This deck was shared with you view-only: only its owner can change it."
   }
 }

@@ -10,6 +10,8 @@
  * Follow docs/LEARN_TOPICS.md: the teaching principles, page structure,
  * reusable parts and pre-ship checklist every topic is written to.
  */
+/** The languages topics (and the privacy policy) are written in. Fewer than the
+ * interface has: everyone else reads the English page (asUiLang). */
 export type UiLang = "en" | "fa";
 
 export type Topic = {

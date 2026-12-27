@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { verifyOtp } from "../auth/api";
 import { useAuth } from "../auth/AuthContext";
+import { uiLanguage } from "../i18n";
 import { analyticsConsent } from "../lib/consent";
 import { pendingSharePath } from "../lib/shareLink";
 import { clearReferralCode, markReferralGift, storedReferralCode } from "../lib/referral";
@@ -18,7 +19,7 @@ export default function Verify() {
   const location = useLocation();
   const navigate = useNavigate();
   const { signIn } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const state = (location.state as VerifyLocationState | null) ?? {};
 
   const [code, setCode] = useState("");
@@ -40,6 +41,7 @@ export default function Verify() {
         code.trim(),
         storedReferralCode(),
         analyticsConsent(),
+        uiLanguage(i18n.language).code,
       );
       // One shot either way: applied (reward granted) or ignored (existing
       // account / bad code) — don't let a stale code tag along forever.

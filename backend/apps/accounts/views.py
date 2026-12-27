@@ -9,6 +9,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from core import cdp
 
 from .email import send_otp_email
+from .languages import DEFAULT_UI_LANGUAGE, UI_LANGUAGES
 from .models import EmailOTP, User
 from .notifications import notify_new_user_signup
 from .serializers import RequestOTPSerializer, UserSerializer, VerifyOTPSerializer
@@ -97,7 +98,11 @@ class VerifyOTPView(APIView):
             )
 
         otp.mark_used()
-        user, created = User.objects.get_or_create(email=otp.email)
+        language = serializer.validated_data["ui_language"]
+        user, created = User.objects.get_or_create(
+            email=otp.email,
+            defaults={"ui_language": language if language in UI_LANGUAGES else DEFAULT_UI_LANGUAGE},
+        )
         # A "no" given on this device always wins; a "yes" only fills in an
         # account that was never asked, so an old device can't undo a refusal.
         # Settled before the first cdp.track below, which depends on it.

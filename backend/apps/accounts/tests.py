@@ -2,6 +2,7 @@ import datetime
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.db.models import F
 from django.test import TestCase
 from django.urls import reverse
@@ -11,6 +12,7 @@ from rest_framework.test import APITestCase
 from apps.subscriptions.models import Subscription
 from apps.subscriptions.plans import BASIC, REFERRAL_BONUS_DAYS
 
+from .languages import UI_LANGUAGES
 from .models import EmailOTP
 
 User = get_user_model()
@@ -61,6 +63,25 @@ class MeOnboardingTests(APITestCase):
         self.assertEqual(self.user.display_name, "Mohammad")
         self.assertEqual(self.user.ui_language, "fa")
         self.assertIsNotNone(self.user.onboarded_at)
+
+    def test_every_interface_language_can_be_saved(self):
+        for code in UI_LANGUAGES:
+            res = self.client.patch(self.url, {"ui_language": code})
+            self.assertEqual((res.status_code, res.data["ui_language"]), (200, code))
+
+    def test_unknown_interface_language_is_rejected(self):
+        res = self.client.patch(self.url, {"ui_language": "xx"})
+        self.assertEqual(res.status_code, 400)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.ui_language, "en")
+
+    def test_interface_language_leaves_content_languages_alone(self):
+        self.client.patch(
+            self.url, {"learning_languages": ["de"], "known_languages": ["en"]}, format="json"
+        )
+        res = self.client.patch(self.url, {"ui_language": "ar"})
+        self.assertEqual(res.data["learning_languages"], ["de"])
+        self.assertEqual(res.data["known_languages"], ["en"])
 
     def test_feature_flags_stay_read_only(self):
         # A user must not be able to grant themselves a gated capability.
@@ -179,6 +200,33 @@ class ReferralTests(APITestCase):
         self.client.patch(me, {"referral_code": "hacked123"})
         self.referrer.refresh_from_db()
         self.assertNotEqual(self.referrer.referral_code, "hacked123")
+
+
+class SignInLanguageTests(APITestCase):
+    """The device's interface language only decides what a new account starts in."""
+
+    def setUp(self):
+        # Sign-ins are rate limited per IP; don't use up the other tests' share.
+        self.addCleanup(cache.clear)
+
+    def _verify(self, email, **extra):
+        otp = EmailOTP.issue(email=email)
+        res = self.client.post(
+            reverse("auth-verify-otp"), {"otp_id": str(otp.id), "code": otp.code, **extra}
+        )
+        self.assertEqual(res.status_code, 200)
+        return res.data["user"]["ui_language"]
+
+    def test_new_account_starts_in_the_device_language(self):
+        self.assertEqual(self._verify("new@example.com", ui_language="tr"), "tr")
+
+    def test_saved_language_is_not_overridden(self):
+        User.objects.create_user(email="old@example.com", ui_language="fa")
+        self.assertEqual(self._verify("old@example.com", ui_language="de"), "fa")
+
+    def test_missing_or_unknown_language_means_english(self):
+        self.assertEqual(self._verify("a@example.com"), "en")
+        self.assertEqual(self._verify("b@example.com", ui_language="klingon"), "en")
 
 
 class NewUserTelegramNotificationTests(APITestCase):

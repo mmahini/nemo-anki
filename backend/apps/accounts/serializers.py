@@ -4,7 +4,7 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
 
-from .languages import clean_codes
+from .languages import UI_LANGUAGES, clean_codes
 from .models import OTP_LENGTH, User
 
 
@@ -25,6 +25,10 @@ class VerifyOTPSerializer(serializers.Serializer):
     analytics_consent = serializers.BooleanField(
         required=False, allow_null=True, default=None
     )
+    # The language this device shows the app in, which a new account starts
+    # with. An existing account keeps the one it has saved. Any string is
+    # accepted: an unknown language must never block signing in.
+    ui_language = serializers.CharField(required=False, allow_blank=True, default="")
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -37,6 +41,8 @@ class UserSerializer(serializers.ModelSerializer):
     known_languages = serializers.ListField(
         child=serializers.CharField(), required=False, allow_empty=True
     )
+
+    ui_language = serializers.ChoiceField(choices=UI_LANGUAGES, required=False)
 
     # Effective flags (includes implicit superuser flags). Read-only — a user
     # must never be able to grant themselves a flag via PATCH /api/me.

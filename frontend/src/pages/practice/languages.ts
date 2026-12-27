@@ -19,19 +19,6 @@ export function findLang(code: string): PracticeLang {
   return LANGS.find((l) => l.code === code) ?? LANGS[0];
 }
 
-/** The learner's own language — what writing prompts get shown in. */
-export const NATIVE_LANGS = [
-  { code: "English", label: "English" },
-  { code: "Persian", label: "Persian / فارسی" },
-  { code: "French", label: "French / Français" },
-  { code: "Spanish", label: "Spanish / Español" },
-  { code: "Italian", label: "Italian / Italiano" },
-  { code: "Arabic", label: "Arabic / العربية" },
-  { code: "Russian", label: "Russian / Русский" },
-  { code: "Chinese", label: "Chinese / 中文" },
-  { code: "Turkish", label: "Turkish / Türkçe" },
-];
-
 /** Read-aloud passages used when the AI text call fails, so the tab still works
  * offline-ish rather than dead-ending. */
 const FALLBACK_TEXTS: Record<string, string[]> = {

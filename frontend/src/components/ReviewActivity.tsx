@@ -39,7 +39,7 @@ export function ActivityHeatmap({ days, frozen = [] }: { days: Activity["days"];
                 title={
                   frozenSet.has(d.date)
                     ? t("activity.frozenDay", { date: d.date })
-                    : `${d.date}: ${d.count} review${d.count === 1 ? "" : "s"}${d.count ? ` · ${fmtDuration(d.seconds)}` : ""}`
+                    : `${t("activity.dayReviews", { date: d.date, count: d.count })}${d.count ? ` · ${fmtDuration(d.seconds)}` : ""}`
                 }
               />
             ) : (

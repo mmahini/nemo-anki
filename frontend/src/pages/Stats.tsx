@@ -9,6 +9,7 @@ import {
   type StatsOverview,
   type StatsRange,
 } from "../auth/api";
+import { uiLanguage } from "../i18n";
 import { ActivityHeatmap } from "../components/ReviewActivity";
 import {
   BarRows,
@@ -18,6 +19,7 @@ import {
   ShareBar,
   fmtCount,
   fmtDuration,
+  fmtInterval,
   fmtPercent,
   niceMax,
   type Column,
@@ -31,11 +33,11 @@ const ONE_HUE = "var(--sr-3)";
 
 /**
  * Axis and tooltip dates. Persian gets the Jalali calendar — "۹ تیر" is the date
- * a Persian speaker recognises — but with `-u-nu-latn` so the digits stay Latin,
+ * a Persian speaker recognises — but the digits stay Latin in every language,
  * matching every count and percentage elsewhere in the app.
  */
 function dateFmt(lang: string, opts: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR-u-nu-latn" : "en-GB", opts);
+  return new Intl.DateTimeFormat(uiLanguage(lang).locale, { ...opts, numberingSystem: "latn" });
 }
 
 /** A stat tile — the right form when the answer is a single number; an
@@ -162,8 +164,8 @@ export default function Stats() {
 
   const intervalColumns: Column[] = intervals.map((b) => ({
     key: b.label,
-    label: t("stats.intervalOf", { label: b.label }),
-    tick: b.label,
+    label: t("stats.intervalOf", { label: fmtInterval(b.label) }),
+    tick: fmtInterval(b.label),
     values: [b.count],
   }));
 
@@ -268,7 +270,7 @@ export default function Stats() {
           <Tile
             label={t("stats.timeStudied")}
             value={fmtDuration(r.seconds)}
-            sub={r.reviews ? t("stats.perCard", { value: `${r.avg_seconds_per_card}s` }) : undefined}
+            sub={r.reviews ? t("stats.perCard", { value: t("units.sec", { n: r.avg_seconds_per_card }) }) : undefined}
             viz={<Sparkline points={r.days.map((d) => d.seconds)} />}
           />
           <Tile

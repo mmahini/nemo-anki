@@ -1,6 +1,7 @@
 import { Link, Navigate } from "react-router-dom";
 
 import { useAuth } from "../auth/AuthContext";
+import { usePageLanguage } from "../i18n";
 import { IMPRINT_URL } from "../lib/privacyPolicy";
 import { publicTopicPath, TOPICS } from "../lib/topics";
 
@@ -124,6 +125,7 @@ const FEATURES = [
 
 export default function LandingPage() {
   const { user } = useAuth();
+  usePageLanguage("en"); // this page is only written in English
   const cta = user ? "Go to your decks" : "Start studying";
 
   // Installed PWA: skip the marketing page and go straight into the app

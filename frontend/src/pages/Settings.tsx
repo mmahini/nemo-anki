@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import AnalyticsChoice from "../components/AnalyticsChoice";
+import { languageName } from "../lib/languages";
 import { IMPRINT_URL } from "../lib/privacyPolicy";
 import {
   MAX_NEW_PER_DAY,
@@ -39,15 +40,6 @@ function limitsError(l: DeckLimits): "minOverMax" | "minOverReviews" | "range" |
   if (l.new_min_per_day > l.new_per_day) return "minOverMax";
   if (l.new_min_per_day > l.reviews_per_day) return "minOverReviews";
   return null;
-}
-
-/** Display name for a language code in the UI language ("de" → "آلمانی"). */
-function languageName(code: string, uiLang: string): string {
-  try {
-    return new Intl.DisplayNames([uiLang], { type: "language" }).of(code) ?? code;
-  } catch {
-    return code;
-  }
 }
 
 /** The three limit controls + Save, shared by deck and language rows.

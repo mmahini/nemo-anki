@@ -210,7 +210,7 @@ export default function DeckPicker({
       onCreated(deck);
       close();
     } catch (err) {
-      const detail = err instanceof ApiError && !err.message.startsWith("Request failed") ? ` (${err.message})` : "";
+      const detail = err instanceof ApiError && err.explained ? ` (${err.message})` : "";
       fail(t("deckPicker.createFailed") + detail);
     } finally {
       setCreating(false);

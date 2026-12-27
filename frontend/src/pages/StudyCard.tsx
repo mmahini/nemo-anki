@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { answerCard, colourizeCard, fetchCardForReview, findCardImage, type Card } from "../auth/api";
+import { fmtInterval } from "../components/charts";
 import { CardBack, CardFront } from "../components/CardFace";
 import CardEditModal from "../components/CardEditModal";
 import { promptSpeech } from "../lib/cardSpeech";
@@ -159,7 +160,7 @@ export default function StudyCard() {
                 {RATING_KEYS.map((m) => (
                   <button key={m.rating} className={m.cls} disabled={busy} onClick={() => grade(m.rating)}>
                     <span className="grade__label">{t(m.key)}</span>
-                    <span className="grade__interval">{card.intervals?.[String(m.rating)] ?? ""}</span>
+                    <span className="grade__interval">{fmtInterval(card.intervals?.[String(m.rating)] ?? "")}</span>
                     <kbd>{m.rating}</kbd>
                   </button>
                 ))}

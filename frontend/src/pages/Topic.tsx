@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import { uiLanguage } from "../i18n";
 import { asUiLang, findTopic, publicTopicPath, topicUrl, type UiLang } from "../lib/topics";
 
 /**
@@ -107,7 +108,7 @@ export default function Topic() {
                 aria-pressed={ui === l}
                 onClick={() => switchTo(l)}
               >
-                {l === "fa" ? "فارسی" : "English"}
+                {uiLanguage(l).name}
               </button>
             ))}
           </div>

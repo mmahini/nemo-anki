@@ -81,11 +81,17 @@ export default function GlossSheet({
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const phone = useIsPhone();
-  const lang: "fa" | "en" = (user?.ui_language ?? i18n.language) === "fa" ? "fa" : "en";
-  const other: "fa" | "en" = lang === "fa" ? "en" : "fa";
+  // Meanings exist in Persian and English only. Someone who uses the app in
+  // another language gets the English one, and the Persian one only if they
+  // say they understand Persian.
+  const ui = user?.ui_language ?? i18n.language;
+  const lang: "fa" | "en" = ui === "fa" ? "fa" : "en";
+  const other: "fa" | "en" | null =
+    ui === "fa" ? "en" : ui === "en" || user?.known_languages?.includes("fa") ? "fa" : null;
 
-  const primary = target.meaning?.[lang] || target.meaning?.[other] || "";
-  const sentencePrimary = target.sentenceMeaning?.[lang] || target.sentenceMeaning?.[other] || "";
+  const primary = target.meaning?.[lang] || (other && target.meaning?.[other]) || "";
+  const second = (other && target.meaning?.[other]) || "";
+  const sentencePrimary = target.sentenceMeaning?.[lang] || (other && target.sentenceMeaning?.[other]) || "";
   const isWord = target.kind === "word";
   const defaultFront = isWord ? target.lemma || target.text : target.text;
   const defaultBack = isWord ? primary : primary || (target.text === target.sentence ? sentencePrimary : "");
@@ -156,9 +162,9 @@ export default function GlossSheet({
       {primary ? (
         <p className="gloss__meaning" dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
           {primary}
-          {target.meaning?.[other] && target.meaning[other] !== primary && (
+          {other && second && second !== primary && (
             <span className="gloss__meaning2" dir={other === "fa" ? "rtl" : "ltr"} lang={other}>
-              {target.meaning[other]}
+              {second}
             </span>
           )}
         </p>

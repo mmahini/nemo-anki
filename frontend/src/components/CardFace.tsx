@@ -125,7 +125,15 @@ function PerfektAnswer({ text }: { text: string }) {
 /** "auf = بالا، باز …" starts with a German word, so dir="auto" would lay the
  * whole Persian sentence out left to right. */
 const hintDir = (text: string) => (/[\u0600-\u06ff]/.test(text) ? "rtl" : "auto");
-const hintLang = (text: string) => (/[\u0600-\u06ff]/.test(text) ? "fa" : text ? "en" : undefined);
+const hintLang = (text: string) =>
+  // Letters only Persian has, or only Arabic; the shared script alone means Persian.
+  /[\u0600-\u06ff]/.test(text) ? (/[ةيىكأإؤ]/.test(text) && !/[پچژگکی]/.test(text) ? "ar" : "fa") : text ? "en" : undefined;
+
+/** SeparableVerb has its meanings in English and Persian. */
+const meaningLang = (text: string) => {
+  const lang = hintLang(text);
+  return lang === "ar" ? undefined : lang;
+};
 
 function GrammarHints({ hints }: { hints: GrammarHint[] }) {
   const { t } = useTranslation();
@@ -140,7 +148,7 @@ function GrammarHints({ hints }: { hints: GrammarHint[] }) {
         return (
           <div key={i} className="face__grammarrow">
             {parts
-              ? <SeparableVerb {...parts} lang={hintLang(h.explanation)} />
+              ? <SeparableVerb {...parts} lang={meaningLang(h.explanation)} />
               : h.pattern && <span className="face__grammarpattern" dir="ltr">{h.pattern}</span>}
             {h.explanation && <span className="face__grammarwhy" dir={hintDir(h.explanation)}>{h.explanation}</span>}
             {topic && (
@@ -252,7 +260,7 @@ export function CardFront({ card }: { card: AnyCard }) {
   if (cardDirection(card) === "reverse") {
     return (
       <div className="face face--front">
-        <span className="face__dirbadge">⇄ recall the word</span>
+        <span className="face__dirbadge">⇄ {t("cardFace.recallWord")}</span>
         <div className="face__termrow">
           <div className={`face__term face__term--meaning ${termSize(card.back)}`} dir="auto">{card.back}</div>
         </div>
@@ -299,7 +307,7 @@ export function CardFront({ card }: { card: AnyCard }) {
       </div>
       <Synonyms card={card} lang={lang} />
       {card.card_type === "grammar" && card.notes && (
-        <div className="face__hint">complete the sentence</div>
+        <div className="face__hint">{t("cardFace.completeSentence")}</div>
       )}
     </div>
   );
@@ -347,7 +355,7 @@ export function CardBack({ card }: { card: AnyCard }) {
       )}
       {card.card_type === "vocab" && card.plural && (
         <div className="face__plural">
-          plural: <span className="art-plural">{card.plural}</span>
+          {t("cardFace.plural")} <span className="art-plural">{card.plural}</span>
           <SpeakButton text={card.plural} lang={lang} small title={t("cardEditor.hearPlural")} />
         </div>
       )}

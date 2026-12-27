@@ -18,19 +18,57 @@ from apps.accounts.languages import LANGUAGES
 
 from .models import Deck, DeckConfig
 
-# The catalogue only has English names and endonyms; a Persian interface needs
-# the Persian ones.
-_PERSIAN_NAMES = {
-    "de": "آلمانی",
-    "en": "انگلیسی",
-    "fa": "فارسی",
-    "ar": "عربی",
-    "tr": "ترکی",
-    "fr": "فرانسوی",
-    "es": "اسپانیایی",
-    "it": "ایتالیایی",
-    "ru": "روسی",
-    "nl": "هلندی",
+# "My German" in the interface languages other than English. A language missing
+# here gets the English name.
+_NAMES = {
+    "fa": {
+        "de": "آلمانی من",
+        "en": "انگلیسی من",
+        "fa": "فارسی من",
+        "ar": "عربی من",
+        "tr": "ترکی من",
+        "fr": "فرانسوی من",
+        "es": "اسپانیایی من",
+        "it": "ایتالیایی من",
+        "ru": "روسی من",
+        "nl": "هلندی من",
+    },
+    "de": {
+        "de": "Mein Deutsch",
+        "en": "Mein Englisch",
+        "fa": "Mein Persisch",
+        "ar": "Mein Arabisch",
+        "tr": "Mein Türkisch",
+        "fr": "Mein Französisch",
+        "es": "Mein Spanisch",
+        "it": "Mein Italienisch",
+        "ru": "Mein Russisch",
+        "nl": "Mein Niederländisch",
+    },
+    "ar": {
+        "de": "لغتي الألمانية",
+        "en": "لغتي الإنجليزية",
+        "fa": "لغتي الفارسية",
+        "ar": "لغتي العربية",
+        "tr": "لغتي التركية",
+        "fr": "لغتي الفرنسية",
+        "es": "لغتي الإسبانية",
+        "it": "لغتي الإيطالية",
+        "ru": "لغتي الروسية",
+        "nl": "لغتي الهولندية",
+    },
+    "tr": {
+        "de": "Almancam",
+        "en": "İngilizcem",
+        "fa": "Farsçam",
+        "ar": "Arapçam",
+        "tr": "Türkçem",
+        "fr": "Fransızcam",
+        "es": "İspanyolcam",
+        "it": "İtalyancam",
+        "ru": "Rusçam",
+        "nl": "Felemenkçem",
+    },
 }
 
 
@@ -40,10 +78,9 @@ def default_config(user) -> DeckConfig:
 
 
 def default_deck_name(language: str, ui_language: str) -> str:
-    """"My German", or "آلمانی من" when the interface is Persian."""
-    if ui_language == "fa":
-        return f"{_PERSIAN_NAMES[language]} من"
-    return f"My {LANGUAGES[language][0]}"
+    """"My German", in the interface language: "آلمانی من", "Mein Deutsch"."""
+    english = f"My {LANGUAGES[language][0]}"
+    return _NAMES.get(ui_language, {}).get(language, english)
 
 
 def ensure_default_decks(user) -> list[Deck]:

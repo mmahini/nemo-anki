@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import type { PodcastEpisode } from "../auth/api";
+import { uiLanguage } from "../i18n";
 import { formatDuration, levelLabel } from "../lib/podcasts";
 
 /**
@@ -10,7 +11,7 @@ import { formatDuration, levelLabel } from "../lib/podcasts";
  */
 export default function PodcastRow({ episode: e, inCourse }: { episode: PodcastEpisode; inCourse?: boolean }) {
   const { t, i18n } = useTranslation();
-  const dateFmt = new Intl.DateTimeFormat(i18n.language === "fa" ? "fa-IR" : "en-GB", {
+  const dateFmt = new Intl.DateTimeFormat(uiLanguage(i18n.language).locale, {
     day: "numeric",
     month: "short",
   });

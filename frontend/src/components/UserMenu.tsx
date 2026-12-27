@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
 import { telegramConnect, telegramDisconnect, telegramStatus, updateMe } from "../auth/api";
-import { applyLanguage } from "../i18n";
+import { applyLanguage, UI_LANGUAGES, uiLanguage, type UiLanguage } from "../i18n";
 import { subscribeToPush } from "../lib/pushNotifications";
 import { disableSupportPush, enableSupportPush, isSubscribedToPush, pushSupported } from "../push";
 import { aiLimitReached, useSubscription } from "../subscription/SubscriptionContext";
@@ -18,7 +18,7 @@ const TELEGRAM_POLL_MAX_ATTEMPTS = 60; // ~2 minutes
 export default function UserMenu() {
   const { user, signOut, refreshUser } = useAuth();
   const { sub } = useSubscription();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   // The open menu is a history entry of its own, so the phone's back button or
@@ -37,6 +37,9 @@ export default function UserMenu() {
     closing.current = true;
     navigate(-1);
   }
+  const [languagesOpen, setLanguagesOpen] = useState(false);
+  const [savingLanguage, setSavingLanguage] = useState(false);
+  const [languageError, setLanguageError] = useState(false);
   const [pushOn, setPushOn] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
   const [reminderError, setReminderError] = useState<string | null>(null);
@@ -52,7 +55,11 @@ export default function UserMenu() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setLanguagesOpen(false);
+      setLanguageError(false);
+      return;
+    }
     closing.current = false;
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") closeMenu();
@@ -91,16 +98,26 @@ export default function UserMenu() {
     }
   }
 
-  async function toggleLanguage() {
-    const next = user?.ui_language === "fa" ? "en" : "fa";
-    applyLanguage(next);
-    try {
-      await updateMe({ ui_language: next });
-    } catch {
-      applyLanguage(user?.ui_language ?? "en");
+  async function pickLanguage(next: UiLanguage) {
+    if (savingLanguage) return;
+    const before = i18n.language;
+    if (next === before) {
+      setLanguagesOpen(false);
       return;
     }
-    refreshUser().catch(() => {});
+    setSavingLanguage(true);
+    setLanguageError(false);
+    try {
+      await applyLanguage(next);
+      await updateMe({ ui_language: next });
+      setLanguagesOpen(false);
+      await refreshUser().catch(() => {});
+    } catch {
+      await applyLanguage(before).catch(() => {});
+      setLanguageError(true);
+    } finally {
+      setSavingLanguage(false);
+    }
   }
 
   async function handleReminderChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -332,10 +349,42 @@ export default function UserMenu() {
               </button>
             )}
 
-            <button className="usermenu__item" role="menuitem" onClick={toggleLanguage}>
+            <button
+              className="usermenu__item"
+              role="menuitem"
+              aria-expanded={languagesOpen}
+              onClick={() => setLanguagesOpen((v) => !v)}
+            >
               <span>{t("nav.language")}</span>
-              <span className="usermenu__value">{user?.ui_language === "fa" ? "فارسی" : "English"}</span>
+              <span className="usermenu__value">
+                <bdi>{uiLanguage(i18n.language).name}</bdi>
+                <span className={`usermenu__chev${languagesOpen ? " usermenu__chev--open" : ""}`} aria-hidden>▾</span>
+              </span>
             </button>
+            {languagesOpen && (
+              <div className="usermenu__langs" role="group" aria-label={t("nav.language")}>
+                {UI_LANGUAGES.map((l) => {
+                  const on = l.code === i18n.language;
+                  return (
+                    <button
+                      key={l.code}
+                      type="button"
+                      className={`usermenu__lang${on ? " usermenu__lang--on" : ""}`}
+                      role="menuitemradio"
+                      aria-checked={on}
+                      disabled={savingLanguage}
+                      onClick={() => pickLanguage(l.code)}
+                    >
+                      <span lang={l.code} dir={l.dir}>{l.name}</span>
+                      {on && <span aria-hidden>✓</span>}
+                    </button>
+                  );
+                })}
+                {languageError && (
+                  <p className="usermenu__langerror" role="alert">{t("settings.saveFailed")}</p>
+                )}
+              </div>
+            )}
 
             <div className="usermenu__item usermenu__item--stacked" role="menuitem">
               <span className="usermenu__itemlabel">{t("studyReminder.label")}</span>

@@ -2,8 +2,8 @@
 
 Two different questions are asked about a user, and they must not be confused:
 
-  * `ui_language` — what the *interface* is written in. Only en/fa, because
-    that's what we've translated.
+  * `ui_language` — what the *interface* is written in: UI_LANGUAGES, the ones
+    we've translated.
   * `learning_languages` / `known_languages` — what the user wants to learn and
     what they already understand. These drive content matching, notably which
     reels reach them (see apps.reels).
@@ -31,6 +31,11 @@ LANGUAGES = {
     "ru": ("Russian", "Русский"),
     "nl": ("Dutch", "Nederlands"),
 }
+
+# What the interface is translated into. Mirrors frontend/src/i18n/languages.ts;
+# `npm run check:i18n` (CI) fails when the two differ.
+UI_LANGUAGES = ["en", "fa", "de", "ar", "tr"]
+DEFAULT_UI_LANGUAGE = "en"
 
 LANGUAGE_CODES = list(LANGUAGES)
 LANGUAGE_CHOICES = [(code, names[0]) for code, names in LANGUAGES.items()]

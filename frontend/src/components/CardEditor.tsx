@@ -17,6 +17,7 @@ import {
 import { topicForHint } from "../lib/hintTopics";
 import { detectArticle } from "../lib/article";
 import { CARD_TYPES, isWordType } from "../lib/cardTypes";
+import { languageName } from "../lib/languages";
 import { getTranslateLang, setTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
 import CaseTable from "./CaseTable";
 import SpeakButton from "./SpeakButton";
@@ -111,7 +112,7 @@ function SynonymsInput({ value, onChange }: { value: string[]; onChange: (v: str
 }
 
 export default function CardEditor({ value, onChange, compact, backLanguage }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [translating, setTranslating] = useState(false);
   const [translateErr, setTranslateErr] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
@@ -275,8 +276,8 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
           value={value.card_type}
           onChange={(e) => set("card_type", e.target.value as CardType)}
         >
-          {CARD_TYPES.map((t) => (
-            <option key={t} value={t}>{t}</option>
+          {CARD_TYPES.map((type) => (
+            <option key={type} value={type}>{t(`deckCards.type.${type}`)}</option>
           ))}
         </select>
         {showArticle && (
@@ -287,7 +288,7 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
             title={t("cardEditor.articleTitle")}
           >
             {ARTICLES.map((a) => (
-              <option key={a} value={a}>{a}</option>
+              <option key={a} value={a}>{a === "none" ? t("cardEditor.noArticle") : a}</option>
             ))}
           </select>
         )}
@@ -317,7 +318,7 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
               }}
             >
               {TRANSLATE_LANGS.map((l) => (
-                <option key={l} value={l}>{l}</option>
+                <option key={l} value={l}>{languageName(l, i18n.language)}</option>
               ))}
             </select>
             <button
