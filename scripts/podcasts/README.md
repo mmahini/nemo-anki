@@ -60,3 +60,20 @@ episode; it alerts the admin Telegram group.
 Audio and PDFs live under a private prefix in storage with random keys, and are only
 served through `/api/podcasts/episodes/<id>/media/…` with a short-lived signed token
 bound to the user.
+
+## Folders (podcasts from RSS feeds)
+
+Separate from the pipeline above: any user can make a folder in the app and add public
+podcasts to it by RSS link. Nothing is downloaded; episodes play from the publisher's
+server. A folder is **private** by default (only its owner sees it, plus the people the owner adds under
+"Share"; not even staff in Django admin) or **public** (every signed-in user), and only the owner can change it.
+Public folders show up in the admin, so they can be taken down like any source.
+
+A course whose feed isn't in lesson order, or whose lessons also exist as videos on the
+publisher's YouTube channel (shown in YouTube's own player, never downloaded), is
+imported from a JSON file. Keep that file out of git: this repo is public and folders
+are private. The command describes the format and is safe to run again:
+
+```bash
+python manage.py import_podcast_course course.json --owner you@example.com
+```

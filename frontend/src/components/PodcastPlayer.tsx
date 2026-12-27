@@ -30,7 +30,8 @@ export default function PodcastPlayer({
   rate: number;
   onRate: (r: number) => void;
   follow: boolean;
-  onFollow: () => void;
+  /** Left out when there is no transcript to follow. */
+  onFollow?: () => void;
   title: string;
   series: string;
 }) {
@@ -172,19 +173,23 @@ export default function PodcastPlayer({
           </button>
         </div>
 
-        <button
-          type="button"
-          className={`podplayer__chip${follow ? " podplayer__chip--on" : ""}`}
-          onClick={onFollow}
-          aria-pressed={follow}
-          title={follow ? t("podcasts.following") : t("podcasts.follow")}
-          aria-label={t("podcasts.follow")}
-        >
-          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-            <path d="M3 5h14M3 10h9M3 15h11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-          </svg>
-          <span className="podplayer__chiplabel">{follow ? t("podcasts.following") : t("podcasts.follow")}</span>
-        </button>
+        {onFollow ? (
+          <button
+            type="button"
+            className={`podplayer__chip${follow ? " podplayer__chip--on" : ""}`}
+            onClick={onFollow}
+            aria-pressed={follow}
+            title={follow ? t("podcasts.following") : t("podcasts.follow")}
+            aria-label={t("podcasts.follow")}
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M3 5h14M3 10h9M3 15h11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            </svg>
+            <span className="podplayer__chiplabel">{follow ? t("podcasts.following") : t("podcasts.follow")}</span>
+          </button>
+        ) : (
+          <span aria-hidden />
+        )}
       </div>
     </div>
   );

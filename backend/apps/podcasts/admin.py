@@ -3,6 +3,9 @@
 Takedown is one step: untick "Published" on a source (all of it) or an episode,
 right in the list. Access requests are approved/rejected/revoked with the list
 actions (or by editing a request's status); the user is told either way.
+
+Users' private folders don't appear here, not even for superusers. Public ones do,
+so they can be taken down.
 """
 
 from django.contrib import admin, messages
@@ -20,7 +23,31 @@ from .models import (
     PodcastReport,
     PodcastSeries,
     PodcastSource,
+    not_someone_elses_private,
 )
+
+
+class HidesPrivateFolders:
+    """Leaves out rows that belong to another user's private folder, in the list,
+    by direct URL, in filters and in foreign-key dropdowns."""
+
+    source_path = ""  # lookup from this model to its source, e.g. "series__source__"
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).filter(not_someone_elses_private(request.user, self.source_path))
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        path = {PodcastSource: "", PodcastSeries: "source__", Episode: "series__source__"}.get(
+            db_field.remote_field.model
+        )
+        if path is not None:
+            kwargs["queryset"] = db_field.remote_field.model.objects.filter(
+                not_someone_elses_private(request.user, path)
+            )
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+
+RELATED = admin.RelatedOnlyFieldListFilter  # only values found in the rows shown
 
 
 class SeriesInline(admin.TabularInline):
@@ -30,8 +57,9 @@ class SeriesInline(admin.TabularInline):
 
 
 @admin.register(PodcastSource)
-class PodcastSourceAdmin(admin.ModelAdmin):
-    list_display = ["name", "handle", "access", "is_published", "episode_count", "pending_requests"]
+class PodcastSourceAdmin(HidesPrivateFolders, admin.ModelAdmin):
+    raw_id_fields = ["owner"]
+    list_display = ["name", "handle", "owner", "access", "is_published", "episode_count", "pending_requests"]
     list_editable = ["access", "is_published"]
     filter_horizontal = ["allowed_users"]
     inlines = [SeriesInline]
@@ -46,15 +74,17 @@ class PodcastSourceAdmin(admin.ModelAdmin):
 
 
 @admin.register(PodcastSeries)
-class PodcastSeriesAdmin(admin.ModelAdmin):
+class PodcastSeriesAdmin(HidesPrivateFolders, admin.ModelAdmin):
+    source_path = "source__"
     list_display = ["title", "source", "slug", "position"]
-    list_filter = ["source"]
+    list_filter = [("source", RELATED)]
 
 
 @admin.register(Episode)
-class EpisodeAdmin(admin.ModelAdmin):
+class EpisodeAdmin(HidesPrivateFolders, admin.ModelAdmin):
+    source_path = "series__source__"
     list_display = ["title", "series", "number", "level", "published_at", "is_published"]
-    list_filter = ["series__source", "series", "level", "is_published"]
+    list_filter = [("series__source", RELATED), ("series", RELATED), "level", "is_published"]
     list_editable = ["is_published"]
     search_fields = ["title", "key"]
     exclude = ["transcript", "glossary"]  # large JSON: imported, not hand-edited
@@ -76,9 +106,10 @@ def decide(queryset, status: str, by) -> int:
 
 
 @admin.register(PodcastAccessRequest)
-class PodcastAccessRequestAdmin(admin.ModelAdmin):
+class PodcastAccessRequestAdmin(HidesPrivateFolders, admin.ModelAdmin):
+    source_path = "source__"
     list_display = ["user", "source", "status", "created_at", "decided_at", "decided_by"]
-    list_filter = ["status", "source"]
+    list_filter = ["status", ("source", RELATED)]
     search_fields = ["user__email"]
     readonly_fields = ["created_at", "decided_at", "decided_by"]
     actions = ["approve", "reject", "revoke"]
@@ -110,15 +141,17 @@ class PodcastAccessRequestAdmin(admin.ModelAdmin):
 
 
 @admin.register(PodcastReport)
-class PodcastReportAdmin(admin.ModelAdmin):
+class PodcastReportAdmin(HidesPrivateFolders, admin.ModelAdmin):
+    source_path = "source__"
     list_display = ["created_at", "source", "episode", "user", "handled"]
-    list_filter = ["handled", "source"]
+    list_filter = ["handled", ("source", RELATED)]
     list_editable = ["handled"]
     readonly_fields = ["user", "source", "episode", "message", "created_at"]
 
 
 @admin.register(EpisodeProgress)
-class EpisodeProgressAdmin(admin.ModelAdmin):
+class EpisodeProgressAdmin(HidesPrivateFolders, admin.ModelAdmin):
+    source_path = "episode__series__source__"
     list_display = ["user", "episode", "position_seconds", "listened_at", "updated_at"]
-    list_filter = ["episode__series"]
+    list_filter = [("episode__series", RELATED)]
 

@@ -12,8 +12,9 @@ import {
 } from "../auth/api";
 import GlossSheet, { type GlossTarget } from "../components/GlossSheet";
 import PodcastPlayer from "../components/PodcastPlayer";
+import PodcastVideo from "../components/PodcastVideo";
 import PodcastReport from "../components/PodcastReport";
-import { formatDuration, levelLabel } from "./Podcasts";
+import { formatDuration, levelLabel } from "../lib/podcasts";
 
 const SAVE_EVERY = 15; // seconds of playback between progress saves
 const FOLLOW_PAUSE_MS = 6000; // after the reader scrolls, stop auto-scrolling this long
@@ -70,7 +71,7 @@ export default function PodcastEpisode() {
   // Sentence lookup by index, for glosses and selections.
   const sentences = useMemo(() => {
     const map = new Map<number, PodcastSentence>();
-    ep?.transcript.blocks.forEach((b) => b.s.forEach((s) => map.set(s.i, s)));
+    ep?.transcript.blocks?.forEach((b) => b.s.forEach((s) => map.set(s.i, s)));
     return map;
   }, [ep]);
 
@@ -78,7 +79,7 @@ export default function PodcastEpisode() {
   const timedIndex = useMemo(() => {
     const idx = new Map<string, number>();
     const list: Timed[] = [];
-    ep?.transcript.blocks.forEach((b) =>
+    ep?.transcript.blocks?.forEach((b) =>
       b.s.forEach((s) =>
         s.w.forEach((w, ti) => {
           if (w.length === 3) {
@@ -364,20 +365,23 @@ export default function PodcastEpisode() {
   if (error) return <div className="podep"><p className="pod-error">{error}</p></div>;
   if (!ep) return <div className="podep"><p className="pod-muted">{t("common.loading")}</p></div>;
 
+  const blocks = ep.transcript.blocks ?? [];
+  const library = ep.folder ? `/app/podcasts/folders/${ep.folder.slug}` : "/app/podcasts";
   const hasGloss = !!ep.glossary.sentences && Object.keys(ep.glossary.sentences).length > 0;
 
   return (
     <div className="podep">
       <div className="podep__head">
-        <button className="btn btn--ghost btn--sm" onClick={() => navigate("/app/podcasts")}>
-          {t("podcasts.backToLibrary")}
+        <button className="btn btn--ghost btn--sm" onClick={() => navigate(library)}>
+          {ep.folder ? <>← <bdi>{ep.folder.name}</bdi></> : t("podcasts.backToLibrary")}
         </button>
         <div className="podep__meta">
           <span lang="de">{ep.series_title}</span>
-          <span className="podrow__level">{levelLabel(ep.level)}</span>
+          {ep.level && <span className="podrow__level">{levelLabel(ep.level)}</span>}
           <span>{formatDuration(ep.duration_seconds)}</span>
         </div>
-        <h1 lang="de">{ep.title}</h1>
+        <h1 lang="de"><bdi>{ep.title}</bdi></h1>
+        {ep.description && <p className="podep__about" dir="auto">{ep.description}</p>}
         <div className="podep__actions">
           <button
             className={`btn btn--sm ${listened ? "podep__listened" : "btn--ghost"}`}
@@ -394,23 +398,35 @@ export default function PodcastEpisode() {
         </div>
       </div>
 
+      {ep.youtube_id && <PodcastVideo key={ep.youtube_id} id={ep.youtube_id} title={ep.title} audio={audio} />}
+
       <div className="podcredit">
         <p className="podcredit__line">
-          {t("podcasts.creditLine", { name: ep.source_info.name, handle: ep.source_info.handle })}
-          {ep.publisher && <span className="podcredit__pub" lang="de"> · {ep.publisher}</span>}
+          {ep.folder ? (
+            t("podcasts.folderCredit", { name: ep.publisher || ep.series_title })
+          ) : (
+            <>
+              {t("podcasts.creditLine", { name: ep.source_info.name, handle: ep.source_info.handle })}
+              {ep.publisher && <span className="podcredit__pub" lang="de"> · {ep.publisher}</span>}
+            </>
+          )}
         </p>
         <div className="podcredit__links">
           {ep.source_post_url && (
-            <a href={ep.source_post_url} target="_blank" rel="noreferrer noopener">{t("podcasts.viewPost")}</a>
+            <a href={ep.source_post_url} target="_blank" rel="noreferrer noopener">
+              {ep.folder ? t("podcasts.viewPage") : t("podcasts.viewPost")}
+            </a>
           )}
           {ep.source_info.url && (
             <a href={ep.source_info.url} target="_blank" rel="noreferrer noopener">
               {t("podcasts.openChannel", { name: ep.source_info.name, handle: ep.source_info.handle })}
             </a>
           )}
-          <PodcastReport source={ep.source_info.slug} episode={{ id: ep.id, title: ep.title }} />
+          {(!ep.folder || (ep.folder.is_public && !ep.folder.is_owner)) && (
+            <PodcastReport source={ep.source_info.slug} episode={{ id: ep.id, title: ep.title }} />
+          )}
         </div>
-        <p className="podcredit__notice">{t("podcasts.noticeShort")}</p>
+        <p className="podcredit__notice">{ep.folder ? t("podcasts.folderNotice") : t("podcasts.noticeShort")}</p>
       </div>
 
       {ep.audio_url && (
@@ -421,18 +437,28 @@ export default function PodcastEpisode() {
         rate={rate}
         onRate={setRate}
         follow={follow}
-        onFollow={() => {
-          setFollow((f) => !f);
-          lastUserScroll.current = 0;
-        }}
+        onFollow={
+          blocks.length > 0
+            ? () => {
+                setFollow((f) => !f);
+                lastUserScroll.current = 0;
+              }
+            : undefined
+        }
         title={ep.title}
         series={ep.series_title}
       />
 
-      <p className="podep__hint">{hasGloss ? t("podcasts.hint") : t("podcasts.hintNoGloss")}</p>
+      <p className="podep__hint">
+        {blocks.length === 0
+          ? t("podcasts.noTranscript")
+          : hasGloss
+            ? t("podcasts.hint")
+            : t("podcasts.hintNoGloss")}
+      </p>
 
-      <div className="podtext" ref={transcriptRef} onClick={onTranscriptClick} lang="de" dir="ltr">
-        {ep.transcript.blocks.map((b, bi) =>
+      <div className="podtext" hidden={blocks.length === 0} ref={transcriptRef} onClick={onTranscriptClick} lang="de" dir="ltr">
+        {blocks.map((b, bi) =>
           b.k === "h" ? (
             <h2 key={bi} className="podtext__h">
               {b.s.map((s) => (
