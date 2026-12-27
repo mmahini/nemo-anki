@@ -126,7 +126,10 @@ export default function ImportPage() {
 
   useEffect(() => {
     setProfile(null);
-    setFrontLang(selectedDeck?.language ?? "");
+    // Only German and English have a parser of their own; any other deck
+    // language is "Auto / other" here, as it is in the deck profile.
+    const lang = selectedDeck?.language;
+    setFrontLang(lang === "de" || lang === "en" ? lang : "");
     if (deckId === "") return;
     let live = true;
     fetchDeckProfile(Number(deckId))
