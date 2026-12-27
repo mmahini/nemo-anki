@@ -883,7 +883,7 @@
   },
   "podcasts": {
     "title": "Podcasts",
-    "lede": "Listen with the transcript. Tap a word for its meaning, or select a sentence.",
+    "lede": "Pick a collection and listen. Where an episode has a transcript, tap a word for its meaning.",
     "back": "← Home",
     "backToLibrary": "← Podcasts",
     "tabNew": "To listen",
@@ -1002,7 +1002,9 @@
       "thats_you": "That's you.",
       "folder_full": "This folder is full.",
       "too_many_folders": "You've reached the limit on folders."
-    }
+    },
+    "pendingShort": "Waiting for approval",
+    "needsAccess": "Ask for access"
   },
   "customReview": {
     "backBtn": "← Deck",

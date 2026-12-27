@@ -3,7 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 
-import { createPodcastFolder, type PodcastFolderCard } from "../auth/api";
+import {
+  createPodcastFolder,
+  type PodcastEpisode,
+  type PodcastFolderCard,
+  type PodcastSourceCard,
+} from "../auth/api";
 import Modal from "./Modal";
 
 /** The folder and feed endpoints answer with a code; anything else is shown as it came. */
@@ -49,6 +54,40 @@ export function PodcastFolders({ folders }: { folders: PodcastFolderCard[] }) {
           <FolderBadge folder={f} />
         </Link>
       ))}
+    </section>
+  );
+}
+
+/** Library sources, as cards like the folders. Access is asked for on the source's page. */
+export function PodcastSources({ sources, episodes }: { sources: PodcastSourceCard[]; episodes: PodcastEpisode[] }) {
+  const { t } = useTranslation();
+  if (sources.length === 0) return null;
+  return (
+    <section className="podfolders" aria-label={t("podcasts.title")}>
+      {sources.map((s) => {
+        const listened = episodes.filter((e) => e.source === s.slug && e.listened).length;
+        return (
+          <Link key={s.slug} className="podfolder" to={`/app/podcasts/sources/${s.slug}`}>
+            <span className="podfolder__icon" aria-hidden>🎧</span>
+            <span className="podfolder__main">
+              <span className="podfolder__name"><bdi>{s.name}</bdi></span>
+              {s.series.length > 0 && (
+                <span className="podfolder__meta"><bdi>{s.series.map((x) => x.title).join(" · ")}</bdi></span>
+              )}
+              <span className="podfolder__meta">
+                {t("podcasts.episodeCount", { count: s.episode_count })}
+                {s.levels.length > 0 && <> · <bdi>{s.levels.join(" · ")}</bdi></>}
+                {listened > 0 && <> · {t("podcasts.listenedOf", { done: listened, count: s.episode_count })}</>}
+              </span>
+            </span>
+            {s.access_state !== "granted" && (
+              <span className="podfolder__badge">
+                {s.access_state === "pending" ? t("podcasts.pendingShort") : `🔒 ${t("podcasts.needsAccess")}`}
+              </span>
+            )}
+          </Link>
+        );
+      })}
     </section>
   );
 }

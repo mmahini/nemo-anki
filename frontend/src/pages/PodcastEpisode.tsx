@@ -366,14 +366,14 @@ export default function PodcastEpisode() {
   if (!ep) return <div className="podep"><p className="pod-muted">{t("common.loading")}</p></div>;
 
   const blocks = ep.transcript.blocks ?? [];
-  const library = ep.folder ? `/app/podcasts/folders/${ep.folder.slug}` : "/app/podcasts";
+  const library = ep.folder ? `/app/podcasts/folders/${ep.folder.slug}` : `/app/podcasts/sources/${ep.source}`;
   const hasGloss = !!ep.glossary.sentences && Object.keys(ep.glossary.sentences).length > 0;
 
   return (
     <div className="podep">
       <div className="podep__head">
         <button className="btn btn--ghost btn--sm" onClick={() => navigate(library)}>
-          {ep.folder ? <>← <bdi>{ep.folder.name}</bdi></> : t("podcasts.backToLibrary")}
+          ← <bdi>{ep.folder?.name ?? ep.source_info.name}</bdi>
         </button>
         <div className="podep__meta">
           <span lang="de">{ep.series_title}</span>
