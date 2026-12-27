@@ -660,7 +660,9 @@
     "tab_quiz": "Quiz",
     "sub_quiz": "A short placement test to find your level.",
     "tab_custom": "Custom review",
-    "sub_custom": "Go over chosen cards of a deck, without touching their schedule."
+    "sub_custom": "Go over chosen cards of a deck, without touching their schedule.",
+    "tab_podcasts": "Podcasts",
+    "sub_podcasts": "Listen with a transcript that follows along, and tap any word for its meaning."
   },
   "welcome": {
     "nameTitle": "What should I call you?",

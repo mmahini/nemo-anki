@@ -13,7 +13,9 @@ const TABS = ["write", "speak", "read"] as const;
 type Tab = (typeof TABS)[number];
 const TAB_ICON: Record<Tab, string> = { write: "✎", speak: "🎙", read: "📖" };
 
-/* Menu-only entries: they open their own pages, not a tab here. */
+/* Menu-only entries: they open their own pages, not a tab here. Podcasts lead
+   the list, right under the decks. */
+const MENU_FIRST = [{ key: "podcasts", icon: "🎧", to: "/app/podcasts" }] as const;
 const MENU_EXTRAS = [
   { key: "custom", icon: "🎯", to: "/app/custom-reviews" },
   { key: "quiz", icon: "🎓", to: "/app/placement-test" },
@@ -51,8 +53,8 @@ export default function Practice() {
 /**
  * The Practice landing page. Reviewing decks is the core of the app, so the
  * user's bookmarked decks — the same list Home shows — come first, each one
- * tap from its study session. Write / Speak / Read aloud sit underneath as
- * smaller doorways into the tabbed view.
+ * tap from its study session. Podcasts, then Write / Speak / Read aloud, sit
+ * underneath as smaller doorways.
  */
 function PracticeMenu() {
   const { t } = useTranslation();
@@ -79,6 +81,7 @@ function PracticeMenu() {
         <h2 className="practicemenu__title">{t("practice.moreTitle")}</h2>
         <div className="practicemenu__modes">
           {[
+            ...MENU_FIRST,
             ...TABS.map((key) => ({ key, icon: TAB_ICON[key], to: `/app/practice/${key}` })),
             ...MENU_EXTRAS,
           ].map(({ key, icon, to }) => (
