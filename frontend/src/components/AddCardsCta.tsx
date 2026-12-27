@@ -25,7 +25,7 @@ function CardStack() {
 
 /** Where "write one by hand" goes: the deck studied last, else the first one. */
 function manualDeck(decks: Deck[]): Deck | undefined {
-  return [...decks].sort((a, b) =>
+  return decks.filter((d) => !d.view_only).sort((a, b) =>
     (b.last_studied_at ?? "").localeCompare(a.last_studied_at ?? ""),
   )[0];
 }

@@ -105,6 +105,12 @@ class DefaultDeckTests(APITestCase):
         self._finish("de")
         self.assertEqual(self._decks(), {("Menschen", "de")})
 
+    def test_joined_view_only_deck_does_not_count(self):
+        cfg = DeckConfig.objects.create(user=self.user, name="Default")
+        Deck.objects.create(user=self.user, config=cfg, name="My German", language="de", view_only=True)
+        self._finish("de")
+        self.assertEqual(Deck.objects.filter(user=self.user, view_only=False).count(), 1)
+
     def test_other_users_decks_do_not_count(self):
         other = User.objects.create_user(email="other@example.com")
         cfg = DeckConfig.objects.create(user=other, name="Default")

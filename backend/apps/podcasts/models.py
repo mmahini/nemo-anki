@@ -18,7 +18,7 @@ Staff always have access. Nothing is ever served to anonymous users.
 
 A **folder** is a source with an `owner`: a user's own collection of podcasts, each
 one a series read from a public RSS feed (feeds.py). It is `private` (the owner and
-the people the owner shared it with, its `allowed_users`; staff see it neither in
+the people who joined through its share link, its `allowed_users`; staff see it neither in
 the app nor in the admin) or `open` (public: every signed-in user). Its audio stays on the publisher's server; we keep the link only.
 Every query that returns podcasts goes through `listed_sources`,
 `accessible_source_ids` or `visible_episodes`, which is where this is enforced.
@@ -30,6 +30,8 @@ the source (everything goes) or on a single episode.
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+
+from core.share_links import ShareLink
 
 from .storage import get_private_storage, media_upload_to
 
@@ -63,7 +65,7 @@ class PodcastSource(models.Model):
     access = models.CharField(max_length=10, choices=ACCESS, default=REQUEST)
     allowed_users = models.ManyToManyField(
         settings.AUTH_USER_MODEL, blank=True, related_name="podcast_sources",
-        help_text="Always have access, without a request. For a folder: who its owner shared it with.",
+        help_text="Always have access, without a request. For a folder: who joined through its link.",
     )
     is_published = models.BooleanField(
         default=True, help_text="Untick to take the whole source down at once."
@@ -88,6 +90,12 @@ class PodcastSource(models.Model):
         if not post_id or not self.url.startswith("https://t.me/"):
             return ""
         return f"{self.url.rstrip('/')}/{post_id}"
+
+
+class PodcastFolderLink(ShareLink):
+    """The link that adds whoever opens it to a folder's `allowed_users`."""
+
+    folder = models.OneToOneField(PodcastSource, on_delete=models.CASCADE, related_name="share_link")
 
 
 class PodcastSeries(models.Model):

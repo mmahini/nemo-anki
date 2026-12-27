@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from apps.decks.access import ensure_editable
 from apps.decks.models import Deck
 
 from . import word_order
@@ -11,6 +12,8 @@ class CardSerializer(serializers.ModelSerializer):
     intervals = serializers.SerializerMethodField()
     deck_name = serializers.SerializerMethodField()
     deck_language = serializers.CharField(source="deck.language", read_only=True)
+    # From a deck joined through a share link: the user can review, not edit it.
+    view_only = serializers.BooleanField(source="deck.view_only", read_only=True)
     has_reverse = serializers.SerializerMethodField()
     images = serializers.SerializerMethodField()
 
@@ -21,6 +24,7 @@ class CardSerializer(serializers.ModelSerializer):
             "deck",
             "deck_name",
             "deck_language",
+            "view_only",
             "card_type",
             "direction",
             "reverse_of",
@@ -104,6 +108,7 @@ class CardSerializer(serializers.ModelSerializer):
         request = self.context.get("request")
         if request and deck.user_id != request.user.id:
             raise serializers.ValidationError("Deck not found.")
+        ensure_editable(deck)
         return deck
 
     def validate_synonyms(self, value):
@@ -166,6 +171,7 @@ class BulkCardSerializer(serializers.Serializer):
         request = self.context.get("request")
         if request and deck.user_id != request.user.id:
             raise serializers.ValidationError("Deck not found.")
+        ensure_editable(deck)
         return deck
 
 

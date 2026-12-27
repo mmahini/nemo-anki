@@ -265,7 +265,7 @@ export default function Settings() {
     Promise.all([fetchDecks(), fetchLanguageLimits()])
       .then(([ds, ls]) => {
         if (cancelled) return;
-        setDecks(ds.filter((d) => d.is_owner));
+        setDecks(ds.filter((d) => d.is_owner || d.view_only));
         setLanguages(ls);
       })
       .catch((e) => !cancelled && setError(e instanceof Error ? e.message : t("common.error")))

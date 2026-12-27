@@ -5,6 +5,9 @@ two users can never safely review the same Card. Sharing a deck therefore
 grants the recipient a one-click Import that deep-copies the deck's subtree
 into their own account, with fresh SRS state — see apps.books.views for the
 analogous BookLessonImportView this mirrors.
+
+Sharing by *link* is different: the viewer gets a view-only copy that follows
+the original. See apps.decks.mirrors.
 """
 from __future__ import annotations
 
@@ -39,7 +42,7 @@ def copy_deck_tree(source_root: Deck, target_user, wrapper_name: str) -> Deck:
 
     def copy_node(src: Deck, parent: Deck) -> Deck:
         new_deck, _ = Deck.objects.get_or_create(
-            user=target_user, parent=parent, name=src.name,
+            user=target_user, parent=parent, name=src.name, view_only=False,
             defaults={"config": cfg, "language": src.language},
         )
 
@@ -64,7 +67,7 @@ def copy_deck_tree(source_root: Deck, target_user, wrapper_name: str) -> Deck:
         return new_deck
 
     wrapper, _ = Deck.objects.get_or_create(
-        user=target_user, parent=None, name=wrapper_name,
+        user=target_user, parent=None, name=wrapper_name, view_only=False,
         defaults={"config": cfg, "language": ""},
     )
     return copy_node(source_root, wrapper)

@@ -13,6 +13,7 @@ from rest_framework.views import APIView
 from apps.accounts.feature_flags import STAFF
 from apps.accounts.permissions import RequiresFlag
 from apps.cards.models import Card, add_reverse_cards
+from apps.decks.access import ensure_editable
 from apps.decks.models import Deck, DeckConfig
 
 from core import cdp
@@ -411,11 +412,11 @@ def _import_lesson(user, book, lesson, parent=None):
     doubled. Returns (book_deck, lesson_deck, created_card_count)."""
     cfg = _default_config(user)
     book_deck, _ = Deck.objects.get_or_create(
-        user=user, parent=parent, name=book.title,
+        user=user, parent=parent, name=book.title, view_only=False,
         defaults={"config": cfg, "language": book.source_language},
     )
     lesson_deck, _ = Deck.objects.get_or_create(
-        user=user, parent=book_deck, name=lesson.title,
+        user=user, parent=book_deck, name=lesson.title, view_only=False,
         defaults={"config": cfg, "language": book.source_language},
     )
 
@@ -456,6 +457,7 @@ class BookLessonImportView(APIView):
             parent = Deck.objects.filter(id=parent_id, user=request.user).first()
             if not parent:
                 return Response({"detail": "Invalid parent deck."}, status=status.HTTP_400_BAD_REQUEST)
+            ensure_editable(parent)
 
         book_deck, lesson_deck, created = _import_lesson(request.user, book, lesson, parent)
         return Response(

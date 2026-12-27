@@ -20,10 +20,11 @@ export default function AddCard() {
   useEffect(() => {
     fetchDecks().then((decks) => {
       const d = decks.find((x) => x.id === id) ?? null;
+      if (d?.view_only) return navigate(`/app/decks/${id}`, { replace: true });
       setDeck(d);
       setDraft((prev) => ({ ...prev, language: d?.language ?? "" }));
     });
-  }, [id]);
+  }, [id, navigate]);
 
   async function save(addAnother: boolean) {
     if (!draft.front.trim()) {

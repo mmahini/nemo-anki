@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
+  ApiError,
   answerCard,
   colourizeCard,
   fetchStudyQueue,
@@ -91,6 +92,8 @@ export default function Study() {
           }
         })
         .catch((err) => {
+          // Deleted meanwhile (by the owner of a shared deck, say): skip it.
+          if (err instanceof ApiError && err.status === 404) return;
           // Not recorded — put the card back in front so it isn't lost.
           setError(err instanceof Error ? err.message : t("common.error"));
           setQueue((q) => [card, ...q.filter((c) => c.id !== card.id)]);
@@ -179,7 +182,7 @@ export default function Study() {
       if (e.key === "Escape") return void navigate("/app/decks");
       if (e.key === "u" || e.key === "U") return void undo();
       if (e.key === "e" || e.key === "E") {
-        if (current) setEditing(true);
+        if (current && !current.view_only) setEditing(true);
         return;
       }
       if (!current) return;
@@ -236,13 +239,15 @@ export default function Study() {
         </div>
       ) : (
         <div className="study__stage">
-          <div className="cardtools">
-            <button className="cardtools__btn" title={t("review.colourise")} disabled={cardBusy} onClick={colourise}>🎨</button>
-            {CARD_IMAGE_SEARCH_ENABLED && (
-              <button className="cardtools__btn" title={t("review.findImage")} disabled={cardBusy} onClick={findImage}>🖼️</button>
-            )}
-            <button className="cardtools__btn" title={t("review.editCard")} onClick={() => setEditing(true)}>✎</button>
-          </div>
+          {!current.view_only && (
+            <div className="cardtools">
+              <button className="cardtools__btn" title={t("review.colourise")} disabled={cardBusy} onClick={colourise}>🎨</button>
+              {CARD_IMAGE_SEARCH_ENABLED && (
+                <button className="cardtools__btn" title={t("review.findImage")} disabled={cardBusy} onClick={findImage}>🖼️</button>
+              )}
+              <button className="cardtools__btn" title={t("review.editCard")} onClick={() => setEditing(true)}>✎</button>
+            </div>
+          )}
           <div className={`reviewcard ${flipped ? "is-flipped" : ""}`}>
             <CardFront card={current} />
             {flipped && <hr className="reviewcard__rule" />}

@@ -50,7 +50,8 @@ def ensure_default_decks(user) -> list[Deck]:
     """Create the missing default decks of an onboarded user; returns them.
 
     A language the user already has a deck in counts as dealt with: they have
-    somewhere to put their cards."""
+    somewhere to put their cards. One joined through a link doesn't count, since
+    it is view-only."""
     if user.onboarded_at is None or not (
         set(user.learning_languages) - set(user.default_deck_languages)
     ):
@@ -72,7 +73,7 @@ def ensure_default_decks(user) -> list[Deck]:
             done.append(language)
             name = default_deck_name(language, user.ui_language)
             if Deck.objects.filter(
-                Q(language=language) | Q(parent=None, name=name), user=user
+                Q(language=language) | Q(parent=None, name=name), user=user, view_only=False
             ).exists():
                 continue
             created.append(

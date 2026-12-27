@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -7,28 +7,30 @@ import {
   addPodcastToFolder,
   deletePodcastFolder,
   fetchPodcastFolder,
+  leavePodcastFolder,
+  podcastFolderLink,
+  removeFromPodcastFolder,
   removePodcastFromFolder,
-  sharePodcastFolder,
-  unsharePodcastFolder,
   updatePodcastFolder,
-  type PodcastFolderCard,
   type PodcastFolderDetail,
 } from "../auth/api";
 import Modal from "../components/Modal";
 import { FolderBadge, podcastErrorText } from "../components/PodcastFolders";
 import PodcastReport from "../components/PodcastReport";
 import PodcastRow from "../components/PodcastRow";
+import ShareLink from "../components/ShareLink";
 
 /**
  * One folder: its podcasts as tabs, and the chosen podcast's episodes in order.
- * The owner also gets the public/private switch, "Share" (the people who can see
- * it while it is private) and, under "Manage", adding a podcast by RSS link,
+ * The owner also gets the public/private switch, "Share" (a link, and the
+ * people who joined through it) and, under "Manage", adding a podcast by RSS link,
  * renaming and deleting.
  */
 export default function PodcastFolder() {
   const { slug = "" } = useParams();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const justJoined = !!(useLocation().state as { joined?: boolean } | null)?.joined;
   const [folder, setFolder] = useState<PodcastFolderDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
@@ -74,6 +76,18 @@ export default function PodcastFolder() {
     }
   }
 
+  async function leave() {
+    if (!folder || !window.confirm(t("podcasts.leaveFolderConfirm", { name: folder.name }))) return;
+    setBusy(true);
+    try {
+      await leavePodcastFolder(slug);
+      navigate("/app/podcasts", { replace: true });
+    } catch (err) {
+      setError(podcastErrorText(err, t));
+      setBusy(false);
+    }
+  }
+
   const podcast = folder?.podcasts.find((p) => p.slug === tab) ?? folder?.podcasts[0];
   const episodes = folder?.episodes.filter((e) => e.series === podcast?.slug) ?? [];
 
@@ -89,9 +103,6 @@ export default function PodcastFolder() {
             <p className="podcasts__lede">
               {t("podcasts.episodeCount", { count: folder.episode_count })} <FolderBadge folder={folder} />
             </p>
-            {folder.owner_email && (
-              <p className="podfolder__meta podowner__by">{t("podcasts.sharedBy", { email: folder.owner_email })}</p>
-            )}
           </>
         )}
       </div>
@@ -100,19 +111,31 @@ export default function PodcastFolder() {
       {error && <p className="pod-error">{error}</p>}
       {!folder && !missing && !error && <p className="pod-muted">{t("common.loading")}</p>}
 
+      {folder?.shared_with_me && (
+        <div className="podowner">
+          {justJoined && <p className="podform__ok" role="status">✓ {t("podcasts.joinedFolder")}</p>}
+          <p className="podowner__state">{t("podcasts.sharedWithMeHelp")}</p>
+          <div className="podowner__actions">
+            <button className="btn btn--ghost btn--sm" onClick={leave} disabled={busy}>
+              {t("podcasts.leaveFolder")}
+            </button>
+          </div>
+        </div>
+      )}
+
       {folder?.is_owner && (
         <div className="podowner">
           <p className="podowner__state">
             {folder.is_public
               ? t("podcasts.publicHelp")
-              : folder.shared_with.length > 0
-                ? t("podcasts.privateSharedHelp", { count: folder.shared_with.length })
+              : folder.people_count > 0
+                ? t("podcasts.privateSharedHelp", { count: folder.people_count })
                 : t("podcasts.privateHelp")}
           </p>
           <div className="podowner__actions">
             <button className="btn btn--ghost btn--sm" onClick={() => setSharing(true)}>
               {t("podcasts.shareFolder")}
-              {folder.shared_with.length > 0 && <span className="podcasts__count">{folder.shared_with.length}</span>}
+              {folder.people_count > 0 && <span className="podcasts__count">{folder.people_count}</span>}
             </button>
             <button className="btn btn--ghost btn--sm" onClick={togglePublic} disabled={busy}>
               {folder.is_public ? t("podcasts.makePrivate") : t("podcasts.makePublic")}
@@ -169,11 +192,16 @@ export default function PodcastFolder() {
       )}
 
       {folder && sharing && (
-        <ShareFolder
-          folder={folder}
-          onChanged={(card) => setFolder((f) => f && { ...f, ...card })}
-          onClose={() => setSharing(false)}
-        />
+        <Modal title={t("podcasts.shareTitle")} onClose={() => setSharing(false)}>
+          {folder.is_public && <p className="podform__help">{t("podcasts.sharePublicHelp")}</p>}
+          <ShareLink
+            kind="folder"
+            name={folder.name}
+            request={(method) => podcastFolderLink(slug, method)}
+            onRemove={(email) => removeFromPodcastFolder(slug, email)}
+            onPeople={(people_count) => setFolder((f) => f && { ...f, people_count })}
+          />
+        </Modal>
       )}
       {folder && managing && (
         <ManageFolder
@@ -185,86 +213,6 @@ export default function PodcastFolder() {
         />
       )}
     </div>
-  );
-}
-
-/** The people a folder is shared with: see them, add one by email, remove one. */
-function ShareFolder({
-  folder,
-  onChanged,
-  onClose,
-}: {
-  folder: PodcastFolderDetail;
-  onChanged: (card: PodcastFolderCard) => void;
-  onClose: () => void;
-}) {
-  const { t } = useTranslation();
-  const [email, setEmail] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function run(action: () => Promise<PodcastFolderCard>) {
-    setBusy(true);
-    setError(null);
-    try {
-      onChanged(await action());
-      return true;
-    } catch (err) {
-      setError(podcastErrorText(err, t));
-      return false;
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function add(e: FormEvent) {
-    e.preventDefault();
-    if (await run(() => sharePodcastFolder(folder.slug, email.trim()))) setEmail("");
-  }
-
-  return (
-    <Modal title={t("podcasts.shareTitle")} onClose={onClose}>
-      <form className="podform" onSubmit={add}>
-        <label htmlFor="podshare">{t("podcasts.shareEmail")}</label>
-        <div className="podform__row">
-          <input
-            id="podshare"
-            className="input"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="person@example.com"
-            autoCapitalize="none"
-            dir="ltr"
-          />
-          <button className="btn btn--primary btn--sm" disabled={busy || !email.trim()}>{t("podcasts.add")}</button>
-        </div>
-        <p className="podform__help">{folder.is_public ? t("podcasts.sharePublicHelp") : t("podcasts.shareHelp")}</p>
-        {error && <p className="pod-error" role="alert">{error}</p>}
-      </form>
-
-      <h3 className="podshare__title">{t("podcasts.sharedWith", { count: folder.shared_with.length })}</h3>
-      {folder.shared_with.length === 0 ? (
-        <p className="pod-muted">{t("podcasts.notShared")}</p>
-      ) : (
-        <ul className="podmanage">
-          {folder.shared_with.map((who) => (
-            <li key={who}>
-              <bdi className="podshare__who">{who}</bdi>
-              <button
-                type="button"
-                className="podreport__link"
-                disabled={busy}
-                onClick={() => run(() => unsharePodcastFolder(folder.slug, who))}
-                aria-label={`${t("podcasts.unshare")}: ${who}`}
-              >
-                {t("podcasts.unshare")}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Modal>
   );
 }
 

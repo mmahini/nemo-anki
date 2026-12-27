@@ -1,19 +1,23 @@
 import re
 
+from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
+from core.share_links import find_link, link_state
 
+from .access import ensure_editable
 from .bookmarks import set_bookmarked
 from .defaults import default_config
-from .models import Deck, DeckConfig, DeckShare, LanguageLimit
+from .mirrors import join, own_deck, refresh_all
+from .models import Deck, DeckConfig, DeckShare, DeckShareLink, LanguageLimit
 from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
 
 
@@ -41,11 +45,14 @@ class DeckListView(APIView):
         from apps.cards.queue import bulk_deck_counts
 
         now = timezone.now()
-        decks = list(
+        qs = (
             Deck.objects.filter(user=request.user)
             .select_related("parent", "config", "user")
             .prefetch_related("shares__user")
         )
+        decks = list(qs)
+        if refresh_all(decks, now):  # joined decks caught up with their owners
+            decks = list(qs.all())
         # New accounts start empty — the Menschen + Oxford starter trees are
         # seeded once the user finishes (or skips) the placement test, via
         # DeckSeedView below, rather than at signup.
@@ -76,6 +83,7 @@ class DeckListView(APIView):
         parent = serializer.validated_data.get("parent")
         if parent and parent.user_id != request.user.id:
             return Response({"detail": "Invalid parent."}, status=status.HTTP_400_BAD_REQUEST)
+        ensure_editable(parent)
         config = serializer.validated_data.get("config") or default_config(request.user)
         deck = serializer.save(user=request.user, config=config)
         _with_counts(deck, timezone.now())
@@ -114,11 +122,10 @@ class DeckSharesView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
-        from django.contrib.auth import get_user_model
-
         deck = _deck_for(request, pk, owner_only=True)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(deck)
         email = (request.data.get("email") or "").strip().lower()
         if not email:
             return Response({"detail": "Email is required."}, status=status.HTTP_400_BAD_REQUEST)
@@ -136,6 +143,7 @@ class DeckSharesView(APIView):
         deck = _deck_for(request, pk, owner_only=True)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(deck)
         email = (request.data.get("email") or "").strip().lower()
         DeckShare.objects.filter(deck=deck, user__email=email).delete()
         return Response(DeckSerializer(deck, context={"request": request}).data)
@@ -153,8 +161,95 @@ class DeckImportView(APIView):
         deck = _deck_for(request, pk)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(deck)  # a joined deck can't be turned into a copy
         imported = copy_deck_tree(deck, request.user, wrapper_name=f"Shared by {deck.user.email}")
         return Response({"deck": imported.id}, status=status.HTTP_201_CREATED)
+
+
+class DeckLinkView(APIView):
+    """The owner's side of a deck's share link: GET shows it and who has
+    joined, POST turns it on
+    (creating it the first time), DELETE turns it off. People who already
+    joined keep the deck either way; an off link only stops new ones."""
+
+    permission_classes = [IsAuthenticated]
+
+    @staticmethod
+    def _state(deck, link) -> dict:
+        # Including people who got it as part of a larger deck.
+        joined = Deck.objects.filter(source=deck, view_only=True)
+        return link_state(link, get_user_model().objects.filter(id__in=joined.values("user_id")))
+
+    def _deck(self, request, pk):
+        deck = _deck_for(request, pk, owner_only=True)
+        if deck:
+            ensure_editable(deck)
+        return deck
+
+    def get(self, request, pk):
+        deck = self._deck(request, pk)
+        if not deck:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        return Response(self._state(deck, DeckShareLink.objects.filter(deck=deck).first()))
+
+    def post(self, request, pk):
+        deck = self._deck(request, pk)
+        if not deck:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        return Response(self._state(deck, DeckShareLink.turn_on(deck=deck)))
+
+    def delete(self, request, pk):
+        deck = self._deck(request, pk)
+        if not deck:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        return Response(self._state(deck, DeckShareLink.turn_off(deck=deck)))
+
+
+def _shared_link(token):
+    return find_link(DeckShareLink.objects.select_related("deck"), token)
+
+
+class SharedDeckView(APIView):
+    """What a visitor sees before signing in. Public, so it carries the deck's
+    name and size only: nothing about who owns it."""
+
+    permission_classes = [AllowAny]
+    authentication_classes: list = []
+
+    def get(self, request, token):
+        from apps.cards.models import Card
+
+        link, error = _shared_link(token)
+        if error:
+            return error
+        ids = link.deck.descendant_ids()
+        return Response(
+            {
+                "name": link.deck.name,
+                "language": link.deck.language,
+                "card_count": Card.objects.filter(deck_id__in=ids, direction="forward").count(),
+                "subdeck_count": len(ids) - 1,
+            }
+        )
+
+
+class SharedDeckJoinView(APIView):
+    """Add the linked deck to the user's list, view-only. Safe to repeat; the
+    owner just gets their own deck back."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, token):
+        link, error = _shared_link(token)
+        if error:
+            return error
+        if link.deck.user_id == request.user.id:
+            return Response({"deck": link.deck_id, "is_owner": True, "created": False})
+        deck, created = join(link.deck, request.user)
+        return Response(
+            {"deck": deck.id, "is_owner": False, "created": created},
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )
 
 
 class DeckDetailView(APIView):
@@ -164,7 +259,7 @@ class DeckDetailView(APIView):
         return Deck.objects.filter(id=pk, user=request.user).select_related("parent", "config").first()
 
     def get(self, request, pk):
-        deck = self._get(request, pk)
+        deck = own_deck(request.user, pk)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
         _with_counts(deck, timezone.now())
@@ -176,6 +271,9 @@ class DeckDetailView(APIView):
             return Response(status=status.HTTP_404_NOT_FOUND)
         serializer = DeckSerializer(deck, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
+        # On a joined deck only the bookmark is the viewer's to change.
+        if set(serializer.validated_data) - {"bookmarked"}:
+            ensure_editable(deck)
         # Validate a parent change: must be the user's deck, not itself, and
         # not one of its own descendants (which would create a cycle).
         if "parent" in serializer.validated_data:
@@ -188,6 +286,7 @@ class DeckDetailView(APIView):
                         {"detail": "A deck can't be moved under itself or its own sub-deck."},
                         status=status.HTTP_400_BAD_REQUEST,
                     )
+                ensure_editable(parent)
         # A bookmark change is a decision about Home, not a plain field write.
         bookmarked = serializer.validated_data.pop("bookmarked", None)
         serializer.save()
@@ -200,6 +299,10 @@ class DeckDetailView(APIView):
         deck = self._get(request, pk)
         if not deck:
             return Response(status=status.HTTP_204_NO_CONTENT)
+        # A joined deck is left as a whole (this removes only the viewer's copy);
+        # what is inside it follows the owner.
+        if deck.parent_id is not None:
+            ensure_editable(deck)
         deck.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -248,6 +351,7 @@ class DeckColourizeView(AiQuotaMixin, APIView):
         deck = Deck.objects.filter(id=pk, user=request.user).first()
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(deck)
 
         batch = list(self._eligible(deck)[: self.BATCH])
         if not batch:
@@ -324,6 +428,7 @@ class DeckAutotypeView(APIView):
         deck = Deck.objects.filter(id=pk, user=request.user).first()
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(deck)
 
         cards = Card.objects.filter(deck_id__in=deck.descendant_ids(), reverse_of__isnull=True)
         changed = 0
