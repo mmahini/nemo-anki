@@ -6,6 +6,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, Permis
 from django.db import models
 from django.utils import timezone
 
+from .languages import DEFAULT_UI_LANGUAGE
 
 OTP_LENGTH = 5
 OTP_TTL = timedelta(minutes=10)
@@ -51,11 +52,11 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    UI_LANGUAGE_CHOICES = [("en", "English"), ("fa", "Persian")]
-
     email = models.EmailField(unique=True)
     display_name = models.CharField(max_length=80, blank=True, default="")
-    ui_language = models.CharField(max_length=4, choices=UI_LANGUAGE_CHOICES, default="en")
+    # One of languages.UI_LANGUAGES. Checked by the serializers and the admin form,
+    # not by `choices`, so that a new language needs no migration.
+    ui_language = models.CharField(max_length=4, default=DEFAULT_UI_LANGUAGE)
     # What the user wants to learn, and what they already understand — distinct
     # from ui_language, which is only what the interface is written in. Someone
     # can read the app in Persian, be learning German, and understand both

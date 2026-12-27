@@ -26,6 +26,7 @@ import DeckPicker from "../components/DeckPicker";
 import ImportPreview from "../components/ImportPreview";
 import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
+import { languageName } from "../lib/languages";
 import { getTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
 import { BOOKS_ENABLED } from "../lib/features";
 
@@ -350,7 +351,7 @@ export default function ImportPage() {
                         onChange={(e) => setBackLang(e.target.value)}
                       >
                         {[...new Set([backLang, ...TRANSLATE_LANGS])].map((l) => (
-                          <option key={l} value={l}>{l}</option>
+                          <option key={l} value={l}>{languageName(l, i18n.language)}</option>
                         ))}
                       </select>
                     </label>

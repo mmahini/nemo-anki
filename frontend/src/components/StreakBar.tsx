@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import type { ReviewActivity as Activity } from "../auth/api";
+import { uiLanguage } from "../i18n";
 import { level } from "./ReviewActivity";
 
 const DAYS = 14;
@@ -36,7 +37,7 @@ export default function StreakBar({
 }) {
   const { t, i18n } = useTranslation();
   const days = activity ? activity.days.slice(-DAYS) : emptyDays();
-  const weekday = new Intl.DateTimeFormat(i18n.language, { weekday: "narrow" });
+  const weekday = new Intl.DateTimeFormat(uiLanguage(i18n.language).locale, { weekday: "narrow" });
   const streak = activity?.streak ?? 0;
   const done = activity?.today.count ?? 0;
   const frozen = new Set(activity?.frozen_days ?? []);
@@ -50,7 +51,7 @@ export default function StreakBar({
         <span className="streakbar__streak">
           {streak > 0 ? (
             <>
-              🔥 {streak} {t("activity.dayStreak")}
+              🔥 {t("activity.streakDays", { count: streak })}
             </>
           ) : (
             t("activity.startToday")

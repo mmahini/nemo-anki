@@ -22,7 +22,7 @@ export default function SignIn() {
         state: { otpId: r.otp_id, devCode: r.dev_code, email },
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Request failed.");
+      setError(err instanceof Error ? err.message : t("common.error"));
     } finally {
       setSubmitting(false);
     }

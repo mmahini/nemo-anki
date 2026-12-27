@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
-from apps.accounts.languages import LANGUAGE_CODES
+from apps.accounts.languages import LANGUAGE_CODES, UI_LANGUAGES
 
 from .defaults import default_deck_name
 from .models import Deck, DeckConfig
@@ -16,10 +16,15 @@ User = get_user_model()
 
 
 class DefaultDeckNameTests(SimpleTestCase):
-    def test_every_language_has_a_name_in_both_interfaces(self):
-        for code in LANGUAGE_CODES:
-            self.assertTrue(default_deck_name(code, "en").startswith("My "))
-            self.assertTrue(default_deck_name(code, "fa").endswith(" من"))
+    def test_every_language_has_a_name_in_every_interface(self):
+        for ui in UI_LANGUAGES:
+            names = {default_deck_name(code, ui) for code in LANGUAGE_CODES}
+            self.assertEqual(len(names), len(LANGUAGE_CODES))
+            if ui != "en":
+                self.assertFalse([n for n in names if n.startswith("My ")])
+
+    def test_an_interface_without_names_gets_english(self):
+        self.assertEqual(default_deck_name("de", "xx"), "My German")
 
 
 class DefaultDeckTests(APITestCase):

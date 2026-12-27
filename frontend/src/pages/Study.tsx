@@ -11,6 +11,7 @@ import {
   undoLastAnswer,
   type Card,
 } from "../auth/api";
+import { fmtInterval } from "../components/charts";
 import { CardBack, CardFront } from "../components/CardFace";
 import CardEditModal from "../components/CardEditModal";
 import { promptSpeech } from "../lib/cardSpeech";
@@ -272,7 +273,7 @@ export default function Study() {
                     onClick={() => grade(m.rating)}
                   >
                     <span className="grade__label">{t(m.key)}</span>
-                    <span className="grade__interval">{current.intervals?.[String(m.rating)] ?? ""}</span>
+                    <span className="grade__interval">{fmtInterval(current.intervals?.[String(m.rating)] ?? "")}</span>
                     <kbd>{m.rating}</kbd>
                   </button>
                 ))}

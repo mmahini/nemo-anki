@@ -180,7 +180,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Apply saved UI language whenever the user object changes (login or session restore).
   useEffect(() => {
     if (!user) return;
-    applyLanguage(user.ui_language ?? "en");
+    applyLanguage(user.ui_language).catch(() => {});
   }, [user]);
 
   // Keep this device's analytics answer and the account's in step. A failed

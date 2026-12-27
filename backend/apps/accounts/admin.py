@@ -1,6 +1,8 @@
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
+from .languages import UI_LANGUAGES, label
 from .models import EmailOTP, User
 
 
@@ -24,6 +26,13 @@ class UserAdmin(DjangoUserAdmin):
     add_fieldsets = (
         (None, {"classes": ("wide",), "fields": ("email", "password1", "password2")}),
     )
+
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        # The model field has no `choices` (see models.User.ui_language).
+        if db_field.name == "ui_language":
+            return forms.ChoiceField(choices=[(code, label(code)) for code in UI_LANGUAGES])
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
 
 
 @admin.register(EmailOTP)

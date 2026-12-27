@@ -9,6 +9,7 @@ import ReadPanel from "./practice/ReadPanel";
 import SpeakPanel from "./practice/SpeakPanel";
 import WritePanel from "./practice/WritePanel";
 import { BOOKS_ENABLED } from "../lib/features";
+import { languageName } from "../lib/languages";
 
 const TABS = ["write", "speak", "read"] as const;
 type Tab = (typeof TABS)[number];
@@ -101,7 +102,7 @@ function PracticeMenu() {
 }
 
 function PracticeTabs({ tabParam }: { tabParam: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const tab: Tab = TABS.includes(tabParam as Tab) ? (tabParam as Tab) : "write";
 
@@ -161,7 +162,7 @@ function PracticeTabs({ tabParam }: { tabParam: string }) {
             onChange={(e) => setLanguage(e.target.value)}
           >
             {LANGS.map((l) => (
-              <option key={l.code} value={l.code}>{l.name}</option>
+              <option key={l.code} value={l.code}>{languageName(l.code, i18n.language)}</option>
             ))}
           </select>
         </label>

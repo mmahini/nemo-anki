@@ -1,6 +1,8 @@
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import i18n, { uiLanguage } from "../i18n";
+
 /**
  * Chart primitives for the performance page. Plain HTML + CSS on purpose — the
  * shapes here are bars and stacks, which flexbox draws exactly, so a charting
@@ -17,18 +19,28 @@ import { useTranslation } from "react-i18next";
  *    value written next to the bar, never colour alone.
  */
 
-const nf = new Intl.NumberFormat();
-
+// Latin digits in every language, like the counts elsewhere in the app.
 export function fmtCount(n: number): string {
-  return nf.format(n);
+  return new Intl.NumberFormat(uiLanguage(i18n.language).locale, { numberingSystem: "latn" }).format(n);
+}
+
+/** The API's short interval labels ("10m", "4d", "1.2mo", "<1d", "1-3m") in
+ * the interface language. Anything else is shown as it came. */
+export function fmtInterval(label: string): string {
+  const m = /^(<?)([\d.]+(?:[-–][\d.]+)?\+?) ?(m|h|d|w|mo|yr|y)(\+?)$/.exec(label);
+  if (!m) return label;
+  // "10m" is minutes on a grade button; "1-3m" is months in the statistics.
+  const months = m[3] === "m" && /[-–]/.test(m[2]);
+  const unit = months ? "mo" : m[3] === "y" ? "yr" : m[3];
+  return i18n.t(`units.in_${unit}`, { n: m[1] + m[2] + m[4] });
 }
 
 /** Compact duration for stat tiles: 45s / 12 min / 3h 20m. */
 export function fmtDuration(seconds: number): string {
-  if (seconds < 60) return `${Math.round(seconds)}s`;
+  if (seconds < 60) return i18n.t("units.sec", { n: Math.round(seconds) });
   const m = Math.round(seconds / 60);
-  if (m < 60) return `${m} min`;
-  return `${Math.floor(m / 60)}h ${m % 60}m`;
+  if (m < 60) return i18n.t("units.min", { n: m });
+  return i18n.t("units.hourMin", { h: Math.floor(m / 60), m: m % 60 });
 }
 
 export function fmtPercent(ratio: number | null, digits = 0): string {

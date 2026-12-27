@@ -1,4 +1,5 @@
 import { subscribeToSupportPush, unsubscribeFromSupportPush } from "./auth/api";
+import i18n from "./i18n";
 
 // Baked in at build time (see vite.config.ts / VITE_VAPID_PUBLIC_KEY) — the
 // public key isn't secret, it just identifies this app to the push service.
@@ -32,10 +33,10 @@ export async function isSubscribedToPush(): Promise<boolean> {
 /** Ask for notification permission (if needed) and register this browser
  * for support-message push alerts. Throws if the user denies permission. */
 export async function enableSupportPush(): Promise<void> {
-  if (!pushSupported()) throw new Error("Push notifications aren't supported here.");
+  if (!pushSupported()) throw new Error(i18n.t("studyReminder.unsupported"));
 
   const permission = await Notification.requestPermission();
-  if (permission !== "granted") throw new Error("Notification permission was denied.");
+  if (permission !== "granted") throw new Error(i18n.t("studyReminder.permissionDenied"));
 
   const reg = await navigator.serviceWorker.ready;
   const sub =

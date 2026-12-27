@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
 import { updateMe } from "../auth/api";
-import { applyLanguage } from "../i18n";
+import { applyLanguage, UI_LANGUAGES, uiLanguage, type UiLanguage } from "../i18n";
 import LanguagePicker from "../components/LanguagePicker";
 import { pendingSharePath } from "../lib/shareLink";
 import { hasReferralGift } from "../lib/referral";
@@ -48,7 +48,7 @@ function Feature({ icon, title, body }: { icon: string; title: string; body: str
  * Reachable at /welcome forever, so the account menu can replay it.
  */
 export default function Welcome() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
 
@@ -57,22 +57,23 @@ export default function Welcome() {
   // announced here, at the very start, so the reward feels like a welcome.
   const [referralGift] = useState(hasReferralGift);
   const [name, setName] = useState(user?.display_name ?? "");
-  const [lang, setLang] = useState<"en" | "fa">(user?.ui_language ?? "en");
-  // Which languages they want to learn, and which they already read. Seeded
-  // from the UI language they just picked — someone reading the app in Persian
-  // almost certainly understands Persian — but still shown for confirmation.
+  const [lang, setLang] = useState<UiLanguage>(uiLanguage(user?.ui_language).code);
+  // Which languages they want to learn, and which they already read. The second
+  // starts with English, and pickLanguage adds the interface language: someone
+  // reading the app in Persian almost certainly understands Persian. Both are
+  // shown for confirmation.
   const [learning, setLearning] = useState<string[]>(user?.learning_languages ?? []);
   const [known, setKnown] = useState<string[]>(
-    user?.known_languages?.length ? user.known_languages : [user?.ui_language ?? "en"],
+    user?.known_languages?.length ? user.known_languages : ["en"],
   );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   /** Apply the language immediately so the very next step is already in it; the
    * server write can lag behind without the UI waiting on it. */
-  function pickLanguage(code: "en" | "fa") {
+  function pickLanguage(code: UiLanguage) {
     setLang(code);
-    applyLanguage(code);
+    applyLanguage(code).catch(() => {});
     updateMe({ ui_language: code }).catch(() => {});
     // They've just told us they read this language; pre-tick it rather than
     // making them say it twice.
@@ -101,29 +102,26 @@ export default function Welcome() {
 
   const firstName = name.trim().split(/\s+/)[0];
 
-  // Step 0 is bilingual by necessity — we don't know yet which language to use.
+  // Step 0 is in the browser's language when we have it, else in English. Each
+  // choice is in its own language, so anyone can find theirs.
   const steps: ReactNode[] = [
     <div className="wstep wstep--lang" key="lang">
       <Nemo size={132} />
-      {/* Each line carries its own dir: replaying this step from a Persian UI
-          would otherwise render the English "?" at the wrong end. */}
-      <h1 className="wstep__title">
-        <span dir="ltr" lang="en">Hi, I&apos;m Nemo</span>
-        <span dir="rtl" lang="fa">سلام، من نمو هستم</span>
-      </h1>
-      <p className="wstep__lede">
-        <span dir="ltr" lang="en">Which language should the app be in?</span>
-        <span dir="rtl" lang="fa">اپ به کدام زبان باشد؟</span>
-      </p>
+      <h1 className="wstep__title">{t("welcome.hello")}</h1>
+      <p className="wstep__lede">{t("welcome.appLanguage")}</p>
       <div className="wlangs">
-        <button className="wlang" onClick={() => pickLanguage("en")} dir="ltr" lang="en">
-          <span className="wlang__name">English</span>
-          <span className="wlang__note">Continue in English</span>
-        </button>
-        <button className="wlang" onClick={() => pickLanguage("fa")} dir="rtl" lang="fa">
-          <span className="wlang__name">فارسی</span>
-          <span className="wlang__note">ادامه به فارسی</span>
-        </button>
+        {UI_LANGUAGES.map((l) => (
+          <button
+            key={l.code}
+            className={`wlang${l.code === i18n.language ? " wlang--on" : ""}`}
+            aria-pressed={l.code === i18n.language}
+            onClick={() => pickLanguage(l.code)}
+            dir={l.dir}
+            lang={l.code}
+          >
+            <span className="wlang__name">{l.name}</span>
+          </button>
+        ))}
       </div>
     </div>,
 
@@ -169,7 +167,7 @@ export default function Welcome() {
       <p className="wstep__lede">{t("welcome.decksLede")}</p>
       <div className="wdemo">
         <div className="wdemo__deck">
-          <span className="wdemo__deckname">🇩🇪 German</span>
+          <span className="wdemo__deckname">🇩🇪 {t("common.german")}</span>
           <span className="wdemo__deckmeta">{t("welcome.demoDeckMeta")}</span>
         </div>
         <div className="wdemo__card">
@@ -231,15 +229,7 @@ export default function Welcome() {
       <div className="welcome__card">
         {referralGift && (
           <div className="wgift" role="status">
-            {step === 0 ? (
-              /* Language not chosen yet — bilingual, like the rest of step 0. */
-              <>
-                <span dir="ltr" lang="en">🎁 {t("welcome.referralGift", { lng: "en" })}</span>
-                <span dir="rtl" lang="fa">🎁 {t("welcome.referralGift", { lng: "fa" })}</span>
-              </>
-            ) : (
-              <span>🎁 {t("welcome.referralGift")}</span>
-            )}
+            <span>🎁 {t("welcome.referralGift")}</span>
           </div>
         )}
 

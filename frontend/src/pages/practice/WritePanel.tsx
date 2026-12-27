@@ -10,8 +10,9 @@ import {
   type WritingIssue,
   type WritingPrompt,
 } from "../../auth/api";
-import { NATIVE_LANGS, findLang } from "./languages";
 import { BOOKS_ENABLED } from "../../lib/features";
+import { LANGUAGES, languageName } from "../../lib/languages";
+import { TRANSLATE_LANGS } from "../../lib/translateLang";
 
 /**
  * Write a passage, get it corrected, turn each mistake into a card.
@@ -28,7 +29,7 @@ export default function WritePanel({
   books: WritingBook[];
   booksLoading: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
 
   const [text, setText] = useState("");
@@ -71,10 +72,12 @@ export default function WritePanel({
   }
 
   // Default the source language to the UI language, and fetch one text to start.
+  // Someone practising the language their interface is in translates from English.
   useEffect(() => {
     if (!user || didInitialFetch.current) return;
     didInitialFetch.current = true;
-    const detected = user.ui_language === "fa" ? "Persian" : "English";
+    const detected =
+      (user.ui_language !== language && LANGUAGES.find((l) => l.code === user.ui_language)?.name) || "English";
     setNativeLang(detected);
     writingPrompt({ language, translation_language: detected, source: "auto" })
       .then(setPrompt)
@@ -122,7 +125,7 @@ export default function WritePanel({
   }
 
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const langName = findLang(language).name;
+  const langName = languageName(language, i18n.language);
   const noBooks = promptSource === "books" && !booksLoading && books.length === 0;
   const canFetch = promptSource === "auto" || (books.length > 0 && !!selectedBookId);
 
@@ -171,8 +174,8 @@ export default function WritePanel({
               value={nativeLang}
               onChange={(e) => setNativeLang(e.target.value)}
             >
-              {NATIVE_LANGS.map((l) => (
-                <option key={l.code} value={l.code}>{l.label}</option>
+              {TRANSLATE_LANGS.map((l) => (
+                <option key={l} value={l}>{languageName(l, i18n.language)}</option>
               ))}
             </select>
           </label>
@@ -231,7 +234,7 @@ export default function WritePanel({
         ) : (
           <div className="writing__issues">
             <div className="writing__issueshead">
-              <strong>{t("writing.issuesCount_other", { count: issues.length })}</strong>
+              <strong>{t("writing.issuesCount", { count: issues.length })}</strong>
               <span className="browse__sub">{t("writing.addHint", { lang: language })}</span>
             </div>
             {issues.map((it, i) => (

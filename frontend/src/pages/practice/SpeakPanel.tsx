@@ -6,13 +6,14 @@ import {
   type ConvCorrection,
   type ConvMessage,
 } from "../../auth/api";
+import { languageName } from "../../lib/languages";
 import { findLang } from "./languages";
 import { useSpeech } from "./useSpeech";
 
 /** Free chat with the AI in the target language: speak or type, it replies aloud
  * and flags what you got wrong. */
 export default function SpeakPanel({ language }: { language: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = findLang(language);
   const { supported, listening, speak, toggle } = useSpeech(lang.speech);
 
@@ -64,8 +65,8 @@ export default function SpeakPanel({ language }: { language: string }) {
         {messages.length === 0 && !busy && (
           <p className="conv__hint">
             {supported
-              ? t("conversation.speakHint", { lang: lang.name })
-              : t("practice.typeHint", { lang: lang.name })}
+              ? t("conversation.speakHint", { lang: languageName(lang.code, i18n.language) })
+              : t("practice.typeHint", { lang: languageName(lang.code, i18n.language) })}
           </p>
         )}
         {messages.map((msg, i) => (

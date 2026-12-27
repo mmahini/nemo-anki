@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 
 import AnalyticsChoice from "../components/AnalyticsChoice";
 import { CONTACT_EMAIL, IMPRINT_URL, PRIVACY, PRIVACY_UPDATED } from "../lib/privacyPolicy";
-import type { UiLang } from "../lib/topics";
+import { usePageLanguage, uiLanguage } from "../i18n";
+import { asUiLang, type UiLang } from "../lib/topics";
 
 /** Public privacy policy. Opens in the interface language; `?lang=fa|en` picks
  * one for visitors who aren't signed in (and for links from the /learn pages). */
@@ -13,9 +14,10 @@ export default function Privacy() {
   const [params] = useSearchParams();
   const asked = params.get("lang");
   const lang: UiLang =
-    asked === "fa" || asked === "en" ? asked : i18n.language === "fa" ? "fa" : "en";
+    asked === "fa" || asked === "en" ? asked : asUiLang(i18n.language);
   const other: UiLang = lang === "fa" ? "en" : "fa";
-  const t = i18n.getFixedT(lang);
+  const t = usePageLanguage(lang);
+  const ui = uiLanguage(i18n.language);
 
   useEffect(() => {
     const before = document.title;
@@ -27,19 +29,22 @@ export default function Privacy() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
-  const updated = new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB", {
+  const updated = new Intl.DateTimeFormat(uiLanguage(lang).locale, {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(PRIVACY_UPDATED));
 
   return (
-    <main className="legal" lang={lang} dir={lang === "fa" ? "rtl" : "ltr"}>
+    <main className="legal" lang={lang} dir={uiLanguage(lang).dir}>
       <nav className="legal__nav">
         <Link to="/">Nemo Anki</Link>
         <Link to={`/privacy?lang=${other}`} replace lang={other} hrefLang={other}>
-          {other === "fa" ? "فارسی" : "English"}
+          {uiLanguage(other).name}
         </Link>
       </nav>
+      {asUiLang(ui.code) !== ui.code && (
+        <p className="legal__note" lang={ui.code} dir={ui.dir}>{i18n.t("common.englishOnly")}</p>
+      )}
       <h1>{t("privacy.title")}</h1>
       <p className="legal__meta">{t("privacy.updated", { date: updated })}</p>
       {PRIVACY[lang].map((s) => (

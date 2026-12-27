@@ -403,7 +403,7 @@ The app now asks three things that are easy to conflate, and must not be:
 
 | Field | Question | Values |
 |---|---|---|
-| `User.ui_language` | What is the *interface* written in? | `en` / `fa` only — what we've translated |
+| `User.ui_language` | What is the *interface* written in? | `UI_LANGUAGES` — what we've translated |
 | `User.learning_languages` | What do you want to learn? | any catalogue code |
 | `User.known_languages` | What do you already understand? | any catalogue code |
 

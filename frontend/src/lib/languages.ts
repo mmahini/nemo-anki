@@ -2,8 +2,7 @@
  *
  * Three different language questions live in this app and must not be
  * conflated:
- *  - `ui_language` — what the interface is written in (en/fa only, that's what
- *    we've translated).
+ *  - `ui_language` — what the interface is written in (i18n/languages.ts).
  *  - `learning_languages` — what the user wants to learn.
  *  - `known_languages` — what they already understand.
  *
@@ -37,6 +36,18 @@ export const LANGUAGES: Language[] = [
   { code: "ru", name: "Russian", endonym: "Русский" },
   { code: "nl", name: "Dutch", endonym: "Nederlands" },
 ];
+
+/** A language's name in the interface language ("de" or "German" → "Almanca").
+ * Takes our codes, and the English names the card tools use for a back
+ * language. */
+export function languageName(language: string, ui: string): string {
+  const code = LANGUAGES.find((l) => l.name === language)?.code ?? (language === "Chinese" ? "zh" : language);
+  try {
+    return new Intl.DisplayNames([ui], { type: "language" }).of(code) ?? language;
+  } catch {
+    return language;
+  }
+}
 
 export function languageLabel(code: string): string {
   const lang = LANGUAGES.find((l) => l.code === code);

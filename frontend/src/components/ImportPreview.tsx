@@ -93,7 +93,7 @@ export default function ImportPreview({ drafts, backLanguage, onChange, onRemove
         title={t("import.previewFlip")}
       >
         <span className="ipreview__type">
-          {card.card_type}
+          {t(`deckCards.type.${card.card_type}`)}
           {isReversible(card.card_type) && <span className="ipreview__rev"> · ⇄ {t("import.previewReverse")}</span>}
         </span>
         <CardFront card={card} />

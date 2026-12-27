@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 
 import type { CustomReviewSummary } from "../auth/api";
+import { uiLanguage } from "../i18n";
 
 /** One line saying what a round covered: "Nouns, Verbs · 1 month+ away". */
 export function describeFilters(f: CustomReviewSummary["filters"], t: TFunction): string {
@@ -21,7 +22,7 @@ export function describeFilters(f: CustomReviewSummary["filters"], t: TFunction)
 }
 
 function shortDate(iso: string, lang: string): string {
-  return new Intl.DateTimeFormat(lang, { month: "short", day: "numeric" }).format(new Date(iso));
+  return new Intl.DateTimeFormat(uiLanguage(lang).locale, { month: "short", day: "numeric" }).format(new Date(iso));
 }
 
 /**

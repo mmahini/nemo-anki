@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import { uiLanguage } from "../i18n";
 import { LANGUAGES } from "../lib/languages";
 import { asUiLang, TOPICS } from "../lib/topics";
 
@@ -24,6 +25,7 @@ export default function Learn() {
       <div>
         <h1>{t("learn.title")}</h1>
         <p className="learn__sub">{t("learn.subtitle")}</p>
+        {ui !== i18n.language && <p className="learn__sub">{t("common.englishOnly")}</p>}
       </div>
 
       {groups.map(({ lang, topics }) => (
@@ -32,11 +34,11 @@ export default function Learn() {
           <ol className="learn__list">
             {topics.map((tp, i) => (
               <li key={tp.slug}>
-                <Link className="topicrow" to={`/app/learn/${tp.language}/${tp.slug}`}>
+                <Link className="topicrow" to={`/app/learn/${tp.language}/${tp.slug}`} dir={uiLanguage(ui).dir}>
                   <span className="topicrow__num" aria-hidden>{(i + 1).toLocaleString(ui)}</span>
                   <span className="topicrow__text">
-                    <span className="topicrow__title">{tp.title[ui]}</span>
-                    <span className="topicrow__summary">{tp.summary[ui]}</span>
+                    <span className="topicrow__title" lang={ui}>{tp.title[ui]}</span>
+                    <span className="topicrow__summary" lang={ui}>{tp.summary[ui]}</span>
                     <span className="topicrow__meta">
                       <span className="topicrow__tag">{tp.level}</span>
                       <span className="topicrow__tag">{t("learn.interactive")}</span>

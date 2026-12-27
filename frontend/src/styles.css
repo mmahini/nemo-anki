@@ -1534,7 +1534,7 @@ kbd {
 }
 
 /* ============================================================
-   RTL — Persian UI
+   RTL — Persian and Arabic UI
    ============================================================ */
 [dir="rtl"] {
   --font: "IRANSans", "General Sans", system-ui, sans-serif;
@@ -1646,6 +1646,19 @@ kbd {
 .usermenu__item:hover { background: var(--line-soft); }
 .usermenu__item--danger { color: var(--again); }
 .usermenu__value { color: var(--ink-faint); font-weight: 600; }
+.usermenu__chev { display: inline-block; margin-inline-start: 6px; font-size: 1.25em; line-height: 1; transition: transform 0.15s; }
+.usermenu__chev--open { transform: rotate(180deg); }
+.usermenu__langs { margin: 0 0 6px; padding-inline-start: 10px; }
+.usermenu__lang {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; min-height: 44px; padding: 8px 12px; text-align: start;
+  border: none; border-radius: var(--radius-sm); background: none;
+  color: var(--ink-soft); font: inherit; font-weight: 600; cursor: pointer;
+}
+.usermenu__lang:hover { background: var(--line-soft); }
+.usermenu__lang--on { color: var(--brand); }
+.usermenu__lang:disabled { cursor: default; }
+.usermenu__langerror { margin: 4px 12px; font-size: 0.82rem; color: var(--again); }
 .usermenu__item--stacked { flex-direction: column; align-items: flex-start; gap: 6px; }
 .usermenu__itemlabel { font-weight: 600; }
 .usermenu__badge { display: inline-block; max-width: 100%; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--line-soft); color: var(--ink-soft); }
@@ -1659,11 +1672,12 @@ kbd {
 
 /* Account group (AI-usage chip + avatar) pinned to the right of the bar — so
    the avatar stays top-right even when the chip is absent. */
-.shell__account { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.shell__account { margin-left: auto; min-width: 0; display: flex; align-items: center; gap: 12px; }
 .shell__usage {
   text-decoration: none; white-space: nowrap; font-size: 0.8rem; font-weight: 700;
   color: var(--ink-soft); background: var(--line-soft);
   padding: 5px 11px; border-radius: 999px;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis;
 }
 .shell__usage--over { color: var(--again); background: rgba(226, 59, 84, 0.12); }
 
@@ -1688,7 +1702,7 @@ kbd {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 16px;
 }
-/* The bar is forced LTR; keep the popup's Persian content RTL like the menu. */
+/* The bar is forced LTR; keep the popup's content RTL like the menu. */
 [dir="rtl"] .invite__panel { direction: rtl; }
 .invite__done { margin: 0 0 10px; font-weight: 700; color: var(--good); }
 .invite__link {
@@ -1709,7 +1723,7 @@ kbd {
   }
 }
 .usermenu__badge--over { background: rgba(226, 59, 84, 0.12); color: var(--again); }
-/* The bar is forced LTR (above); the dropdown/sheet keeps Persian content RTL. */
+/* The bar is forced LTR (above); the dropdown/sheet keeps right-to-left content RTL. */
 [dir="rtl"] .usermenu__panel { direction: rtl; }
 
 /* Bottom tab bar (mobile) */
@@ -2087,6 +2101,9 @@ kbd {
 @media (max-width: 640px) {
   .stats__head h1 { font-size: 1.4rem; }
   .statshero { padding: 18px; gap: 16px; }
+  /* The figure on its own row: beside it the tiles are too narrow for their labels. */
+  .statshero__main, .statshero__tiles { flex: 1 1 100%; }
+  .statshero__sub { max-width: none; }
   .statshero__value { font-size: 2.5rem; }
   .statshero__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chartcard { padding: 16px 14px 18px; }
@@ -2206,7 +2223,7 @@ kbd {
   .practice__head h1 { font-size: 1.4rem; }
   .practice__lang { width: 100%; justify-content: space-between; }
   .practice__tabs { display: flex; width: 100%; margin: 14px 0 18px; }
-  .segmented__btn { flex: 1; justify-content: center; padding: 9px 10px; }
+  .segmented__btn { flex: 1; justify-content: center; padding: 9px 7px; gap: 5px; }
   .promptcard__head { align-items: flex-start; }
   .promptcard__foot .inlinefield { width: 100%; justify-content: space-between; }
   .promptcard__new { margin-inline-start: 0; width: 100%; justify-content: center; }
@@ -2522,9 +2539,9 @@ kbd {
   transition: border-color 0.14s, background 0.14s, transform 0.06s;
 }
 .wlang:hover { border-color: var(--brand); background: rgba(76, 110, 245, 0.05); }
+.wlang--on { border-color: var(--brand); }
 .wlang:active { transform: translateY(1px); }
 .wlang__name { font-size: 1.2rem; font-weight: 800; }
-.wlang__note { font-size: 0.82rem; color: var(--ink-faint); font-weight: 600; }
 
 .wname { width: 100%; text-align: center; font-size: 1.1rem; padding: 13px 16px; }
 
@@ -3284,7 +3301,7 @@ body.reels-immersive .reels-feed__pill {
 .topicrow__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .topicrow__tag { font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
 .topicrow__chev { flex: none; align-self: center; color: var(--ink-faint); font-size: 1.4rem; line-height: 1; }
-[dir="rtl"] .topicrow__chev { transform: scaleX(-1); }
+[dir="rtl"] .topicrow[dir="rtl"] .topicrow__chev { transform: scaleX(-1); }
 
 .topic { max-width: 720px; margin: 0 auto; }
 .topic__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -3709,6 +3726,7 @@ button.podvideo:hover .podvideo__play { background: var(--brand-dark); }
 .legal p, .legal ul { margin: 0 0 12px; }
 .legal ul { padding-inline-start: 20px; }
 .legal li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.legal__note { padding: 10px 14px; border-radius: var(--radius-sm); background: var(--line-soft); color: var(--ink-soft); font-size: 0.9rem; }
 .legal__meta { color: var(--ink-soft); font-size: 0.88rem; }
 .legal .consentswitch { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 14px 16px; }
 .legal .consentswitch .field__hint { margin: 6px 0 0; }

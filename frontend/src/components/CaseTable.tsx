@@ -16,10 +16,10 @@ export default function CaseTable({ items }: { items: NounGender[] }) {
     <table className="casetable">
       <thead>
         <tr>
-          <th>Word</th>
+          <th>{t("cardFace.caseWord")}</th>
           <th>{t("cardEditor.articleColumn")}</th>
-          <th>Case</th>
-          <th>Why</th>
+          <th>{t("cardFace.caseName")}</th>
+          <th>{t("cardFace.caseWhy")}</th>
         </tr>
       </thead>
       <tbody>
