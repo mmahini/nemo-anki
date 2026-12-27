@@ -197,7 +197,6 @@ export default function PodcastFolder() {
           {folder.is_public && <p className="podform__help">{t("podcasts.sharePublicHelp")}</p>}
           <ShareLink
             kind="folder"
-            name={folder.name}
             request={(method) => podcastFolderLink(slug, method)}
             onTranscript={(email, value) => setPodcastFolderTranscript(slug, email, value)}
             onRemove={(email) => removeFromPodcastFolder(slug, email)}

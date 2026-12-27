@@ -58,7 +58,7 @@ export default function ShareDeck({
 
   return (
     <Modal title={t("decks.shareTitle", { name: deck.name })} onClose={onClose}>
-      <ShareLink kind="deck" name={deck.name} request={(method) => deckLink(deck.id, method)} />
+      <ShareLink kind="deck" request={(method) => deckLink(deck.id, method)} />
 
       <details className="decklink__copyby">
         <summary>{t("decks.copyByEmail")}</summary>

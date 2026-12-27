@@ -22,22 +22,19 @@ async function copyText(text: string, field: HTMLInputElement | null): Promise<b
 }
 
 /**
- * The owner's side of a share link: copy it, turn it off or on, and see who has
- * joined. Shown inside a Modal, for decks and podcast folders alike.
+ * The owner's side of a share link: copy it, and see who has joined. Shown inside a Modal, for decks and podcast folders alike.
  *
  * A folder has two links, without and with the episodes' text. It asks which one
  * to share, starting at "without" every time.
  */
 export default function ShareLink({
   kind,
-  name,
   request,
   onRemove,
   onTranscript,
   onPeople,
 }: {
   kind: ShareKind;
-  name: string;
   request: (method: ShareLinkMethod) => Promise<ShareLinkState>;
   /** Take someone out again, where that is possible. */
   onRemove?: (email: string) => Promise<ShareLinkState>;
@@ -60,8 +57,8 @@ export default function ShareLink({
     onPeople?.(state.people.length);
   }
 
-  // The first time, opening the sheet is what makes the link. One the owner
-  // turned off stays off until they turn it on again.
+  // The first time, opening the sheet is what makes the link. One that was
+  // turned off (an older version could) stays off until the owner makes a new one.
   useEffect(() => {
     let stale = false;
     request("GET")
@@ -104,10 +101,6 @@ export default function ShareLink({
   }
 
   const change = (method: ShareLinkMethod) => run(() => request(method));
-
-  function turnOff() {
-    if (window.confirm(t(`shareLink.${kind}ConfirmOff`))) change("DELETE");
-  }
 
   function remove(email: string) {
     const warning = t(url ? "shareLink.confirmRemoveLinkOn" : "shareLink.confirmRemove", { who: email });
@@ -177,19 +170,6 @@ export default function ShareLink({
         {copied && <span className="decklink__ok">✓ {t("shareLink.copied")}</span>}
       </p>
       {error && <p className="auth__error">{error}</p>}
-
-      {url && (
-        <div className="decklink__foot">
-          {"share" in navigator && (
-            <button className="decklink__text" onClick={() => navigator.share({ title: name, url }).catch(() => {})}>
-              {t("shareLink.sendVia")}
-            </button>
-          )}
-          <button className="decklink__text decklink__text--off" disabled={busy} onClick={turnOff}>
-            {t("shareLink.turnOff")}
-          </button>
-        </div>
-      )}
 
       {link && (
         <section className="sharepeople" aria-label={t("shareLink.people")}>
