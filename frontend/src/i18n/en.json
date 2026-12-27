@@ -56,6 +56,12 @@
     "addBtn": "Add cards",
     "addManual": "Or write one by hand in {{deck}}",
     "addManualNoDeck": "Or make a deck yourself",
+    "exploreTitle": "Learn, watch, listen",
+    "reelsTitle": "Reels",
+    "reelsNew": "{{count}} new",
+    "reelsBody": "Short videos from language-teaching creators, picked for your languages.",
+    "podcastsTitle": "Podcasts",
+    "podcastsBody": "Listen to German podcasts, sorted into collections.",
     "learnTopics_one": "{{count}} topic",
     "learnTopics_other": "{{count}} topics"
   },
