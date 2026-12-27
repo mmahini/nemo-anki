@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import InstallPrompt from "../components/InstallPrompt";
@@ -98,6 +99,13 @@ const MAIN_ROUTES = [
 export default function AppShell() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const navigation = useNavigationType();
+  // A page opened from a link starts at its top; going back keeps the place the
+  // browser restores.
+  useLayoutEffect(() => {
+    if (navigation !== "POP") window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
   const isMain = MAIN_ROUTES.some((re) => re.test(pathname));
   // Reels is an immersive full-bleed feed: the shell drops its gutters and
   // pins its height so the feed can snap one-reel-per-screen.

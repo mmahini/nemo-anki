@@ -12,6 +12,7 @@ import {
   type ClassroomStudent,
   type ClassroomTeacher,
 } from "../auth/api";
+import PageHead from "../components/PageHead";
 
 type Tab = "students" | "teachers";
 
@@ -105,11 +106,18 @@ export default function Classroom() {
     }
   }
 
-  if (loading) return <div className="panel">{t("common.loading")}</div>;
+  if (loading) {
+    return (
+      <div className="classroom">
+        <PageHead title={t("classroom.title")} />
+        <div className="panel">{t("common.loading")}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="classroom">
-      <h1>{t("classroom.title")}</h1>
+      <PageHead title={t("classroom.title")} />
 
       <div className="segmented classroom__tabs">
         <button

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
@@ -20,7 +20,23 @@ export default function UserMenu() {
   const { sub } = useSubscription();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
+  const location = useLocation();
+  // The open menu is a history entry of its own, so the phone's back button or
+  // gesture closes it instead of leaving the page. Links in the menu replace
+  // that entry, so going back from their page doesn't reopen it.
+  const open = !!(location.state as { userMenu?: boolean } | null)?.userMenu;
+  const closing = useRef(false);
+
+  function openMenu() {
+    navigate(location, { state: { ...(location.state as object | null), userMenu: true } });
+  }
+
+  function closeMenu() {
+    // Going back takes a moment; a second tap must not go back twice.
+    if (closing.current) return;
+    closing.current = true;
+    navigate(-1);
+  }
   const [pushOn, setPushOn] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
   const [reminderError, setReminderError] = useState<string | null>(null);
@@ -37,11 +53,19 @@ export default function UserMenu() {
 
   useEffect(() => {
     if (!open) return;
+    closing.current = false;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closeMenu();
     }
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // The page behind must not scroll in place of the menu.
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   useEffect(() => {
@@ -202,7 +226,7 @@ export default function UserMenu() {
     <div className="usermenu" ref={ref}>
       <button
         className="usermenu__btn"
-        onClick={() => setOpen((o) => !o)}
+        onClick={open ? closeMenu : openMenu}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={user?.email}
@@ -212,18 +236,21 @@ export default function UserMenu() {
 
       {open && (
         <>
-          <div className="usermenu__backdrop" onClick={() => setOpen(false)} />
+          <div className="usermenu__backdrop" onClick={closeMenu} />
           <div className="usermenu__panel" role="menu">
             <div className="usermenu__head">
               <span className="usermenu__avatar usermenu__avatar--lg">{initial}</span>
               <span className="usermenu__email">{user?.email}</span>
+              <button type="button" className="modal__close" onClick={closeMenu} aria-label={t("common.close")}>
+                ✕
+              </button>
             </div>
 
             <Link
               to="/app/ai-limit"
               className="usermenu__item usermenu__item--stacked"
               role="menuitem"
-              onClick={() => setOpen(false)}
+              replace
             >
               <span className="usermenu__itemlabel">{t("nav.aiLimit")}</span>
               {sub && (
@@ -239,7 +266,7 @@ export default function UserMenu() {
               to="/app/stats"
               className="usermenu__item"
               role="menuitem"
-              onClick={() => setOpen(false)}
+              replace
             >
               {t("nav.stats")}
             </Link>
@@ -249,7 +276,7 @@ export default function UserMenu() {
                 to="/app/books"
                 className="usermenu__item"
                 role="menuitem"
-                onClick={() => setOpen(false)}
+                replace
               >
                 {t("nav.books")}
               </Link>
@@ -259,7 +286,7 @@ export default function UserMenu() {
               to="/app/settings"
               className="usermenu__item"
               role="menuitem"
-              onClick={() => setOpen(false)}
+              replace
             >
               {t("nav.settings")}
             </Link>
@@ -268,7 +295,7 @@ export default function UserMenu() {
               to="/welcome"
               className="usermenu__item"
               role="menuitem"
-              onClick={() => setOpen(false)}
+              replace
             >
               {t("nav.howItWorks")}
             </Link>
@@ -277,7 +304,7 @@ export default function UserMenu() {
               to="/app/classroom"
               className="usermenu__item"
               role="menuitem"
-              onClick={() => setOpen(false)}
+              replace
             >
               {t("nav.classroom")}
             </Link>
@@ -286,7 +313,7 @@ export default function UserMenu() {
               to="/app/support"
               className="usermenu__item"
               role="menuitem"
-              onClick={() => setOpen(false)}
+              replace
             >
               {t("nav.support")}
             </Link>
@@ -366,9 +393,8 @@ export default function UserMenu() {
               className="usermenu__item usermenu__item--danger"
               role="menuitem"
               onClick={() => {
-                setOpen(false);
                 signOut();
-                navigate("/");
+                navigate("/", { replace: true });
               }}
             >
               {t("nav.signOut")}
