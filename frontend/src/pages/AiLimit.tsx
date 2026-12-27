@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { sendSupportMessage } from "../auth/api";
 import { useSubscription } from "../subscription/SubscriptionContext";
+import PageHead from "../components/PageHead";
 
 const USES = ["cards", "writing", "speaking", "placement", "reels"] as const;
 
@@ -18,7 +19,14 @@ export default function AiLimit() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!sub) return <p className="ailimit">{t("common.loading")}</p>;
+  if (!sub) {
+    return (
+      <div className="ailimit">
+        <PageHead title={t("aiLimit.title")} />
+        <p>{t("common.loading")}</p>
+      </div>
+    );
+  }
   const { ai_used: used, ai_limit: limit } = sub;
 
   async function send() {
@@ -37,7 +45,7 @@ export default function AiLimit() {
 
   return (
     <div className="ailimit">
-      <h1>{t("aiLimit.title")}</h1>
+      <PageHead title={t("aiLimit.title")} />
       <p className="ailimit__intro">{t("aiLimit.intro")}</p>
 
       <div className="panel">

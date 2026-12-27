@@ -8,6 +8,7 @@ import { applyLanguage } from "../i18n";
 import LanguagePicker from "../components/LanguagePicker";
 import { pendingSharePath } from "../lib/shareLink";
 import { hasReferralGift } from "../lib/referral";
+import { BOOKS_ENABLED } from "../lib/features";
 
 /** Nemo — the guide. Rendered in a circle, which is also what keeps the source
  * image's corner watermark out of frame. */
@@ -214,7 +215,9 @@ export default function Welcome() {
       <p className="wstep__lede">{t("welcome.tourLede")}</p>
       <ul className="wfeatures">
         <Feature icon="↓" title={t("welcome.featImportTitle")} body={t("welcome.featImportBody")} />
-        <Feature icon="📖" title={t("welcome.featBooksTitle")} body={t("welcome.featBooksBody")} />
+        {BOOKS_ENABLED && (
+          <Feature icon="📖" title={t("welcome.featBooksTitle")} body={t("welcome.featBooksBody")} />
+        )}
         <Feature icon="🎙" title={t("welcome.featPracticeTitle")} body={t("welcome.featPracticeBody")} />
         <Feature icon="📊" title={t("welcome.featStatsTitle")} body={t("welcome.featStatsBody")} />
       </ul>

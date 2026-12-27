@@ -16,6 +16,7 @@ import {
   type DeckLimits,
   type LanguageLimitRow,
 } from "../auth/api";
+import PageHead from "../components/PageHead";
 
 type RowStatus = "idle" | "saving" | "saved" | "error";
 
@@ -276,12 +277,18 @@ export default function Settings() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (loading) return <div className="panel">{t("common.loading")}</div>;
-  if (error) return <div className="panel panel--error">{error}</div>;
+  if (loading || error) {
+    return (
+      <div className="settings">
+        <PageHead title={t("settings.title")} />
+        <div className={`panel${error ? " panel--error" : ""}`}>{error ?? t("common.loading")}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="settings">
-      <h1>{t("settings.title")}</h1>
+      <PageHead title={t("settings.title")} />
 
       {languages.length > 0 && (
         <section className="settings__section">

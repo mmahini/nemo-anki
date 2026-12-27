@@ -8,6 +8,7 @@ import { LANGS } from "./practice/languages";
 import ReadPanel from "./practice/ReadPanel";
 import SpeakPanel from "./practice/SpeakPanel";
 import WritePanel from "./practice/WritePanel";
+import { BOOKS_ENABLED } from "../lib/features";
 
 const TABS = ["write", "speak", "read"] as const;
 type Tab = (typeof TABS)[number];
@@ -106,11 +107,12 @@ function PracticeTabs({ tabParam }: { tabParam: string }) {
 
   const [language, setLanguage] = useState(storedLang);
   const [books, setBooks] = useState<WritingBook[]>([]);
-  const [booksLoading, setBooksLoading] = useState(true);
+  const [booksLoading, setBooksLoading] = useState(BOOKS_ENABLED);
   const tablist = useRef<HTMLDivElement>(null);
 
   // Fetched once here rather than per tab — Write and Read both want the list.
   useEffect(() => {
+    if (!BOOKS_ENABLED) return;
     writingBooks()
       .then(setBooks)
       .catch(() => {})

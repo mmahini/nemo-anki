@@ -11,6 +11,7 @@ import {
   type WritingPrompt,
 } from "../../auth/api";
 import { NATIVE_LANGS, findLang } from "./languages";
+import { BOOKS_ENABLED } from "../../lib/features";
 
 /**
  * Write a passage, get it corrected, turn each mistake into a card.
@@ -130,22 +131,24 @@ export default function WritePanel({
       <section className="promptcard">
         <header className="promptcard__head">
           <h2 className="promptcard__title">{t("practice.referenceTitle")}</h2>
-          <div className="segmented segmented--sm" role="group" aria-label={t("practice.sourceLabel")}>
-            <button
-              className={`segmented__btn ${promptSource === "auto" ? "segmented__btn--on" : ""}`}
-              aria-pressed={promptSource === "auto"}
-              onClick={() => setPromptSource("auto")}
-            >
-              {t("writing.promptSourceAuto")}
-            </button>
-            <button
-              className={`segmented__btn ${promptSource === "books" ? "segmented__btn--on" : ""}`}
-              aria-pressed={promptSource === "books"}
-              onClick={() => setPromptSource("books")}
-            >
-              {t("writing.promptSourceBooks")}
-            </button>
-          </div>
+          {BOOKS_ENABLED && (
+            <div className="segmented segmented--sm" role="group" aria-label={t("practice.sourceLabel")}>
+              <button
+                className={`segmented__btn ${promptSource === "auto" ? "segmented__btn--on" : ""}`}
+                aria-pressed={promptSource === "auto"}
+                onClick={() => setPromptSource("auto")}
+              >
+                {t("writing.promptSourceAuto")}
+              </button>
+              <button
+                className={`segmented__btn ${promptSource === "books" ? "segmented__btn--on" : ""}`}
+                aria-pressed={promptSource === "books"}
+                onClick={() => setPromptSource("books")}
+              >
+                {t("writing.promptSourceBooks")}
+              </button>
+            </div>
+          )}
         </header>
 
         <div className="promptcard__body">
