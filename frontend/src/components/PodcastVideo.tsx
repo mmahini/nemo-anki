@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 
 /**
  * The episode as a video, in YouTube's own player. Nothing is loaded from YouTube
- * until the user asks for it, and only one of video and audio plays: starting the
+ * until the user asks for it. The publisher's German subtitles start switched on,
+ * where there are any. Only one of video and audio plays: starting the
  * video pauses the audio, starting the audio closes the video.
  */
 export default function PodcastVideo({
@@ -30,7 +31,7 @@ export default function PodcastVideo({
     return (
       <div className="podvideo">
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=de`}
           title={title}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
