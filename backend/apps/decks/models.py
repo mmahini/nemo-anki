@@ -1,5 +1,7 @@
 from django.db import models
 
+from apps.accounts.languages import LANGUAGE_CHOICES
+
 
 class DeckConfig(models.Model):
     """Anki-style "deck options" preset. Ease and multipliers are stored as
@@ -53,11 +55,8 @@ class Deck(models.Model):
     (Anki's `::` separation); `full_name` joins the chain for display.
     """
 
-    LANGUAGE_CHOICES = [
-        ("de", "German"),
-        ("en", "English"),
-        ("", "Other"),
-    ]
+    # Every language a user can pick as one they're learning.
+    LANGUAGE_CHOICES = [*LANGUAGE_CHOICES, ("", "Other")]
 
     class Bookmark(models.TextChoices):
         """Whether Home lists this deck — see apps.decks.bookmarks."""
