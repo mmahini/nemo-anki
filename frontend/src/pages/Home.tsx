@@ -5,11 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
   fetchActivity,
   fetchCustomReviews,
-  fetchBooks,
-  fetchPodcastSummary,
   fetchDecks,
-  fetchReelsUnseenCount,
-  fetchSharedBooks,
   updateDeck,
   type CustomReviewSummary,
   type Deck,
@@ -19,30 +15,23 @@ import { useAuth } from "../auth/AuthContext";
 import AddCardsCta from "../components/AddCardsCta";
 import ContinueDecks from "../components/ContinueDecks";
 import CustomReviewRounds from "../components/CustomReviewRounds";
-import ExploreTiles from "../components/ExploreTiles";
+import LearnCard from "../components/LearnCard";
 import StreakBar from "../components/StreakBar";
 import StudyBuddyCard from "../components/StudyBuddyCard";
 
 /** Home is for getting back into a session fast: a small streak strip beside
  * the greeting, then the user's bookmarked decks with a Continue button each.
  * Adding cards comes next, louder the less there is to study: someone with no
- * cards at all gets it as the whole top of the page. Reels, Podcasts, Books
- * and Study Buddy are doorways underneath. */
+ * cards at all gets it as the whole top of the page. Learn and Study Buddy are
+ * the doorways underneath. */
 export default function Home() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [decks, setDecks] = useState<Deck[] | null>(null);
   const [activity, setActivity] = useState<ReviewActivity | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [newReels, setNewReels] = useState(0);
-  // Books is a doorway most users never need — it only earns a slot once they
-  // actually have a book (their own or shared with them).
-  const [hasBooks, setHasBooks] = useState(false);
-  // Podcasts: the doorway shows whenever there's a source card to see (most
-  // need an access request first); the badge counts unheard episodes.
   // Custom review rounds left half-way, so they can be picked up again.
   const [rounds, setRounds] = useState<CustomReviewSummary[]>([]);
-  const [podcasts, setPodcasts] = useState<{ sources: number; episodes: number; listened: number } | null>(null);
 
   useEffect(() => {
     fetchDecks()
@@ -50,16 +39,6 @@ export default function Home() {
       .catch((err) => setError(err instanceof Error ? err.message : t("common.error")));
     fetchActivity()
       .then(setActivity)
-      .catch(() => {});
-    // Best-effort badge; the chip is a doorway either way.
-    fetchReelsUnseenCount()
-      .then((r) => setNewReels(r.count))
-      .catch(() => {});
-    Promise.all([fetchBooks().catch(() => []), fetchSharedBooks().catch(() => [])])
-      .then(([own, shared]) => setHasBooks(own.length > 0 || shared.length > 0))
-      .catch(() => {});
-    fetchPodcastSummary()
-      .then(setPodcasts)
       .catch(() => {});
     fetchCustomReviews({ status: "active", limit: 3 })
       .then(setRounds)
@@ -133,7 +112,7 @@ export default function Home() {
         <AddCardsCta decks={decks ?? []} variant={remaining === 0 ? "lead" : "quiet"} />
       )}
 
-      <ExploreTiles newReels={newReels} podcasts={podcasts} hasBooks={hasBooks} />
+      <LearnCard />
 
       <StudyBuddyCard />
     </div>

@@ -38,11 +38,6 @@
   "home": {
     "greeting": "Hi, {{name}} 👋",
     "greetingNoName": "Welcome back 👋",
-    "booksTitle": "Books",
-    "booksBody": "Upload a coursebook PDF and pull the vocabulary out of each lesson.",
-    "reelsTitle": "Reels",
-    "reelsNew": "{{count}} new",
-    "reelsBody": "Short videos from language-teaching creators, picked for your languages.",
     "continueTitle": "Continue",
     "startTitle": "Start studying",
     "continueBtn": "Continue",
@@ -54,9 +49,6 @@
     "dayTitle": "{{date}}: {{count}} cards",
     "removeBookmark": "Remove bookmark — take {{name}} off Home",
     "noBookmarks": "No bookmarked decks. Bookmark a deck from its ⋯ menu to keep it here.",
-    "podcastsTitle": "Podcasts",
-    "podcastsBody": "Listen to German podcasts with a transcript that follows along.",
-    "podcastsNew": "{{count}} new",
     "addFirstTitle": "Add your first cards",
     "addFirstBody": "Paste a word list, pick a lesson from a book, or bring your Anki deck. The cards get built for you.",
     "addTitle": "Add new cards",
@@ -64,7 +56,8 @@
     "addBtn": "Add cards",
     "addManual": "Or write one by hand in {{deck}}",
     "addManualNoDeck": "Or make a deck yourself",
-    "exploreTitle": "Watch, listen, read"
+    "learnTopics_one": "{{count}} topic",
+    "learnTopics_other": "{{count}} topics"
   },
   "studyBuddy": {
     "title": "Study Buddy",
