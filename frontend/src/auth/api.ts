@@ -1660,6 +1660,8 @@ export type PodcastFolderCard = {
   is_public: boolean;
   /** Emails; filled in for the owner only. */
   shared_with: string[];
+  /** Those of them who also get the episodes' text; filled in for the owner only. */
+  transcript_with: string[];
   /** Filled in only when the owner shared it with you. */
   owner_email: string;
   podcasts: { slug: string; title: string; description: string; publisher: string; url: string; feed_url: string }[];
@@ -1678,6 +1680,10 @@ export type PodcastEpisodeDetail = PodcastEpisode & {
   description: string;
   /** The same episode on the publisher's YouTube channel, or "". */
   youtube_id: string;
+  /** The publisher's own page with the episode's text, or "". */
+  text_url: string;
+  /** The folder's owner shared it without the text, so the text fields are empty. */
+  text_withheld: boolean;
   /** Without `blocks` when there's no transcript (podcasts in folders). */
   transcript: Partial<PodcastTranscript>;
   glossary: PodcastGlossary;
@@ -1719,8 +1725,9 @@ export function deletePodcastFolder(slug: string): Promise<void> {
   return jsonRequest(folderPath(slug), { method: "DELETE" });
 }
 
-export function sharePodcastFolder(slug: string, email: string): Promise<PodcastFolderCard> {
-  return jsonRequest(`${folderPath(slug)}shares/`, { method: "POST", body: JSON.stringify({ email }) });
+/** Shares it with someone, or changes whether someone it's shared with gets the text. */
+export function sharePodcastFolder(slug: string, email: string, transcript: boolean): Promise<PodcastFolderCard> {
+  return jsonRequest(`${folderPath(slug)}shares/`, { method: "POST", body: JSON.stringify({ email, transcript }) });
 }
 
 export function unsharePodcastFolder(slug: string, email: string): Promise<PodcastFolderCard> {

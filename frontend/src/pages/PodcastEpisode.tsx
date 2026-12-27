@@ -390,6 +390,17 @@ export default function PodcastEpisode() {
           >
             {listened ? `✓ ${t("podcasts.listened")}` : t("podcasts.markListened")}
           </button>
+          {ep.text_url && (
+            <a
+              className="btn btn--primary btn--sm"
+              href={ep.text_url}
+              target="_blank"
+              rel="noreferrer noopener"
+              title={t("podcasts.lessonTextHelp")}
+            >
+              📄 {t("podcasts.lessonText")} <span aria-hidden>↗</span>
+            </a>
+          )}
           {ep.pdf_url && (
             <a className="btn btn--ghost btn--sm" href={podcastMediaUrl(ep.pdf_url) ?? undefined} target="_blank" rel="noreferrer">
               {t("podcasts.pdf")}
@@ -450,11 +461,11 @@ export default function PodcastEpisode() {
       />
 
       <p className="podep__hint">
-        {blocks.length === 0
-          ? t("podcasts.noTranscript")
-          : hasGloss
-            ? t("podcasts.hint")
-            : t("podcasts.hintNoGloss")}
+        {ep.text_withheld
+          ? t("podcasts.textWithheld")
+          : blocks.length > 0
+            ? t(hasGloss ? "podcasts.hint" : "podcasts.hintNoGloss")
+            : t(ep.text_url ? "podcasts.lessonTextHelp" : "podcasts.noTranscript")}
       </p>
 
       <div className="podtext" hidden={blocks.length === 0} ref={transcriptRef} onClick={onTranscriptClick} lang="de" dir="ltr">

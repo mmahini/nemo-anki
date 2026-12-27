@@ -179,7 +179,7 @@ def add_or_refresh(
     """Put the feed's podcast in the folder, or bring it up to date if it's already
     there. Matched on feed URL and episode guid, so repeating it never duplicates
     and listening progress is kept. `lessons` (see PodcastSeries.lessons) is stored,
-    so a later refresh keeps the course's order and videos. Returns (podcast, episodes created, updated)."""
+    so a later refresh keeps the course's order, videos and text links. Returns (podcast, episodes created, updated)."""
     url = url.strip()
     if len(url) > 500:
         raise FeedError("bad_url")
@@ -189,10 +189,11 @@ def add_or_refresh(
     data = parse(fetch(url))
     if lessons is None:
         lessons = known.lessons if known else []
-    videos = dict(lessons)
-    episodes = _in_order(data["episodes"], list(videos))
+    extras = {guid: rest for guid, *rest in lessons}
+    episodes = _in_order(data["episodes"], list(extras))
     for e in episodes:
-        e["youtube_id"] = videos.get(e["guid"], "")
+        video, text, *_ = [*extras.get(e["guid"], []), "", ""]
+        e["youtube_id"], e["text_url"] = video, _https(text)
     level = data["level"]
     about = {k: data[k] for k in ("description", "publisher", "page_url")} | {"lessons": lessons}
 

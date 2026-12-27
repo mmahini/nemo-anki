@@ -33,6 +33,7 @@ from .models import (
     PodcastReport,
     accessible_source_ids,
     listed_sources,
+    may_see_text,
     visible_episodes,
 )
 from .serializers import EpisodeDetailSerializer, EpisodeListSerializer, FolderSerializer, SourceSerializer
@@ -80,7 +81,9 @@ class PodcastListView(APIView):
     def get(self, request):
         listed = listed_sources(request.user)
         sources = list(listed.filter(owner__isnull=True))
-        folders = listed.filter(owner__isnull=False).select_related("owner").prefetch_related("series", "allowed_users")
+        folders = listed.filter(owner__isnull=False).select_related("owner").prefetch_related(
+            "series", "allowed_users", "transcript_users"
+        )
         # Your own folders first.
         folders = sorted(folders, key=lambda f: f.owner_id != request.user.id)
         episodes = visible_episodes(request.user).filter(series__source__owner__isnull=True)
@@ -230,7 +233,7 @@ class EpisodeMediaView(APIView):
             return HttpResponse(status=403)
         user = get_user_model().objects.filter(pk=data.get("u"), is_active=True).first()
         episode = visible_episodes(user).filter(pk=pk).first() if user else None
-        if episode is None:
+        if episode is None or (kind == "pdf" and not may_see_text(user, episode.series.source)):
             raise Http404
         field = getattr(episode, MEDIA_KINDS[kind])
         if field:

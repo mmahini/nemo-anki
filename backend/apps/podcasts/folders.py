@@ -95,8 +95,11 @@ class FolderView(APIView):
 
 
 class FolderSharesView(APIView):
-    """POST / DELETE /api/podcasts/folders/<slug>/shares/ {email} — the owner adds or
-    removes someone who may see and play the folder while it stays private."""
+    """POST / DELETE /api/podcasts/folders/<slug>/shares/ {email, transcript?} — the
+    owner adds or removes someone who may see and play the folder while it stays private.
+
+    `transcript` says whether they also get the episodes' text; left out, they don't.
+    Posting someone already on the list changes that choice."""
 
     permission_classes = [IsAuthenticated]
 
@@ -110,12 +113,21 @@ class FolderSharesView(APIView):
             return _error("no_such_user")
         if target == request.user:
             return _error("thats_you")
+        transcript = request.data.get("transcript", False)
+        if not isinstance(transcript, bool):
+            return _error("transcript must be true or false")
         folder.allowed_users.add(target)
+        if transcript:
+            folder.transcript_users.add(target)
+        else:
+            folder.transcript_users.remove(target)
         return Response(_card(request, folder))
 
     def delete(self, request, slug):
         folder = _own_folder(request, slug)
-        folder.allowed_users.remove(*folder.allowed_users.filter(email__iexact=self._email(request)))
+        people = list(folder.allowed_users.filter(email__iexact=self._email(request)))
+        folder.allowed_users.remove(*people)
+        folder.transcript_users.remove(*people)
         return Response(_card(request, folder))
 
 

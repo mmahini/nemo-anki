@@ -3508,6 +3508,15 @@ button.podvideo:hover .podvideo__play { background: var(--brand-dark); }
 }
 .podshare__title { margin: 0 0 8px; font-size: 0.95rem; }
 .podshare__who { overflow-wrap: anywhere; min-width: 0; }
+.podshare__choice { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; border: 0; }
+.podshare__choice legend { padding: 0 0 6px; font-weight: 600; font-size: 0.9rem; }
+.podshare__choice label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-weight: 400; cursor: pointer; }
+.podshare__choice input { margin: 0; }
+.podshare__submit { justify-self: start; }
+.podshare__select {
+  font: inherit; font-size: 0.83rem; padding: 3px 6px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: var(--surface); color: var(--ink);
+}
 .podowner__by { margin: 4px 0 0; overflow-wrap: anywhere; }
 .podmanage__actions { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 

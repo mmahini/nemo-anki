@@ -1,10 +1,11 @@
 """Put a course made of podcast feeds in a private folder of one user's, with its
-lessons in course order and, where there is one, each lesson's YouTube video.
+lessons in course order and, where there is one, each lesson's YouTube video and a link
+to the publisher's page with its text (scripts/podcasts/course_text_links.py).
 
 The course is a JSON file, kept out of git because folders are private:
 
     {"folder": "Name", "podcasts": [
-        {"title": "Part 1", "url": "https://…/podcast.rss", "lessons": [["<guid>", "<YouTube id or empty>"], …]}
+        {"title": "Part 1", "url": "https://…/podcast.rss", "lessons": [["<guid>", "<YouTube id or empty>", "<text link, optional>"], …]}
     ]}
 
 Safe to run again: it updates in place, keeps progress, and leaves the folder's name
@@ -55,4 +56,7 @@ class Command(BaseCommand):
             except FeedError as e:
                 raise CommandError(f"{podcast['title']}: {e.code}") from None
             self.stdout.write(f"{series.title}: {series.episodes.count()} episodes ({created} new, {updated} updated)")
+            without = series.episodes.filter(text_url="").order_by("number").values_list("title", flat=True)
+            if without:
+                self.stdout.write(f"  without a text link ({len(without)}): " + ", ".join(without))
         self.stdout.write(self.style.SUCCESS(f"folder is {folder.access}"))

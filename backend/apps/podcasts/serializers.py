@@ -1,7 +1,7 @@
 from django.urls import reverse
 from rest_framework import serializers
 
-from .models import OPEN, Episode, PodcastSource
+from .models import OPEN, Episode, PodcastSource, may_see_text
 
 
 class SourceSerializer(serializers.ModelSerializer):
@@ -41,12 +41,14 @@ class SourceSerializer(serializers.ModelSerializer):
 
 
 class FolderSerializer(serializers.ModelSerializer):
-    """A folder card. `shared_with` is only for the owner, and `owner_email` only for
+    """A folder card. `shared_with` and `transcript_with` (those of them who also get
+    the episodes' text) are only for the owner, and `owner_email` only for
     people the owner shared it with; viewers of a public folder get neither."""
 
     is_owner = serializers.SerializerMethodField()
     is_public = serializers.SerializerMethodField()
     shared_with = serializers.SerializerMethodField()
+    transcript_with = serializers.SerializerMethodField()
     owner_email = serializers.SerializerMethodField()
     podcasts = serializers.SerializerMethodField()
     episode_count = serializers.SerializerMethodField()
@@ -54,7 +56,7 @@ class FolderSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = PodcastSource
-        fields = ["slug", "name", "is_owner", "is_public", "shared_with", "owner_email",
+        fields = ["slug", "name", "is_owner", "is_public", "shared_with", "transcript_with", "owner_email",
                   "podcasts", "episode_count", "listened_count"]
 
     def get_is_owner(self, obj) -> bool:
@@ -65,6 +67,11 @@ class FolderSerializer(serializers.ModelSerializer):
 
     def get_shared_with(self, obj) -> list[str]:
         return sorted(u.email for u in obj.allowed_users.all()) if self.get_is_owner(obj) else []
+
+    def get_transcript_with(self, obj) -> list[str]:
+        with_text = {u.id for u in obj.transcript_users.all()}
+        people = obj.allowed_users.all() if self.get_is_owner(obj) else []
+        return sorted(u.email for u in people if u.id in with_text)
 
     def get_owner_email(self, obj) -> str:
         return obj.owner.email if self.context["request"].user in obj.allowed_users.all() else ""
@@ -130,8 +137,19 @@ class EpisodeDetailSerializer(EpisodeListSerializer):
 
     class Meta(EpisodeListSerializer.Meta):
         fields = EpisodeListSerializer.Meta.fields + [
-            "source_info", "folder", "publisher", "source_post_url", "description", "youtube_id", "transcript", "glossary", "audio_url", "pdf_url",
+            "source_info", "folder", "publisher", "source_post_url", "description", "youtube_id",
+            "text_url", "transcript", "glossary", "audio_url", "pdf_url",
         ]
+
+    def to_representation(self, obj):
+        """`text_withheld`: there is a text, but the folder's owner didn't share it with this user."""
+        data = super().to_representation(obj)
+        no_text = {"text_url": "", "transcript": {}, "glossary": {}, "pdf_url": None}
+        data["text_withheld"] = False
+        if not may_see_text(self.context["request"].user, obj.series.source):
+            data["text_withheld"] = any(data[k] for k in no_text)
+            data.update(no_text)
+        return data
 
     def get_source_info(self, obj):
         s = obj.series.source

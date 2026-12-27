@@ -188,7 +188,8 @@ export default function PodcastFolder() {
   );
 }
 
-/** The people a folder is shared with: see them, add one by email, remove one. */
+/** The people a folder is shared with: see them, add one by email, remove one, and
+ *  choose for each whether they get the episodes' text. Without, unless said otherwise. */
 function ShareFolder({
   folder,
   onChanged,
@@ -200,6 +201,7 @@ function ShareFolder({
 }) {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
+  const [transcript, setTranscript] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -219,26 +221,43 @@ function ShareFolder({
 
   async function add(e: FormEvent) {
     e.preventDefault();
-    if (await run(() => sharePodcastFolder(folder.slug, email.trim()))) setEmail("");
+    if (await run(() => sharePodcastFolder(folder.slug, email.trim(), transcript))) {
+      setEmail("");
+      setTranscript(false); // asked anew for the next person
+    }
   }
 
   return (
     <Modal title={t("podcasts.shareTitle")} onClose={onClose}>
       <form className="podform" onSubmit={add}>
         <label htmlFor="podshare">{t("podcasts.shareEmail")}</label>
-        <div className="podform__row">
-          <input
-            id="podshare"
-            className="input"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="person@example.com"
-            autoCapitalize="none"
-            dir="ltr"
-          />
-          <button className="btn btn--primary btn--sm" disabled={busy || !email.trim()}>{t("podcasts.add")}</button>
-        </div>
+        <input
+          id="podshare"
+          className="input"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="person@example.com"
+          autoCapitalize="none"
+          dir="ltr"
+        />
+        <fieldset className="podshare__choice">
+          <legend>{t("podcasts.shareTranscriptQuestion")}</legend>
+          {[false, true].map((value) => (
+            <label key={String(value)}>
+              <input
+                type="radio"
+                name="podshare-transcript"
+                checked={transcript === value}
+                onChange={() => setTranscript(value)}
+              />
+              {value ? t("podcasts.withTranscript") : t("podcasts.withoutTranscript")}
+            </label>
+          ))}
+        </fieldset>
+        <button className="btn btn--primary btn--sm podshare__submit" disabled={busy || !email.trim()}>
+          {t("podcasts.shareFolder")}
+        </button>
         <p className="podform__help">{folder.is_public ? t("podcasts.sharePublicHelp") : t("podcasts.shareHelp")}</p>
         {error && <p className="pod-error" role="alert">{error}</p>}
       </form>
@@ -251,15 +270,30 @@ function ShareFolder({
           {folder.shared_with.map((who) => (
             <li key={who}>
               <bdi className="podshare__who">{who}</bdi>
-              <button
-                type="button"
-                className="podreport__link"
-                disabled={busy}
-                onClick={() => run(() => unsharePodcastFolder(folder.slug, who))}
-                aria-label={`${t("podcasts.unshare")}: ${who}`}
-              >
-                {t("podcasts.unshare")}
-              </button>
+              <span className="podmanage__actions">
+                <select
+                  className="podshare__select"
+                  value={folder.transcript_with.includes(who) ? "with" : "without"}
+                  disabled={busy}
+                  onChange={(e) => {
+                    const value = e.target.value === "with";
+                    run(() => sharePodcastFolder(folder.slug, who, value));
+                  }}
+                  aria-label={`${t("podcasts.shareTranscriptQuestion")} ${who}`}
+                >
+                  <option value="without">{t("podcasts.withoutTranscript")}</option>
+                  <option value="with">{t("podcasts.withTranscript")}</option>
+                </select>
+                <button
+                  type="button"
+                  className="podreport__link"
+                  disabled={busy}
+                  onClick={() => run(() => unsharePodcastFolder(folder.slug, who))}
+                  aria-label={`${t("podcasts.unshare")}: ${who}`}
+                >
+                  {t("podcasts.unshare")}
+                </button>
+              </span>
             </li>
           ))}
         </ul>

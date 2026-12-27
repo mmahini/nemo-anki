@@ -5,6 +5,7 @@ import tempfile
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import SimpleTestCase, TestCase
@@ -148,9 +149,9 @@ class FolderTests(TestCase):
         PodcastAccessRequest.objects.create(user=self.other, source=self.folder, status=APPROVED)
         self.assert_no_trace(self.other)
 
-    def share(self, email, method="post"):
+    def share(self, email, method="post", **extra):
         return getattr(self.api(self.owner), method)(
-            self.url("podcast-folder-shares"), {"email": email}, format="json"
+            self.url("podcast-folder-shares"), {"email": email, **extra}, format="json"
         )
 
     def test_sharing_opens_it_to_that_person_only_and_can_be_undone(self):
@@ -182,6 +183,93 @@ class FolderTests(TestCase):
         self.assertEqual(self.share("other@example.com", "delete").json()["shared_with"], [])
         self.assertEqual(APIClient().get(url).status_code, 404)
         self.assert_no_trace(self.other)
+
+    # --- the episodes' text -----------------------------------------------------
+
+    TEXT = {"text_url": "https://example.com/g1/lm", "transcript": {"blocks": [{"geheim": 1}]},
+            "glossary": {"sentences": {"0": {}}}}
+
+    def add_text(self, ep):
+        for k, v in self.TEXT.items():
+            setattr(ep, k, v)
+        ep.pdf.save("t.pdf", ContentFile(b"%PDF-geheim"))
+
+    def assert_text(self, user, ep, allowed):
+        """The episode always opens and plays; its text comes only when allowed."""
+        r = self.api(user).get(reverse("podcast-episode", args=[ep.id]))
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertTrue(data["audio_url"])
+        self.assertEqual(data["text_withheld"], not allowed)
+        none = {"text_url": "", "transcript": {}, "glossary": {}}
+        self.assertEqual({k: data[k] for k in none}, self.TEXT if allowed else none)
+        self.assertEqual(bool(data["pdf_url"]), allowed)
+        if not allowed:
+            self.assertNotIn("geheim", r.content.decode())
+            self.assertNotIn("/lm", r.content.decode())
+        # Even with a valid token, e.g. one handed out before the owner changed their mind.
+        pdf = APIClient().get(reverse("podcast-media", args=[ep.id, "pdf"]), {"t": media_token(user.id, ep.id, "pdf")})
+        self.assertEqual(pdf.status_code, 200 if allowed else 404)
+
+    def test_text_only_for_the_owner_and_people_given_it(self):
+        self.add_text(self.ep)
+        self.assert_text(self.owner, self.ep, True)
+
+        r = self.share("other@example.com").json()  # nothing said: without
+        self.assertEqual((r["shared_with"], r["transcript_with"]), (["other@example.com"], []))
+        self.assert_text(self.other, self.ep, False)
+
+        r = self.share("staff@example.com", transcript=True).json()
+        self.assertEqual(r["transcript_with"], ["staff@example.com"])
+        self.assert_text(self.staff, self.ep, True)
+        self.assert_text(self.other, self.ep, False)
+        # Who else gets the text is the owner's business.
+        card = self.api(self.staff).get(self.url("podcast-folder")).json()
+        self.assertEqual((card["shared_with"], card["transcript_with"]), ([], []))
+
+    def test_the_choice_can_be_changed_and_ends_with_the_share(self):
+        self.add_text(self.ep)
+        self.share("other@example.com", transcript=True)
+        self.assert_text(self.other, self.ep, True)
+        self.assertEqual(self.share("other@example.com", transcript=False).json()["transcript_with"], [])
+        self.assert_text(self.other, self.ep, False)
+        self.assertEqual(self.share("other@example.com", transcript="yes").status_code, 400)
+
+        self.share("other@example.com", transcript=True)
+        self.share("other@example.com", "delete")
+        self.publish(True)
+        self.assert_text(self.other, self.ep, False)
+        self.publish(False)
+        self.share("other@example.com")  # shared anew: the old grant isn't remembered
+        self.assert_text(self.other, self.ep, False)
+
+    def test_a_grant_doesnt_outlive_the_share_however_it_ended(self):
+        self.add_text(self.ep)
+        self.share("other@example.com", transcript=True)
+        self.folder.allowed_users.clear()  # as the admin can, on a public folder
+        self.publish(True)
+        self.assert_text(self.other, self.ep, False)
+
+    def test_public_folder_has_no_text_without_a_grant(self):
+        self.add_text(self.ep)
+        self.share("other@example.com", transcript=True)
+        self.publish(True)
+        third = get_user_model().objects.create_user(email="third@example.com", password="x")
+        self.assert_text(third, self.ep, False)
+        self.assert_text(self.staff, self.ep, False)
+        self.assert_text(self.other, self.ep, True)
+        self.assert_text(self.owner, self.ep, True)
+
+    def test_an_episode_without_text_isnt_called_withheld(self):
+        self.share("other@example.com")
+        ep = self.api(self.other).get(reverse("podcast-episode", args=[self.ep.id])).json()
+        self.assertIs(ep["text_withheld"], False)
+
+    def test_library_episodes_keep_their_text_for_everyone_with_access(self):
+        self.add_text(self.library_ep)
+        Episode.objects.filter(pk=self.library_ep.pk).update(remote_audio_url="https://cdn.example.com/l.mp3")
+        for user in (self.owner, self.other, self.staff):
+            self.assert_text(user, self.library_ep, True)
 
     def test_share_needs_another_existing_user(self):
         self.assertEqual(self.share("nobody@example.com").json(), {"detail": "no_such_user"})
@@ -305,12 +393,14 @@ class FolderTests(TestCase):
 
     def test_import_course_is_ordered_private_and_repeatable(self):
         urls = ["https://feeds.example.com/k1.rss", "https://feeds.example.com/k2.rss"]
-        lessons = [[f"g{n}", "" if n == 2 else f"video{n}"] for n in range(5)]
+        lessons = [[f"g{n}", "" if n == 2 else f"video{n}", f"https://example.com/g{n}/lm"] for n in range(5)]
+        lessons[3][2] = ""  # no text
+        lessons[4].pop()  # a file from before text links
         course = {"folder": "Kurs", "podcasts": [
             {"title": f"Kurs {n}", "url": u, "lessons": lessons} for n, u in enumerate(urls, start=1)
         ]}
         # Feed order reversed: the command must restore the course order.
-        body = rss([(f"L{g}", g, TWO[0][2]) for g, _ in reversed(lessons)])
+        body = rss([(f"L{g}", g, TWO[0][2]) for g, *_ in reversed(lessons)])
 
         def run():
             with tempfile.NamedTemporaryFile("w", suffix=".json") as f, open("/dev/null", "w") as out:
@@ -320,8 +410,8 @@ class FolderTests(TestCase):
 
         def check():
             for s in folder.series.all():
-                self.assertEqual([(e.title, e.youtube_id) for e in s.episodes.order_by("number")],
-                                 [(f"L{g}", v) for g, v in lessons])
+                self.assertEqual([(e.title, e.youtube_id, e.text_url) for e in s.episodes.order_by("number")],
+                                 [(f"L{g}", v, (*t, "")[0]) for g, v, *t in lessons])
 
         with patch.object(feeds, "fetch", return_value=body):
             run()
@@ -336,7 +426,7 @@ class FolderTests(TestCase):
             self.assertEqual((folder.name, folder.access), ("Neu", OPEN))
             self.assertEqual(PodcastSource.objects.filter(owner=self.owner).count(), 2)
             self.assertEqual(Episode.objects.filter(series__source=folder).count(), 10)
-            # The app's "check for new episodes" keeps order and videos.
+            # The app's "check for new episodes" keeps order, videos and text links.
             self.assertEqual(feeds.add_or_refresh(folder, urls[0])[1:], (0, 0))
             check()
 
