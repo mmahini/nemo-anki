@@ -19,6 +19,7 @@ from django.conf import settings
 from apps.cards.word_order import clean as clean_word_order
 from apps.cards.word_order import parse_annotation as parse_connector_annotation
 
+from .separable_verbs import add_separable_hint
 from .zu_infinitive import add_zu_hint
 
 logger = logging.getLogger(__name__)
@@ -1349,7 +1350,7 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
     annotations = _connector_annotations(text) if language in ("de", "") else {}
 
     def finish(cards: list[dict]) -> list[dict]:
-        return _apply_zu_hints(_apply_connectors(cards, annotations), back_language)
+        return _apply_structure_hints(_apply_connectors(cards, annotations), back_language)
 
     if settings.GEMINI_API_KEY:
         try:
@@ -1362,13 +1363,18 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
     return {"cards": finish(_parse_fallback(text, language)), "source": "fallback"}
 
 
-def _apply_zu_hints(cards: list[dict], back_language: str) -> list[dict]:
-    """Name the "zu + Infinitiv" structure on the back of German sentences
-    that use it, with or without a "(…)" hint in the text. An undetected
-    language ("") counts too: the pattern itself is unmistakably German."""
+def _apply_structure_hints(cards: list[dict], back_language: str) -> list[dict]:
+    """Name the structures a Learn topic explains on the back of German cards,
+    with or without a "(…)" hint in the text: "zu + Infinitiv" in sentences,
+    and the two halves of a separable verb ("auf + machen"). An undetected
+    language ("") counts too: the patterns themselves are unmistakably German."""
     for card in cards:
         if card.get("language") in ("de", "") and card.get("card_type") in ("sentence", "connector"):
             card["grammar_hints"] = add_zu_hint(card.get("grammar_hints") or [], card["front"], back_language)
+        if card.get("language") in ("de", ""):
+            card["grammar_hints"] = add_separable_hint(
+                card.get("grammar_hints") or [], card["front"], card.get("card_type", ""), back_language
+            )
     return cards
 
 

@@ -1210,7 +1210,8 @@ class ConnectorCardTests(APITestCase):
         self.assertEqual(first["word_order"]["verb"], "gehe")
         self.assertEqual(first["word_order"]["clause2"], "Ich gehe früh ins Bett.")  # the AI's clause
         self.assertEqual(second["card_type"], "connector")
-        self.assertEqual(second["grammar_hints"], [])
+        # The word-order annotation is gone; "mitnehmen" is explained instead.
+        self.assertEqual([h["pattern"] for h in second["grammar_hints"]], ["mit + nehmen"])
         self.assertEqual(second["word_order"]["clause2"], "Ich nehme einen Regenschirm mit.")
 
     @override_settings(GEMINI_API_KEY="k")
@@ -1288,3 +1289,94 @@ class AnkiRepeatTests(APITestCase):
         self.assertEqual(
             self._upload({"front": "(image)", "back": "Hund"}, {"front": "(image)", "back": "Katze"}), (1, 1)
         )
+
+
+class SeparableVerbTests(APITestCase):
+    """"aufmachen" / "Mach das Fenster auf.": the card's back shows the two
+    halves of the verb and what the prefix adds."""
+
+    def test_finds_the_verb(self):
+        from .separable_verbs import find_separable_verb
+
+        cases = {
+            "Mach bitte das Fenster auf!": "auf machen",
+            "Er hat das Fenster aufgemacht.": "auf machen",
+            "Vergiss nicht, das Licht anzumachen.": "an machen",
+            "Ich weiß, dass der Zug um acht ankommt.": "an kommen",
+            "Wann fängt der Film an?": "an fangen",
+            "Ich nehme an einem Kurs teil.": "teil nehmen",
+            "Wir haben uns in Wien kennengelernt.": "kennen lernen",
+            "Ich muss den Termin absagen.": "ab sagen",
+            "Er schließt die Tür ab.": "ab schließen",
+            "Er geht nach Hause und schläft ein.": "ein schlafen",
+            "Ich kaufe Brot und Milch ein.": "ein kaufen",
+            "Aufstehen!": "auf stehen",
+            "Komm rein, die Tür ist offen!": "rein kommen",
+        }
+        for text, halves in cases.items():
+            with self.subTest(text):
+                prefix, base = halves.split()
+                self.assertEqual(find_separable_verb(text), {"prefix": prefix, "base": base})
+        for text in ("sich anziehen", "anmachen", "das Licht anmachen", "Anmachen", "an|machen", "anziehen (etw.)"):
+            with self.subTest(text):
+                self.assertEqual(find_separable_verb(text, sentence=False)["prefix"], "an")
+
+    def test_leaves_other_words_alone(self):
+        from .separable_verbs import find_separable_verb
+
+        for text in (
+            "Sie übersetzt den Text.", "Ich wiederhole den Satz.", "Ich verstehe dich.", "Ich antworte dir.",
+            "Die Tür ist zu.", "Das Licht ist an.", "Ich warte auf dich.", "Wir essen zusammen.",
+            "Der Anfang war schwer.", "Der Vorstand kommt.", "Ich gehe zu Fuß.", "Das ist ein Zufall.",
+            "Ich lebe da.", "Er hat eine Einladung bekommen.", "Der Aufzug ist kaputt.",
+        ):
+            with self.subTest(text):
+                self.assertIsNone(find_separable_verb(text))
+        for text in ("übersetzen", "wiederholen", "antworten", "danken", "teilen", "heiraten", "Vorstellung", "umgeben"):
+            with self.subTest(text):
+                self.assertIsNone(find_separable_verb(text, sentence=False))
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_import_explains_the_halves(self):
+        from .gemini import parse_text
+
+        listed, other, both = parse_text(
+            "aufmachen — باز کردن\nabschließen — قفل کردن\nIch habe vergessen, dich anzurufen.", "de", "Persian"
+        )["cards"]
+        self.assertEqual(listed["grammar_hints"][0]["pattern"], "auf + machen")
+        self.assertIn("برعکسِ zumachen", listed["grammar_hints"][0]["explanation"])
+        self.assertEqual(other["grammar_hints"][0]["pattern"], "ab + schließen")
+        self.assertIn("بستن", other["grammar_hints"][0]["explanation"])
+        self.assertEqual([h["pattern"] for h in both["grammar_hints"]], ["zu + Infinitiv", "an + rufen"])
+
+    def test_learners_own_hint_wins(self):
+        from .separable_verbs import add_separable_hint
+
+        [kept] = add_separable_hint([{"pattern": "auf+machen", "explanation": "mine"}], "aufmachen", "verb")
+        self.assertEqual(kept["explanation"], "mine")
+
+    def test_backfill_updates_existing_german_cards_once(self):
+        from django.contrib.auth import get_user_model
+
+        from apps.cards.models import Card
+        from apps.decks.models import Deck, DeckConfig
+
+        from .separable_verbs import backfill
+
+        user = get_user_model().objects.create_user(email="sep@example.com")
+        cfg = DeckConfig.objects.create(user=user, name="Sep")
+        de = Deck.objects.create(user=user, name="A1", language="de", config=cfg)
+        en = Deck.objects.create(user=user, name="Oxford", language="en", config=cfg)
+        own = [{"pattern": "Akk", "explanation": "x"}]
+        verb = Card.objects.create(deck=de, language="de", card_type="verb", front="anmachen", back="روشن کردن", grammar_hints=own)
+        plain = Card.objects.create(deck=de, language="de", front="Tisch", back="میز")
+        other = Card.objects.create(deck=en, language="en", front="anmachen", back="x")
+        before = verb.updated_at
+        self.assertEqual(backfill(Card), 1)
+        self.assertEqual(backfill(Card), 0)
+        for c in (verb, plain, other):
+            c.refresh_from_db()
+        self.assertEqual([h["pattern"] for h in verb.grammar_hints], ["Akk", "an + machen"])
+        self.assertIn("روشن", verb.grammar_hints[1]["explanation"])
+        self.assertEqual(verb.updated_at, before)
+        self.assertEqual((plain.grammar_hints, other.grammar_hints), ([], []))

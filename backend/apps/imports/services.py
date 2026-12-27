@@ -1,6 +1,16 @@
 from apps.cards.models import Card
 from apps.decks.models import Deck, DeckConfig
 
+from .separable_verbs import add_separable_hint
+
+
+def _structure_hints(front: str, card_type: str, language: str, back: str) -> list[dict]:
+    from apps.decks.views import guess_back_language
+
+    if language != "de":
+        return []
+    return add_separable_hint([], front, card_type, guess_back_language([back], language) or "English")
+
 
 def create_vocab_card(user, word: str, language: str, enriched: dict) -> Card:
     """Turns one AI-enriched word/phrase into a vocab card in the
@@ -22,6 +32,7 @@ def create_vocab_card(user, word: str, language: str, enriched: dict) -> Card:
         language=language,
         front=word,
         back=enriched.get("back", ""),
+        grammar_hints=_structure_hints(word, "vocab", language, enriched.get("back", "")),
         reading=enriched.get("reading", ""),
         article=enriched.get("article", "none"),
         plural=enriched.get("plural", ""),
@@ -50,6 +61,7 @@ def create_sentence_card(user, sentence: str, language: str, enriched: dict) -> 
         language=language,
         front=sentence,
         back=enriched.get("back", ""),
+        grammar_hints=_structure_hints(sentence, "sentence", language, enriched.get("back", "")),
         reading=enriched.get("reading", ""),
         article=enriched.get("article", "none"),
         plural=enriched.get("plural", ""),

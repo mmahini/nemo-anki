@@ -1,6 +1,7 @@
 /* Interactive parts of the "separable verbs" topic, shared by the fa and en
  * pages. German data lives here once; each page sets window.TOPIC with:
  *   prefixes {p: {pic, core}}      the picture and core idea of each prefix
+ *   families {herhin, more, dual, word}  labels of the grouped list filters
  *   bases {base: meaning}          the plain verbs used in the lab
  *   layers {1, 2, 3}               how far the meaning can be guessed
  *   vmean {id}, vwhy {id}, vtr {id}  meaning, why, translation of each verb
@@ -31,15 +32,47 @@
   }
 
   var PREFIXES = ["an", "aus", "auf", "zu", "ein", "ab", "mit", "vor", "nach", "zurück", "weg", "los", "um", "fern"];
+  var HERHIN = ["her", "hin", "raus", "rein", "rauf", "runter", "rüber", "herum"];
+  var MORE = ["zusammen", "weiter", "vorbei", "bei", "fest", "hoch", "fort", "da", "dar", "entgegen"];
+  // The full forms share the picture of the short ones.
+  var LONG = { heraus: "raus", herunter: "runter" };
+  // List filter: the fourteen get a button each, the rest one per family.
+  var FAMILIES = [
+    ["herhin", HERHIN.concat(["heraus", "herunter"])],
+    ["more", MORE],
+    ["dual", ["durch", "über", "unter", "wieder", "wider", "voll"]],
+    ["word", ["teil", "statt", "heim", "frei", "kennen", "leid", "fertig", "kaputt", "krank"]]
+  ];
 
   /* Small pictures: the dark dot is the thing that moves, the purple arrow is
    * the prefix, grey is the place. */
   function pic(p) {
-    var id = "m" + PREFIXES.indexOf(p);
+    p = LONG[p] || p;
+    var id = "m" + PREFIXES.concat(HERHIN, MORE).indexOf(p);
     var A = 'style="fill:none;stroke:var(--sep);stroke-width:2.5" marker-end="url(#' + id + ')"';
     var G = 'style="fill:none;stroke:var(--muted);stroke-width:2"';
     var D = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="6" style="fill:var(--ink)"/>'; };
+    var ME = function (x) { return '<circle cx="' + x + '" cy="24" r="7" ' + G + '/><path d="M' + (x - 10) + " 52Q" + x + " 26 " + (x + 10) + ' 52" ' + G + "/>"; };
+    var STAIRS = '<path d="M14 58H40V44H66V30H92V16H112" ' + G + "/>";
     var s = {
+      her: D(14, 32) + '<path d="M26 32H84" ' + A + "/>" + ME(102),
+      hin: ME(18) + D(40, 32) + '<path d="M52 32H108" ' + A + "/>",
+      raus: '<path d="M8 58V28L30 10L52 28V58Z" ' + G + "/>" + D(30, 42) + '<path d="M40 42H108" ' + A + "/>",
+      rein: '<path d="M68 58V28L90 10L112 28V58Z" ' + G + '/><path d="M10 42H78" ' + A + "/>" + D(92, 42),
+      rauf: STAIRS + D(24, 48) + '<path d="M32 36L76 10" ' + A + "/>",
+      runter: STAIRS + D(102, 7) + '<path d="M88 12L30 38" ' + A + "/>",
+      "rüber": '<path d="M44 8V56M76 8V56" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>' + D(20, 32) + '<path d="M32 32H104" ' + A + "/>",
+      herum: D(12, 44) + '<path d="M22 40Q36 2 50 32T78 32T106 18" ' + A + "/>",
+      zusammen: D(12, 32) + D(108, 32) + '<path d="M22 32H52" ' + A + '/><path d="M98 32H68" ' + A + "/>",
+      weiter: D(14, 32) + '<path d="M24 32H56" ' + G + '/><path d="M60 24V40" ' + G + '/><path d="M66 32H108" ' + A + "/>",
+      vorbei: '<rect x="46" y="32" width="28" height="24" rx="3" style="fill:var(--muted)"/>' + D(12, 18) + '<path d="M22 18H108" ' + A + "/>",
+      bei: '<rect x="74" y="14" width="36" height="36" rx="5" ' + G + '/><path d="M12 32H50" ' + A + "/>" + D(62, 32),
+      fest: '<rect x="56" y="4" width="8" height="56" rx="2" style="fill:var(--muted)"/>' + D(60, 32) + '<circle cx="60" cy="32" r="13" style="fill:none;stroke:var(--sep);stroke-width:4"/>',
+      hoch: '<path d="M36 60H84" ' + G + "/>" + D(60, 50) + '<path d="M60 40V8" ' + A + "/>",
+      fort: '<path d="M8 50H112" ' + G + "/>" + D(16, 36) + '<path d="M26 36L106 14" ' + A + "/>",
+      da: '<path d="M20 52H100" ' + G + "/>" + D(60, 44) + '<path d="M60 6V34" ' + A + "/>",
+      dar: ME(18) + '<rect x="70" y="12" width="40" height="40" rx="4" ' + G + "/>" + D(90, 32) + '<path d="M36 32H66" ' + A + "/>",
+      entgegen: D(14, 32) + '<path d="M24 32H56" ' + A + '/><path d="M88 32H66" ' + G + "/>" + ME(104),
       an: '<rect x="96" y="8" width="7" height="48" rx="2" style="fill:var(--muted)"/><path d="M12 32H76" ' + A + '/>' + D(88, 32),
       aus: '<rect x="8" y="14" width="44" height="36" rx="5" ' + G + '/>' + D(30, 32) + '<path d="M40 32H108" ' + A + '/>',
       auf: '<path d="M16 56H104" ' + G + '/>' + D(60, 48) + '<path d="M60 40V10" ' + A + '/>',
@@ -55,6 +88,7 @@
       um: '<path d="M60 12A20 20 0 1 1 40 32" ' + A + '/>' + D(60, 32),
       fern: '<circle cx="16" cy="32" r="7" ' + G + '/><circle cx="16" cy="32" r="2.5" style="fill:var(--ink)"/><path d="M28 32H96" style="fill:none;stroke:var(--sep);stroke-width:2;stroke-dasharray:3 4" marker-end="url(#' + id + ')"/><rect x="102" y="28" width="9" height="9" rx="2" style="fill:var(--muted)"/>'
     }[p];
+    if (!s) return "";
     return '<svg viewBox="0 0 120 64" aria-hidden="true"><defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--sep)"/></marker></defs>' + s + "</svg>";
   }
 
@@ -130,7 +164,53 @@
     ["umsteigen", "umsteigen", "um", "steigen", 2, "In Köln müssen wir |um|steigen."],
     ["umziehen", "umziehen", "um", "ziehen", 2, "Wir ziehen nach Berlin |um|."],
     ["umdrehen", "sich umdrehen", "um", "drehen", 1, "Dreh dich mal |um|!"],
-    ["fernsehen", "fernsehen", "fern", "sehen", 2, "Abends sehen wir oft |fern|."]
+    ["fernsehen", "fernsehen", "fern", "sehen", 2, "Abends sehen wir oft |fern|."],
+    ["herkommen", "herkommen", "her", "kommen", 1, "Komm mal bitte |her|!"],
+    ["herstellen", "herstellen", "her", "stellen", 2, "Die Firma stellt Möbel |her|."],
+    ["hingehen", "hingehen", "hin", "gehen", 1, "Da gehe ich nicht |hin|."],
+    ["hinsetzen", "sich hinsetzen", "hin", "setzen", 1, "Setz dich bitte |hin|!"],
+    ["hinfallen", "hinfallen", "hin", "fallen", 2, "Das Kind ist |hin|gefallen."],
+    ["rausgehen", "rausgehen", "raus", "gehen", 1, "Gehen wir kurz |raus|?"],
+    ["herausfinden", "herausfinden", "heraus", "finden", 2, "Ich finde es |heraus|."],
+    ["reinkommen", "reinkommen", "rein", "kommen", 1, "Komm |rein|, die Tür ist offen!"],
+    ["raufgehen", "raufgehen", "rauf", "gehen", 1, "Geh schon mal |rauf|, ich komme gleich."],
+    ["runterfallen", "runterfallen", "runter", "fallen", 1, "Das Glas ist |runter|gefallen."],
+    ["herunterladen", "herunterladen", "herunter", "laden", 1, "Ich lade die App |herunter|."],
+    ["rueberkommen", "rüberkommen", "rüber", "kommen", 1, "Kommst du kurz zu uns |rüber|?"],
+    ["herumlaufen", "herumlaufen", "herum", "laufen", 2, "Die Kinder laufen im Garten |herum|."],
+    ["zusammenarbeiten", "zusammenarbeiten", "zusammen", "arbeiten", 1, "Wir arbeiten gut |zusammen|."],
+    ["zusammenfassen", "zusammenfassen", "zusammen", "fassen", 2, "Fass den Text bitte kurz |zusammen|."],
+    ["weitermachen", "weitermachen", "weiter", "machen", 1, "Mach |weiter|, das ist gut!"],
+    ["weiterfahren", "weiterfahren", "weiter", "fahren", 1, "Der Bus fährt gleich |weiter|."],
+    ["vorbeikommen", "vorbeikommen", "vorbei", "kommen", 2, "Komm doch heute Abend |vorbei|!"],
+    ["vorbeigehen", "vorbeigehen", "vorbei", "gehen", 2, "Keine Angst, das geht |vorbei|."],
+    ["beibringen", "beibringen", "bei", "bringen", 3, "Meine Oma hat mir das Kochen |bei|gebracht."],
+    ["beitragen", "beitragen", "bei", "tragen", 2, "Jeder kann etwas |bei|tragen."],
+    ["festhalten", "sich festhalten", "fest", "halten", 1, "Halt dich |fest|!"],
+    ["feststellen", "feststellen", "fest", "stellen", 2, "Ich stelle |fest|, dass etwas fehlt."],
+    ["hochheben", "hochheben", "hoch", "heben", 1, "Kannst du das Kind |hoch|heben?"],
+    ["hochladen", "hochladen", "hoch", "laden", 1, "Ich lade das Foto |hoch|."],
+    ["fortsetzen", "fortsetzen", "fort", "setzen", 2, "Wir setzen das Gespräch morgen |fort|."],
+    ["dableiben", "dableiben", "da", "bleiben", 1, "Bleib noch ein bisschen |da|!"],
+    ["darstellen", "darstellen", "dar", "stellen", 2, "Das Bild stellt eine Stadt |dar|."],
+    ["entgegenkommen", "entgegenkommen", "entgegen", "kommen", 1, "Sie kommt mir auf der Straße |entgegen|."],
+    ["durchlesen", "durchlesen", "durch", "lesen", 2, "Lies den Text bitte |durch|."],
+    ["durchfallen", "durchfallen", "durch", "fallen", 2, "Er ist bei der Prüfung |durch|gefallen."],
+    ["ueberkochen", "überkochen", "über", "kochen", 1, "Schnell, die Milch kocht |über|!"],
+    ["untergehen", "untergehen", "unter", "gehen", 1, "Die Sonne geht um acht |unter|."],
+    ["unterbringen", "unterbringen", "unter", "bringen", 2, "Wir bringen euch bei Freunden |unter|."],
+    ["wiedersehen", "wiedersehen", "wieder", "sehen", 1, "Wann sehen wir uns |wieder|?"],
+    ["widerspiegeln", "widerspiegeln", "wider", "spiegeln", 2, "Der See spiegelt den Himmel |wider|."],
+    ["volltanken", "volltanken", "voll", "tanken", 1, "Ich muss noch |voll|tanken."],
+    ["teilnehmen", "teilnehmen", "teil", "nehmen", 1, "Ich nehme an einem Kurs |teil|."],
+    ["stattfinden", "stattfinden", "statt", "finden", 3, "Das Konzert findet im Park |statt|."],
+    ["heimgehen", "heimgehen", "heim", "gehen", 1, "Ich gehe jetzt |heim|."],
+    ["freihaben", "freihaben", "frei", "haben", 1, "Morgen habe ich |frei|."],
+    ["kennenlernen", "kennenlernen", "kennen", "lernen", 2, "Wir haben uns in Wien |kennen|gelernt."],
+    ["leidtun", "leidtun", "leid", "tun", 2, "Das tut mir |leid|."],
+    ["fertigmachen", "fertigmachen", "fertig", "machen", 1, "Ich mache das schnell |fertig|."],
+    ["kaputtmachen", "kaputtmachen", "kaputt", "machen", 1, "Mach das nicht |kaputt|!"],
+    ["krankschreiben", "krankschreiben", "krank", "schreiben", 2, "Der Arzt hat mich |krank|geschrieben."]
   ];
   function verbHtml(v) {
     var w = v[1], i = w.indexOf(v[2] + v[3]);
@@ -141,16 +221,17 @@
   }
 
   /* ---------- 1. Picture cards ---------- */
-  var pics = document.getElementById("pics");
-  if (pics) {
-    PREFIXES.forEach(function (p) {
+  [["pics", PREFIXES], ["picsHer", HERHIN], ["picsMore", MORE]].forEach(function (set) {
+    var pics = document.getElementById(set[0]);
+    if (!pics) return;
+    set[1].forEach(function (p) {
       var c = el("div", "pic");
       c.innerHTML = pic(p) + '<p><b class="ppP de" style="font-size:1.1rem">' + esc(p) + "</b> " + T.prefixes[p].pic + "</p>" +
         '<p class="muted">' + T.prefixes[p].core + "</p>" +
-        '<p class="de">' + VERBS.filter(function (v) { return v[2] === p; }).slice(0, 3).map(function (v) { return esc(v[1]); }).join(" · ") + "</p>";
+        '<p class="de">' + VERBS.filter(function (v) { return (LONG[v[2]] || v[2]) === p; }).slice(0, 3).map(function (v) { return esc(v[1]); }).join(" · ") + "</p>";
       pics.appendChild(c);
     });
-  }
+  });
 
   /* ---------- 2. Lab: prefix + verb ---------- */
   var BASES = ["machen", "ziehen", "steigen", "nehmen", "kommen", "gehen", "geben", "sehen", "füllen"];
@@ -191,7 +272,10 @@
     vList.textContent = "";
     var n = 0;
     VERBS.forEach(function (v) {
-      if (vGroup !== "all" && v[2] !== vGroup) return;
+      if (vGroup !== "all" && v[2] !== vGroup) {
+        var fam = FAMILIES.filter(function (f) { return f[0] === vGroup; })[0];
+        if (!fam || fam[1].indexOf(v[2]) < 0) return;
+      }
       var m = T.vmean[v[0]] || "";
       if (q && v[1].toLowerCase().indexOf(q) < 0 && m.toLowerCase().indexOf(q) < 0) return;
       n++;
@@ -203,7 +287,7 @@
     vCount.textContent = T.ui.count.replace("{n}", n);
   }
   if (vList) {
-    seg(vFilter, [["all", T.ui.all]].concat(PREFIXES.map(function (p) { return [p, p]; })), function (g) { vGroup = g; drawVerbs(); }, 0);
+    seg(vFilter, [["all", T.ui.all]].concat(PREFIXES.map(function (p) { return [p, p]; }), FAMILIES.map(function (f) { return [f[0], T.families[f[0]]]; })), function (g) { vGroup = g; drawVerbs(); }, 0);
     vSearch.addEventListener("input", drawVerbs);
     drawVerbs();
   }
@@ -226,7 +310,13 @@
     ["Der Teller ist noch voll. Iss bitte ___!", ["ab", "aus", "auf"], "auf", "Der Teller ist noch voll. Iss bitte |auf|!"],
     ["Im Urlaub habe ich drei Kilo ___genommen. Die Hose ist zu eng.", ["ab", "zu", "mit"], "zu", "Im Urlaub habe ich drei Kilo |zu|genommen. Die Hose ist zu eng."],
     ["Bitte füllen Sie das Formular ___.", ["ein", "auf", "aus"], "aus", "Bitte füllen Sie das Formular |aus|."],
-    ["Kreuzen Sie bitte die richtige Antwort ___.", ["aus", "an", "zu"], "an", "Kreuzen Sie bitte die richtige Antwort |an|."]
+    ["Kreuzen Sie bitte die richtige Antwort ___.", ["aus", "an", "zu"], "an", "Kreuzen Sie bitte die richtige Antwort |an|."],
+    ["Komm ___! Die Tür ist offen.", ["rein", "raus", "runter"], "rein", "Komm |rein|! Die Tür ist offen."],
+    ["Setz dich bitte ___!", ["her", "hin", "weg"], "hin", "Setz dich bitte |hin|!"],
+    ["Das Glas ist vom Tisch ___gefallen.", ["rauf", "rüber", "runter"], "runter", "Das Glas ist vom Tisch |runter|gefallen."],
+    ["Nicht aufhören! Mach ___!", ["weiter", "vorbei", "zusammen"], "weiter", "Nicht aufhören! Mach |weiter|!"],
+    ["Halt dich ___! Der Bus fährt los.", ["hoch", "fest", "bei"], "fest", "Halt dich |fest|! Der Bus fährt los."],
+    ["Der Kurs findet am Montag ___.", ["teil", "dar", "statt"], "statt", "Der Kurs findet am Montag |statt|."]
   ];
   var dBox = document.getElementById("drill");
   if (dBox) {
@@ -285,7 +375,10 @@
     ["Ich habe schon |ein|gekauft.", "Ich habe schon geeinkauft."],
     ["Ich verstehe dich nicht.", "Ich stehe dich nicht ver."],
     ["Sie hat den Text ins Deutsche übersetzt.", "Sie hat den Text ins Deutsche übergesetzt."],
-    ["Ich habe das Formular |aus|gefüllt.", "Ich habe das Formular geausfüllt."]
+    ["Ich habe das Formular |aus|gefüllt.", "Ich habe das Formular geausfüllt."],
+    ["Der Kurs findet am Montag |statt|.", "Der Kurs stattfindet am Montag."],
+    ["Ich wiederhole den Satz.", "Ich hole den Satz wieder."],
+    ["Ich habe sie in Wien |kennen|gelernt.", "Ich habe sie in Wien gekennenlernt."]
   ];
   var qBox = document.getElementById("quiz");
   if (qBox) {

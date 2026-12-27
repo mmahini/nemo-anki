@@ -35,6 +35,7 @@ from .gemini import (
     writing_topic,
 )
 from .safe_fetch import ImageFetchError, ImageTooLargeError, UnsafeUrlError, fetch_image_safely, normalize_image
+from .separable_verbs import add_separable_hint
 from .zu_infinitive import add_zu_hint
 
 
@@ -107,8 +108,12 @@ class EnrichView(AiQuotaMixin, APIView):
             result["grammar_hints"] = explain_grammar_hints(
                 front, patterns, data["language"], data["back_language"]
             )
-        if data["language"] == "de" and result.get("card_type", data["card_type"]) == "sentence":
-            hints = add_zu_hint(result.get("grammar_hints") or [], front, data["back_language"])
+        if data["language"] == "de":
+            card_type = result.get("card_type", data["card_type"])
+            hints = result.get("grammar_hints") or []
+            if card_type == "sentence":
+                hints = add_zu_hint(hints, front, data["back_language"])
+            hints = add_separable_hint(hints, front, card_type, data["back_language"])
             if hints:
                 result["grammar_hints"] = hints
         return Response(result, status=status.HTTP_200_OK)
