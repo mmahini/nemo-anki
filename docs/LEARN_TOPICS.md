@@ -16,7 +16,7 @@ document and a topic disagree, fix whichever one is wrong.
 | `gender` | Learn the article and noun as one chunk, the way German children do, and read the clues (endings, meaning groups, the last word of a compound), each marked with how reliable it is. |
 | `perfekt` | How Germans actually speak about the past. Build any participle from its parts. haben or sein follows the A→B picture: movement or a change of state takes sein. |
 | `verb-prepositions` | Every preposition is a picture (auf = arrow at a target, an = touching, über = hovering over, vor = standing in front of you). The picture gives the meaning, and the movement gives the case, by the same dot/arrow rule as `cases`. |
-| `separable-verbs` | A separable prefix is a direction (an = contact, aus = out, auf = up/open, zu = shut, ein = into, ab = away…). Prefix + verb = meaning, read in three layers: the literal direction, the picture carried on to a state (on/off, open/closed, finished), and idioms to learn as chunks. |
+| `separable-verbs` | A separable prefix is a direction (an = contact, aus = out, auf = up/open, zu = shut, ein = into, ab = away…). Prefix + verb = meaning, read in three layers: the literal direction, the picture carried on to a state (on/off, open/closed, finished), and idioms to learn as chunks. Covers every everyday first part: `her/hin`, the double agents (`über, um, durch …`: literal movement splits), and nouns, adjectives and verbs as first parts. |
 | `infinitive-zu` | A second verb is a trailer with no driver and `zu` is the hook. Modal verbs take the verb on board (no hook), `um/ohne/statt` label the hook, and a new subject is a new driver, so `dass`. Extends the car-and-trailer picture of `sentence-frame`. |
 
 ---
@@ -348,7 +348,10 @@ and found by search engines:
    the **`en` page**, then the **`fa` page**, written natively.
    If learners meet the structure on imported cards, also add a rule to
    `frontend/src/lib/hintTopics.ts`, so a card's grammar hint links to the
-   topic (`infinitive-zu` does this).
+   topic (`infinitive-zu` does this). When the backend shows a topic's
+   explanations on cards, export them instead of writing them twice:
+   after changing a verb or prefix in `separable-verbs`, run
+   `node frontend/scripts/export_separable_verbs.mjs`.
 5. **Register** it in `topics.ts` and add **bridge links** to and from the
    related topics. Run `make_og_images.py` for its share-preview image.
 6. **Verify** (checklist below), open a PR, wait for the checks to pass,

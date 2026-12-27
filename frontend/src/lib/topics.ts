@@ -93,12 +93,12 @@ export const TOPICS: Topic[] = [
     language: "de",
     level: "A1–B1",
     title: {
-      en: "Separable verbs: the prefix is a direction",
-      fa: "فعل‌های جداشدنی: پیشوند یعنی جهت",
+      en: "Separable verbs: the prefix is a direction (all about trennbare Verben)",
+      fa: "فعل‌های جداشدنی: پیشوند یعنی جهت (راهنمای کامل trennbare Verben)",
     },
     summary: {
-      en: "anmachen, aufmachen, ausmachen: fourteen pictures of direction explain hundreds of separable verbs. A verb lab, opposite pairs, where the prefix goes, and 71 verbs, each with its why.",
-      fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. آزمایشگاه فعل، جفت‌های متضاد، جای پیشوند در جمله و ۷۱ فعل، هرکدام با دلیلش.",
+      en: "anmachen, aufmachen, ausmachen: fourteen pictures of direction explain hundreds of separable verbs. Then her and hin, the prefixes that sometimes split (über, um, durch), a verb lab, and 117 verbs, each with its why.",
+      fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. بعد her و hin، پیشوندهایی که گاهی جدا می‌شوند (über، um، durch)، آزمایشگاه فعل و ۱۱۷ فعل، هرکدام با دلیلش.",
     },
   },
   {
