@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { readLastDeck, saveLastDeck } from "../lib/lastDeck";
 import { Link } from "react-router-dom";
@@ -22,6 +22,7 @@ import {
   type DraftCard,
 } from "../auth/api";
 import CardEditor from "../components/CardEditor";
+import DeckPicker from "../components/DeckPicker";
 import ImportPreview from "../components/ImportPreview";
 import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
@@ -31,9 +32,11 @@ type Stage = "input" | "review";
 type Tab = "paste" | "books" | "anki";
 
 export default function ImportPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [tab, setTab] = useState<Tab>("paste");
-  const [decks, setDecks] = useState<Deck[]>([]);
+  const [loadedDecks, setDecks] = useState<Deck[] | null>(null); // null = loading
+  const [decksFailed, setDecksFailed] = useState(false);
+  const decks = useMemo(() => loadedDecks ?? [], [loadedDecks]);
 
   const [stage, setStage] = useState<Stage>("input");
   const userId = useAuth().user?.id;
@@ -52,6 +55,13 @@ export default function ImportPage() {
   const [source, setSource] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Generate / import was pressed: from then on, whatever is still missing is
+  // marked on its own field. Each mark goes away as soon as the field is filled.
+  const [checked, setChecked] = useState(false);
+  const [ankiChecked, setAnkiChecked] = useState(false);
+  const deckControl = useRef<HTMLButtonElement>(null);
+  const textControl = useRef<HTMLTextAreaElement>(null);
+  const fileControl = useRef<HTMLInputElement>(null);
   // Set after a confirmed import: the paste step reopens empty with this
   // success note on top, so the next batch can be pasted right away.
   const [justAdded, setJustAdded] = useState<{ count: number; repeated: number; deck: number; name: string } | null>(null);
@@ -67,8 +77,15 @@ export default function ImportPage() {
   const [ankiBusy, setAnkiBusy] = useState(false);
   const [ankiResult, setAnkiResult] = useState<AnkiImportResult | null>(null);
 
+  function loadDecks() {
+    setDecksFailed(false);
+    fetchDecks()
+      .then(setDecks)
+      .catch(() => setDecksFailed(true));
+  }
+
   useEffect(() => {
-    fetchDecks().then(setDecks);
+    loadDecks();
     Promise.all([fetchBooks(), fetchSharedBooks().catch(() => [] as Book[])])
       .then(([mine, shared]) => {
         const seen = new Set(mine.map((b) => b.id));
@@ -86,12 +103,33 @@ export default function ImportPage() {
 
   // Drop a remembered deck that no longer exists (or became a parent).
   useEffect(() => {
-    if (decks.length && deckId !== "" && !selectedDeck) setDeckId("");
-  }, [decks, deckId, selectedDeck]);
+    if (loadedDecks && deckId !== "" && !selectedDeck) setDeckId("");
+  }, [loadedDecks, deckId, selectedDeck]);
+
+  const deckMissing = checked && loadedDecks !== null && !selectedDeck;
+  const textMissing = checked && !text.trim();
+  const fileMissing = ankiChecked && !ankiFile;
+
+  function chooseDeck(id: number | "") {
+    setDeckId(id);
+    if (id !== "") saveLastDeck(userId, id);
+  }
+  function addDeck(deck: Deck) {
+    setDecks((ds) => [...(ds ?? []), deck]);
+  }
+
+  /** Bring a field that still needs something into view, and focus it. */
+  function pointTo(el: HTMLElement | null) {
+    el?.scrollIntoView({ block: "center" });
+    el?.focus({ preventScroll: true });
+  }
 
   useEffect(() => {
     setProfile(null);
-    setFrontLang(selectedDeck?.language ?? "");
+    // Only German and English have a parser of their own; any other deck
+    // language is "Auto / other" here, as it is in the deck profile.
+    const lang = selectedDeck?.language;
+    setFrontLang(lang === "de" || lang === "en" ? lang : "");
     if (deckId === "") return;
     let live = true;
     fetchDeckProfile(Number(deckId))
@@ -113,7 +151,13 @@ export default function ImportPage() {
     lang === "de" ? t("common.german") : lang === "en" ? t("common.english") : t("import.languageAuto");
 
   async function onParse() {
-    if (!text.trim() || !selectedDeck) return;
+    if (busy) return;
+    if (!text.trim() || !selectedDeck) {
+      setChecked(true);
+      pointTo(selectedDeck ? textControl.current : deckControl.current);
+      return;
+    }
+    setChecked(false);
     setBusy(true);
     setError(null);
     setJustAdded(null);
@@ -182,7 +226,7 @@ export default function ImportPage() {
     try {
       const res = await importBookLesson(book.id, lessonId, bookParent === "" ? null : Number(bookParent));
       setAdded((a) => ({ ...a, [lessonId]: t("import.addedCards", { count: res.cards }) }));
-      fetchDecks().then(setDecks);
+      fetchDecks().then(setDecks).catch(() => {});
     } catch (err) {
       setError(err instanceof Error ? err.message : t("common.error"));
     } finally {
@@ -191,7 +235,13 @@ export default function ImportPage() {
   }
 
   async function onImportAnki() {
-    if (!ankiFile || ankiBusy) return;
+    if (ankiBusy) return;
+    if (!ankiFile) {
+      setAnkiChecked(true);
+      pointTo(fileControl.current);
+      return;
+    }
+    setAnkiChecked(false);
     setAnkiBusy(true);
     setError(null);
     setAnkiResult(null);
@@ -199,13 +249,20 @@ export default function ImportPage() {
       const res = await importAnki(ankiFile, ankiParent === "" ? null : Number(ankiParent));
       setAnkiResult(res);
       setAnkiFile(null);
-      fetchDecks().then(setDecks);
+      fetchDecks().then(setDecks).catch(() => {});
     } catch (err) {
       setError(err instanceof Error ? err.message : t("common.error"));
     } finally {
       setAnkiBusy(false);
     }
   }
+
+  const stepLabel = (n: number, label: string) => (
+    <>
+      <span className="import__step">{n.toLocaleString(i18n.language)}</span>
+      {label}
+    </>
+  );
 
   return (
     <div className="import">
@@ -250,23 +307,21 @@ export default function ImportPage() {
         stage === "input" ? (
           <div className="import__input">
             <div className="import__target">
-              <label className="import__deckpick">
-                {t("import.targetDeck")}
-                <select
-                  className="input"
-                  value={deckId}
-                  onChange={(e) => {
-                    const id = e.target.value ? Number(e.target.value) : "";
-                    setDeckId(id);
-                    if (id !== "") saveLastDeck(userId, id);
-                  }}
-                >
-                  <option value="">{t("import.chooseDeck")}</option>
-                  {[...leafDecks].sort((a, b) => a.full_name.localeCompare(b.full_name)).map((d) => (
-                    <option key={d.id} value={d.id}>{d.full_name}</option>
-                  ))}
-                </select>
-              </label>
+              <DeckPicker
+                label={stepLabel(1, t("import.targetDeck"))}
+                decks={loadedDecks}
+                options={leafDecks}
+                value={deckId}
+                onSelect={chooseDeck}
+                onCreated={(deck) => {
+                  addDeck(deck);
+                  chooseDeck(deck.id);
+                }}
+                error={deckMissing ? t(decks.length ? "import.chooseDeckFirst" : "import.createDeckFirst") : null}
+                loadFailed={decksFailed}
+                onRetry={loadDecks}
+                controlRef={deckControl}
+              />
 
               {selectedDeck && (
                 <div className="import__deckinfo">
@@ -326,20 +381,28 @@ export default function ImportPage() {
                 </div>
               )}
             </div>
+            <label className="deckpick__heading" htmlFor="import-text">{stepLabel(2, t("import.textLabel"))}</label>
             <textarea
-              className="import__textarea"
+              id="import-text"
+              ref={textControl}
+              className={`import__textarea ${textMissing ? "input--invalid" : ""}`}
+              aria-invalid={textMissing}
+              aria-describedby={textMissing ? "import-text-error" : undefined}
               dir="auto"
               placeholder={t("import.textPlaceholder")}
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={14}
             />
+            {textMissing && (
+              <p className="deckpick__error" id="import-text-error" role="alert">{t("import.textMissing")}</p>
+            )}
             <p className="import__hint">{t("import.synonymHint")}</p>
             <p className="import__hint">{t("import.perfektHint")}</p>
             <p className="import__hint">{t("import.grammarHint")}</p>
             <p className="import__hint">{t("import.connectorHint")}</p>
-            <button className="btn btn--primary btn--lg" disabled={busy || !text.trim() || !selectedDeck} onClick={onParse}>
-              {busy ? t("import.generating") : selectedDeck ? t("import.generateBtn") : t("import.chooseDeckFirst")}
+            <button className="btn btn--primary btn--lg" disabled={busy} onClick={onParse}>
+              {busy ? t("import.generating") : t("import.generateBtn")}
             </button>
           </div>
         ) : (
@@ -403,15 +466,20 @@ export default function ImportPage() {
       ) : tab === "books" ? (
         <div className="import__books">
           <div className="import__parentbar">
-            <label>
-              {t("import.addBookDecksUnder")}
-              <select className="input" value={bookParent} onChange={(e) => setBookParent(e.target.value ? Number(e.target.value) : "")}>
-                <option value="">{t("decks.topLevel")}</option>
-                {[...decks].sort((a, b) => a.full_name.localeCompare(b.full_name)).map((d) => (
-                  <option key={d.id} value={d.id}>{d.full_name}</option>
-                ))}
-              </select>
-            </label>
+            <DeckPicker
+              label={t("import.addBookDecksUnder")}
+              decks={loadedDecks}
+              options={decks}
+              value={bookParent}
+              onSelect={setBookParent}
+              onCreated={(deck) => {
+                addDeck(deck);
+                setBookParent(deck.id);
+              }}
+              noneLabel={t("decks.topLevel")}
+              loadFailed={decksFailed}
+              onRetry={loadDecks}
+            />
           </div>
 
           {books.length === 0 ? (
@@ -469,22 +537,26 @@ export default function ImportPage() {
             <p className="import__ankihelp">
               {t("import.ankiHelp")}
             </p>
-            <label className="import__parentbar">
-              {t("import.ankiParentLabel")}
-              <select
-                className="input"
-                value={ankiParent}
-                onChange={(e) => setAnkiParent(e.target.value ? Number(e.target.value) : "")}
-              >
-                <option value="">{t("decks.topLevel")}</option>
-                {[...decks].sort((a, b) => a.full_name.localeCompare(b.full_name)).map((d) => (
-                  <option key={d.id} value={d.id}>{d.full_name}</option>
-                ))}
-              </select>
-            </label>
-            <div className="books__row books__row--file">
+            <DeckPicker
+              label={t("import.ankiParentLabel")}
+              decks={loadedDecks}
+              options={decks}
+              value={ankiParent}
+              onSelect={setAnkiParent}
+              onCreated={(deck) => {
+                addDeck(deck);
+                setAnkiParent(deck.id);
+              }}
+              noneLabel={t("decks.topLevel")}
+              loadFailed={decksFailed}
+              onRetry={loadDecks}
+            />
+            <label className={`books__row books__row--file ${fileMissing ? "import__file--invalid" : ""}`}>
               <span className="books__or">{t("import.ankiPackageLabel")}</span>
               <input
+                ref={fileControl}
+                aria-invalid={fileMissing}
+                aria-describedby={fileMissing ? "import-file-error" : undefined}
                 type="file"
                 accept=".apkg,.colpkg"
                 onChange={(e) => {
@@ -492,13 +564,16 @@ export default function ImportPage() {
                   setAnkiResult(null);
                 }}
               />
-            </div>
-            <button className="btn btn--primary btn--lg" disabled={ankiBusy || !ankiFile} onClick={onImportAnki}>
+            </label>
+            {fileMissing && (
+              <p className="deckpick__error" id="import-file-error" role="alert">{t("import.fileMissing")}</p>
+            )}
+            <button className="btn btn--primary btn--lg" disabled={ankiBusy} onClick={onImportAnki}>
               {ankiBusy
                 ? t("import.ankiImporting")
                 : ankiFile
                 ? t("import.ankiImportBtn", { name: ankiFile.name })
-                : t("import.ankiChooseBtn")}
+                : t("import.ankiImport")}
             </button>
             {ankiResult && (
               <div className="panel import__ankiresult">

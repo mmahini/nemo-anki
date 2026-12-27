@@ -24,20 +24,37 @@ export default function Modal({
 }) {
   const { t } = useTranslation();
   const panel = useRef<HTMLDivElement>(null);
+  // Callers pass a new onClose on every render; reading it from a ref keeps the
+  // effect below from re-running and pulling focus out of a field mid-typing.
+  const close = useRef(onClose);
+  close.current = onClose;
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") close.current();
+      if (e.key !== "Tab" || !panel.current) return;
+      // Keep Tab inside the dialog: the page behind it is out of reach.
+      const items = [
+        ...panel.current.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, [tabindex='0']"),
+      ].filter((el) => !(el as HTMLButtonElement).disabled && el.offsetParent !== null);
+      if (!items.length) return;
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (at <= 0 ? items.length - 1 : -1) : at === items.length - 1 ? 0 : -1;
+      if (next >= 0) {
+        e.preventDefault();
+        items[next].focus();
+      }
     }
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    panel.current?.focus();
+    // An autoFocus field inside already has focus — leave it there.
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div className="modal" onClick={onClose}>

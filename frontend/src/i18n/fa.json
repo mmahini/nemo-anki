@@ -236,7 +236,6 @@
     "ankiParentLabel": "دسته‌های وارد شده را زیر این قرار بده",
     "ankiPackageLabel": "بستهٔ انکی (.apkg / .colpkg)",
     "ankiImportBtn": "وارد کردن {{name}}",
-    "ankiChooseBtn": "یک فایل انتخاب کن",
     "ankiImporting": "در حال وارد کردن…",
     "ankiSuccess": "✓ {{cards}} کارت ({{notes}} یادداشت، {{reversed}} معکوس) در {{decks}} دسته وارد شد.",
     "ankiRepeated": "{{n}} یادداشت از قبل در دسته بود؛ دوباره اضافه نشد و مرورش تغییری نکرد.",
@@ -250,14 +249,14 @@
     "add": "+ افزودن",
     "adding": "در حال افزودن…",
     "addedCards": "✓ {{count}} کارت اضافه شد",
-    "targetDeck": "اضافه شود به دستهٔ",
+    "targetDeck": "کارت‌ها به کدام دسته بروند؟",
     "frontLang": "رو",
     "backLang": "پشت",
     "backLangGuessed": "از کارت‌های همین دسته تشخیص داده شد",
     "deckEmpty": "این دسته هنوز کارتی ندارد — زبان پشت کارت‌ها را انتخاب کن.",
     "deckSamples": "کارت‌های این دسته این شکلی‌اند:",
     "deckCount": "{{count}} کارت",
-    "chooseDeckFirst": "اول یک دسته انتخاب کن",
+    "chooseDeckFirst": "اول یک دسته انتخاب کن تا کارت‌ها به آن اضافه شوند.",
     "synonymHint": "نکته: بین هم‌معنی‌ها = بگذار — یک کارت ساخته می‌شود و بقیه به‌عنوان هم‌معنی نشان داده می‌شوند.",
     "into": "← {{deck}}",
     "viewCards": "مرور کارت‌ها",
@@ -281,7 +280,26 @@
     "addedNotice": "✓ {{count}} کارت به {{deck}} اضافه شد. سری بعدی را پایین بچسبان.",
     "repeatedNotice": "{{n}} مورد از قبل در «{{deck}}» بود؛ دوباره اضافه نشد و مرورش از اول شروع می‌شود.",
     "openDeck": "باز کردن دسته ←",
-    "connectorHint": "کارت رابط (Konnektor): ترتیب کلمات را داخل پرانتز بنویس — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) یا (weil = Nebensatz, Verb bin am Ende). روی کارت دو جمله را باید به هم وصل کنی و پشت کارت جای فعل نشان داده می‌شود."
+    "connectorHint": "کارت رابط (Konnektor): ترتیب کلمات را داخل پرانتز بنویس — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) یا (weil = Nebensatz, Verb bin am Ende). روی کارت دو جمله را باید به هم وصل کنی و پشت کارت جای فعل نشان داده می‌شود.",
+    "createDeckFirst": "اول یک دسته بساز تا کارت‌ها به آن اضافه شوند.",
+    "textLabel": "کلمه‌ها یا متنت را بچسبان",
+    "textMissing": "اول چند کلمه یا یک متن بچسبان.",
+    "fileMissing": "اول یک فایل انکی انتخاب کن.",
+    "ankiImport": "وارد کردن"
+  },
+  "deckPicker": {
+    "change": "تغییر",
+    "search": "جستجوی دسته",
+    "noMatch": "دسته‌ای با این نام پیدا نشد. می‌توانی همین پایین بسازی‌اش.",
+    "new": "＋ دستهٔ جدید",
+    "createFirst": "＋ ساختن دسته",
+    "emptyHint": "همین‌جا یکی بساز و ادامه بده؛ چند ثانیه بیشتر طول نمی‌کشد.",
+    "namePlaceholder": "مثلاً آلمانی A1",
+    "nameMissing": "یک نام برای دسته بنویس.",
+    "nameTaken": "اینجا از قبل دسته‌ای با این نام داری.",
+    "createFailed": "دسته ساخته نشد. دوباره امتحان کن.",
+    "loadFailed": "دسته‌هایت بارگذاری نشد.",
+    "retry": "دوباره امتحان کن"
   },
   "study": {
     "backToDecks": "→ دسته‌ها",
@@ -884,7 +902,7 @@
   },
   "podcasts": {
     "title": "پادکست‌ها",
-    "lede": "همراه با متن گوش بده. روی هر کلمه بزن تا معنی‌اش را ببینی، یا یک جمله را انتخاب کن.",
+    "lede": "یک مجموعه را باز کن و گوش بده. اگر قسمتی متن داشته باشد، روی هر کلمه بزن تا معنی‌اش را ببینی.",
     "back": "← خانه",
     "backToLibrary": "← پادکست‌ها",
     "tabNew": "برای گوش دادن",
@@ -1003,7 +1021,9 @@
       "thats_you": "این ایمیل خودت است.",
       "folder_full": "این پوشه پر شده است.",
       "too_many_folders": "به سقف تعداد پوشه‌ها رسیده‌ای."
-    }
+    },
+    "pendingShort": "در انتظار تأیید",
+    "needsAccess": "نیاز به اجازه"
   },
   "customReview": {
     "backBtn": "→ دسته",

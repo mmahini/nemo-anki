@@ -36,6 +36,7 @@ import Reels from "./pages/Reels";
 import Podcasts from "./pages/Podcasts";
 import PodcastEpisode from "./pages/PodcastEpisode";
 import PodcastFolder from "./pages/PodcastFolder";
+import PodcastSource from "./pages/PodcastSource";
 import Settings from "./pages/Settings";
 import Learn from "./pages/Learn";
 import Topic from "./pages/Topic";
@@ -125,6 +126,7 @@ export default function App() {
               <Route path="/app/reels" element={<Reels />} />
               <Route path="/app/podcasts" element={<Podcasts />} />
               <Route path="/app/podcasts/folders/:slug" element={<PodcastFolder />} />
+              <Route path="/app/podcasts/sources/:slug" element={<PodcastSource />} />
               <Route path="/app/podcasts/:episodeId" element={<PodcastEpisode />} />
               <Route path="/app/learn" element={<Learn />} />
               <Route path="/app/learn/:language/:slug" element={<Topic />} />

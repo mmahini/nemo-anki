@@ -236,7 +236,6 @@
     "ankiParentLabel": "Add the imported decks under",
     "ankiPackageLabel": "Anki package (.apkg / .colpkg)",
     "ankiImportBtn": "Import {{name}}",
-    "ankiChooseBtn": "Choose a file to import",
     "ankiImporting": "Importing…",
     "ankiSuccess": "✓ Imported {{cards}} cards ({{notes}} notes, {{reversed}} reversed) across {{decks}} deck(s).",
     "ankiRepeated": "Already in your decks, skipped with their progress unchanged: {{n}}.",
@@ -250,14 +249,14 @@
     "add": "+ Add",
     "adding": "Adding…",
     "addedCards": "✓ Added {{count}} cards",
-    "targetDeck": "Add to deck",
+    "targetDeck": "Which deck do the cards go to?",
     "frontLang": "Front",
     "backLang": "Back",
     "backLangGuessed": "detected from the deck's cards",
     "deckEmpty": "This deck has no cards yet — pick the language for the backs.",
     "deckSamples": "Cards in this deck look like:",
     "deckCount": "{{count}} cards",
-    "chooseDeckFirst": "Choose a deck first",
+    "chooseDeckFirst": "Choose a deck first, so your cards have somewhere to go.",
     "synonymHint": "Tip: put = between synonyms — one card is made with the rest shown as synonyms.",
     "into": "→ {{deck}}",
     "viewCards": "Review cards",
@@ -281,7 +280,26 @@
     "addedNotice": "✓ {{count}} cards added to {{deck}}. Paste the next batch below.",
     "repeatedNotice": "Already in \"{{deck}}\", so review starts over: {{n}}.",
     "openDeck": "Open deck →",
-    "connectorHint": "Connector cards: add the word order in parentheses — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) or (weil = Nebensatz, Verb bin am Ende). The card asks you to join the two clauses and shows where the verb goes."
+    "connectorHint": "Connector cards: add the word order in parentheses — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) or (weil = Nebensatz, Verb bin am Ende). The card asks you to join the two clauses and shows where the verb goes.",
+    "createDeckFirst": "Create a deck first, so your cards have somewhere to go.",
+    "textLabel": "Paste your words or text",
+    "textMissing": "Paste some words or text first.",
+    "fileMissing": "Choose an Anki file first.",
+    "ankiImport": "Import"
+  },
+  "deckPicker": {
+    "change": "Change",
+    "search": "Search decks",
+    "noMatch": "No deck matches. You can create it below.",
+    "new": "＋ New deck",
+    "createFirst": "＋ Create a deck",
+    "emptyHint": "Create one here and carry on. It takes a few seconds.",
+    "namePlaceholder": "e.g. German A1",
+    "nameMissing": "Give the deck a name.",
+    "nameTaken": "You already have a deck with this name here.",
+    "createFailed": "The deck wasn't created. Try again.",
+    "loadFailed": "Your decks didn't load.",
+    "retry": "Try again"
   },
   "study": {
     "backToDecks": "← Decks",
@@ -884,7 +902,7 @@
   },
   "podcasts": {
     "title": "Podcasts",
-    "lede": "Listen with the transcript. Tap a word for its meaning, or select a sentence.",
+    "lede": "Pick a collection and listen. Where an episode has a transcript, tap a word for its meaning.",
     "back": "← Home",
     "backToLibrary": "← Podcasts",
     "tabNew": "To listen",
@@ -1003,7 +1021,9 @@
       "thats_you": "That's you.",
       "folder_full": "This folder is full.",
       "too_many_folders": "You've reached the limit on folders."
-    }
+    },
+    "pendingShort": "Waiting for approval",
+    "needsAccess": "Ask for access"
   },
   "customReview": {
     "backBtn": "← Deck",
