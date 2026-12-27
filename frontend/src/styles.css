@@ -710,6 +710,7 @@ kbd {
 .pt-result__level { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; }
 .pt-result__levels { width: 100%; max-width: 480px; margin-top: 6px; }
 .face { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+.face__emoji { font-size: 3.4rem; line-height: 1.15; }
 .face__termrow { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .face__term { font-size: 2.2rem; font-weight: 700; line-height: 1.1; white-space: pre-wrap; }
 .face__term--meaning { font-weight: 600; color: var(--ink-soft); }

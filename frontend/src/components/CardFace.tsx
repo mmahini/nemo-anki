@@ -4,6 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import type { Card, DraftCard, GrammarHint, WordOrder } from "../auth/api";
 import { articleClass, articlePillClass, articleLabel } from "../lib/article";
 import { separableParts, topicForHint } from "../lib/hintTopics";
+import { wordEmoji } from "../lib/wordEmoji";
 import { speakableFront, speakablePerfekt } from "../lib/cardSpeech";
 import { isWordOrder, leadingConnector, type Slot, wordOrderView } from "../lib/wordOrder";
 import CaseTable from "./CaseTable";
@@ -311,8 +312,10 @@ export function CardBack({ card }: { card: AnyCard }) {
   const { user } = useAuth();
   const lang = cardLang(card, user?.learning_languages?.[0] ?? "");
   const isReverse = cardDirection(card) === "reverse";
+  const emoji = wordEmoji(card, lang);
   return (
     <div className="face face--back">
+      {emoji && <div className="face__emoji" aria-hidden="true">{emoji}</div>}
       {isReverse ? (
         <TermReveal card={card} />
       ) : card.card_type === "connector" && isWordOrder(card.word_order) ? (
