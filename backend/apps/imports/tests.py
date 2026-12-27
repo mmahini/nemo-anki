@@ -1341,12 +1341,12 @@ class SeparableVerbTests(APITestCase):
         from .gemini import parse_text
 
         listed, other, both = parse_text(
-            "aufmachen — باز کردن\nabschließen — قفل کردن\nIch habe vergessen, dich anzurufen.", "de", "Persian"
+            "aufmachen — باز کردن\nanzeigen — نشان دادن\nIch habe vergessen, dich anzurufen.", "de", "Persian"
         )["cards"]
         self.assertEqual(listed["grammar_hints"][0]["pattern"], "auf + machen")
         self.assertIn("برعکسِ zumachen", listed["grammar_hints"][0]["explanation"])
-        self.assertEqual(other["grammar_hints"][0]["pattern"], "ab + schließen")
-        self.assertIn("بستن", other["grammar_hints"][0]["explanation"])
+        self.assertEqual(other["grammar_hints"][0]["pattern"], "an + zeigen")
+        self.assertIn("zeigen = نشان دادن", other["grammar_hints"][0]["explanation"])
         self.assertEqual([h["pattern"] for h in both["grammar_hints"]], ["zu + Infinitiv", "an + rufen"])
 
     def test_learners_own_hint_wins(self):
@@ -1354,6 +1354,13 @@ class SeparableVerbTests(APITestCase):
 
         [kept] = add_separable_hint([{"pattern": "auf+machen", "explanation": "mine"}], "aufmachen", "verb")
         self.assertEqual(kept["explanation"], "mine")
+
+    def test_topic_explanation_replaces_the_side_by_side_text(self):
+        from .separable_verbs import VERBS, _halves, add_separable_hint
+
+        old = [{"pattern": "ab + schließen", "explanation": _halves("ab", "schließen", "Persian")}]
+        [new] = add_separable_hint(old, "abschließen", "verb", "Persian")
+        self.assertEqual(new["explanation"], VERBS["abschließen"]["Persian"])
 
     def test_backfill_updates_existing_german_cards_once(self):
         from django.contrib.auth import get_user_model

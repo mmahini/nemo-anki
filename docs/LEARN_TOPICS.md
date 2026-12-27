@@ -352,7 +352,8 @@ and found by search engines:
    explanations on cards, export them instead of writing them twice:
    after changing a verb, prefix or picture in `separable-verbs`, run
    `node frontend/scripts/export_separable_verbs.mjs`. The picture that
-   carries the model belongs on the card too, not only the words.
+   carries the model belongs on the card too, not only the words: every
+   verb there has a scene (before → after) in `SCENES`.
 5. **Register** it in `topics.ts` and add **bridge links** to and from the
    related topics. Run `make_og_images.py` for its share-preview image.
 6. **Verify** (checklist below), open a PR, wait for the checks to pass,

@@ -20,9 +20,11 @@ const RULES: { test: RegExp; language: string; slug: string }[] = [
   },
 ];
 
-/** The first half of a separable verb named by a hint: "auf + machen" -> "auf". */
-export function separablePrefix(pattern: string): string | undefined {
-  return topicForHint(pattern)?.slug === "separable-verbs" ? pattern.split("+")[0].trim() : undefined;
+/** The halves of a separable verb named by a hint: "auf + machen". */
+export function separableParts(pattern: string): { prefix: string; base: string } | undefined {
+  if (topicForHint(pattern)?.slug !== "separable-verbs") return undefined;
+  const [prefix, base] = pattern.split("+").map((x) => x.trim());
+  return { prefix, base };
 }
 
 export function topicForHint(pattern: string): Topic | undefined {

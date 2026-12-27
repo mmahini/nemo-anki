@@ -1,7 +1,8 @@
 /* Export what the Learn topic "separable-verbs" knows for the back of cards:
  * - the verbs with their "why", for the backend
  *   (backend/apps/imports/separable_verbs.py)
- * - the picture of each prefix, for the app (src/components/PrefixPicture.tsx)
+ * - the picture of each prefix, and each verb's scene and meaning, for the app
+ *   (src/components/SeparableVerb.tsx)
  * The topic is the one source:
  * run this after changing its verbs, prefixes or pictures.
  *
@@ -53,5 +54,20 @@ for (const p of names) {
 writeFileSync(
   new URL("../src/lib/prefixPictures.json", import.meta.url),
   JSON.stringify(pictures, null, 1) + "\n",
+);
+
+const table = (name) => vm.runInNewContext(`(${js.match(new RegExp(`var ${name} = (\\{[\\s\\S]*?\\n  \\});`))[1]})`);
+const scenes = table("SCENES"), basePics = table("BASE_PICS");
+const equations = { bases: {}, verbs: {} };
+for (const b of Object.keys(basePics)) equations.bases[b] = { pic: basePics[b], en: en.bases[b], fa: fa.bases[b] };
+for (const [id, , prefix, base] of rows) {
+  const key = `${prefix}+${base}`, had = equations.verbs[key];
+  if (!scenes[id]) throw new Error(`No scene for ${id}`);
+  if (had) { had.en += ` / ${en.vmean[id]}`; had.fa += ` / ${fa.vmean[id]}`; }
+  else equations.verbs[key] = { scene: scenes[id], en: en.vmean[id], fa: fa.vmean[id] };
+}
+writeFileSync(
+  new URL("../src/lib/separableVerbs.json", import.meta.url),
+  JSON.stringify(equations, null, 1) + "\n",
 );
 console.log(`${Object.keys(pictures).length} pictures, ${Object.keys(verbs).length} verbs, ${Object.keys(prefixes).length} prefixes`);
