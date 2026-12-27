@@ -12,13 +12,9 @@ from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
 
 from .bookmarks import set_bookmarked
+from .defaults import default_config
 from .models import Deck, DeckConfig, DeckShare, LanguageLimit
 from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
-
-
-def _default_config(user) -> DeckConfig:
-    cfg, _ = DeckConfig.objects.get_or_create(user=user, name="Default")
-    return cfg
 
 
 def _with_counts(deck, now):
@@ -80,7 +76,7 @@ class DeckListView(APIView):
         parent = serializer.validated_data.get("parent")
         if parent and parent.user_id != request.user.id:
             return Response({"detail": "Invalid parent."}, status=status.HTTP_400_BAD_REQUEST)
-        config = serializer.validated_data.get("config") or _default_config(request.user)
+        config = serializer.validated_data.get("config") or default_config(request.user)
         deck = serializer.save(user=request.user, config=config)
         _with_counts(deck, timezone.now())
         cdp.track(request.user, "feature_used", {"feature": "deck_create"})
@@ -524,8 +520,11 @@ class DeckProfileView(APIView):
         )
         # A deck saved as "Other" still has per-card languages — use the most
         # common one so the import doesn't fall back to guessing.
-        front_language = deck.language
-        if not front_language:
+        # The import only tells German and English apart; a deck in any other
+        # language is "" there (see apps.imports.views.CardLanguageField).
+        language = deck.language if deck.language in ("de", "en") else ""
+        front_language = language
+        if not deck.language:
             from django.db.models import Count
 
             top = (
@@ -536,7 +535,7 @@ class DeckProfileView(APIView):
         return Response(
             {
                 "id": deck.id,
-                "language": deck.language,
+                "language": language,
                 "front_language": front_language,
                 "back_language": guess_back_language([c["back"] for c in cards], deck.language),
                 "card_count": Card.objects.filter(deck=deck, reverse_of__isnull=True).count(),

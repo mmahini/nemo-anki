@@ -64,6 +64,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     # them. Codes come from accounts.languages. See docs/plans/reels.md.
     learning_languages = models.JSONField(default=list, blank=True)
     known_languages = models.JSONField(default=list, blank=True)
+    # Learning languages whose default deck ("My German") has been dealt with,
+    # so a deck the user deletes or renames isn't made again. Written only by
+    # apps.decks.defaults.
+    default_deck_languages = models.JSONField(default=list, blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     # Per-user feature flags — a list of capability strings (see

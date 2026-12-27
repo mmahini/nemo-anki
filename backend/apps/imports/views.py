@@ -11,6 +11,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.languages import LANGUAGE_CODES
 from apps.books.models import BookCard, BookLesson
 from apps.cards.duplicates import CardIndex
 from apps.cards.models import Card, CardImage
@@ -39,16 +40,29 @@ from .separable_verbs import add_separable_hint
 from .zu_infinitive import add_zu_hint
 
 
+class CardLanguageField(serializers.ChoiceField):
+    """The language of the cards, as the target deck gives it. The parsers have
+    rules for German and English only; any other language we know is handled
+    like an "Other" deck ("") instead of being refused."""
+
+    def __init__(self, **kwargs):
+        super().__init__(choices=[*LANGUAGE_CODES, ""], required=False, default="", **kwargs)
+
+    def to_internal_value(self, data):
+        code = super().to_internal_value(data)
+        return code if code in ("de", "en") else ""
+
+
 class ParseRequestSerializer(serializers.Serializer):
     text = serializers.CharField(max_length=20000)
-    language = serializers.ChoiceField(choices=["de", "en", ""], required=False, default="")
+    language = CardLanguageField()
     # Language the card backs are written in (the target deck's back side).
     back_language = serializers.CharField(max_length=40, required=False, default="English")
 
 
 class EnrichRequestSerializer(serializers.Serializer):
     front = serializers.CharField(max_length=500)
-    language = serializers.ChoiceField(choices=["de", "en", ""], required=False, default="")
+    language = CardLanguageField()
     card_type = serializers.ChoiceField(
         choices=sorted(ALLOWED_TYPES), required=False, default="vocab"
     )
@@ -62,7 +76,7 @@ class EnrichRequestSerializer(serializers.Serializer):
 
 class ConjugateRequestSerializer(serializers.Serializer):
     front = serializers.CharField(max_length=200)
-    language = serializers.ChoiceField(choices=["de", "en", ""], required=False, default="")
+    language = CardLanguageField()
     # Language the per-form meaning ("back") should be written in.
     back_language = serializers.CharField(max_length=40, required=False, default="English")
 
@@ -209,7 +223,7 @@ def _ocr_with_retry(image_bytes: bytes, mime_type: str, language: str) -> dict:
 
 class EnrichImageRequestSerializer(serializers.Serializer):
     image_url = serializers.URLField(max_length=2000)
-    language = serializers.ChoiceField(choices=["de", "en", ""], required=False, default="")
+    language = CardLanguageField()
     card_type = serializers.ChoiceField(
         choices=sorted(ALLOWED_TYPES), required=False, default="vocab"
     )
