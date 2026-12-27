@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 
 import InstallPrompt from "../components/InstallPrompt";
 import InviteButton from "../components/InviteButton";
-import SubscriptionBanner from "../components/SubscriptionBanner";
+import AiLimitBanner from "../components/AiLimitBanner";
 import UserMenu from "../components/UserMenu";
-import { SubscriptionProvider, useSubscription } from "../subscription/SubscriptionContext";
+import { SubscriptionProvider, aiLimitReached, useSubscription } from "../subscription/SubscriptionContext";
 
 /* Small inline nav icons for the mobile bottom bar. */
 function IconHome() {
@@ -70,14 +70,16 @@ function AiUsageChip() {
   const { sub } = useSubscription();
   const { t } = useTranslation();
   if (!sub) return null;
-  const unlimited = sub.ai_limit == null;
-  const over = !unlimited && sub.ai_used >= (sub.ai_limit ?? 0);
   return (
-    <span className={`shell__usage ${over ? "shell__usage--over" : ""}`} title={t("subscription.usageTitle")}>
-      {unlimited
-        ? t("subscription.usageUnlimited", { used: sub.ai_used })
-        : t("subscription.usage", { used: sub.ai_used, limit: sub.ai_limit })}
-    </span>
+    <Link
+      to="/app/ai-limit"
+      className={`shell__usage ${aiLimitReached(sub) ? "shell__usage--over" : ""}`}
+      title={t("aiLimit.title")}
+    >
+      {sub.ai_limit == null
+        ? t("aiLimit.chipUnlimited", { used: sub.ai_used })
+        : t("aiLimit.chip", { used: sub.ai_used, limit: sub.ai_limit })}
+    </Link>
   );
 }
 
@@ -120,7 +122,7 @@ export default function AppShell() {
           </div>
         </header>
 
-        <SubscriptionBanner />
+        <AiLimitBanner />
         {/* Mobile-browser visitors get a one-time Add-to-Home-Screen nudge. */}
         <InstallPrompt />
 

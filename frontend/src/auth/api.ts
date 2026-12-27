@@ -178,27 +178,14 @@ export type SubscriptionSummary = {
   access_until: string | null;
   days_left: number;
   plan: string | null;
-  /** Active paid tier ("basic"/"pro"), or null on trial/expired. */
+  /** The raised-limit tier ("basic"/"pro"), or null. */
   tier: string | null;
   /** AI actions used in the current 1-day window. */
   ai_used: number;
   /** Daily AI limit, or null when unlimited (staff). */
   ai_limit: number | null;
-  /** A submitted "I've transferred" claim is awaiting admin verification. */
+  /** An old subscription request is still open. Not shown in the app. */
   pending: boolean;
-};
-
-export type SubscriptionPlan = { key: string; label: string; price_usd: string; days: number };
-
-export type SubscriptionTier = {
-  key: string;
-  label: string;
-  daily_ai_limit: number;
-  plans: SubscriptionPlan[];
-};
-
-export type SubscriptionPlans = {
-  tiers: SubscriptionTier[];
 };
 
 export type AuthUser = {
@@ -214,7 +201,7 @@ export type AuthUser = {
   date_joined: string;
   /** Feature flags this user holds (see lib/features.ts). */
   feature_flags: string[];
-  /** Subscription status for the top-of-page banner. */
+  /** AI usage and limit for the app chrome. */
   subscription: SubscriptionSummary;
   /** Has the welcome flow been completed? False routes into /welcome. */
   onboarded: boolean;
@@ -472,26 +459,11 @@ export function updateMe(
   });
 }
 
-// ====== Subscription ======
+// ====== AI limit ======
 
-export function fetchSubscriptionPlans(): Promise<SubscriptionPlans> {
-  return jsonRequest<SubscriptionPlans>("/api/subscription/plans", { method: "GET" });
-}
-
-/** Current subscription status incl. AI usage — used by the top banner. */
+/** Today's AI usage and limit, and how long a raised limit lasts. */
 export function fetchSubscription(): Promise<SubscriptionSummary> {
   return jsonRequest<SubscriptionSummary>("/api/subscription", { method: "GET" });
-}
-
-/** "Request subscription" — records a pending request; the backend alerts the
- * admins, who follow up with the user to arrange payment. */
-export function submitSubscriptionClaim(plan: string): Promise<{ ok: boolean; status: string }> {
-  // Tracked SERVER-side as `subscription_requested` (apps.subscriptions.views)
-  // — every event the backend can see happen is emitted there.
-  return jsonRequest<{ ok: boolean; status: string }>("/api/subscription/claim", {
-    method: "POST",
-    body: JSON.stringify({ plan }),
-  });
 }
 
 // ====== Decks ======

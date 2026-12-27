@@ -7,9 +7,7 @@ covers the moments the client cannot see or cannot be trusted to report:
   * ``signup`` — account creation is decided server-side in verify-otp; the
     client used to infer it from ``is_new_user`` and could lose it to an
     ad-blocker or a closed tab.
-  * ``subscription_requested`` — the "I've paid" claim, recorded where the
-    money conversation actually lands.
-  * ``subscription_activated`` — an admin approving a plan happens in Django
+  * ``subscription_activated`` — an admin raising a user's limit happens in Django
     admin; no browser is present at all.
 
 Events fold into the same CDP profile as the pixel's via ``external_id`` /

@@ -51,20 +51,3 @@ PAYMENT = {
 
 def plan_tier(plan: str) -> str:
     return PLANS.get(plan, {}).get("tier", "")
-
-
-def tiers_public() -> list[dict]:
-    """Tiers (with their plans + daily AI limit) for the API / buy page."""
-    return [
-        {
-            "key": tier,
-            "label": cfg["label"],
-            "daily_ai_limit": cfg["daily_ai_limit"],
-            "plans": [
-                {"key": k, "label": p["label"], "price_usd": p["price_usd"], "days": p["days"]}
-                for k, p in PLANS.items()
-                if p["tier"] == tier
-            ],
-        }
-        for tier, cfg in TIERS.items()
-    ]
