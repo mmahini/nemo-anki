@@ -695,8 +695,15 @@ export function fetchDeckProfile(id: number): Promise<DeckProfile> {
   return jsonRequest<DeckProfile>(`/api/decks/${id}/profile/`, { method: "GET" });
 }
 
-export function bulkCreateCards(deck: number, cards: DraftCard[]): Promise<{ created: number; deck: number }> {
-  return jsonRequest<{ created: number; deck: number }>("/api/cards/bulk/", {
+export interface BulkCreateResult {
+  created: number;
+  /** Already in the deck: not added again, their review starts over instead. */
+  repeated?: number;
+  deck: number;
+}
+
+export function bulkCreateCards(deck: number, cards: DraftCard[]): Promise<BulkCreateResult> {
+  return jsonRequest<BulkCreateResult>("/api/cards/bulk/", {
     method: "POST",
     body: JSON.stringify({ deck, cards }),
   }).then((res) => {
@@ -1020,6 +1027,8 @@ export type AnkiImportResult = {
   notes: number;
   cards: number;
   reversed: number;
+  /** Notes the deck already had: skipped, their progress untouched. */
+  repeated?: number;
   truncated: boolean;
   max_notes: number;
 };

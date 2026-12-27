@@ -33,7 +33,7 @@ Three Docker services, same shape as the sibling nemo-* projects.
 | `GET /api/decks/<id>/study/` | next due queue (with interval previews) |
 | `GET/POST /api/cards/` · `/cards/<id>/` | card CRUD |
 | `POST /api/cards/<id>/answer/` | grade a card (1-4) → reschedule |
-| `POST /api/cards/bulk/` | bulk-create (import "Proceed") |
+| `POST /api/cards/bulk/` | bulk-create (import "Proceed"); a card the deck already has is not added again, its review starts over |
 | `POST /api/cards/undo/` | undo last answer |
 | `GET /api/decks/<id>/custom-review/` | custom review: a deck's cards narrowed by filters (`types`, `states`, `due_after`, `lapsed`, `direction`, `order`, `limit`; `count=1` for just the total) |
 | `POST /api/decks/<id>/custom-review/` | start a saved custom review round (same filters, as JSON) — its cards are dealt and fixed so it can be resumed |

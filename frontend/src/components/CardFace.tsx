@@ -232,14 +232,14 @@ function ConnectorAnswer({ card, wo, lang }: { card: AnyCard; wo: WordOrder; lan
 }
 
 /** The front of a card (the recall prompt). Article-tinted for German nouns.
- * On a reverse vocab card the prompt is the meaning instead of the term. */
+ * On a reverse card the prompt is the meaning instead of the term. */
 export function CardFront({ card }: { card: AnyCard }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const isVocab = card.card_type === "vocab";
 
-  // Reverse vocab: prompt with the meaning, recall the (tinted) word.
-  if (isVocab && cardDirection(card) === "reverse") {
+  // Reverse (any word type, not just vocab): prompt with the meaning, recall the (tinted) word.
+  if (cardDirection(card) === "reverse") {
     return (
       <div className="face face--front">
         <span className="face__dirbadge">⇄ recall the word</span>
@@ -296,15 +296,15 @@ export function CardFront({ card }: { card: AnyCard }) {
 }
 
 /** The back of a card: answer + reading + example (+ grammar table/notes).
- * On a reverse vocab card the answer is the tinted term itself. */
+ * On a reverse card the answer is the tinted term itself. */
 export function CardBack({ card }: { card: AnyCard }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const lang = cardLang(card, user?.learning_languages?.[0] ?? "");
-  const isReverseVocab = card.card_type === "vocab" && cardDirection(card) === "reverse";
+  const isReverse = cardDirection(card) === "reverse";
   return (
     <div className="face face--back">
-      {isReverseVocab ? (
+      {isReverse ? (
         <TermReveal card={card} />
       ) : card.card_type === "connector" && isWordOrder(card.word_order) ? (
         <ConnectorAnswer card={card} wo={card.word_order} lang={lang} />

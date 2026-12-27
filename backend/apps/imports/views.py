@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.books.models import BookCard, BookLesson
+from apps.cards.duplicates import CardIndex
 from apps.cards.models import Card, CardImage
 from apps.decks.models import Deck, DeckConfig
 from apps.subscriptions.quota import AiQuotaMixin
@@ -383,7 +384,9 @@ class AnkiImportView(APIView):
     """Import an uploaded Anki .apkg/.colpkg: rebuild the deck tree and create
     cards, preserving each card's study progress. Cloze notes become grammar
     cards; 'reversed' notes become two-sided vocab (forward + reverse, each
-    keeping its own Anki schedule)."""
+    keeping its own Anki schedule). A note its deck already had before this
+    upload is skipped and the existing card keeps its progress: unlike the text
+    import, uploading a package again doesn't mean its words were forgotten."""
 
     permission_classes = [IsAuthenticated]
 
@@ -434,6 +437,21 @@ class AnkiImportView(APIView):
         meta: list[dict] = []  # parallel to forwards: reverse schedule if any
         decks_touched: set[int] = set()
 
+        # What each deck held before this upload. Notes of the package itself
+        # aren't compared: Anki allows several with the same front.
+        indexes: dict[int, CardIndex] = {}
+        repeated = 0
+
+        def already_there(card: Card) -> bool:
+            if card.deck_id not in indexes:
+                indexes[card.deck_id] = CardIndex(
+                    Card.objects.filter(deck_id=card.deck_id, reverse_of__isnull=True)
+                )
+            matches = indexes[card.deck_id].matches(card)
+            if card.front == anki.IMAGE_FRONT:  # says nothing about which picture
+                return bool(card.back) and any(c.back == card.back for c in matches)
+            return bool(matches)
+
         for note in parsed["notes"]:
             deck = resolve(note["deck"])
             decks_touched.add(deck.id)
@@ -444,6 +462,9 @@ class AnkiImportView(APIView):
                 back=note["back"],
                 tags=note["tags"],
             )
+            if already_there(Card(deck=deck, **content)):
+                repeated += 1
+                continue
             cards = note["cards"] or [{}]
             forwards.append(
                 Card(deck=deck, position=next_pos(deck), direction="forward",
@@ -479,6 +500,7 @@ class AnkiImportView(APIView):
                 "notes": len(forwards),
                 "cards": len(forwards) + len(reverses),
                 "reversed": len(reverses),
+                "repeated": repeated,
                 "photos": photos,
                 "truncated": parsed["truncated"],
                 "img_truncated": parsed.get("img_truncated", False),

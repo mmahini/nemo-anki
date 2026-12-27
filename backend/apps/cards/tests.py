@@ -596,6 +596,92 @@ class BulkCreateSynonymsTests(APITestCase):
             self.assertEqual(c.synonyms, ["beginnen", "starten"])
 
 
+class BulkImportRepeatTests(APITestCase):
+    """Importing a word the deck already has doesn't add it again; its review
+    starts over, as if "Again" had been pressed on both directions."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(email="repeat@example.com")
+        self.cfg = DeckConfig.objects.create(user=self.user, name="Default")
+        self.deck = Deck.objects.create(user=self.user, name="W", config=self.cfg, language="de")
+        self.client.force_authenticate(self.user)
+
+    def _import(self, *cards, deck=None):
+        res = self.client.post(
+            "/api/cards/bulk/",
+            {"deck": (deck or self.deck).id, "cards": [{"card_type": "vocab", "back": "x", **c} for c in cards]},
+            format="json",
+        )
+        self.assertEqual(res.status_code, 201, res.content)
+        return res.data["created"], res.data["repeated"]
+
+    def _learned(self, **extra):
+        Card.objects.filter(deck=self.deck).update(
+            **{"state": "review", "interval_days": 30, "reps": 5,
+               "due": timezone.now() + timedelta(days=30), **extra}
+        )
+
+    def test_every_reversible_type_gets_two_separately_scheduled_cards(self):
+        types = ["vocab", "adjective", "adverb", "preposition", "verb", "perfekt", "sentence"]
+        self._import(*({"front": f"wort{t}", "card_type": t} for t in types))
+        two_sided = set(
+            Card.objects.filter(deck=self.deck, direction="reverse").values_list("card_type", flat=True)
+        )
+        self.assertEqual(two_sided, {"vocab", "adjective", "adverb", "preposition"})
+        fwd = Card.objects.get(deck=self.deck, card_type="adjective", direction="forward")
+        res = self.client.post(f"/api/cards/{fwd.id}/answer/", {"rating": 4}, format="json")
+        self.assertEqual(res.status_code, 200, res.content)
+        fwd.refresh_from_db()
+        self.assertEqual(fwd.state, "review")
+        self.assertEqual(fwd.reverses.get().state, "new")
+
+    def test_repeat_restarts_both_directions(self):
+        self._import({"front": "Tisch", "article": "der", "back": "table"})
+        self._learned()
+        self.assertEqual(
+            self._import({"front": " der tisch ", "back": "other"}, {"front": "Stuhl"}), (1, 1)
+        )
+        cards = Card.objects.filter(deck=self.deck, front="Tisch")
+        self.assertEqual(cards.count(), 2)
+        for c in cards:
+            self.assertEqual((c.state, c.step_index, c.interval_days, c.lapses), ("relearning", 0, 1, 1))
+            self.assertEqual(c.back, "table")
+            self.assertLess(c.due, timezone.now() + timedelta(hours=1))
+        self.assertFalse(ReviewLog.objects.filter(user=self.user).exists())
+
+    def test_repeat_brings_back_leeches_and_suspended_cards(self):
+        for state in ("review", "suspended"):
+            with self.subTest(state):
+                self._import({"front": "Tisch"})
+                self._learned(state=state, lapses=20)
+                self._import({"front": "Tisch"})
+                self.assertEqual(
+                    set(Card.objects.filter(deck=self.deck).values_list("state", flat=True)), {"relearning"}
+                )
+
+    def test_new_card_and_repeats_inside_one_import(self):
+        self.assertEqual(self._import({"front": "Tisch"}, {"front": "Tisch"}), (1, 0))
+        self.assertEqual(self._import({"front": "Tisch"}), (0, 1))
+        self.assertEqual(
+            set(Card.objects.filter(deck=self.deck).values_list("state", "lapses")), {("new", 0)}
+        )
+
+    def test_look_alikes_and_other_decks_are_not_repeats(self):
+        self._import({"front": "See", "article": "der"}, {"front": "essen", "card_type": "verb"})
+        self._learned()
+        self.assertEqual(
+            self._import(
+                {"front": "See", "article": "die"},
+                {"front": "Essen", "article": "das"},
+                {"front": "essen", "card_type": "perfekt"},
+            ),
+            (3, 0),
+        )
+        other = Deck.objects.create(user=self.user, name="O", config=self.cfg, language="de")
+        self.assertEqual(self._import({"front": "essen", "card_type": "verb"}, deck=other), (1, 0))
+        self.assertFalse(Card.objects.filter(deck=self.deck, state="relearning").exists())
+
+
 class DailyLimitQueueTests(TestCase):
     """The study queue honours a deck's daily limits: `reviews_per_day` is the
     whole round (new cards included), `new_per_day` caps new cards and
