@@ -8,6 +8,7 @@ import { applyLanguage } from "../i18n";
 import { subscribeToPush } from "../lib/pushNotifications";
 import { disableSupportPush, enableSupportPush, isSubscribedToPush, pushSupported } from "../push";
 import { aiLimitReached, useSubscription } from "../subscription/SubscriptionContext";
+import { BOOKS_ENABLED } from "../lib/features";
 
 const TELEGRAM_POLL_INTERVAL_MS = 2000;
 const TELEGRAM_POLL_MAX_ATTEMPTS = 60; // ~2 minutes
@@ -243,14 +244,16 @@ export default function UserMenu() {
               {t("nav.stats")}
             </Link>
 
-            <Link
-              to="/app/books"
-              className="usermenu__item"
-              role="menuitem"
-              onClick={() => setOpen(false)}
-            >
-              {t("nav.books")}
-            </Link>
+            {BOOKS_ENABLED && (
+              <Link
+                to="/app/books"
+                className="usermenu__item"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+              >
+                {t("nav.books")}
+              </Link>
+            )}
 
             <Link
               to="/app/settings"

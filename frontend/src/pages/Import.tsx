@@ -27,9 +27,11 @@ import ImportPreview from "../components/ImportPreview";
 import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
 import { getTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
+import { BOOKS_ENABLED } from "../lib/features";
 
 type Stage = "input" | "review";
 type Tab = "paste" | "books" | "anki";
+const TABS: Tab[] = BOOKS_ENABLED ? ["paste", "books", "anki"] : ["paste", "anki"];
 
 export default function ImportPage() {
   const { t, i18n } = useTranslation();
@@ -86,6 +88,7 @@ export default function ImportPage() {
 
   useEffect(() => {
     loadDecks();
+    if (!BOOKS_ENABLED) return;
     Promise.all([fetchBooks(), fetchSharedBooks().catch(() => [] as Book[])])
       .then(([mine, shared]) => {
         const seen = new Set(mine.map((b) => b.id));
@@ -276,7 +279,7 @@ export default function ImportPage() {
           </Link>
         </div>
         <div className="segmented" role="group" aria-label={t("import.title")}>
-          {(["paste", "books", "anki"] as const).map((key) => (
+          {TABS.map((key) => (
             <button
               key={key}
               className={`segmented__btn ${tab === key ? "segmented__btn--on" : ""}`}

@@ -49,8 +49,8 @@ export function IconLearn() {
   );
 }
 
-/* Home carries the daily dashboard plus the Import doorway, and Books is in the
-   account menu, so neither needs a nav slot; Support lives in the account menu, and Writing +
+/* Home carries the daily dashboard plus the Import doorway, so it
+   needs no nav slot; Books is hidden (BOOKS_ENABLED); Support lives in the account menu, and Writing +
    Conversation merged into Practice. Quiz (the placement test) now sits in
    the Practice menu beside Write / Speak / Read aloud, which freed this slot
    for Learn — the in-depth topic pages.

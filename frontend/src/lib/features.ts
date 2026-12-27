@@ -31,3 +31,8 @@ export const CARD_IMAGE_SEARCH_ENABLED = import.meta.env.VITE_CARD_IMAGE_SEARCH 
  * editor). Off by default (hidden). Photos already attached to a card still show
  * during review. Set VITE_CARD_PHOTO_UPLOAD=1 to bring the upload control back. */
 export const CARD_PHOTO_UPLOAD_ENABLED = import.meta.env.VITE_CARD_PHOTO_UPLOAD === "1";
+
+/** Build-time switch for every way into Books: the account menu, the Import tab,
+ * the Practice sources and the welcome tour. Off by default (hidden). The pages
+ * and the API still work, at /app/books. Set VITE_BOOKS=1 to bring them back. */
+export const BOOKS_ENABLED = import.meta.env.VITE_BOOKS === "1";
