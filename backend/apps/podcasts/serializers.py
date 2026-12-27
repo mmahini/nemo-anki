@@ -1,7 +1,7 @@
 from django.urls import reverse
 from rest_framework import serializers
 
-from .models import OPEN, Episode, PodcastSource
+from .models import OPEN, Episode, PodcastSource, may_see_text
 
 
 class SourceSerializer(serializers.ModelSerializer):
@@ -130,8 +130,19 @@ class EpisodeDetailSerializer(EpisodeListSerializer):
 
     class Meta(EpisodeListSerializer.Meta):
         fields = EpisodeListSerializer.Meta.fields + [
-            "source_info", "folder", "publisher", "source_post_url", "description", "youtube_id", "transcript", "glossary", "audio_url", "pdf_url",
+            "source_info", "folder", "publisher", "source_post_url", "description", "youtube_id",
+            "text_url", "transcript", "glossary", "audio_url", "pdf_url",
         ]
+
+    def to_representation(self, obj):
+        """`text_withheld`: there is a text, but the folder's owner didn't share it with this user."""
+        data = super().to_representation(obj)
+        no_text = {"text_url": "", "transcript": {}, "glossary": {}, "pdf_url": None}
+        data["text_withheld"] = False
+        if not may_see_text(self.context["request"].user, obj.series.source):
+            data["text_withheld"] = any(data[k] for k in no_text)
+            data.update(no_text)
+        return data
 
     def get_source_info(self, obj):
         s = obj.series.source

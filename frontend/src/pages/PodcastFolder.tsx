@@ -11,6 +11,7 @@ import {
   podcastFolderLink,
   removeFromPodcastFolder,
   removePodcastFromFolder,
+  setPodcastFolderTranscript,
   updatePodcastFolder,
   type PodcastFolderDetail,
 } from "../auth/api";
@@ -198,6 +199,7 @@ export default function PodcastFolder() {
             kind="folder"
             name={folder.name}
             request={(method) => podcastFolderLink(slug, method)}
+            onTranscript={(email, value) => setPodcastFolderTranscript(slug, email, value)}
             onRemove={(email) => removeFromPodcastFolder(slug, email)}
             onPeople={(people_count) => setFolder((f) => f && { ...f, people_count })}
           />

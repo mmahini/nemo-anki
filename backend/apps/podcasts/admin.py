@@ -62,6 +62,7 @@ class PodcastSourceAdmin(HidesPrivateFolders, admin.ModelAdmin):
     list_display = ["name", "handle", "owner", "access", "is_published", "episode_count", "pending_requests"]
     list_editable = ["access", "is_published"]
     filter_horizontal = ["allowed_users"]
+    exclude = ["transcript_users"]  # the folder owner's choice, made in the app
     inlines = [SeriesInline]
 
     @admin.display(description="Episodes")
@@ -87,7 +88,7 @@ class EpisodeAdmin(HidesPrivateFolders, admin.ModelAdmin):
     list_filter = [("series__source", RELATED), ("series", RELATED), "level", "is_published"]
     list_editable = ["is_published"]
     search_fields = ["title", "key"]
-    exclude = ["transcript", "glossary"]  # large JSON: imported, not hand-edited
+    exclude = ["transcript", "glossary", "text_url"]  # imported, not hand-edited
     readonly_fields = ["key", "audio", "pdf", "source_post_id"]
 
 

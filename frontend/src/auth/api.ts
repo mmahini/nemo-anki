@@ -581,7 +581,9 @@ export type ShareLinkState = {
   /** null while there is no working link. */
   token: string | null;
   turned_off: boolean;
-  people: { name: string; email: string }[];
+  people: { name: string; email: string; transcript?: boolean }[];
+  /** Podcast folders only: the link that also gives the episodes' text. */
+  transcript_token?: string | null;
 };
 
 /** GET shows the link, POST makes it (or a new one, after turning it off), DELETE turns it off. */
@@ -1709,6 +1711,10 @@ export type PodcastEpisodeDetail = PodcastEpisode & {
   description: string;
   /** The same episode on the publisher's YouTube channel, or "". */
   youtube_id: string;
+  /** The publisher's own page with the episode's text, or "". */
+  text_url: string;
+  /** The folder's owner shared it without the text, so the text fields are empty. */
+  text_withheld: boolean;
   /** Without `blocks` when there's no transcript (podcasts in folders). */
   transcript: Partial<PodcastTranscript>;
   glossary: PodcastGlossary;
@@ -1748,6 +1754,11 @@ export function deletePodcastFolder(slug: string): Promise<void> {
 
 export function podcastFolderLink(slug: string, method: ShareLinkMethod): Promise<ShareLinkState> {
   return jsonRequest(`${folderPath(slug)}link/`, { method });
+}
+
+/** The owner decides whether someone in the folder also gets the episodes' text. */
+export function setPodcastFolderTranscript(slug: string, email: string, transcript: boolean): Promise<ShareLinkState> {
+  return jsonRequest(`${folderPath(slug)}shares/`, { method: "PATCH", body: JSON.stringify({ email, transcript }) });
 }
 
 /** The owner takes someone out of the folder. */

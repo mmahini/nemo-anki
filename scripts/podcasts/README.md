@@ -77,3 +77,12 @@ are private. The command describes the format and is safe to run again:
 ```bash
 python manage.py import_podcast_course course.json --owner you@example.com
 ```
+
+`course_text_links.py` adds a link to each lesson's text on DW's own site to that file. It
+works from course pages a person saved in their browser: DW's robots.txt forbids automated
+collection without written permission. We keep the link only, never the text.
+
+A folder has two share links: one without the episodes' text (the text link, a transcript,
+glosses, the PDF) and one with it. The share sheet starts at "without", the owner can change
+it per person, and the API enforces it. People who only see a folder because it is public
+never get the text.

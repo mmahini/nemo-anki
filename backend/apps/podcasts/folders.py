@@ -42,7 +42,14 @@ def _card(request, folder) -> dict:
 
 
 def _link_state(folder, link) -> dict:
-    return link_state(link, folder.allowed_users)
+    """The shared part (core.share_links), plus which link and which people come with the text."""
+    state = link_state(link.with_transcript_token() if link else None, folder.allowed_users)
+    with_text = set(folder.transcript_users.values_list("email", flat=True))
+    return {
+        **state,
+        "transcript_token": link.transcript_token if state["token"] else None,
+        "people": [{**p, "transcript": p["email"] in with_text} for p in state["people"]],
+    }
 
 
 class FolderListView(APIView):
@@ -120,25 +127,42 @@ class FolderLinkView(APIView):
 
 
 class FolderSharesView(APIView):
-    """DELETE /api/podcasts/folders/<slug>/shares/ — the owner takes someone out of
-    the folder {email}; anyone else leaves it."""
+    """/api/podcasts/folders/<slug>/shares/
+    PATCH {email, transcript} — the owner decides whether someone in the folder also
+    gets the episodes' text.
+    DELETE — the owner takes someone out of the folder {email}; anyone else leaves it."""
 
     permission_classes = [IsAuthenticated]
+
+    def patch(self, request, slug):
+        folder = _own_folder(request, slug)
+        transcript = request.data.get("transcript")
+        if not isinstance(transcript, bool):
+            return _error("transcript must be true or false")
+        email = str(request.data.get("email") or "").strip()
+        person = get_object_or_404(folder.allowed_users, email__iexact=email)
+        folder.set_transcript(person, transcript)
+        return Response(_link_state(folder, PodcastFolderLink.objects.filter(folder=folder).first()))
 
     def delete(self, request, slug):
         folder = get_object_or_404(listed_sources(request.user).filter(owner__isnull=False), slug=slug)
         if folder.owner_id != request.user.id:
             folder.allowed_users.remove(request.user)
+            folder.transcript_users.remove(request.user)
             return Response(status=status.HTTP_204_NO_CONTENT)
         email = str(request.data.get("email") or "").strip()
-        folder.allowed_users.remove(*folder.allowed_users.filter(email__iexact=email))
+        people = list(folder.allowed_users.filter(email__iexact=email))
+        folder.allowed_users.remove(*people)
+        folder.transcript_users.remove(*people)
         return Response(_link_state(folder, PodcastFolderLink.objects.filter(folder=folder).first()))
 
 
 def _shared_link(token: str):
     # A folder taken down in the admin has no working link.
     links = PodcastFolderLink.objects.filter(folder__is_published=True)
-    return find_link(links.select_related("folder"), token)
+    links = links.select_related("folder")
+    with_text = links.filter(transcript_token=token).first()
+    return find_link(links, with_text.token if with_text else token)
 
 
 class SharedFolderView(APIView):
@@ -158,7 +182,10 @@ class SharedFolderView(APIView):
 
 class SharedFolderJoinView(APIView):
     """POST /api/podcasts/shared/<token>/join/ — share the folder with this user.
-    Safe to repeat; the owner just gets their own folder back."""
+    Safe to repeat; the owner just gets their own folder back.
+
+    Which of the two links it was decides about the text only on joining: opening one
+    again must not undo what the owner has since chosen for this person."""
 
     permission_classes = [IsAuthenticated]
 
@@ -170,6 +197,7 @@ class SharedFolderJoinView(APIView):
         is_owner = folder.owner_id == user.id
         created = not is_owner and not folder.allowed_users.filter(id=user.id).exists()
         if created:
+            folder.set_transcript(user, token == link.transcript_token)
             folder.allowed_users.add(user)
         return Response({"folder": folder.slug, "is_owner": is_owner, "created": created})
 

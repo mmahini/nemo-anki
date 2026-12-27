@@ -5,6 +5,7 @@ import tempfile
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import SimpleTestCase, TestCase
@@ -20,6 +21,7 @@ from .models import (
     Episode,
     EpisodeProgress,
     PodcastAccessRequest,
+    PodcastFolderLink,
     PodcastReport,
     PodcastSeries,
     PodcastSource,
@@ -161,7 +163,7 @@ class FolderTests(TestCase):
         return [p["email"] for p in self.link("get").json()["people"]]
 
     def test_link_opens_the_folder_to_whoever_joins_and_only_them(self):
-        self.assertEqual(self.link("get").json(), {"token": None, "turned_off": False, "people": []})
+        self.assertEqual(self.link("get").json(), {"token": None, "transcript_token": None, "turned_off": False, "people": []})
         token = self.link().json()["token"]
         self.assertEqual(self.link().json()["token"], token)  # stays the same
         self.assertGreaterEqual(len(token), 20)
@@ -197,6 +199,139 @@ class FolderTests(TestCase):
         self.assertEqual(r.json()["people"], [])
         self.assertEqual(APIClient().get(url).status_code, 404)
         self.assert_no_trace(self.other)
+
+    # --- the episodes' text -----------------------------------------------------
+
+    TEXT = {"text_url": "https://example.com/g1/lm", "transcript": {"blocks": [{"geheim": 1}]},
+            "glossary": {"sentences": {"0": {}}}}
+
+    def add_text(self, ep):
+        for k, v in self.TEXT.items():
+            setattr(ep, k, v)
+        ep.pdf.save("t.pdf", ContentFile(b"%PDF-geheim"))
+
+    def assert_text(self, user, ep, allowed):
+        """The episode always opens and plays; its text comes only when allowed."""
+        r = self.api(user).get(reverse("podcast-episode", args=[ep.id]))
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertTrue(data["audio_url"])
+        self.assertEqual(data["text_withheld"], not allowed)
+        none = {"text_url": "", "transcript": {}, "glossary": {}}
+        self.assertEqual({k: data[k] for k in none}, self.TEXT if allowed else none)
+        self.assertEqual(bool(data["pdf_url"]), allowed)
+        if not allowed:
+            self.assertNotIn("geheim", r.content.decode())
+            self.assertNotIn("/lm", r.content.decode())
+        # Even with a valid token, e.g. one handed out before the owner changed their mind.
+        pdf = APIClient().get(reverse("podcast-media", args=[ep.id, "pdf"]), {"t": media_token(user.id, ep.id, "pdf")})
+        self.assertEqual(pdf.status_code, 200 if allowed else 404)
+
+    def join_with_text(self, user):
+        return self.join(user, self.link().json()["transcript_token"])
+
+    def set_text(self, email, transcript):
+        return self.api(self.owner).patch(
+            self.url("podcast-folder-shares"), {"email": email, "transcript": transcript}, format="json"
+        )
+
+    def with_text(self):
+        return [p["email"] for p in self.link("get").json()["people"] if p["transcript"]]
+
+    def test_each_link_gives_what_it_says(self):
+        self.add_text(self.ep)
+        self.assert_text(self.owner, self.ep, True)
+        self.join(self.other)  # the ordinary link: without
+        self.assert_text(self.other, self.ep, False)
+        self.assertEqual(self.join_with_text(self.staff).json()["created"], True)
+        self.assert_text(self.staff, self.ep, True)
+        self.assert_text(self.other, self.ep, False)
+        self.assertEqual((self.emails(), self.with_text()),
+                         (["other@example.com", "staff@example.com"], ["staff@example.com"]))
+        # Who else gets the text, and the link that gives it, are the owner's business.
+        self.assertNotIn("transcript", self.api(self.staff).get(self.url("podcast-folder")).content.decode())
+        self.assertEqual(self.link("get", user=self.staff).status_code, 404)
+
+    def test_the_two_links_are_stable_and_go_off_and_on_together(self):
+        first = self.link().json()
+        self.assertNotEqual(first["token"], first["transcript_token"])
+        self.assertEqual(self.link("get").json(), first)
+        off = self.link("delete").json()
+        self.assertEqual((off["token"], off["transcript_token"]), (None, None))
+        for token in (first["token"], first["transcript_token"]):
+            self.assertEqual(self.join(self.other, token).status_code, 410)
+        second = self.link().json()
+        self.assertEqual(len({first["token"], first["transcript_token"], second["token"],
+                              second["transcript_token"]}), 4)
+        self.assertEqual(self.join(self.other, first["transcript_token"]).status_code, 404)
+
+    def test_a_link_from_before_there_were_two_gets_its_second(self):
+        old = self.link().json()["token"]
+        PodcastFolderLink.objects.update(transcript_token=None)
+        state = self.link("get").json()
+        self.assertEqual(state["token"], old)
+        self.assertTrue(state["transcript_token"])
+
+    def test_the_owner_can_change_it_and_the_link_doesnt_change_it_back(self):
+        self.add_text(self.ep)
+        self.join_with_text(self.other)
+        self.assertEqual(self.set_text("Other@example.com", False).json()["people"][0]["transcript"], False)
+        self.assertFalse(self.join_with_text(self.other).json()["created"])
+        self.assert_text(self.other, self.ep, False)
+        self.set_text("other@example.com", True)
+        self.join(self.other)
+        self.assert_text(self.other, self.ep, True)
+
+    def test_only_the_owner_can_change_it_and_only_for_people_in_the_folder(self):
+        self.join(self.other)
+        r = self.api(self.other).patch(
+            self.url("podcast-folder-shares"), {"email": "other@example.com", "transcript": True}, format="json"
+        )
+        self.assertEqual(r.status_code, 404)
+        self.assertEqual(self.set_text("staff@example.com", True).status_code, 404)
+        self.assertEqual(self.set_text("other@example.com", "yes").status_code, 400)
+        self.assertEqual(self.with_text(), [])
+
+    def test_the_text_ends_with_the_share(self):
+        self.add_text(self.ep)
+        ends = [
+            lambda: self.api(self.owner).delete(
+                self.url("podcast-folder-shares"), {"email": "other@example.com"}, format="json"
+            ),
+            lambda: self.api(self.other).delete(self.url("podcast-folder-shares")),
+            lambda: self.folder.allowed_users.clear(),  # as the admin can, on a public folder
+        ]
+        for end in ends:
+            self.join_with_text(self.other)
+            self.assert_text(self.other, self.ep, True)
+            end()
+            self.publish(True)
+            self.assert_text(self.other, self.ep, False)
+            self.publish(False)
+            self.join(self.other)  # joined anew: the old grant isn't remembered
+            self.assert_text(self.other, self.ep, False)
+            self.folder.allowed_users.clear()
+
+    def test_public_folder_has_no_text_without_a_grant(self):
+        self.add_text(self.ep)
+        self.join_with_text(self.other)
+        self.publish(True)
+        third = get_user_model().objects.create_user(email="third@example.com", password="x")
+        self.assert_text(third, self.ep, False)
+        self.assert_text(self.staff, self.ep, False)
+        self.assert_text(self.other, self.ep, True)
+        self.assert_text(self.owner, self.ep, True)
+
+    def test_an_episode_without_text_isnt_called_withheld(self):
+        self.join(self.other)
+        ep = self.api(self.other).get(reverse("podcast-episode", args=[self.ep.id])).json()
+        self.assertIs(ep["text_withheld"], False)
+
+    def test_library_episodes_keep_their_text_for_everyone_with_access(self):
+        self.add_text(self.library_ep)
+        Episode.objects.filter(pk=self.library_ep.pk).update(remote_audio_url="https://cdn.example.com/l.mp3")
+        for user in (self.owner, self.other, self.staff):
+            self.assert_text(user, self.library_ep, True)
 
     def test_only_the_owner_learns_who_is_in_it(self):
         third = get_user_model().objects.create_user(email="third@example.com", password="x")
@@ -367,12 +502,14 @@ class FolderTests(TestCase):
 
     def test_import_course_is_ordered_private_and_repeatable(self):
         urls = ["https://feeds.example.com/k1.rss", "https://feeds.example.com/k2.rss"]
-        lessons = [[f"g{n}", "" if n == 2 else f"video{n}"] for n in range(5)]
+        lessons = [[f"g{n}", "" if n == 2 else f"video{n}", f"https://example.com/g{n}/lm"] for n in range(5)]
+        lessons[3][2] = ""  # no text
+        lessons[4].pop()  # a file from before text links
         course = {"folder": "Kurs", "podcasts": [
             {"title": f"Kurs {n}", "url": u, "lessons": lessons} for n, u in enumerate(urls, start=1)
         ]}
         # Feed order reversed: the command must restore the course order.
-        body = rss([(f"L{g}", g, TWO[0][2]) for g, _ in reversed(lessons)])
+        body = rss([(f"L{g}", g, TWO[0][2]) for g, *_ in reversed(lessons)])
 
         def run():
             with tempfile.NamedTemporaryFile("w", suffix=".json") as f, open("/dev/null", "w") as out:
@@ -382,8 +519,8 @@ class FolderTests(TestCase):
 
         def check():
             for s in folder.series.all():
-                self.assertEqual([(e.title, e.youtube_id) for e in s.episodes.order_by("number")],
-                                 [(f"L{g}", v) for g, v in lessons])
+                self.assertEqual([(e.title, e.youtube_id, e.text_url) for e in s.episodes.order_by("number")],
+                                 [(f"L{g}", v, (*t, "")[0]) for g, v, *t in lessons])
 
         with patch.object(feeds, "fetch", return_value=body):
             run()
@@ -398,7 +535,7 @@ class FolderTests(TestCase):
             self.assertEqual((folder.name, folder.access), ("Neu", OPEN))
             self.assertEqual(PodcastSource.objects.filter(owner=self.owner).count(), 2)
             self.assertEqual(Episode.objects.filter(series__source=folder).count(), 10)
-            # The app's "check for new episodes" keeps order and videos.
+            # The app's "check for new episodes" keeps order, videos and text links.
             self.assertEqual(feeds.add_or_refresh(folder, urls[0])[1:], (0, 0))
             check()
 

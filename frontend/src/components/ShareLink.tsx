@@ -24,12 +24,16 @@ async function copyText(text: string, field: HTMLInputElement | null): Promise<b
 /**
  * The owner's side of a share link: copy it, turn it off or on, and see who has
  * joined. Shown inside a Modal, for decks and podcast folders alike.
+ *
+ * A folder has two links, without and with the episodes' text. It asks which one
+ * to share, starting at "without" every time.
  */
 export default function ShareLink({
   kind,
   name,
   request,
   onRemove,
+  onTranscript,
   onPeople,
 }: {
   kind: ShareKind;
@@ -37,10 +41,13 @@ export default function ShareLink({
   request: (method: ShareLinkMethod) => Promise<ShareLinkState>;
   /** Take someone out again, where that is possible. */
   onRemove?: (email: string) => Promise<ShareLinkState>;
+  /** Folders: change whether someone who joined gets the episodes' text. */
+  onTranscript?: (email: string, value: boolean) => Promise<ShareLinkState>;
   onPeople?: (count: number) => void;
 }) {
   const { t } = useTranslation();
   const [link, setLink] = useState<ShareLinkState | null>(null);
+  const [withText, setWithText] = useState(false);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,7 +81,8 @@ export default function ShareLink({
     return () => clearTimeout(id);
   }, [copied]);
 
-  const url = link?.token ? shareUrl(kind, link.token) : "";
+  const token = withText ? link?.transcript_token : link?.token;
+  const url = token ? shareUrl(kind, token) : "";
 
   async function copy() {
     setError(null);
@@ -106,6 +114,12 @@ export default function ShareLink({
     if (onRemove && window.confirm(warning)) run(() => onRemove(email));
   }
 
+  function setTranscript(email: string, value: boolean) {
+    // They may still have the link that gives the text, as with removing someone.
+    if (!value && url && !window.confirm(t("shareLink.confirmNoTranscript", { who: email }))) return;
+    if (onTranscript) run(() => onTranscript(email, value));
+  }
+
   return (
     <div className="decklink">
       {link?.turned_off ? (
@@ -118,6 +132,26 @@ export default function ShareLink({
       ) : (
         <>
           <p className="decklink__lede">{t(`shareLink.${kind}Lede`)}</p>
+          {onTranscript && (
+            <fieldset className="podshare__choice">
+              <legend>{t("podcasts.shareTranscriptQuestion")}</legend>
+              {[false, true].map((value) => (
+                <label key={String(value)}>
+                  <input
+                    type="radio"
+                    name="share-transcript"
+                    checked={withText === value}
+                    onChange={() => {
+                      setWithText(value);
+                      setCopied(false);
+                    }}
+                  />
+                  {t(value ? "podcasts.withTranscript" : "podcasts.withoutTranscript")}
+                </label>
+              ))}
+              <p className="podform__help">{t(withText ? "shareLink.withTranscript" : "shareLink.withoutTranscript")}</p>
+            </fieldset>
+          )}
           <div className="decklink__row">
             <input
               ref={field}
@@ -173,6 +207,18 @@ export default function ShareLink({
                     {p.name && <bdi>{p.name}</bdi>}
                     <bdi className="sharepeople__mail">{p.email}</bdi>
                   </span>
+                  {onTranscript && (
+                    <select
+                      className="podshare__select"
+                      value={p.transcript ? "with" : "without"}
+                      disabled={busy}
+                      onChange={(e) => setTranscript(p.email, e.target.value === "with")}
+                      aria-label={`${t("podcasts.shareTranscriptQuestion")} ${p.email}`}
+                    >
+                      <option value="without">{t("podcasts.withoutTranscript")}</option>
+                      <option value="with">{t("podcasts.withTranscript")}</option>
+                    </select>
+                  )}
                   {onRemove && (
                     <button
                       className="decklink__text decklink__text--off"

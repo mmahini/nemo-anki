@@ -33,6 +33,7 @@ from .models import (
     PodcastReport,
     accessible_source_ids,
     listed_sources,
+    may_see_text,
     visible_episodes,
 )
 from .serializers import EpisodeDetailSerializer, EpisodeListSerializer, FolderSerializer, SourceSerializer
@@ -230,7 +231,7 @@ class EpisodeMediaView(APIView):
             return HttpResponse(status=403)
         user = get_user_model().objects.filter(pk=data.get("u"), is_active=True).first()
         episode = visible_episodes(user).filter(pk=pk).first() if user else None
-        if episode is None:
+        if episode is None or (kind == "pdf" and not may_see_text(user, episode.series.source)):
             raise Http404
         field = getattr(episode, MEDIA_KINDS[kind])
         if field:

@@ -201,6 +201,9 @@
     "copyByEmail": "Give someone their own copy by e-mail"
   },
   "shareLink": {
+    "withoutTranscript": "With this link they see and play the folder, without the transcripts.",
+    "withTranscript": "Anyone who joins with this link sees the transcripts too. Send it only to people who should.",
+    "confirmNoTranscript": "Hide the transcripts from {{who}}? If they still have the link with transcripts, they could leave the folder and come back with it. Turn the link off as well if you don't want that.",
     "deckLede": "Anyone who opens this link gets the deck in their own list. They can study it but not change it, and your changes reach them.",
     "folderLede": "Anyone who opens this link can see and play this folder. Only you can change it.",
     "linkLabel": "Share link",
@@ -1024,7 +1027,7 @@
     "publicHelp": "Every Nemo user can see this folder and play its episodes.",
     "makePublic": "Make public",
     "makePrivate": "Make private",
-    "makePublicConfirm": "Make “{{name}}” public? Every Nemo user will see it in Podcasts.",
+    "makePublicConfirm": "Make “{{name}}” public? Every Nemo user will see it in Podcasts, without the transcripts.",
     "listenedOf": "{{done}} of {{count}} listened",
     "addPodcast": "Add a podcast",
     "feedUrl": "Podcast feed address (RSS)",
@@ -1051,6 +1054,12 @@
     "playVideo": "Watch the video",
     "videoFrom": "Plays from YouTube",
     "noTranscript": "There's no transcript here for this episode.",
+    "shareTranscriptQuestion": "Share the transcripts too?",
+    "withoutTranscript": "Without transcript",
+    "withTranscript": "With transcript",
+    "lessonText": "Lesson text",
+    "lessonTextHelp": "The lesson text opens on the publisher's site, in a new tab.",
+    "textWithheld": "The owner shared this folder without the transcript.",
     "feedErrors": {
       "bad_url": "That address can't be used. It should start with https://",
       "unreachable": "Couldn't open that address.",
