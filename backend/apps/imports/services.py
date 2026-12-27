@@ -22,6 +22,7 @@ def create_vocab_card(user, word: str, language: str, enriched: dict) -> Card:
     deck, _ = Deck.objects.get_or_create(
         user=user,
         parent=None,
+        view_only=False,
         name=f"Vocabulary ({language or '?'})",
         defaults={"config": cfg, "language": language},
     )
@@ -51,6 +52,7 @@ def create_sentence_card(user, sentence: str, language: str, enriched: dict) -> 
     deck, _ = Deck.objects.get_or_create(
         user=user,
         parent=None,
+        view_only=False,
         name=f"Sentences ({language or '?'})",
         defaults={"config": cfg, "language": language},
     )

@@ -81,7 +81,7 @@ def _config_for(user) -> DeckConfig:
 
 def _deck(user, cfg, name, parent=None, language=""):
     deck, _ = Deck.objects.get_or_create(
-        user=user, parent=parent, name=name,
+        user=user, parent=parent, name=name, view_only=False,
         defaults={"config": cfg, "language": language},
     )
     return deck
@@ -113,7 +113,7 @@ def find_level_deck(user, language: str, cefr_level: str):
         return None
     # `name` + `language` is unique per user here: the level-deck names in
     # each map only ever appear under that language's own book tree.
-    return Deck.objects.filter(user=user, name=level_name, language=language).first()
+    return Deck.objects.filter(user=user, name=level_name, language=language, view_only=False).first()
 
 
 def seed_for_user(user) -> dict:

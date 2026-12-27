@@ -9,7 +9,7 @@ import {
   fetchBooks,
   fetchSharedBooks,
   fetchDeckProfile,
-  fetchDecks,
+  fetchEditableDecks as fetchDecks,
   importAnki,
   type AnkiImportResult,
   importBookLesson,

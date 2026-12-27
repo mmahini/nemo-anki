@@ -12,7 +12,9 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.decks.access import ensure_editable
 from apps.decks.bookmarks import note_studied
+from apps.decks.mirrors import own_deck
 from apps.decks.models import Deck
 from apps.subscriptions.quota import AiQuotaMixin, consume_ai_quota
 from core import cdp
@@ -62,7 +64,7 @@ class CardListView(APIView):
 
         deck_id = request.query_params.get("deck")
         if deck_id:
-            deck = Deck.objects.filter(id=deck_id, user=request.user).first()
+            deck = own_deck(request.user, deck_id)
             if not deck:
                 return Response(_empty_page(page_size), status=status.HTTP_200_OK)
             qs = qs.filter(deck_id__in=deck.descendant_ids())
@@ -141,6 +143,7 @@ class CardDetailView(APIView):
         card = self._get(request, pk)
         if not card:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(card.deck)
         serializer = CardSerializer(card, data=request.data, partial=True, context={"request": request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
@@ -151,6 +154,7 @@ class CardDetailView(APIView):
         card = self._get(request, pk)
         if not card:
             return Response(status=status.HTTP_204_NO_CONTENT)
+        ensure_editable(card.deck)
         card.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -225,11 +229,12 @@ class CardImageView(APIView):
     def _primary(self, request, pk):
         card = (
             Card.objects.filter(id=pk, deck__user=request.user)
-            .select_related("reverse_of")
+            .select_related("reverse_of", "deck")
             .first()
         )
         if not card:
             return None
+        ensure_editable(card.deck)
         return card.reverse_of or card
 
     @transaction.atomic
@@ -265,11 +270,12 @@ class CardImageDetailView(APIView):
     def delete(self, request, pk, img_id):
         card = (
             Card.objects.filter(id=pk, deck__user=request.user)
-            .select_related("reverse_of")
+            .select_related("reverse_of", "deck")
             .first()
         )
         primary = (card.reverse_of or card) if card else None
         if primary:
+            ensure_editable(card.deck)
             CardImage.objects.filter(id=img_id, card=primary).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -286,11 +292,12 @@ class CardColourizeView(AiQuotaMixin, APIView):
 
         card = (
             Card.objects.filter(id=pk, deck__user=request.user)
-            .select_related("reverse_of")
+            .select_related("reverse_of", "deck")
             .first()
         )
         if not card:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(card.deck)
         primary = card.reverse_of or card
         nouns = (analyze_german(primary.front) or {}).get("nouns") or []
 
@@ -329,13 +336,14 @@ class CardMnemonicView(APIView):
 
         card = (
             Card.objects.filter(id=pk, deck__user=request.user)
-            .select_related("reverse_of")
+            .select_related("reverse_of", "deck")
             .first()
         )
         if not card:
             return Response(status=status.HTTP_404_NOT_FOUND)
         primary = card.reverse_of or card
         if not primary.mnemonic:
+            ensure_editable(card.deck)  # a viewer only sees the owner's
             consume_ai_quota(request.user)
             text = mnemonic_for(primary.front, primary.back, primary.language, primary.card_type)
             if text:
@@ -392,6 +400,7 @@ class CardFindImageView(APIView):
         )
         if not card:
             return Response(status=status.HTTP_404_NOT_FOUND)
+        ensure_editable(card.deck)
         primary = card.reverse_of or card
         data = find_thumbnail(self._english_term(primary))
         if not data:
@@ -436,7 +445,7 @@ class StudyView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, pk):
-        deck = Deck.objects.filter(id=pk, user=request.user).select_related("config").first()
+        deck = own_deck(request.user, pk)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
         now = timezone.now()
@@ -505,7 +514,7 @@ class CustomReviewView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, pk):
-        deck = Deck.objects.filter(id=pk, user=request.user).first()
+        deck = own_deck(request.user, pk)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
         filters = parse_filters(request.query_params)
@@ -524,7 +533,7 @@ class CustomReviewView(APIView):
     def post(self, request, pk):
         """Start a saved round: the matching cards are dealt now and fixed,
         so the round can be left and resumed (CustomReviewSessionView)."""
-        deck = Deck.objects.filter(id=pk, user=request.user).first()
+        deck = own_deck(request.user, pk)
         if not deck:
             return Response(status=status.HTTP_404_NOT_FOUND)
         filters = parse_filters(request.data)
@@ -661,7 +670,7 @@ class CustomReviewSessionUndoView(APIView):
         if not session:
             return Response(status=status.HTTP_404_NOT_FOUND)
         log = session.logs.order_by("-reviewed_at", "-id").first()
-        if not log:
+        if not log or log.card_id is None:
             return Response({"detail": "Nothing to undo."}, status=status.HTTP_404_NOT_FOUND)
         others = session.logs.filter(card_id=log.card_id).exclude(id=log.id).exists()
         custom_review.undo_answer(session, log, others)
@@ -727,7 +736,7 @@ class CustomUndoView(APIView):
 
     def post(self, request):
         log = CustomReviewLog.objects.filter(user=request.user).order_by("-reviewed_at", "-id").first()
-        if not log:
+        if not log or log.card_id is None:
             return Response({"detail": "Nothing to undo."}, status=status.HTTP_404_NOT_FOUND)
         card_id = log.card_id
         log.delete()
@@ -1112,7 +1121,7 @@ class UndoView(APIView):
             .order_by("-reviewed_at")
             .first()
         )
-        if not log:
+        if not log or log.card_id is None:
             return Response({"detail": "Nothing to undo."}, status=status.HTTP_404_NOT_FOUND)
         card = log.card
         card.restore_snapshot(log.prev_snapshot)

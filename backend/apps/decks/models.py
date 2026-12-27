@@ -1,3 +1,5 @@
+import secrets
+
 from django.db import models
 
 
@@ -81,6 +83,18 @@ class Deck(models.Model):
     bookmark = models.CharField(
         max_length=8, choices=Bookmark.choices, blank=True, default=Bookmark.NONE
     )
+
+    # ---- Decks joined through a share link (see apps.decks.mirrors) ----
+    # True on a viewer's linked copy of someone else's deck, and on every deck
+    # below it: content comes from `source`, only the schedule is the viewer's.
+    view_only = models.BooleanField(default=False, db_default=False)
+    # The deck this one mirrors. Null on a view-only deck means the original
+    # was deleted: the viewer keeps the copy as it last was.
+    source = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, blank=True, related_name="mirrors"
+    )
+    # When the copy was last brought up to date (set on its root deck).
+    synced_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -88,6 +102,12 @@ class Deck(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["user", "parent", "name"], name="unique_deck_name_per_parent"
+            ),
+            # Opening a share link twice (or twice at once) gives one deck.
+            models.UniqueConstraint(
+                fields=["user", "source"],
+                condition=models.Q(view_only=True, parent__isnull=True),
+                name="unique_joined_deck",
             ),
         ]
 
@@ -156,3 +176,19 @@ class DeckShare(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["deck", "user"], name="unique_deck_share"),
         ]
+
+
+def new_share_token() -> str:
+    return secrets.token_urlsafe(16)  # 128 random bits
+
+
+class DeckShareLink(models.Model):
+    """The link that lets anyone holding it add the deck to their own list,
+    view-only (see apps.decks.mirrors). Turning it off keeps the row, so the
+    page can say so; turning it on again issues a new token, so a link that got
+    around stays dead."""
+
+    deck = models.OneToOneField(Deck, on_delete=models.CASCADE, related_name="share_link")
+    token = models.CharField(max_length=43, unique=True, default=new_share_token)
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)

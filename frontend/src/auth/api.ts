@@ -326,6 +326,11 @@ export type Deck = {
   /** True when the current user owns this deck (always true outside the
    * "shared with me" list). */
   is_owner: boolean;
+  /** Joined through a share link: mine to study, not to change. */
+  view_only: boolean;
+  /** A view-only deck whose owner deleted the original; it stays as it is. */
+  orphaned: boolean;
+  /** Empty on a view-only deck. */
   owner_email: string;
   /** Emails this deck has been shared with — only populated for the owner. */
   shared_with: string[];
@@ -349,6 +354,8 @@ export type Card = {
   deck: number;
   deck_name?: string;
   deck_language?: string;
+  /** From a deck joined through a share link: can be reviewed, not edited. */
+  view_only?: boolean;
   card_type: CardType;
   direction: "forward" | "reverse";
   /** Set on a reverse card: the forward card it mirrors. */
@@ -472,6 +479,11 @@ export function fetchDecks(): Promise<Deck[]> {
   return jsonRequest<Deck[]>("/api/decks/", { method: "GET" });
 }
 
+/** The decks cards can go into: every one but those joined through a link. */
+export function fetchEditableDecks(): Promise<Deck[]> {
+  return fetchDecks().then((decks) => decks.filter((d) => !d.view_only));
+}
+
 export function createDeck(payload: {
   name: string;
   parent?: number | null;
@@ -529,19 +541,6 @@ export function deleteDeck(id: number): Promise<void> {
   return jsonRequest<void>(`/api/decks/${id}/`, { method: "DELETE" });
 }
 
-/** Bulk-run German colouring over a deck (article for vocab, genders for
- * sentence/grammar). Capped batch per call; re-run while `remaining > 0`. */
-export function colourizeDeck(id: number): Promise<{ colourized: number; remaining: number }> {
-  return jsonRequest(`/api/decks/${id}/colourize/`, { method: "POST" });
-}
-
-/** Auto-detect every card's type from its content and update it. */
-export function autotypeDeck(
-  id: number,
-): Promise<{ changed: number; total: number; counts: Record<string, number> }> {
-  return jsonRequest(`/api/decks/${id}/autotype/`, { method: "POST" });
-}
-
 /** Provision the Menschen + Oxford starter deck trees for the current user.
  * Idempotent — safe to call whether or not they already exist. Triggered by
  * finishing (or skipping) the placement test rather than at signup, so a
@@ -575,6 +574,45 @@ export function unshareDeck(id: number, email: string): Promise<Deck> {
  * account, nested under a "Shared by {owner}" deck, with fresh SRS state. */
 export function importDeck(id: number): Promise<{ deck: number }> {
   return jsonRequest(`/api/decks/${id}/import/`, { method: "POST" });
+}
+
+/** A deck's share link, as its owner sees it. */
+export type DeckLink = {
+  /** null while there is no working link. */
+  token: string | null;
+  turned_off: boolean;
+  /** How many people have the deck through the link. */
+  viewers: number;
+};
+
+export function fetchDeckLink(id: number): Promise<DeckLink> {
+  return jsonRequest<DeckLink>(`/api/decks/${id}/link/`, { method: "GET" });
+}
+
+/** Get the link, making it (or a new one, after turning it off) if needed. */
+export function createDeckLink(id: number): Promise<DeckLink> {
+  return jsonRequest<DeckLink>(`/api/decks/${id}/link/`, { method: "POST" });
+}
+
+export function disableDeckLink(id: number): Promise<DeckLink> {
+  return jsonRequest<DeckLink>(`/api/decks/${id}/link/`, { method: "DELETE" });
+}
+
+export type SharedDeckPreview = {
+  name: string;
+  language: string;
+  card_count: number;
+  subdeck_count: number;
+};
+
+/** What a link leads to. No account needed; 404 = no such link, 410 = turned off. */
+export function fetchSharedDeck(token: string): Promise<SharedDeckPreview> {
+  return jsonRequest<SharedDeckPreview>(`/api/shared-decks/${encodeURIComponent(token)}/`, { method: "GET" });
+}
+
+/** Add the link's deck to my decks, view-only. Safe to repeat. */
+export function joinSharedDeck(token: string): Promise<{ deck: number; is_owner: boolean; created: boolean }> {
+  return jsonRequest(`/api/shared-decks/${encodeURIComponent(token)}/join/`, { method: "POST" });
 }
 
 // ====== Cards ======

@@ -160,6 +160,7 @@ def existing_deck_for(reel: Reel, user):
             parent__name=WRAPPER_NAME,
             parent__parent=None,
             name=deck_name(reel),
+            view_only=False,
             cards__isnull=False,
         )
         .distinct()
@@ -175,12 +176,13 @@ def materialize(reel: Reel, user, drafts: list[dict]):
 
     cfg = _default_config(user)
     wrapper, _ = Deck.objects.get_or_create(
-        user=user, parent=None, name=WRAPPER_NAME, defaults={"config": cfg, "language": ""}
+        user=user, parent=None, name=WRAPPER_NAME, view_only=False, defaults={"config": cfg, "language": ""}
     )
     deck, _ = Deck.objects.get_or_create(
         user=user,
         parent=wrapper,
         name=deck_name(reel),
+        view_only=False,
         defaults={"config": cfg, "language": reel.target_language},
     )
     if not Card.objects.filter(deck=deck).exists():

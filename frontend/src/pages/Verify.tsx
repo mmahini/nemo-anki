@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { verifyOtp } from "../auth/api";
 import { useAuth } from "../auth/AuthContext";
 import { analyticsConsent } from "../lib/consent";
+import { pendingDeckPath } from "../lib/deckLink";
 import { clearReferralCode, markReferralGift, storedReferralCode } from "../lib/referral";
 
 type VerifyLocationState = {
@@ -50,7 +51,8 @@ export default function Verify() {
       );
       // Straight into the walkthrough for a brand-new account, so there's no
       // flash of the deck list before ProtectedRoute bounces them there.
-      navigate(r.user.onboarded ? "/app" : "/welcome", { replace: true });
+      // The welcome flow goes on to a waiting shared deck by itself.
+      navigate(r.user.onboarded ? (pendingDeckPath() ?? "/app") : "/welcome", { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : t("verify.failed"));
     } finally {

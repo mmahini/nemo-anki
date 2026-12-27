@@ -14,6 +14,7 @@ from rest_framework.views import APIView
 from apps.books.models import BookCard, BookLesson
 from apps.cards.duplicates import CardIndex
 from apps.cards.models import Card, CardImage
+from apps.decks.access import ensure_editable
 from apps.decks.models import Deck, DeckConfig
 from apps.subscriptions.quota import AiQuotaMixin
 
@@ -376,7 +377,7 @@ def _deck_resolver(user, cfg, parent):
             cached = cache.get(path)
             if cached is None:
                 cached, _ = Deck.objects.get_or_create(
-                    user=user, parent=node, name=part[:120], defaults={"config": cfg}
+                    user=user, parent=node, name=part[:120], view_only=False, defaults={"config": cfg}
                 )
                 cache[path] = cached
             node = cached
@@ -412,6 +413,7 @@ class AnkiImportView(APIView):
             parent = Deck.objects.filter(id=parent_id, user=request.user).first()
             if not parent:
                 return Response({"detail": "Invalid parent deck."}, status=status.HTTP_400_BAD_REQUEST)
+            ensure_editable(parent)
 
         try:
             parsed = anki.parse_apkg(upload.read())
@@ -629,6 +631,7 @@ class WritingToCardView(APIView):
         deck, _ = Deck.objects.get_or_create(
             user=request.user,
             parent=None,
+            view_only=False,
             name=f"Writing problems ({language or '?'})",
             defaults={"config": cfg, "language": language},
         )
