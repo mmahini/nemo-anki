@@ -27,6 +27,7 @@ from django.contrib.auth import get_user_model
 from . import notifications
 from .models import (
     APPROVED,
+    OPEN,
     EpisodeProgress,
     PodcastAccessRequest,
     PodcastReport,
@@ -34,7 +35,7 @@ from .models import (
     listed_sources,
     visible_episodes,
 )
-from .serializers import EpisodeDetailSerializer, EpisodeListSerializer, SourceSerializer
+from .serializers import EpisodeDetailSerializer, EpisodeListSerializer, FolderSerializer, SourceSerializer
 
 TOKEN_SALT = "podcasts.media"
 TOKEN_MAX_AGE = 12 * 60 * 60
@@ -68,16 +69,21 @@ class PodcastListView(APIView):
     """GET /api/podcasts/ — the library.
 
     `sources`: every source card this user may see, with its credit, episode
-    count, levels and this user's access state. `episodes`: only episodes of
-    sources they have access to. `?level=B2` narrows episodes to a CEFR step
+    count, levels and this user's access state. `folders`: their own folders, ones
+    shared with them and public ones; a folder's episodes come from FolderView, not from here.
+    `episodes`: only episodes of sources they have access to. `?level=B2` narrows episodes to a CEFR step
     ("A2-B1" matches both A2 and B1).
     """
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        sources = list(listed_sources(request.user))
-        episodes = visible_episodes(request.user)
+        listed = listed_sources(request.user)
+        sources = list(listed.filter(owner__isnull=True))
+        folders = listed.filter(owner__isnull=False).select_related("owner").prefetch_related("series", "allowed_users")
+        # Your own folders first.
+        folders = sorted(folders, key=lambda f: f.owner_id != request.user.id)
+        episodes = visible_episodes(request.user).filter(series__source__owner__isnull=True)
         level = (request.query_params.get("level") or "").upper()
         if re.fullmatch(r"[ABC][12]", level):
             episodes = episodes.filter(level__contains=level)
@@ -86,6 +92,7 @@ class PodcastListView(APIView):
         return Response(
             {
                 "sources": SourceSerializer(sources, many=True, context=_source_context(request, sources)).data,
+                "folders": FolderSerializer(folders, many=True, context={"request": request}).data,
                 "episodes": EpisodeListSerializer(episodes, many=True, context=ctx).data,
             }
         )
@@ -97,7 +104,8 @@ class PodcastSummaryView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        episodes = visible_episodes(request.user)
+        # The "new" badge is about the library; a folder can hold a whole back catalogue.
+        episodes = visible_episodes(request.user).filter(series__source__owner__isnull=True)
         listened = EpisodeProgress.objects.filter(
             user=request.user, episode__in=episodes, listened_at__isnull=False
         ).count()
@@ -134,7 +142,9 @@ class ReportView(APIView):
 
     def post(self, request):
         source = listed_sources(request.user).filter(slug=request.data.get("source", "")).first()
-        if source is None:
+        # Not for your own folder, nor a private one shared with you: the alert would
+        # name it to the admins, who aren't meant to know it exists.
+        if source is None or source.owner_id == request.user.id or (source.owner_id and source.access != OPEN):
             raise Http404
         episode = None
         if request.data.get("episode"):
@@ -223,9 +233,12 @@ class EpisodeMediaView(APIView):
         if episode is None:
             raise Http404
         field = getattr(episode, MEDIA_KINDS[kind])
-        if not field:
+        if field:
+            url = _signed_url(field, kind, episode)
+        elif kind == "audio" and episode.remote_audio_url:
+            url = episode.remote_audio_url  # the publisher's own file
+        else:
             raise Http404
-        url = _signed_url(field, kind, episode)
         if url:
             resp = HttpResponseRedirect(url)
             resp["Cache-Control"] = "no-store, private"

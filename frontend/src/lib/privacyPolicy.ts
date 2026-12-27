@@ -7,7 +7,7 @@
  */
 import type { UiLang } from "./topics";
 
-export const PRIVACY_UPDATED = "2026-12-25";
+export const PRIVACY_UPDATED = "2026-12-27";
 export const CONTACT_EMAIL = "z.motemanni@gmail.com";
 export const IMPRINT_URL = "https://nemowise.com/impressum.html";
 
@@ -31,7 +31,7 @@ export const PRIVACY: Record<UiLang, PolicySection[]> = {
         {
           list: [
             "Account: your e-mail address, the name you give us, your interface language, the languages you know and are learning, and when you signed up. There is no password: we e-mail you a code that expires after 10 minutes.",
-            "Learning: your decks, cards, card images, books and PDFs, reviews, streaks, limits, placement tests, and your progress in podcasts and reels.",
+            "Learning: your decks, cards, card images, books and PDFs, podcast folders and the feed links in them, reviews, streaks, limits, placement tests, and your progress in podcasts and reels.",
             "Messages: what you write to support, and requests or reports you send from the app.",
             "Subscription: your plan, its dates and your request. We don't collect card or bank details in the app.",
             "Connections: your study buddy, teachers or students, who you share with, and who invited you.",
@@ -84,11 +84,13 @@ export const PRIVACY: Record<UiLang, PolicySection[]> = {
             "Google: Gemini for the AI features. When you play a word's pronunciation, your browser may load the audio from Google Translate, so Google receives that text and your IP address.",
             "Fontshare: your browser loads the app's typeface from there, so Fontshare receives your IP address.",
             "Openverse: receives search words made from a card when the app looks for a picture for it, without your details.",
+            "Podcast publishers: when you open an episode from a podcast folder, your browser loads the audio from the publisher's server or its hosting provider, so they receive your IP address and browser type.",
+            "YouTube (Google): some episodes have a video. Only when you tap to play it does your browser load YouTube's player, in its privacy-enhanced mode. Google then receives your IP address, browser type and which video you watch, and may store data in your browser under its own privacy policy.",
             "Telegram: carries our team's alerts, which contain your e-mail address and, for support, your message. If you connect the bot, it also carries what you write to it and the reminders it sends.",
             "Your browser's maker (such as Google, Apple or Mozilla): delivers push notifications and, if you practise speaking, may turn your speech into text.",
           ],
         },
-        "Other people see something only when you connect or share with them. A study buddy, or a teacher you accepted, sees your e-mail address and study streak. People who can open a deck or book you share may see your e-mail address as its owner.",
+        "Other people see something only when you connect or share with them. A study buddy, or a teacher you accepted, sees your e-mail address and study streak. People who can open a deck or book you share may see your e-mail address as its owner. People you share a private podcast folder with see your e-mail address, and you see theirs.",
         "We don't sell your data.",
       ],
     },
@@ -142,7 +144,7 @@ export const PRIVACY: Record<UiLang, PolicySection[]> = {
         {
           list: [
             "حساب: ایمیل، نامی که وارد می‌کنید، زبان برنامه، زبان‌هایی که می‌دانید و یاد می‌گیرید، و زمان ثبت‌نام. رمز عبوری در کار نیست؛ کدی به ایمیلتان می‌فرستیم که بعد از ۱۰ دقیقه منقضی می‌شود.",
-            "یادگیری: دسته‌ها، کارت‌ها، تصویر کارت‌ها، کتاب‌ها و PDFها، مرورها، روزهای پیاپی، سقف‌ها، آزمون‌های تعیین سطح، و پیشرفتتان در پادکست‌ها و ریلزها.",
+            "یادگیری: دسته‌ها، کارت‌ها، تصویر کارت‌ها، کتاب‌ها و PDFها، پوشه‌های پادکست و لینک فیدهای داخلشان، مرورها، روزهای پیاپی، سقف‌ها، آزمون‌های تعیین سطح، و پیشرفتتان در پادکست‌ها و ریلزها.",
             "پیام‌ها: آنچه برای پشتیبانی می‌نویسید و درخواست‌ها یا گزارش‌هایی که از داخل برنامه می‌فرستید.",
             "اشتراک: نوع اشتراک، تاریخ‌ها و درخواست شما. داخل برنامه اطلاعات کارت یا حساب بانکی نمی‌گیریم.",
             "ارتباط‌ها: هم‌مطالعه، معلم‌ها یا شاگردها، کسانی که چیزی با آن‌ها به اشتراک گذاشته‌اید، و کسی که دعوتتان کرده است.",
@@ -195,11 +197,13 @@ export const PRIVACY: Record<UiLang, PolicySection[]> = {
             "Google: سرویس Gemini برای امکانات هوش مصنوعی. وقتی تلفظ کلمه‌ای را پخش می‌کنید، ممکن است مرورگرتان صدا را از Google Translate بگیرد؛ در این حالت گوگل آن متن و نشانی IP شما را دریافت می‌کند.",
             "Fontshare: مرورگرتان فونت برنامه را از آنجا می‌گیرد، پس Fontshare نشانی IP شما را دریافت می‌کند.",
             "Openverse: وقتی برنامه برای کارتی دنبال عکس می‌گردد، کلمه‌های جست‌وجوی ساخته‌شده از کارت را دریافت می‌کند، بدون مشخصات شما.",
+            "ناشرهای پادکست: وقتی قسمتی را از یک پوشهٔ پادکست باز می‌کنید، مرورگرتان صدا را از سرور ناشر یا شرکت میزبان او می‌گیرد؛ پس نشانی IP و نوع مرورگر شما را دریافت می‌کنند.",
+            "YouTube (گوگل): بعضی قسمت‌ها ویدیو دارند. فقط وقتی برای پخش ویدیو بزنید، مرورگرتان پخش‌کنندهٔ یوتیوب را در حالت حریم خصوصیِ بهبودیافتهٔ آن بارگذاری می‌کند. در این حالت گوگل نشانی IP، نوع مرورگر و ویدیویی را که می‌بینید دریافت می‌کند و ممکن است طبق سیاست حریم خصوصی خودش داده‌ای در مرورگرتان ذخیره کند.",
             "Telegram: هشدارهای تیم ما از راه تلگرام می‌رسد که ایمیل شما و، در پشتیبانی، پیامتان در آن هست. اگر بات را وصل کنید، آنچه برایش می‌نویسید و یادآورهایش هم از تلگرام می‌گذرد.",
             "سازندهٔ مرورگر شما (مثل Google، Apple یا Mozilla): اعلان‌ها را می‌رساند و اگر تمرین صحبت کردن داشته باشید، ممکن است گفتارتان را به متن تبدیل کند.",
           ],
         },
-        "افراد دیگر فقط وقتی چیزی می‌بینند که خودتان به آن‌ها وصل شوید یا چیزی را به اشتراک بگذارید. هم‌مطالعه، یا معلمی که قبولش کرده‌اید، ایمیل و روزهای پیاپی مطالعهٔ شما را می‌بیند. کسانی که می‌توانند دسته یا کتاب اشتراکی شما را باز کنند ممکن است ایمیلتان را به‌عنوان صاحب آن ببینند.",
+        "افراد دیگر فقط وقتی چیزی می‌بینند که خودتان به آن‌ها وصل شوید یا چیزی را به اشتراک بگذارید. هم‌مطالعه، یا معلمی که قبولش کرده‌اید، ایمیل و روزهای پیاپی مطالعهٔ شما را می‌بیند. کسانی که می‌توانند دسته یا کتاب اشتراکی شما را باز کنند ممکن است ایمیلتان را به‌عنوان صاحب آن ببینند. کسانی که پوشهٔ پادکست خصوصی‌تان را با آن‌ها به اشتراک می‌گذارید ایمیل شما را می‌بینند و شما هم ایمیل آن‌ها را.",
         "ما دادهٔ شما را نمی‌فروشیم.",
       ],
     },

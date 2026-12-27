@@ -1680,12 +1680,34 @@ export type PodcastEpisode = {
   position: number;
 };
 
+/** A user's own collection of podcasts: private to them and whoever they share it with, or public. */
+export type PodcastFolderCard = {
+  slug: string;
+  name: string;
+  is_owner: boolean;
+  is_public: boolean;
+  /** Emails; filled in for the owner only. */
+  shared_with: string[];
+  /** Filled in only when the owner shared it with you. */
+  owner_email: string;
+  podcasts: { slug: string; title: string; description: string; publisher: string; url: string; feed_url: string }[];
+  episode_count: number;
+  listened_count: number;
+};
+export type PodcastFolderDetail = PodcastFolderCard & { episodes: PodcastEpisode[] };
+
 export type PodcastEpisodeDetail = PodcastEpisode & {
   source_info: { slug: string; name: string; handle: string; url: string };
+  /** Set when the episode is in a folder; its audio then comes from the publisher. */
+  folder: { slug: string; name: string; is_owner: boolean; is_public: boolean } | null;
   publisher: string;
   /** The source's own post for this episode (e.g. https://t.me/dhochd/69). */
   source_post_url: string;
-  transcript: PodcastTranscript;
+  description: string;
+  /** The same episode on the publisher's YouTube channel, or "". */
+  youtube_id: string;
+  /** Without `blocks` when there's no transcript (podcasts in folders). */
+  transcript: Partial<PodcastTranscript>;
   glossary: PodcastGlossary;
   audio_url: string | null;
   pdf_url: string | null;
@@ -1696,8 +1718,53 @@ export function podcastMediaUrl(path: string | null): string | null {
   return path ? API_BASE_URL + path : null;
 }
 
-export function fetchPodcasts(): Promise<{ sources: PodcastSourceCard[]; episodes: PodcastEpisode[] }> {
+export function fetchPodcasts(): Promise<{
+  sources: PodcastSourceCard[];
+  folders: PodcastFolderCard[];
+  episodes: PodcastEpisode[];
+}> {
   return jsonRequest("/api/podcasts/", { method: "GET" });
+}
+
+const folderPath = (slug: string) => `/api/podcasts/folders/${encodeURIComponent(slug)}/`;
+
+export function createPodcastFolder(name: string): Promise<PodcastFolderCard> {
+  return jsonRequest("/api/podcasts/folders/", { method: "POST", body: JSON.stringify({ name }) });
+}
+
+export function fetchPodcastFolder(slug: string): Promise<PodcastFolderDetail> {
+  return jsonRequest(folderPath(slug), { method: "GET" });
+}
+
+export function updatePodcastFolder(
+  slug: string,
+  payload: { name?: string; is_public?: boolean },
+): Promise<PodcastFolderCard> {
+  return jsonRequest(folderPath(slug), { method: "PATCH", body: JSON.stringify(payload) });
+}
+
+export function deletePodcastFolder(slug: string): Promise<void> {
+  return jsonRequest(folderPath(slug), { method: "DELETE" });
+}
+
+export function sharePodcastFolder(slug: string, email: string): Promise<PodcastFolderCard> {
+  return jsonRequest(`${folderPath(slug)}shares/`, { method: "POST", body: JSON.stringify({ email }) });
+}
+
+export function unsharePodcastFolder(slug: string, email: string): Promise<PodcastFolderCard> {
+  return jsonRequest(`${folderPath(slug)}shares/`, { method: "DELETE", body: JSON.stringify({ email }) });
+}
+
+/** Adds the podcast behind an RSS feed, or refreshes it if the folder has it. */
+export function addPodcastToFolder(
+  slug: string,
+  url: string,
+): Promise<{ podcast: string; created: number; updated: number }> {
+  return jsonRequest(`${folderPath(slug)}podcasts/`, { method: "POST", body: JSON.stringify({ url }) });
+}
+
+export function removePodcastFromFolder(slug: string, podcast: string): Promise<void> {
+  return jsonRequest(`${folderPath(slug)}podcasts/${encodeURIComponent(podcast)}/`, { method: "DELETE" });
 }
 
 export function fetchPodcastSummary(): Promise<{ sources: number; episodes: number; listened: number }> {

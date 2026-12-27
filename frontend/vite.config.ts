@@ -67,11 +67,13 @@ export default defineConfig(({ mode }) => {
           importScripts: ["push-sw.js"],
           runtimeCaching: [
             {
-              // Podcast audio/PDFs are left out on purpose: the endpoint
+              // Podcasts are left out on purpose. Audio/PDFs: the endpoint
               // redirects to a short-lived storage URL and the player sends
               // Range requests there, so the service worker must not touch them.
+              // Lists: they can name a private folder, and this cache is shared
+              // by whoever signs in on the browser.
               urlPattern: ({ url }) =>
-                url.pathname.startsWith("/api/") && !/^\/api\/podcasts\/episodes\/\d+\/media\//.test(url.pathname),
+                url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/podcasts/"),
               handler: "NetworkFirst",
               options: {
                 cacheName: "api-cache",

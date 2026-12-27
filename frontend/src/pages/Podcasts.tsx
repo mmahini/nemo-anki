@@ -1,38 +1,33 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
   fetchPodcasts,
   requestPodcastAccess,
   type PodcastEpisode,
+  type PodcastFolderCard,
   type PodcastSourceCard,
 } from "../auth/api";
+import { NewPodcastFolder, PodcastFolders } from "../components/PodcastFolders";
 import PodcastReport from "../components/PodcastReport";
+import PodcastRow from "../components/PodcastRow";
 
 type Tab = "new" | "listened";
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
-export function formatDuration(sec: number): string {
-  const m = Math.floor(sec / 60);
-  const s = Math.round(sec % 60);
-  return `${m}:${String(s).padStart(2, "0")}`;
-}
-
-export function levelLabel(level: string): string {
-  return level.replace("-", "–");
-}
-
 /**
  * The podcast library. Each source (e.g. a Telegram channel) is a card with its
  * credit and notice; its episodes appear once the user has access, which for
- * most sources means asking and being approved by an admin.
+ * most sources means asking and being approved by an admin. Folders (your own
+ * and public ones) are cards that open a page of their own.
  */
 export default function Podcasts() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [episodes, setEpisodes] = useState<PodcastEpisode[] | null>(null);
   const [sources, setSources] = useState<PodcastSourceCard[]>([]);
+  const [folders, setFolders] = useState<PodcastFolderCard[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("new");
   const [level, setLevel] = useState<string>(() => localStorage.getItem("podcasts.level") || "");
@@ -43,6 +38,7 @@ export default function Podcasts() {
       .then((r) => {
         setEpisodes(r.episodes);
         setSources(r.sources);
+        setFolders(r.folders);
       })
       .catch((err) => setError(err instanceof Error ? err.message : t("common.error")));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,11 +75,6 @@ export default function Podcasts() {
   const shown = tab === "new" ? toListen : listened;
   const hasEpisodes = (episodes ?? []).length > 0;
 
-  const dateFmt = new Intl.DateTimeFormat(i18n.language === "fa" ? "fa-IR" : "en-GB", {
-    day: "numeric",
-    month: "short",
-  });
-
   function setState(slug: string, access_state: PodcastSourceCard["access_state"]) {
     setSources((list) => list.map((s) => (s.slug === slug ? { ...s, access_state } : s)));
   }
@@ -101,11 +92,13 @@ export default function Podcasts() {
       {error && <p className="pod-error">{error}</p>}
       {!episodes && !error && <p className="pod-muted">{t("common.loading")}</p>}
 
+      {episodes && <PodcastFolders folders={folders} />}
+
       {sources.map((s) => (
         <SourceCard key={s.slug} source={s} onState={(st) => setState(s.slug, st)} />
       ))}
 
-      {episodes && sources.length === 0 && !error && <p className="podcasts__empty">{t("podcasts.noSources")}</p>}
+      {episodes && sources.length === 0 && folders.length === 0 && !error && <p className="podcasts__empty">{t("podcasts.noSources")}</p>}
 
       {hasEpisodes && (
         <>
@@ -158,40 +151,14 @@ export default function Podcasts() {
           )}
 
           <ul className="podlist">
-            {shown.map((e) => {
-              const pct = e.duration_seconds ? Math.min(100, (e.position / e.duration_seconds) * 100) : 0;
-              return (
-                <li key={e.id}>
-                  <Link
-                    className={`podrow ${e.listened ? "podrow--done" : ""}`}
-                    to={`/app/podcasts/${e.id}`}
-                    aria-label={e.listened ? `${e.title} (${t("podcasts.listened")})` : undefined}
-                  >
-                    <span className={`podrow__status ${e.listened ? "podrow__status--done" : ""}`} aria-hidden>
-                      {e.listened ? "✓" : "▶"}
-                    </span>
-                    <span className="podrow__main">
-                      <span className="podrow__title" lang="de">{e.title}</span>
-                      <span className="podrow__meta">
-                        <span lang="de">{e.series_title}</span>
-                        {" · "}
-                        {formatDuration(e.duration_seconds)}
-                        {e.published_at && <> · {dateFmt.format(new Date(e.published_at))}</>}
-                      </span>
-                      {!e.listened && pct > 2 && (
-                        <span className="podrow__progress" aria-label={t("podcasts.inProgress")}>
-                          <span style={{ width: `${pct}%` }} />
-                        </span>
-                      )}
-                    </span>
-                    <span className="podrow__level">{levelLabel(e.level)}</span>
-                  </Link>
-                </li>
-              );
-            })}
+            {shown.map((e) => (
+              <PodcastRow key={e.id} episode={e} />
+            ))}
           </ul>
         </>
       )}
+
+      {episodes && <NewPodcastFolder />}
     </div>
   );
 }
