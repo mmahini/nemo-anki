@@ -18,7 +18,7 @@ Staff always have access. Nothing is ever served to anonymous users.
 
 A **folder** is a source with an `owner`: a user's own collection of podcasts, each
 one a series read from a public RSS feed (feeds.py). It is `private` (the owner and
-the people the owner shared it with, its `allowed_users`; staff see it neither in
+the people who joined through its share link, its `allowed_users`; staff see it neither in
 the app nor in the admin) or `open` (public: every signed-in user). Its audio stays on the publisher's server; we keep the link only.
 An episode's text in a folder (transcript, glosses, PDF, the link to the publisher's
 script) is for the owner and the people the owner gave it to, its `transcript_users`;
@@ -33,6 +33,8 @@ the source (everything goes) or on a single episode.
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+
+from core.share_links import ShareLink, new_share_token
 
 from .storage import get_private_storage, media_upload_to
 
@@ -66,7 +68,7 @@ class PodcastSource(models.Model):
     access = models.CharField(max_length=10, choices=ACCESS, default=REQUEST)
     allowed_users = models.ManyToManyField(
         settings.AUTH_USER_MODEL, blank=True, related_name="podcast_sources",
-        help_text="Always have access, without a request. For a folder: who its owner shared it with.",
+        help_text="Always have access, without a request. For a folder: who joined through its link.",
     )
     # Folders only: which of the people it's shared with also get the episodes' text.
     transcript_users = models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name="+")
@@ -88,11 +90,41 @@ class PodcastSource(models.Model):
     def __str__(self) -> str:
         return f"{self.name} ({self.handle})" if self.handle else self.name
 
+    def set_transcript(self, user, allowed: bool) -> None:
+        if allowed:
+            self.transcript_users.add(user)
+        else:
+            self.transcript_users.remove(user)
+
     def post_url(self, post_id: int | None) -> str:
         """Link to one post, for Telegram channels (https://t.me/<handle>/<id>)."""
         if not post_id or not self.url.startswith("https://t.me/"):
             return ""
         return f"{self.url.rstrip('/')}/{post_id}"
+
+
+class PodcastFolderLink(ShareLink):
+    """The link that adds whoever opens it to a folder's `allowed_users`.
+
+    It comes in two: joining with `token` gives the folder without the episodes' text,
+    joining with `transcript_token` gives the text too (`transcript_users`). They are
+    separate so a link sent out without the text can never turn into one with it.
+    They go on and off together."""
+
+    folder = models.OneToOneField(PodcastSource, on_delete=models.CASCADE, related_name="share_link")
+    transcript_token = models.CharField(max_length=43, unique=True, null=True, editable=False)
+
+    @classmethod
+    def turn_on(cls, **target):
+        cls.objects.filter(**target, active=False).update(transcript_token=None)  # like token: a new one
+        return super().turn_on(**target).with_transcript_token()
+
+    def with_transcript_token(self):
+        """Makes the second link where it's missing. Safe when two requests do it at once."""
+        if self.active and not self.transcript_token:
+            type(self).objects.filter(pk=self.pk, transcript_token=None).update(transcript_token=new_share_token())
+            self.refresh_from_db()
+        return self
 
 
 class PodcastSeries(models.Model):

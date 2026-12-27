@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { fetchPodcasts } from "../auth/api";
-import { NewPodcastFolder, PodcastFolders, PodcastSources } from "../components/PodcastFolders";
+import { PodcastFolders, PodcastSources } from "../components/PodcastFolders";
 
 /**
  * The podcast library: one card per collection, whether a library source or a
@@ -42,7 +42,6 @@ export default function Podcasts() {
           {library.sources.length + library.folders.length === 0 && (
             <p className="podcasts__empty">{t("podcasts.noSources")}</p>
           )}
-          <NewPodcastFolder />
         </>
       )}
     </div>

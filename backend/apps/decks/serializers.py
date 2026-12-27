@@ -39,7 +39,9 @@ class DeckSerializer(serializers.ModelSerializer):
     # Study counts injected by the view (avoids N+1 in the serializer).
     counts = serializers.SerializerMethodField()
     is_owner = serializers.SerializerMethodField()
-    owner_email = serializers.CharField(source="user.email", read_only=True)
+    owner_email = serializers.SerializerMethodField()
+    # A view-only deck whose original is gone: it no longer changes.
+    orphaned = serializers.SerializerMethodField()
     shared_with = serializers.SerializerMethodField()
     card_count = serializers.SerializerMethodField()
     limits = serializers.SerializerMethodField()
@@ -59,6 +61,8 @@ class DeckSerializer(serializers.ModelSerializer):
             "config",
             "counts",
             "is_owner",
+            "view_only",
+            "orphaned",
             "owner_email",
             "shared_with",
             "card_count",
@@ -67,7 +71,7 @@ class DeckSerializer(serializers.ModelSerializer):
             "bookmarked",
             "created_at",
         ]
-        read_only_fields = ["id", "full_name", "last_studied_at", "created_at"]
+        read_only_fields = ["id", "full_name", "view_only", "last_studied_at", "created_at"]
         extra_kwargs = {"config": {"required": False}}
 
     def get_full_name(self, obj) -> str:
@@ -83,7 +87,14 @@ class DeckSerializer(serializers.ModelSerializer):
 
     def get_is_owner(self, obj) -> bool:
         u = self._request_user()
-        return bool(u and obj.user_id == u.id)
+        return bool(u and obj.user_id == u.id and not obj.view_only)
+
+    def get_owner_email(self, obj) -> str:
+        # A joined deck never says whose it is.
+        return "" if obj.view_only else obj.user.email
+
+    def get_orphaned(self, obj) -> bool:
+        return obj.view_only and obj.source_id is None
 
     def get_shared_with(self, obj) -> list[str]:
         # Only the owner sees who it's shared with.

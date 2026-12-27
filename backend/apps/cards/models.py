@@ -130,6 +130,11 @@ class Card(models.Model):
     reverse_of = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.CASCADE, related_name="reverses"
     )
+    # In a deck joined through a share link: the owner's card this one mirrors
+    # (see apps.decks.mirrors). Null on every ordinary card.
+    source = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="mirrors"
+    )
 
     # ---- Scheduling (Anki SM-2; see docs/ANKI_RESEARCH.md §5) ----
     state = models.CharField(max_length=12, choices=CardState.choices, default=CardState.NEW)
@@ -239,7 +244,9 @@ class ReviewLog(models.Model):
 
     RATING_CHOICES = [(1, "Again"), (2, "Hard"), (3, "Good"), (4, "Easy")]
 
-    card = models.ForeignKey(Card, on_delete=models.CASCADE, related_name="review_logs")
+    # Null once the owner of a joined deck deletes the card: the viewer's streak
+    # and stats must not change because of it (see apps.decks.mirrors).
+    card = models.ForeignKey(Card, null=True, on_delete=models.CASCADE, related_name="review_logs")
     user = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="review_logs")
     rating = models.PositiveSmallIntegerField(choices=RATING_CHOICES)
     state_before = models.CharField(max_length=12)
@@ -306,7 +313,10 @@ class CustomReviewLog(models.Model):
     These rows only record that the practice happened, for the activity panel.
     """
 
-    card = models.ForeignKey(Card, on_delete=models.CASCADE, related_name="custom_review_logs")
+    # Null for the same reason as ReviewLog.card.
+    card = models.ForeignKey(
+        Card, null=True, on_delete=models.CASCADE, related_name="custom_review_logs"
+    )
     user = models.ForeignKey(
         "accounts.User", on_delete=models.CASCADE, related_name="custom_review_logs"
     )

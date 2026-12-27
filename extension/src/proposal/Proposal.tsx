@@ -122,7 +122,9 @@ export function Proposal() {
     }
 
     try {
-      const [me, deckList] = await Promise.all([fetchMe(), fetchDecks()]);
+      const [me, allDecks] = await Promise.all([fetchMe(), fetchDecks()]);
+      // A deck joined through someone's link can't take new cards.
+      const deckList = allDecks.filter((d) => !d.view_only);
       const lang = (me.learning_languages[0] as "de" | "en" | undefined) ?? "";
       setLanguage(lang);
       setDecks(deckList);

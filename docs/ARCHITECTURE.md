@@ -60,6 +60,15 @@ again after that (`apps.decks.defaults`). The Menschen + Oxford trees come with
 the placement test, or on demand with `manage.py seed_decks`
 (`apps.cards.seeding.seed_for_user`).
 
+Decks and podcast folders can be shared by link (`core.share_links`); only the
+owner sees who joined. Joining a folder adds the user to its `allowed_users`.
+Joining a deck gives the user a view-only copy (`Deck.view_only`), because a
+card's schedule is stored on the card row: `apps.decks.mirrors` brings the
+copy's content in line with the original when it is opened, and never writes the
+schedule. Anything that writes to a deck must call
+`apps.decks.access.ensure_editable`, and anything that looks a deck up by name
+to add to it must filter `view_only=False`.
+
 ## Production
 
 Backend on Render (gunicorn, free tier), frontend on Vercel, shared Render

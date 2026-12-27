@@ -82,6 +82,7 @@ python manage.py import_podcast_course course.json --owner you@example.com
 works from course pages a person saved in their browser: DW's robots.txt forbids automated
 collection without written permission. We keep the link only, never the text.
 
-Sharing a folder asks whether the person also gets the episodes' text (the link, a
-transcript, glosses, the PDF). The default is no, and the API enforces it; people who only
-see a folder because it is public never get the text.
+A folder has two share links: one without the episodes' text (the text link, a transcript,
+glosses, the PDF) and one with it. The share sheet starts at "without", the owner can change
+it per person, and the API enforces it. People who only see a folder because it is public
+never get the text.

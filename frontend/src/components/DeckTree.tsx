@@ -5,12 +5,12 @@ import { useTranslation } from "react-i18next";
 import {
   createDeck,
   deleteDeck,
-  shareDeck,
-  unshareDeck,
   updateDeck,
   type Deck,
 } from "../auth/api";
+import { decksBelow } from "../lib/decks";
 import Modal from "./Modal";
+import ShareDeck from "./ShareDeck";
 
 /** Indentation depth from the `::` chain in full_name. */
 function depth(d: Deck): number {
@@ -42,23 +42,16 @@ export default function DeckTree({
   const [renameVal, setRenameVal] = useState("");
   const [openMenu, setOpenMenu] = useState<number | null>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; right: number } | null>(null);
-  const [sharingDeck, setSharingDeck] = useState<number | null>(null);
-  const [shareEmail, setShareEmail] = useState("");
-  const [sharing, setSharing] = useState(false);
-  const [shareError, setShareError] = useState<string | null>(null);
+  const [sharing, setSharing] = useState<Deck | null>(null);
   const [addParent, setAddParent] = useState<number | null>(null);
   const [newName, setNewName] = useState("");
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
-  // Shared decks come back from the share/unshare endpoints — mirror them into
-  // the parent's list via onChanged, but keep the modal's view fresh locally.
-  const [shareView, setShareView] = useState<Deck | null>(null);
 
   const root = decks.find((d) => d.id === rootId);
   if (!root) return null;
   const rootDepth = depth(root);
-  const subtree = decks
-    .filter((d) => d.full_name.startsWith(root.full_name + "::"))
+  const subtree = decksBelow(decks, rootId)
     .sort((a, b) => a.full_name.toLowerCase().localeCompare(b.full_name.toLowerCase()));
   if (subtree.length === 0) return null;
 
@@ -81,10 +74,8 @@ export default function DeckTree({
   }
 
   function parentOptions(d: Deck): Deck[] {
-    const banned = new Set(
-      decks.filter((x) => x.id === d.id || x.full_name.startsWith(d.full_name + "::")).map((x) => x.id),
-    );
-    return decks.filter((x) => !banned.has(x.id)).sort((a, b) => a.full_name.localeCompare(b.full_name));
+    const banned = new Set([d, ...decksBelow(decks, d.id)].map((x) => x.id));
+    return decks.filter((x) => !x.view_only && !banned.has(x.id)).sort((a, b) => a.full_name.localeCompare(b.full_name));
   }
 
   async function onMove(d: Deck, parent: number | null) {
@@ -131,7 +122,7 @@ export default function DeckTree({
   }
 
   async function onDelete(d: Deck) {
-    const childCount = decks.filter((x) => x.full_name.startsWith(d.full_name + "::")).length;
+    const childCount = decksBelow(decks, d.id).length;
     const msg = childCount
       ? t("decks.confirmDeleteWithChildren", { name: d.full_name, count: childCount })
       : t("decks.confirmDelete", { name: d.full_name });
@@ -160,36 +151,6 @@ export default function DeckTree({
     } finally {
       setCreating(false);
     }
-  }
-
-  function openShare(d: Deck) {
-    setShareEmail("");
-    setShareError(null);
-    setShareView(d);
-    setSharingDeck(d.id);
-  }
-
-  async function onShare() {
-    if (sharingDeck == null || !shareEmail.trim() || sharing) return;
-    setSharing(true);
-    setShareError(null);
-    try {
-      const updated = await shareDeck(sharingDeck, shareEmail.trim());
-      setShareView(updated);
-      setShareEmail("");
-      onChanged();
-    } catch (err) {
-      setShareError(err instanceof Error ? err.message : t("common.error"));
-    } finally {
-      setSharing(false);
-    }
-  }
-
-  async function onUnshare(email: string) {
-    if (sharingDeck == null) return;
-    const updated = await unshareDeck(sharingDeck, email);
-    setShareView(updated);
-    onChanged();
   }
 
   return (
@@ -228,7 +189,7 @@ export default function DeckTree({
                     }}
                   />
                 ) : (
-                  <Link to={`/app/decks/${d.id}`} className="decklist__link">
+                  <Link to={`/app/decks/${d.id}`} className="decklist__link" dir="auto">
                     {d.name}
                   </Link>
                 )}
@@ -297,15 +258,19 @@ export default function DeckTree({
                             style={{ "--menu-top": `${menuPos.top}px`, "--menu-right": `${menuPos.right}px` } as React.CSSProperties}
                           >
                             <div className="deckmenu__title">{d.name}</div>
-                            <button onClick={() => { setOpenMenu(null); setRenameVal(d.name); setRenamingDeck(d.id); }}>{t("decks.rename")}</button>
-                            <button onClick={() => { setOpenMenu(null); setLangDeck(d.id); }}>{t("decks.language")}{d.language ? ` (${d.language.toUpperCase()})` : ""}</button>
-                            <button onClick={() => { setOpenMenu(null); setMovingDeck(d.id); }}>{t("decks.move")}</button>
-                            <button onClick={() => { setOpenMenu(null); openAdd(d.id); }}>{t("decks.addSubdeck")}</button>
-                            {isLeaf && <button onClick={() => { setOpenMenu(null); navigate(`/app/decks/${d.id}/add`); }}>{t("decks.addCard")}</button>}
+                            {!d.view_only && (
+                              <>
+                                <button onClick={() => { setOpenMenu(null); setRenameVal(d.name); setRenamingDeck(d.id); }}>{t("decks.rename")}</button>
+                                <button onClick={() => { setOpenMenu(null); setLangDeck(d.id); }}>{t("decks.language")}{d.language ? ` (${d.language.toUpperCase()})` : ""}</button>
+                                <button onClick={() => { setOpenMenu(null); setMovingDeck(d.id); }}>{t("decks.move")}</button>
+                                <button onClick={() => { setOpenMenu(null); openAdd(d.id); }}>{t("decks.addSubdeck")}</button>
+                                {isLeaf && <button onClick={() => { setOpenMenu(null); navigate(`/app/decks/${d.id}/add`); }}>{t("decks.addCard")}</button>}
+                              </>
+                            )}
                             <button onClick={() => { setOpenMenu(null); navigate(`/app/study/${d.id}/custom`); }}>{t("decks.customReview")}</button>
                             <button onClick={() => { setOpenMenu(null); onBookmark(d); }}>{t(d.bookmarked ? "decks.unbookmark" : "decks.bookmark")}</button>
-                            <button onClick={() => { setOpenMenu(null); openShare(d); }}>{t("decks.shareBtn")}</button>
-                            <button className="deckmenu__danger" onClick={() => { setOpenMenu(null); onDelete(d); }}>{t("decks.delete")}</button>
+                            {!d.view_only && <button onClick={() => { setOpenMenu(null); setSharing(d); }}>{t("decks.shareBtn")}</button>}
+                            {!d.view_only && <button className="deckmenu__danger" onClick={() => { setOpenMenu(null); onDelete(d); }}>{t("decks.delete")}</button>}
                           </div>
                         </>
                       )}
@@ -355,43 +320,7 @@ export default function DeckTree({
         </Modal>
       )}
 
-      {sharingDeck != null && shareView && (
-        <Modal title={t("decks.shareTitle", { name: shareView.full_name })} onClose={() => setSharingDeck(null)}>
-          <div className="sharepanel">
-            <p className="field__hint">{t("decks.shareHint")}</p>
-            <div className="sharepanel__add">
-              <input
-                className="input"
-                type="email"
-                autoFocus
-                placeholder={t("decks.shareEmailPlaceholder")}
-                value={shareEmail}
-                onChange={(e) => setShareEmail(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && onShare()}
-              />
-              <button className="btn btn--primary" disabled={!shareEmail.trim() || sharing} onClick={onShare}>
-                {sharing ? t("decks.sharing") : t("decks.shareBtn")}
-              </button>
-            </div>
-            {shareError && <p className="auth__error">{shareError}</p>}
-
-            {shareView.shared_with.length === 0 ? (
-              <p className="field__hint">{t("decks.notShared")}</p>
-            ) : (
-              <ul className="sharepanel__list">
-                {shareView.shared_with.map((email) => (
-                  <li key={email}>
-                    <span>{email}</span>
-                    <button className="btn btn--ghost btn--sm" onClick={() => onUnshare(email)}>
-                      {t("decks.removeBtn")}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </Modal>
-      )}
+      {sharing && <ShareDeck deck={sharing} onClose={() => setSharing(null)} onChanged={onChanged} />}
     </>
   );
 }

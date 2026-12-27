@@ -26,6 +26,7 @@
  */
 
 import { analyticsConsent, subscribeConsent } from "./consent";
+import { withoutShareToken } from "./shareLink";
 
 const WRITE_KEY = (import.meta as any).env?.VITE_CDP_WRITE_KEY ?? "";
 const INGEST_URL = (import.meta as any).env?.VITE_CDP_INGEST_URL ?? "";
@@ -210,7 +211,7 @@ function buildEvent(type: EventType, extra: Record<string, unknown>, contextExtr
     context: {
       source: "nemo-anki",
       ts: new Date().toISOString(),
-      page: { url: window.location.href },
+      page: { url: withoutShareToken(window.location.href) },
       // PWA vs browser rides on every event, so any funnel can split by it.
       app: { display_mode: mode, pwa: mode !== "browser" },
       ...contextExtra,

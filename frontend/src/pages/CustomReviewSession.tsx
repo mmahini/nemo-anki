@@ -157,7 +157,7 @@ export default function CustomReviewSession() {
       if (e.key === "Escape") return void back();
       if (e.key === "u" || e.key === "U") return void undo();
       if (!current) return;
-      if (e.key === "e" || e.key === "E") return void setEditing(true);
+      if (e.key === "e" || e.key === "E") return void (!current?.view_only && setEditing(true));
       if (!flipped) {
         if (e.key === " " || e.key === "Enter") {
           e.preventDefault();
@@ -203,9 +203,11 @@ export default function CustomReviewSession() {
 
       {!round ? null : current ? (
         <div className="study__stage">
-          <div className="cardtools">
-            <button className="cardtools__btn" title={t("review.editCard")} onClick={() => setEditing(true)}>✎</button>
-          </div>
+          {!current.view_only && (
+            <div className="cardtools">
+              <button className="cardtools__btn" title={t("review.editCard")} onClick={() => setEditing(true)}>✎</button>
+            </div>
+          )}
           <div className={`reviewcard ${flipped ? "is-flipped" : ""}`}>
             <CardFront card={current} />
             {flipped && <hr className="reviewcard__rule" />}

@@ -81,9 +81,7 @@ class PodcastListView(APIView):
     def get(self, request):
         listed = listed_sources(request.user)
         sources = list(listed.filter(owner__isnull=True))
-        folders = listed.filter(owner__isnull=False).select_related("owner").prefetch_related(
-            "series", "allowed_users", "transcript_users"
-        )
+        folders = listed.filter(owner__isnull=False).prefetch_related("series", "allowed_users")
         # Your own folders first.
         folders = sorted(folders, key=lambda f: f.owner_id != request.user.id)
         episodes = visible_episodes(request.user).filter(series__source__owner__isnull=True)

@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
-  autotypeDeck,
   colourizeCard,
-  colourizeDeck,
   deleteCard,
+  deleteDeck,
   fetchCardForReview,
   findCardImage,
   fetchCards,
@@ -14,7 +13,6 @@ import {
   generateMnemonic,
   updateCard,
   type Card,
-  type CardType,
   type Deck,
   type DraftCard,
 } from "../auth/api";
@@ -22,10 +20,11 @@ import {
 import CardEditor from "../components/CardEditor";
 import CardImages from "../components/CardImages";
 import DeckTree from "../components/DeckTree";
+import ShareDeck from "../components/ShareDeck";
 import GermanText from "../components/GermanText";
 import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
-import { CARD_TYPES } from "../lib/cardTypes";
+import { accentFor, decksBelow } from "../lib/decks";
 import { CARD_IMAGE_SEARCH_ENABLED } from "../lib/features";
 
 /** The card's front, coloured by gender where it makes sense, on one line. */
@@ -76,6 +75,18 @@ function toDraft(c: Card): DraftCard {
 
 const PAGE_SIZE = 25;
 
+const icon = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+
+function IconTarget() {
+  return <svg {...icon}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg>;
+}
+function IconPlus() {
+  return <svg {...icon}><path d="M12 5v14M5 12h14" /></svg>;
+}
+function IconShare() {
+  return <svg {...icon}><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7" /></svg>;
+}
+
 export default function DeckCards() {
   const { deckId } = useParams();
   const navigate = useNavigate();
@@ -92,10 +103,11 @@ export default function DeckCards() {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<number | null>(null);
   const [draft, setDraft] = useState<DraftCard | null>(null);
-  const [typePanel, setTypePanel] = useState(false);
-  const [colourBusy, setColourBusy] = useState(false);
-  const [colourMsg, setColourMsg] = useState<string | null>(null);
-  const [autoBusy, setAutoBusy] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [decksLoaded, setDecksLoaded] = useState(false);
+  // Set by the share-link page the first time it brings someone here.
+  const location = useLocation();
+  const justJoined = !!(location.state as { joined?: boolean } | null)?.joined;
   const [colourCard, setColourCard] = useState<number | null>(null);
   const [findCard, setFindCard] = useState<number | null>(null);
   const [mnemonicCard, setMnemonicCard] = useState<number | null>(null);
@@ -121,6 +133,7 @@ export default function DeckCards() {
     const decks = await fetchDecks();
     setDeck(decks.find((d) => d.id === id) ?? null);
     setAllDecks(decks);
+    setDecksLoaded(true);
   }, [id]);
 
   useEffect(() => {
@@ -222,91 +235,109 @@ export default function DeckCards() {
     }
   }
 
-  async function changeType(cardId: number, type: CardType) {
-    setCards((cs) => cs.map((c) => (c.id === cardId ? { ...c, card_type: type } : c)));
-    await updateCard(cardId, { card_type: type });
-  }
-
-  async function setAllTypes(type: CardType) {
-    const targets = cards.filter((c) => c.card_type !== type);
-    if (!targets.length || !window.confirm(`Set the ${targets.length} listed card(s) to "${type}"?`)) return;
-    setCards((cs) => cs.map((c) => ({ ...c, card_type: type })));
-    for (const c of targets) await updateCard(c.id, { card_type: type });
-  }
-
-  async function autoDetectTypes() {
-    setAutoBusy(true);
+  /** A viewer takes the shared deck off their own list. */
+  async function leave() {
+    if (!deck || !window.confirm(t("decks.confirmLeave", { name: deck.name }))) return;
     try {
-      const res = await autotypeDeck(id);
-      await load();
-      window.alert(
-        `Auto-detected types: ${res.changed} changed.\n` +
-          `vocab ${res.counts.vocab ?? 0} · sentence ${res.counts.sentence ?? 0} · grammar ${res.counts.grammar ?? 0}`,
-      );
-    } finally {
-      setAutoBusy(false);
+      await deleteDeck(id);
+      navigate("/app/decks");
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : t("common.error"));
     }
   }
 
-  async function colourise() {
-    setColourBusy(true);
-    setColourMsg(t("deckCards.colouring"));
-    try {
-      let total = 0;
-      for (let i = 0; i < 400; i++) {
-        const res = await colourizeDeck(id);
-        total += res.colourized;
-        setColourMsg(`${t("deckCards.colouring")} ${total} done${res.remaining ? `, ~${res.remaining} left` : ""}`);
-        if (res.remaining === 0 || res.colourized === 0) break;
-      }
-      setColourMsg(
-        total
-          ? `🎨 Coloured ${total} card(s) — articles for vocab, noun genders for sentences.`
-          : t("deckCards.nothingToColour"),
-      );
-      await load();
-    } catch (e) {
-      setColourMsg(e instanceof Error ? e.message : t("common.error"));
-    } finally {
-      setColourBusy(false);
-    }
+  if (!deck) {
+    return <div className="panel">{t(decksLoaded ? "deckCards.notFound" : "deckCards.loading")}</div>;
   }
 
-  if (loading && !deck) return <div className="panel">{t("deckCards.loading")}</div>;
+  const viewOnly = deck.view_only;
+  const waiting = deck.counts.new + deck.counts.learning + deck.counts.due;
+  const subdecks = decksBelow(allDecks, id).length;
+  const path = deck.full_name.split("::").slice(0, -1).join(" › ");
+  // The one thing to do here: study what's waiting; with nothing in the deck
+  // yet, add to it.
+  const empty = deck.card_count === 0;
 
   return (
     <div className="browse">
-      <div className="browse__head">
-        <div>
-          <button className="btn btn--ghost btn--sm" onClick={() => navigate("/app/decks")}>{t("decks.backBtn")}</button>
-          <h1>{deck?.full_name ?? "Deck"}</h1>
-          <p className="browse__sub">{t("deckCards.cardCount", { count })}</p>
+      <Link className="deckhero__back" to={deck.parent ? `/app/decks/${deck.parent}` : "/app/decks"}>
+        {deck.parent ? `${t("deckCards.backArrow")} ${allDecks.find((d) => d.id === deck.parent)?.name ?? ""}` : t("decks.backBtn")}
+      </Link>
+
+      {justJoined && <p className="deckhero__joined" role="status">✓ {t("deckCards.joined")}</p>}
+
+      <header className="deckhero" style={{ "--deck-accent": accentFor(deck) } as React.CSSProperties}>
+        <div className="deckhero__top">
+          {deck.language && <span className={`flag flag--${deck.language}`}>{deck.language}</span>}
+          {path && <span className="deckhero__path" dir="auto">{path}</span>}
+          {viewOnly && <span className="viewonly">{t("decks.viewOnly")}</span>}
         </div>
-        <div className="browse__actions">
-          <Link to={`/app/decks/${id}/add`} className="btn btn--ghost">{t("deckCards.addCard")}</Link>
-          <button className={`btn btn--ghost ${typePanel ? "btn--on" : ""}`} onClick={() => setTypePanel((v) => !v)}>
-            {t("deckCards.cardTypes")}
-          </button>
-          <button className="btn btn--ghost" onClick={colourise} disabled={colourBusy} title="Run German gender colouring on every sentence/grammar card in this deck">
-            {colourBusy ? t("deckCards.colouring") : t("deckCards.colouringBtn")}
-          </button>
-          <button
-            className="btn btn--ghost"
-            disabled={count === 0 && !search}
-            onClick={() => navigate(`/app/study/${id}/custom`)}
-            title={t("deckCards.customReviewHint")}
-          >
-            {t("deckCards.customReview")}
-          </button>
-          <button
-            className="btn btn--primary"
-            disabled={!deck || deck.counts.new + deck.counts.learning + deck.counts.due === 0}
-            onClick={() => navigate(`/app/study/${id}`)}
-          >
-            {t("deckCards.studyBtn")}
-          </button>
+        <h1 className="deckhero__name" dir="auto">{deck.name}</h1>
+        <p className="deckhero__meta">
+          {t("deckCards.cardCount", { count: deck.card_count })}
+          {subdecks > 0 && <> · {t("decks.subdeckCount", { count: subdecks })}</>}
+          {deck.counts.unseen > 0 && <> · {t("decks.unseen", { count: deck.counts.unseen })}</>}
+        </p>
+
+        {!empty && (
+          <dl className="deckhero__counts">
+            {([["new", "new", "new"], ["learn", "learning", "learning"], ["due", "due", "due"]] as const).map(
+              ([cls, key, label]) => (
+                <div key={key} className={`deckstat deckstat--${cls}${deck.counts[key] === 0 ? " is-zero" : ""}`}>
+                  <dt>{t(`decks.legend.${label}`)}</dt>
+                  <dd>{deck.counts[key]}</dd>
+                </div>
+              ),
+            )}
+          </dl>
+        )}
+
+        <div className="deckhero__actions">
+          {!empty && (
+            <button
+              className="btn btn--primary deckhero__study"
+              disabled={waiting === 0}
+              onClick={() => navigate(`/app/study/${id}`)}
+            >
+              {waiting > 0 ? t("deckCards.studyCount", { count: waiting }) : t("deckCards.nothingDue")}
+            </button>
+          )}
+          {!empty && (
+            <button
+              className="btn btn--ghost deckhero__act"
+              onClick={() => navigate(`/app/study/${id}/custom`)}
+              title={t("deckCards.customReviewHint")}
+            >
+              <IconTarget />
+              {t("deckCards.customReview")}
+            </button>
+          )}
+          {!viewOnly && (
+            <>
+              <Link
+                to={`/app/decks/${id}/add`}
+                className={`btn ${empty ? "btn--primary deckhero__study" : "btn--ghost deckhero__act"}`}
+              >
+                <IconPlus />
+                {t("deckCards.addCard")}
+              </Link>
+              <button className="btn btn--ghost deckhero__act" aria-haspopup="dialog" onClick={() => setSharing(true)}>
+                <IconShare />
+                {t("decks.shareBtn")}
+              </button>
+            </>
+          )}
         </div>
-      </div>
+
+        {viewOnly && (
+          <p className="deckhero__note">
+            <span>{t(deck.orphaned ? "deckCards.orphanedNote" : "deckCards.viewOnlyNote")}</span>
+            {deck.parent === null && (
+              <button className="deckhero__leave" onClick={leave}>{t("deckCards.leave")}</button>
+            )}
+          </p>
+        )}
+      </header>
 
       {allDecks.some((d) => d.parent === id) && (
         <div className="subdecks">
@@ -340,49 +371,20 @@ export default function DeckCards() {
         </div>
       )}
 
-      {colourMsg && <div className="panel browse__note">{colourMsg}</div>}
-
-      {typePanel && cards.length > 0 && (
-        <div className="panel typepanel">
-          <div className="typepanel__bar">
-            <strong>{t("deckCards.cardTypes")}</strong>
-            <div className="typepanel__tools">
-              <button className="btn btn--primary btn--sm" onClick={autoDetectTypes} disabled={autoBusy} title={t("deckCards.autotypeTitle")}>
-                {autoBusy ? t("deckCards.detecting") : t("deckCards.autoDetect")}
-              </button>
-              <label className="typepanel__all">
-                {t("deckCards.setAllTo")}
-                <select className="input input--sm" defaultValue="" onChange={(e) => { if (e.target.value) { setAllTypes(e.target.value as CardType); e.target.value = ""; } }}>
-                  <option value="">…</option>
-                  {CARD_TYPES.map((tp) => <option key={tp} value={tp}>{tp}</option>)}
-                </select>
-              </label>
-            </div>
-          </div>
-          <ul className="typepanel__list">
-            {cards.map((c) => (
-              <li key={c.id} className="typepanel__row">
-                <span className="typepanel__front"><FrontText card={c} /></span>
-                <select
-                  className={`input input--sm cardtype cardtype--${c.card_type}`}
-                  value={c.card_type}
-                  onChange={(e) => changeType(c.id, e.target.value as CardType)}
-                >
-                  {CARD_TYPES.map((tp) => <option key={tp} value={tp}>{tp}</option>)}
-                </select>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
       {cards.length === 0 ? (
-        search ? (
+        loading ? null : search ? (
           <div className="panel">{t("deckCards.noMatch", { search })}</div>
         ) : (
-          <div className="panel">
-            {t("deckCards.noCards")} <Link to={`/app/decks/${id}/add`}>{t("deckCards.addCard")}</Link> or use{" "}
-            <Link to="/app/import">{t("import.title")}</Link>.
+          <div className="panel deckempty">
+            <h2>{t("deckCards.noCards")}</h2>
+            {viewOnly ? (
+              <p>{t("deckCards.noCardsViewer")}</p>
+            ) : (
+              <>
+                <p>{t("deckCards.noCardsHint")}</p>
+                <Link className="btn btn--ghost" to="/app/import">{t("import.title")}</Link>
+              </>
+            )}
           </div>
         )
       ) : (
@@ -402,69 +404,76 @@ export default function DeckCards() {
                   </div>
                 </div>
               ) : (
-                <div className="cardrow__view" onClick={() => startEdit(c)}>
-                  <span className="badge">{c.card_type}</span>
-                  {c.has_reverse && <span className="badge badge--rev" title={t("deckCards.bothWaysTitle")}>⇄</span>}
+                <div
+                  className="cardrow__view"
+                  onClick={() => (viewOnly ? navigate(`/app/study/card/${c.id}`) : startEdit(c))}
+                >
                   {(c.images?.length ?? 0) > 0 && (
-                    <img className="cardrow__thumb" src={c.images![0].url} alt="" title={`${c.images!.length} photo(s)`} />
+                    <img className="cardrow__thumb" src={c.images![0].url} alt="" loading="lazy" />
                   )}
-                  <span className="cardrow__front"><FrontText card={c} /></span>
-                  <span className="cardrow__back" dir="auto">{c.back}</span>
-                  <span className={`state state--${c.state}`}>{c.state}</span>
-                  <button
-                    className="cardrow__review"
-                    title={t("deckCards.reviewBtn")}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/app/study/card/${c.id}`);
-                    }}
-                  >
-                    {t("deckCards.reviewBtn")}
-                  </button>
-                  {CARD_IMAGE_SEARCH_ENABLED && c.card_type === "vocab" && (
+                  <div className="cardrow__text">
+                    <span className="cardrow__front" dir="auto"><FrontText card={c} /></span>
+                    <span className="cardrow__back" dir="auto">{c.back}</span>
+                  </div>
+                  <div className="cardrow__tags">
+                    <span className="badge">{t(`deckCards.type.${c.card_type}`)}</span>
+                    {c.has_reverse && <span className="badge badge--rev" title={t("deckCards.bothWaysTitle")}>⇄</span>}
+                    <span className={`state state--${c.state}`}>
+                      {t(`customReview.state.${c.state === "relearning" ? "learning" : c.state}`)}
+                    </span>
+                  </div>
+                  <div className="cardrow__acts" onClick={(e) => e.stopPropagation()}>
                     <button
-                      className="cardrow__colour"
-                      title={(c.images?.length ?? 0) > 0 ? "Find a different image (regenerate)" : "Auto-find an image for this card"}
-                      disabled={findCard === c.id}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        findImageOne(c.id);
-                      }}
+                      className="cardrow__act cardrow__act--go"
+                      title={t("deckCards.reviewBtn")}
+                      aria-label={t("deckCards.reviewBtn")}
+                      onClick={() => navigate(`/app/study/card/${c.id}`)}
                     >
-                      {findCard === c.id ? "…" : "🖼️"}
+                      ▶
                     </button>
-                  )}
-                  <button
-                    className="cardrow__colour"
-                    title={t("deckCards.colouriseCardTitle")}
-                    disabled={colourCard === c.id}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      colouriseOne(c.id);
-                    }}
-                  >
-                    {colourCard === c.id ? "…" : "🎨"}
-                  </button>
-                  <button
-                    className="cardrow__colour"
-                    title={c.mnemonic ? t("deckCards.mnemonicShowTitle") : t("deckCards.mnemonicCardTitle")}
-                    disabled={mnemonicCard === c.id}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      mnemonicOne(c);
-                    }}
-                  >
-                    {mnemonicCard === c.id ? "…" : "🧠"}
-                  </button>
-                  <button
-                    className="cardrow__del"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      remove(c.id);
-                    }}
-                  >
-                    ✕
-                  </button>
+                    {!viewOnly && CARD_IMAGE_SEARCH_ENABLED && c.card_type === "vocab" && (
+                      <button
+                        className="cardrow__act"
+                        title={(c.images?.length ?? 0) > 0 ? "Find a different image (regenerate)" : "Auto-find an image for this card"}
+                        disabled={findCard === c.id}
+                        onClick={() => findImageOne(c.id)}
+                      >
+                        {findCard === c.id ? "…" : "🖼️"}
+                      </button>
+                    )}
+                    {!viewOnly && (
+                      <button
+                        className="cardrow__act"
+                        title={t("deckCards.colouriseCardTitle")}
+                        aria-label={t("deckCards.colouriseCardTitle")}
+                        disabled={colourCard === c.id}
+                        onClick={() => colouriseOne(c.id)}
+                      >
+                        {colourCard === c.id ? "…" : "🎨"}
+                      </button>
+                    )}
+                    {(!viewOnly || c.mnemonic) && (
+                      <button
+                        className="cardrow__act"
+                        title={c.mnemonic ? t("deckCards.mnemonicShowTitle") : t("deckCards.mnemonicCardTitle")}
+                        aria-label={c.mnemonic ? t("deckCards.mnemonicShowTitle") : t("deckCards.mnemonicCardTitle")}
+                        disabled={mnemonicCard === c.id}
+                        onClick={() => mnemonicOne(c)}
+                      >
+                        {mnemonicCard === c.id ? "…" : "🧠"}
+                      </button>
+                    )}
+                    {!viewOnly && (
+                      <button
+                        className="cardrow__act cardrow__act--del"
+                        title={t("cardEditor.deleteCard")}
+                        aria-label={t("cardEditor.deleteCard")}
+                        onClick={() => remove(c.id)}
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </li>
@@ -492,6 +501,14 @@ export default function DeckCards() {
             {t("deckCards.nextBtn")}
           </button>
         </div>
+      )}
+
+      {sharing && (
+        <ShareDeck
+          deck={deck}
+          onClose={() => setSharing(false)}
+          onChanged={(updated) => setDeck((d) => d && { ...d, shared_with: updated.shared_with })}
+        />
       )}
     </div>
   );

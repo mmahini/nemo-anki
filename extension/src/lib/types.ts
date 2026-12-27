@@ -33,6 +33,8 @@ export type Deck = {
   name: string;
   full_name: string;
   language: "de" | "en" | "";
+  /** Joined through a share link: only its owner can change it. */
+  view_only?: boolean;
 };
 
 export type EnrichPayload = {
