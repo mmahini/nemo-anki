@@ -97,8 +97,8 @@ export const TOPICS: Topic[] = [
       fa: "فعل‌های جداشدنی: پیشوند یعنی جهت (راهنمای کامل trennbare Verben)",
     },
     summary: {
-      en: "anmachen, aufmachen, ausmachen: fourteen pictures of direction explain hundreds of separable verbs. Then her and hin, the prefixes that sometimes split (über, um, durch), a verb lab, and 117 verbs, each with its why.",
-      fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. بعد her و hin، پیشوندهایی که گاهی جدا می‌شوند (über، um، durch)، آزمایشگاه فعل و ۱۱۷ فعل، هرکدام با دلیلش.",
+      en: "anmachen, aufmachen, ausmachen: fourteen pictures of direction explain hundreds of separable verbs. Then her and hin, the prefixes that sometimes split (über, um, durch), a verb lab, and 180 verbs, each with a picture and its why.",
+      fa: "anmachen، aufmachen، ausmachen: چهارده تصویر از جهت، صدها فعل جداشدنی را توضیح می‌دهند. بعد her و hin، پیشوندهایی که گاهی جدا می‌شوند (über، um، durch)، آزمایشگاه فعل و ۱۸۰ فعل، هرکدام با تصویر و دلیلش.",
     },
   },
   {

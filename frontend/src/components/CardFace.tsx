@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth/AuthContext";
 import type { Card, DraftCard, GrammarHint, WordOrder } from "../auth/api";
 import { articleClass, articlePillClass, articleLabel } from "../lib/article";
-import { topicForHint } from "../lib/hintTopics";
+import { separableParts, topicForHint } from "../lib/hintTopics";
 import { speakableFront, speakablePerfekt } from "../lib/cardSpeech";
 import { isWordOrder, leadingConnector, type Slot, wordOrderView } from "../lib/wordOrder";
 import CaseTable from "./CaseTable";
@@ -11,6 +11,7 @@ import ConjTable from "./ConjTable";
 import GermanText from "./GermanText";
 import GrammarTable from "./GrammarTable";
 import PronunciationCheck from "./PronunciationCheck";
+import SeparableVerb from "./SeparableVerb";
 import SpeakButton from "./SpeakButton";
 import SynonymWord from "./SynonymWord";
 
@@ -120,6 +121,11 @@ function PerfektAnswer({ text }: { text: string }) {
  * explanation — a small grammar box on the back. A structure that has its own
  * Learn topic links to it, in a new tab so a review or an unsaved import
  * isn't lost. */
+/** "auf = بالا، باز …" starts with a German word, so dir="auto" would lay the
+ * whole Persian sentence out left to right. */
+const hintDir = (text: string) => (/[\u0600-\u06ff]/.test(text) ? "rtl" : "auto");
+const hintLang = (text: string) => (/[\u0600-\u06ff]/.test(text) ? "fa" : text ? "en" : undefined);
+
 function GrammarHints({ hints }: { hints: GrammarHint[] }) {
   const { t } = useTranslation();
   const rows = hints.filter((h) => h.pattern || h.explanation);
@@ -129,10 +135,13 @@ function GrammarHints({ hints }: { hints: GrammarHint[] }) {
       <div className="face__grammartitle">{t("cardFace.grammarTitle")}</div>
       {rows.map((h, i) => {
         const topic = topicForHint(h.pattern);
+        const parts = separableParts(h.pattern);
         return (
           <div key={i} className="face__grammarrow">
-            {h.pattern && <span className="face__grammarpattern" dir="ltr">{h.pattern}</span>}
-            {h.explanation && <span className="face__grammarwhy" dir="auto">{h.explanation}</span>}
+            {parts
+              ? <SeparableVerb {...parts} lang={hintLang(h.explanation)} />
+              : h.pattern && <span className="face__grammarpattern" dir="ltr">{h.pattern}</span>}
+            {h.explanation && <span className="face__grammarwhy" dir={hintDir(h.explanation)}>{h.explanation}</span>}
             {topic && (
               <a
                 className="face__grammarlink"

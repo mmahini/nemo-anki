@@ -221,6 +221,14 @@ def find_separable_verb(text: str, sentence: bool = True) -> dict | None:
     return None
 
 
+def _halves(prefix: str, base: str, lang: str) -> str:
+    """The explanation of a verb the topic doesn't list: both meanings."""
+    if prefix not in _PREFIX_MEANING or base not in _BASES:
+        return ""
+    meaning = _BASES[base][0 if lang == "English" else 1]
+    return f"{prefix} = {_PREFIX_MEANING[prefix][lang]} + {base} = {meaning}"
+
+
 def separable_hint(text: str, back_language: str = "English", sentence: bool = True) -> dict | None:
     """The {"pattern", "explanation"} grammar hint for *text*. The explanation
     is "" for a back language we have no wording for."""
@@ -232,11 +240,7 @@ def separable_hint(text: str, back_language: str = "English", sentence: bool = T
     explanation = ""
     if lang in ("English", "Persian"):
         name = _LISTED.get((prefix, base))
-        if name:
-            explanation = VERBS[name][lang]
-        else:
-            meaning = _BASES[base][0 if lang == "English" else 1]
-            explanation = f"{prefix} = {_PREFIX_MEANING[prefix][lang]} + {base} = {meaning}"
+        explanation = VERBS[name][lang] if name else _halves(prefix, base, lang)
     return {"pattern": f"{prefix} + {base}", "explanation": explanation[:300]}
 
 
@@ -244,7 +248,8 @@ def add_separable_hint(
     hints: list[dict], text: str, card_type: str, back_language: str = "English",
 ) -> list[dict]:
     """*hints* plus the separable-verb hint. When the learner already wrote
-    the same split, theirs stays and only gets our explanation if it has none."""
+    the same split, theirs stays and only gets our explanation if it has none.
+    Our own side-by-side text gives way once the topic explains the verb."""
     if card_type in ("grammar", "adjective", "adverb", "preposition"):
         return hints
     auto = separable_hint(text, back_language, sentence=card_type in ("sentence", "connector"))
@@ -254,18 +259,20 @@ def add_separable_hint(
     def key(pattern: str) -> str:
         return re.sub(r"[^a-zäöüß]", "", (pattern or "").lower())
 
+    ours = {""} | {_halves(*auto["pattern"].split(" + "), lang) for lang in ("English", "Persian")}
     out, named = [], False
     for h in hints:
         if key(h.get("pattern", "")) == key(auto["pattern"]):
             named = True
-            if not h.get("explanation"):
+            if auto["explanation"] and (h.get("explanation") or "") in ours:
                 h = {**h, "explanation": auto["explanation"]}
         out.append(h)
     return out if named or len(out) >= 5 else [*out, auto]
 
 
 def backfill(Card, dry_run: bool = False) -> int:
-    """Add the hint to every existing German card that lacks it; returns how
+    """Add the hint to every existing German card that lacks it, and the
+    topic's explanation where only the side-by-side text stood; returns how
     many changed. Only grammar_hints is written: no scheduling, no edit time.
     Used by a data migration, so *Card* may be the historical model."""
     from apps.decks.views import guess_back_language

@@ -1,0 +1,1953 @@
+{
+ "bases": {
+  "arbeiten": {
+   "pic": "💼",
+   "en": "work",
+   "fa": "کار کردن"
+  },
+  "bauen": {
+   "pic": "🧱",
+   "en": "build",
+   "fa": "ساختن"
+  },
+  "bereiten": {
+   "pic": "🧑‍🍳",
+   "en": "make ready",
+   "fa": "آماده کردن"
+  },
+  "bieten": {
+   "pic": "🤲",
+   "en": "offer",
+   "fa": "عرضه کردن"
+  },
+  "bleiben": {
+   "pic": "📍",
+   "en": "stay",
+   "fa": "ماندن"
+  },
+  "brechen": {
+   "pic": "💔",
+   "en": "break",
+   "fa": "شکستن"
+  },
+  "brennen": {
+   "pic": "🔥",
+   "en": "burn",
+   "fa": "سوختن"
+  },
+  "bringen": {
+   "pic": "📦",
+   "en": "bring",
+   "fa": "آوردن"
+  },
+  "denken": {
+   "pic": "🧠",
+   "en": "think",
+   "fa": "فکر کردن"
+  },
+  "drehen": {
+   "pic": "🔄",
+   "en": "turn",
+   "fa": "چرخاندن"
+  },
+  "drucken": {
+   "pic": "🖨️",
+   "en": "print",
+   "fa": "چاپ کردن"
+  },
+  "drücken": {
+   "pic": "👇",
+   "en": "press",
+   "fa": "فشار دادن"
+  },
+  "essen": {
+   "pic": "🍽️",
+   "en": "eat",
+   "fa": "خوردن"
+  },
+  "fahren": {
+   "pic": "🚗",
+   "en": "drive, go",
+   "fa": "راندن، رفتن"
+  },
+  "fallen": {
+   "pic": "🍂",
+   "en": "fall",
+   "fa": "افتادن"
+  },
+  "fangen": {
+   "pic": "🧤",
+   "en": "catch",
+   "fa": "گرفتن"
+  },
+  "fassen": {
+   "pic": "✊",
+   "en": "grasp",
+   "fa": "گرفتن"
+  },
+  "finden": {
+   "pic": "🔍",
+   "en": "find",
+   "fa": "پیدا کردن"
+  },
+  "fliegen": {
+   "pic": "✈️",
+   "en": "fly",
+   "fa": "پرواز کردن"
+  },
+  "fragen": {
+   "pic": "❓",
+   "en": "ask",
+   "fa": "پرسیدن"
+  },
+  "führen": {
+   "pic": "🧭",
+   "en": "lead",
+   "fa": "هدایت کردن"
+  },
+  "füllen": {
+   "pic": "🫗",
+   "en": "fill",
+   "fa": "پر کردن"
+  },
+  "geben": {
+   "pic": "🤲",
+   "en": "give",
+   "fa": "دادن"
+  },
+  "gehen": {
+   "pic": "🚶",
+   "en": "go",
+   "fa": "رفتن"
+  },
+  "gucken": {
+   "pic": "👀",
+   "en": "look",
+   "fa": "نگاه کردن"
+  },
+  "haben": {
+   "pic": "👜",
+   "en": "have",
+   "fa": "داشتن"
+  },
+  "halten": {
+   "pic": "✋",
+   "en": "hold",
+   "fa": "نگه داشتن"
+  },
+  "hängen": {
+   "pic": "🪝",
+   "en": "hang",
+   "fa": "آویزان کردن"
+  },
+  "heben": {
+   "pic": "🏋️",
+   "en": "lift",
+   "fa": "بلند کردن"
+  },
+  "holen": {
+   "pic": "🏃",
+   "en": "fetch",
+   "fa": "رفتن و آوردن"
+  },
+  "hören": {
+   "pic": "👂",
+   "en": "hear",
+   "fa": "شنیدن"
+  },
+  "kaufen": {
+   "pic": "🛍️",
+   "en": "buy",
+   "fa": "خریدن"
+  },
+  "klappen": {
+   "pic": "📖",
+   "en": "fold",
+   "fa": "تا کردن"
+  },
+  "klären": {
+   "pic": "💬",
+   "en": "clear",
+   "fa": "روشن کردن (موضوع)"
+  },
+  "kleben": {
+   "pic": "🩹",
+   "en": "stick",
+   "fa": "چسباندن"
+  },
+  "klicken": {
+   "pic": "🖱️",
+   "en": "click",
+   "fa": "کلیک کردن"
+  },
+  "kochen": {
+   "pic": "🍲",
+   "en": "cook, boil",
+   "fa": "پختن، جوشیدن"
+  },
+  "kommen": {
+   "pic": "🙋",
+   "en": "come",
+   "fa": "آمدن"
+  },
+  "kreuzen": {
+   "pic": "✖️",
+   "en": "cross",
+   "fa": "ضربدر زدن"
+  },
+  "laden": {
+   "pic": "📥",
+   "en": "load",
+   "fa": "بار کردن"
+  },
+  "lassen": {
+   "pic": "🫳",
+   "en": "let, leave",
+   "fa": "گذاشتن"
+  },
+  "laufen": {
+   "pic": "🏃",
+   "en": "run, walk",
+   "fa": "دویدن، راه رفتن"
+  },
+  "legen": {
+   "pic": "🛌",
+   "en": "lay",
+   "fa": "گذاشتن (خوابیده)"
+  },
+  "lehnen": {
+   "pic": "🧍",
+   "en": "lean",
+   "fa": "تکیه دادن"
+  },
+  "leihen": {
+   "pic": "🤝",
+   "en": "lend",
+   "fa": "قرض دادن"
+  },
+  "leiten": {
+   "pic": "🧭",
+   "en": "guide",
+   "fa": "هدایت کردن"
+  },
+  "lernen": {
+   "pic": "📚",
+   "en": "learn",
+   "fa": "یاد گرفتن"
+  },
+  "lesen": {
+   "pic": "📖",
+   "en": "read",
+   "fa": "خواندن"
+  },
+  "machen": {
+   "pic": "🛠️",
+   "en": "make, do",
+   "fa": "کردن، ساختن"
+  },
+  "melden": {
+   "pic": "📣",
+   "en": "report",
+   "fa": "گزارش دادن"
+  },
+  "nehmen": {
+   "pic": "✋",
+   "en": "take",
+   "fa": "گرفتن"
+  },
+  "ordnen": {
+   "pic": "🗂️",
+   "en": "put in order",
+   "fa": "مرتب کردن"
+  },
+  "packen": {
+   "pic": "📦",
+   "en": "pack",
+   "fa": "بستن، چیدن"
+  },
+  "passen": {
+   "pic": "🧩",
+   "en": "fit",
+   "fa": "جور بودن"
+  },
+  "probieren": {
+   "pic": "🧪",
+   "en": "try",
+   "fa": "امتحان کردن"
+  },
+  "räumen": {
+   "pic": "🧹",
+   "en": "clear",
+   "fa": "جمع کردن"
+  },
+  "rechnen": {
+   "pic": "🧮",
+   "en": "calculate",
+   "fa": "حساب کردن"
+  },
+  "reisen": {
+   "pic": "🧳",
+   "en": "travel",
+   "fa": "سفر کردن"
+  },
+  "reißen": {
+   "pic": "📃",
+   "en": "tear",
+   "fa": "پاره کردن"
+  },
+  "richten": {
+   "pic": "🎯",
+   "en": "set up, direct",
+   "fa": "تنظیم کردن"
+  },
+  "rufen": {
+   "pic": "📢",
+   "en": "call",
+   "fa": "صدا زدن"
+  },
+  "ruhen": {
+   "pic": "😌",
+   "en": "rest",
+   "fa": "آرام گرفتن"
+  },
+  "sagen": {
+   "pic": "💬",
+   "en": "say",
+   "fa": "گفتن"
+  },
+  "schaffen": {
+   "pic": "💪",
+   "en": "create",
+   "fa": "به وجود آوردن"
+  },
+  "schalten": {
+   "pic": "🎚️",
+   "en": "switch",
+   "fa": "کلید زدن"
+  },
+  "schauen": {
+   "pic": "👀",
+   "en": "look",
+   "fa": "نگاه کردن"
+  },
+  "schicken": {
+   "pic": "📤",
+   "en": "send",
+   "fa": "فرستادن"
+  },
+  "schlafen": {
+   "pic": "😴",
+   "en": "sleep",
+   "fa": "خوابیدن"
+  },
+  "schlagen": {
+   "pic": "👊",
+   "en": "hit",
+   "fa": "زدن"
+  },
+  "schließen": {
+   "pic": "🔐",
+   "en": "shut, lock",
+   "fa": "بستن"
+  },
+  "schneiden": {
+   "pic": "✂️",
+   "en": "cut",
+   "fa": "بریدن"
+  },
+  "schreiben": {
+   "pic": "✍️",
+   "en": "write",
+   "fa": "نوشتن"
+  },
+  "sehen": {
+   "pic": "👁️",
+   "en": "see",
+   "fa": "دیدن"
+  },
+  "setzen": {
+   "pic": "🪑",
+   "en": "set, put",
+   "fa": "گذاشتن، نشاندن"
+  },
+  "spiegeln": {
+   "pic": "🪞",
+   "en": "mirror",
+   "fa": "بازتاب دادن"
+  },
+  "spielen": {
+   "pic": "⚽",
+   "en": "play",
+   "fa": "بازی کردن"
+  },
+  "sprechen": {
+   "pic": "🗣️",
+   "en": "speak",
+   "fa": "حرف زدن"
+  },
+  "springen": {
+   "pic": "🤸",
+   "en": "jump",
+   "fa": "پریدن"
+  },
+  "stecken": {
+   "pic": "🔌",
+   "en": "stick, put",
+   "fa": "فرو کردن"
+  },
+  "stehen": {
+   "pic": "🧍",
+   "en": "stand",
+   "fa": "ایستادن"
+  },
+  "steigen": {
+   "pic": "🧗",
+   "en": "climb",
+   "fa": "بالا رفتن، پا گذاشتن"
+  },
+  "stellen": {
+   "pic": "🏺",
+   "en": "put, stand",
+   "fa": "گذاشتن (ایستاده)"
+  },
+  "stimmen": {
+   "pic": "🗳️",
+   "en": "be right; vote",
+   "fa": "درست بودن؛ رأی دادن"
+  },
+  "suchen": {
+   "pic": "🔎",
+   "en": "search",
+   "fa": "دنبال گشتن"
+  },
+  "tanken": {
+   "pic": "⛽",
+   "en": "get petrol",
+   "fa": "بنزین زدن"
+  },
+  "tauschen": {
+   "pic": "🔁",
+   "en": "swap",
+   "fa": "عوض کردن"
+  },
+  "teilen": {
+   "pic": "🍕",
+   "en": "share, divide",
+   "fa": "تقسیم کردن"
+  },
+  "tragen": {
+   "pic": "🎒",
+   "en": "carry",
+   "fa": "حمل کردن"
+  },
+  "treffen": {
+   "pic": "👥",
+   "en": "meet",
+   "fa": "ملاقات کردن"
+  },
+  "treten": {
+   "pic": "🦶",
+   "en": "step",
+   "fa": "پا گذاشتن"
+  },
+  "trinken": {
+   "pic": "🥤",
+   "en": "drink",
+   "fa": "نوشیدن"
+  },
+  "trocknen": {
+   "pic": "🌬️",
+   "en": "dry",
+   "fa": "خشک کردن"
+  },
+  "tun": {
+   "pic": "🛠️",
+   "en": "do",
+   "fa": "انجام دادن"
+  },
+  "wachen": {
+   "pic": "👁️",
+   "en": "be awake",
+   "fa": "بیدار بودن"
+  },
+  "wählen": {
+   "pic": "☑️",
+   "en": "choose",
+   "fa": "انتخاب کردن"
+  },
+  "warten": {
+   "pic": "⏳",
+   "en": "wait",
+   "fa": "صبر کردن"
+  },
+  "waschen": {
+   "pic": "🧼",
+   "en": "wash",
+   "fa": "شستن"
+  },
+  "wechseln": {
+   "pic": "🔁",
+   "en": "change",
+   "fa": "عوض کردن"
+  },
+  "weisen": {
+   "pic": "👉",
+   "en": "point",
+   "fa": "نشان دادن"
+  },
+  "werfen": {
+   "pic": "🤾",
+   "en": "throw",
+   "fa": "پرت کردن"
+  },
+  "zahlen": {
+   "pic": "💶",
+   "en": "pay",
+   "fa": "پرداختن"
+  },
+  "zeigen": {
+   "pic": "👉",
+   "en": "show",
+   "fa": "نشان دادن"
+  },
+  "ziehen": {
+   "pic": "🪢",
+   "en": "pull, move",
+   "fa": "کشیدن، نقل مکان"
+  }
+ },
+ "verbs": {
+  "an+machen": {
+   "scene": [
+    "🌑",
+    "💡"
+   ],
+   "en": "switch on",
+   "fa": "روشن کردن"
+  },
+  "an+kommen": {
+   "scene": [
+    "🚆",
+    "📍"
+   ],
+   "en": "arrive",
+   "fa": "رسیدن"
+  },
+  "an+rufen": {
+   "scene": [
+    "📱",
+    "🙋"
+   ],
+   "en": "phone, call",
+   "fa": "زنگ زدن"
+  },
+  "an+ziehen": {
+   "scene": [
+    "🧥",
+    "🧍"
+   ],
+   "en": "put on (clothes)",
+   "fa": "پوشیدن (لباس)"
+  },
+  "an+fangen": {
+   "scene": [
+    "🎬",
+    "▶️"
+   ],
+   "en": "begin",
+   "fa": "شروع کردن"
+  },
+  "an+sehen": {
+   "scene": [
+    "👀",
+    "🖼️"
+   ],
+   "en": "look at",
+   "fa": "نگاه کردن به"
+  },
+  "an+nehmen": {
+   "scene": [
+    "🎁",
+    "🤝"
+   ],
+   "en": "accept",
+   "fa": "پذیرفتن"
+  },
+  "an+kreuzen": {
+   "scene": [
+    "⬜",
+    "❎"
+   ],
+   "en": "tick, mark with a cross",
+   "fa": "علامت زدن، ضربدر زدن"
+  },
+  "aus+machen": {
+   "scene": [
+    "💡",
+    "🌑"
+   ],
+   "en": "switch off",
+   "fa": "خاموش کردن"
+  },
+  "aus+steigen": {
+   "scene": [
+    "🚌",
+    "🚶"
+   ],
+   "en": "get off/out",
+   "fa": "پیاده شدن"
+  },
+  "aus+gehen": {
+   "scene": [
+    "🏠",
+    "🌃"
+   ],
+   "en": "go out",
+   "fa": "بیرون رفتن (برای تفریح)"
+  },
+  "aus+ziehen": {
+   "scene": [
+    "👟",
+    "🦶"
+   ],
+   "en": "take off (clothes); move out",
+   "fa": "درآوردن (لباس)؛ از خانه رفتن"
+  },
+  "aus+trinken": {
+   "scene": [
+    "🥛",
+    "🫙"
+   ],
+   "en": "drink up",
+   "fa": "تا ته نوشیدن"
+  },
+  "aus+füllen": {
+   "scene": [
+    "📄",
+    "📝"
+   ],
+   "en": "fill in / fill out (a form)",
+   "fa": "پر کردن (فرم)"
+  },
+  "aus+schlafen": {
+   "scene": [
+    "😴",
+    "🌞"
+   ],
+   "en": "sleep in",
+   "fa": "سیر خوابیدن"
+  },
+  "aus+geben": {
+   "scene": [
+    "👛",
+    "💸"
+   ],
+   "en": "spend (money)",
+   "fa": "خرج کردن"
+  },
+  "aus+sehen": {
+   "scene": [
+    "👤",
+    "🪞"
+   ],
+   "en": "look (like)",
+   "fa": "به نظر رسیدن"
+  },
+  "auf+stehen": {
+   "scene": [
+    "🛏️",
+    "🧍"
+   ],
+   "en": "get up",
+   "fa": "بلند شدن، پا شدن"
+  },
+  "auf+machen": {
+   "scene": [
+    "🚪",
+    "🌬️"
+   ],
+   "en": "open",
+   "fa": "باز کردن"
+  },
+  "auf+wachen": {
+   "scene": [
+    "😴",
+    "👀"
+   ],
+   "en": "wake up",
+   "fa": "بیدار شدن"
+  },
+  "auf+räumen": {
+   "scene": [
+    "🌪️",
+    "✨"
+   ],
+   "en": "tidy up",
+   "fa": "مرتب کردن"
+  },
+  "auf+essen": {
+   "scene": [
+    "🍝",
+    "🍽️"
+   ],
+   "en": "eat up",
+   "fa": "تا ته خوردن"
+  },
+  "auf+füllen": {
+   "scene": [
+    "🥃",
+    "🥛"
+   ],
+   "en": "top up, refill",
+   "fa": "دوباره پر کردن، تا بالا پر کردن"
+  },
+  "auf+schreiben": {
+   "scene": [
+    "💭",
+    "📝"
+   ],
+   "en": "write down",
+   "fa": "یادداشت کردن"
+  },
+  "auf+hören": {
+   "scene": [
+    "🏃",
+    "✋"
+   ],
+   "en": "stop",
+   "fa": "دست کشیدن، تمام کردن"
+  },
+  "auf+passen": {
+   "scene": [
+    "🚗",
+    "⚠️"
+   ],
+   "en": "watch out, look after",
+   "fa": "مراقب بودن"
+  },
+  "zu+machen": {
+   "scene": [
+    "🌬️",
+    "🚪"
+   ],
+   "en": "close",
+   "fa": "بستن"
+  },
+  "zu+hören": {
+   "scene": [
+    "🗣️",
+    "👂"
+   ],
+   "en": "listen (to)",
+   "fa": "گوش دادن"
+  },
+  "zu+schauen": {
+   "scene": [
+    "🤹",
+    "👀"
+   ],
+   "en": "watch",
+   "fa": "تماشا کردن"
+  },
+  "zu+nehmen": {
+   "scene": [
+    "🍰",
+    "⚖️"
+   ],
+   "en": "put on weight",
+   "fa": "چاق شدن"
+  },
+  "zu+geben": {
+   "scene": [
+    "🤥",
+    "😔"
+   ],
+   "en": "admit",
+   "fa": "اعتراف کردن"
+  },
+  "ein+steigen": {
+   "scene": [
+    "🚶",
+    "🚌"
+   ],
+   "en": "get on/in",
+   "fa": "سوار شدن"
+  },
+  "ein+kaufen": {
+   "scene": [
+    "🛒",
+    "🏠"
+   ],
+   "en": "go shopping",
+   "fa": "خرید کردن"
+  },
+  "ein+laden": {
+   "scene": [
+    "💌",
+    "🏡"
+   ],
+   "en": "invite",
+   "fa": "دعوت کردن"
+  },
+  "ein+schlafen": {
+   "scene": [
+    "🥱",
+    "😴"
+   ],
+   "en": "fall asleep",
+   "fa": "خواب رفتن"
+  },
+  "ein+packen": {
+   "scene": [
+    "👕",
+    "🧳"
+   ],
+   "en": "pack",
+   "fa": "بسته‌بندی کردن، توی کیف گذاشتن"
+  },
+  "ein+füllen": {
+   "scene": [
+    "💧",
+    "🍶"
+   ],
+   "en": "pour in",
+   "fa": "ریختن (داخل ظرف)"
+  },
+  "ein+ziehen": {
+   "scene": [
+    "📦",
+    "🏠"
+   ],
+   "en": "move in",
+   "fa": "به خانه‌ی تازه رفتن"
+  },
+  "ab+fahren": {
+   "scene": [
+    "🚆",
+    "💨"
+   ],
+   "en": "depart, leave",
+   "fa": "حرکت کردن (قطار، اتوبوس)"
+  },
+  "ab+holen": {
+   "scene": [
+    "🚉",
+    "🚗"
+   ],
+   "en": "pick up, collect",
+   "fa": "دنبال کسی رفتن"
+  },
+  "ab+nehmen": {
+   "scene": [
+    "⚖️",
+    "🪶"
+   ],
+   "en": "lose weight; take off",
+   "fa": "لاغر شدن؛ برداشتن"
+  },
+  "ab+sagen": {
+   "scene": [
+    "📅",
+    "❌"
+   ],
+   "en": "cancel",
+   "fa": "لغو کردن"
+  },
+  "ab+schreiben": {
+   "scene": [
+    "👀",
+    "✍️"
+   ],
+   "en": "copy (from someone)",
+   "fa": "رونویسی کردن، تقلب کردن"
+  },
+  "ab+waschen": {
+   "scene": [
+    "🍝",
+    "🧼"
+   ],
+   "en": "wash up",
+   "fa": "ظرف شستن"
+  },
+  "ab+geben": {
+   "scene": [
+    "📝",
+    "🧑‍🏫"
+   ],
+   "en": "hand in",
+   "fa": "تحویل دادن"
+  },
+  "mit+kommen": {
+   "scene": [
+    "🚶",
+    "👫"
+   ],
+   "en": "come along",
+   "fa": "همراه آمدن"
+  },
+  "mit+bringen": {
+   "scene": [
+    "🍞",
+    "🏡"
+   ],
+   "en": "bring along",
+   "fa": "با خود آوردن"
+  },
+  "mit+nehmen": {
+   "scene": [
+    "☂️",
+    "🚶"
+   ],
+   "en": "take along",
+   "fa": "با خود بردن"
+  },
+  "mit+machen": {
+   "scene": [
+    "🙋",
+    "👥"
+   ],
+   "en": "join in",
+   "fa": "شرکت کردن، همراهی کردن"
+  },
+  "vor+stellen": {
+   "scene": [
+    "🙋",
+    "🤝"
+   ],
+   "en": "introduce oneself / imagine",
+   "fa": "خود را معرفی کردن / تصور کردن"
+  },
+  "vor+bereiten": {
+   "scene": [
+    "🔪",
+    "🍲"
+   ],
+   "en": "prepare",
+   "fa": "آماده کردن"
+  },
+  "vor+lesen": {
+   "scene": [
+    "📖",
+    "🧒"
+   ],
+   "en": "read aloud",
+   "fa": "بلند خواندن برای کسی"
+  },
+  "vor+schlagen": {
+   "scene": [
+    "💡",
+    "🗣️"
+   ],
+   "en": "suggest",
+   "fa": "پیشنهاد دادن"
+  },
+  "vor+haben": {
+   "scene": [
+    "💭",
+    "🗓️"
+   ],
+   "en": "plan, intend",
+   "fa": "قصد داشتن، برنامه داشتن"
+  },
+  "nach+machen": {
+   "scene": [
+    "🙆",
+    "🙆"
+   ],
+   "en": "copy, imitate",
+   "fa": "تقلید کردن"
+  },
+  "nach+denken": {
+   "scene": [
+    "❓",
+    "🤔"
+   ],
+   "en": "think (it) over",
+   "fa": "فکر کردن (عمیق)"
+  },
+  "nach+sehen": {
+   "scene": [
+    "❓",
+    "🔍"
+   ],
+   "en": "check, look up",
+   "fa": "نگاه کردن، چک کردن"
+  },
+  "nach+fragen": {
+   "scene": [
+    "❓",
+    "☎️"
+   ],
+   "en": "ask again, follow up",
+   "fa": "دوباره پرسیدن، پیگیری کردن"
+  },
+  "zurück+kommen": {
+   "scene": [
+    "🌍",
+    "🏠"
+   ],
+   "en": "come back",
+   "fa": "برگشتن"
+  },
+  "zurück+geben": {
+   "scene": [
+    "📕",
+    "↩️"
+   ],
+   "en": "give back",
+   "fa": "پس دادن"
+  },
+  "zurück+rufen": {
+   "scene": [
+    "📵",
+    "📞"
+   ],
+   "en": "call back",
+   "fa": "دوباره زنگ زدن"
+  },
+  "weg+gehen": {
+   "scene": [
+    "🚶",
+    "👋"
+   ],
+   "en": "go away, leave",
+   "fa": "رفتن، دور شدن"
+  },
+  "weg+werfen": {
+   "scene": [
+    "🍌",
+    "🗑️"
+   ],
+   "en": "throw away",
+   "fa": "دور انداختن"
+  },
+  "weg+nehmen": {
+   "scene": [
+    "🔪",
+    "🚫"
+   ],
+   "en": "take away",
+   "fa": "گرفتن (از کسی)"
+  },
+  "los+fahren": {
+   "scene": [
+    "🚗",
+    "🛣️"
+   ],
+   "en": "set off",
+   "fa": "راه افتادن"
+  },
+  "los+gehen": {
+   "scene": [
+    "⏳",
+    "🎬"
+   ],
+   "en": "start, get going",
+   "fa": "شروع شدن"
+  },
+  "um+steigen": {
+   "scene": [
+    "🚆",
+    "🚇"
+   ],
+   "en": "change (trains, buses)",
+   "fa": "عوض کردن (قطار، اتوبوس)"
+  },
+  "um+ziehen": {
+   "scene": [
+    "🏠",
+    "🏡"
+   ],
+   "en": "move house",
+   "fa": "اسباب‌کشی کردن"
+  },
+  "um+drehen": {
+   "scene": [
+    "🧍",
+    "🔄"
+   ],
+   "en": "turn around",
+   "fa": "برگشتن، رو برگرداندن"
+  },
+  "fern+sehen": {
+   "scene": [
+    "🛋️",
+    "📺"
+   ],
+   "en": "watch TV",
+   "fa": "تلویزیون دیدن"
+  },
+  "her+kommen": {
+   "scene": [
+    "🚶",
+    "🙋"
+   ],
+   "en": "come here",
+   "fa": "به اینجا آمدن"
+  },
+  "her+stellen": {
+   "scene": [
+    "🪵",
+    "🪑"
+   ],
+   "en": "produce, make",
+   "fa": "تولید کردن، ساختن"
+  },
+  "hin+gehen": {
+   "scene": [
+    "🚶",
+    "📍"
+   ],
+   "en": "go there",
+   "fa": "به آنجا رفتن"
+  },
+  "hin+setzen": {
+   "scene": [
+    "🧍",
+    "🪑"
+   ],
+   "en": "sit down",
+   "fa": "نشستن"
+  },
+  "hin+fallen": {
+   "scene": [
+    "🏃",
+    "🤕"
+   ],
+   "en": "fall over",
+   "fa": "زمین خوردن"
+  },
+  "raus+gehen": {
+   "scene": [
+    "🏠",
+    "🌳"
+   ],
+   "en": "go outside",
+   "fa": "بیرون رفتن"
+  },
+  "heraus+finden": {
+   "scene": [
+    "🔍",
+    "💡"
+   ],
+   "en": "find out",
+   "fa": "فهمیدن، پی بردن"
+  },
+  "rein+kommen": {
+   "scene": [
+    "🚪",
+    "🏠"
+   ],
+   "en": "come in",
+   "fa": "تو آمدن"
+  },
+  "rauf+gehen": {
+   "scene": [
+    "🚶",
+    "🔝"
+   ],
+   "en": "go up(stairs)",
+   "fa": "بالا رفتن"
+  },
+  "runter+fallen": {
+   "scene": [
+    "🥛",
+    "💥"
+   ],
+   "en": "fall down",
+   "fa": "پایین افتادن"
+  },
+  "herunter+laden": {
+   "scene": [
+    "☁️",
+    "📲"
+   ],
+   "en": "download",
+   "fa": "دانلود کردن"
+  },
+  "rüber+kommen": {
+   "scene": [
+    "🏘️",
+    "🚶"
+   ],
+   "en": "come over",
+   "fa": "این طرف آمدن، پیش کسی آمدن"
+  },
+  "herum+laufen": {
+   "scene": [
+    "🏃",
+    "🌀"
+   ],
+   "en": "run around",
+   "fa": "این‌ور و آن‌ور دویدن"
+  },
+  "zusammen+arbeiten": {
+   "scene": [
+    "👩‍💻",
+    "🤝"
+   ],
+   "en": "work together",
+   "fa": "همکاری کردن"
+  },
+  "zusammen+fassen": {
+   "scene": [
+    "📚",
+    "📄"
+   ],
+   "en": "summarise",
+   "fa": "خلاصه کردن"
+  },
+  "weiter+machen": {
+   "scene": [
+    "⏸️",
+    "▶️"
+   ],
+   "en": "carry on",
+   "fa": "ادامه دادن"
+  },
+  "weiter+fahren": {
+   "scene": [
+    "🚏",
+    "🚌"
+   ],
+   "en": "drive on, continue",
+   "fa": "به راه ادامه دادن"
+  },
+  "vorbei+kommen": {
+   "scene": [
+    "🚶",
+    "☕"
+   ],
+   "en": "drop by",
+   "fa": "سر زدن"
+  },
+  "vorbei+gehen": {
+   "scene": [
+    "🌧️",
+    "🌤️"
+   ],
+   "en": "pass, be over",
+   "fa": "گذشتن، تمام شدن"
+  },
+  "bei+bringen": {
+   "scene": [
+    "👵",
+    "🧑‍🍳"
+   ],
+   "en": "teach",
+   "fa": "یاد دادن"
+  },
+  "bei+tragen": {
+   "scene": [
+    "🪙",
+    "🫙"
+   ],
+   "en": "contribute",
+   "fa": "سهم داشتن، کمک کردن"
+  },
+  "fest+halten": {
+   "scene": [
+    "✋",
+    "✊"
+   ],
+   "en": "hold on tight",
+   "fa": "محکم گرفتن"
+  },
+  "fest+stellen": {
+   "scene": [
+    "🔍",
+    "📌"
+   ],
+   "en": "notice, establish",
+   "fa": "متوجه شدن، مشخص کردن"
+  },
+  "hoch+heben": {
+   "scene": [
+    "🧒",
+    "🙌"
+   ],
+   "en": "lift up",
+   "fa": "بلند کردن"
+  },
+  "hoch+laden": {
+   "scene": [
+    "📷",
+    "☁️"
+   ],
+   "en": "upload",
+   "fa": "آپلود کردن"
+  },
+  "fort+setzen": {
+   "scene": [
+    "⏸️",
+    "⏭️"
+   ],
+   "en": "continue (something)",
+   "fa": "ادامه دادن (چیزی را)"
+  },
+  "da+bleiben": {
+   "scene": [
+    "👋",
+    "🪑"
+   ],
+   "en": "stay (here)",
+   "fa": "ماندن (همین‌جا)"
+  },
+  "dar+stellen": {
+   "scene": [
+    "🏙️",
+    "🖼️"
+   ],
+   "en": "depict, represent",
+   "fa": "نشان دادن، به تصویر کشیدن"
+  },
+  "entgegen+kommen": {
+   "scene": [
+    "🚶",
+    "🙋"
+   ],
+   "en": "come towards",
+   "fa": "از روبه‌رو آمدن"
+  },
+  "durch+lesen": {
+   "scene": [
+    "📖",
+    "✅"
+   ],
+   "en": "read through",
+   "fa": "تا آخر خواندن"
+  },
+  "durch+fallen": {
+   "scene": [
+    "📝",
+    "👎"
+   ],
+   "en": "fail (an exam)",
+   "fa": "رد شدن (در امتحان)"
+  },
+  "über+kochen": {
+   "scene": [
+    "🥛",
+    "🫧"
+   ],
+   "en": "boil over",
+   "fa": "سر رفتن"
+  },
+  "unter+gehen": {
+   "scene": [
+    "☀️",
+    "🌅"
+   ],
+   "en": "go down, sink, set",
+   "fa": "غروب کردن، غرق شدن"
+  },
+  "unter+bringen": {
+   "scene": [
+    "🧳",
+    "🛏️"
+   ],
+   "en": "put up, accommodate",
+   "fa": "جا دادن"
+  },
+  "wieder+sehen": {
+   "scene": [
+    "👋",
+    "🤗"
+   ],
+   "en": "see again",
+   "fa": "دوباره دیدن"
+  },
+  "wider+spiegeln": {
+   "scene": [
+    "🏔️",
+    "🪞"
+   ],
+   "en": "reflect",
+   "fa": "بازتاب دادن"
+  },
+  "voll+tanken": {
+   "scene": [
+    "🚗",
+    "⛽"
+   ],
+   "en": "fill up (the tank)",
+   "fa": "باک را پر کردن"
+  },
+  "teil+nehmen": {
+   "scene": [
+    "🙋",
+    "👥"
+   ],
+   "en": "take part",
+   "fa": "شرکت کردن"
+  },
+  "statt+finden": {
+   "scene": [
+    "🗓️",
+    "🎶"
+   ],
+   "en": "take place",
+   "fa": "برگزار شدن"
+  },
+  "heim+gehen": {
+   "scene": [
+    "🌆",
+    "🏠"
+   ],
+   "en": "go home",
+   "fa": "به خانه رفتن"
+  },
+  "frei+haben": {
+   "scene": [
+    "💼",
+    "🏖️"
+   ],
+   "en": "have time off",
+   "fa": "تعطیل بودن"
+  },
+  "kennen+lernen": {
+   "scene": [
+    "👤👤",
+    "🤝"
+   ],
+   "en": "get to know, meet",
+   "fa": "آشنا شدن"
+  },
+  "leid+tun": {
+   "scene": [
+    "😬",
+    "🙏"
+   ],
+   "en": "be sorry",
+   "fa": "متأسف بودن"
+  },
+  "fertig+machen": {
+   "scene": [
+    "⏳",
+    "✅"
+   ],
+   "en": "finish",
+   "fa": "تمام کردن"
+  },
+  "kaputt+machen": {
+   "scene": [
+    "📱",
+    "💥"
+   ],
+   "en": "break",
+   "fa": "خراب کردن"
+  },
+  "krank+schreiben": {
+   "scene": [
+    "🤒",
+    "📄"
+   ],
+   "en": "sign off sick",
+   "fa": "گواهی بیماری دادن"
+  },
+  "an+bieten": {
+   "scene": [
+    "🍵",
+    "🤲"
+   ],
+   "en": "offer",
+   "fa": "تعارف کردن، پیشنهاد دادن"
+  },
+  "an+melden": {
+   "scene": [
+    "📝",
+    "✅"
+   ],
+   "en": "register, sign up",
+   "fa": "ثبت‌نام کردن"
+  },
+  "an+schauen": {
+   "scene": [
+    "👀",
+    "🖼️"
+   ],
+   "en": "look at",
+   "fa": "نگاه کردن به"
+  },
+  "an+hören": {
+   "scene": [
+    "👂",
+    "🎵"
+   ],
+   "en": "listen to",
+   "fa": "گوش دادن به"
+  },
+  "an+halten": {
+   "scene": [
+    "🚌",
+    "🛑"
+   ],
+   "en": "stop",
+   "fa": "توقف کردن، نگه داشتن"
+  },
+  "an+probieren": {
+   "scene": [
+    "👖",
+    "🪞"
+   ],
+   "en": "try on",
+   "fa": "پرو کردن"
+  },
+  "an+sprechen": {
+   "scene": [
+    "🗣️",
+    "🙋"
+   ],
+   "en": "speak to, approach",
+   "fa": "سر صحبت را با کسی باز کردن"
+  },
+  "an+klicken": {
+   "scene": [
+    "🖱️",
+    "🔗"
+   ],
+   "en": "click on",
+   "fa": "کلیک کردن روی"
+  },
+  "ein+schalten": {
+   "scene": [
+    "🔌",
+    "📻"
+   ],
+   "en": "switch on",
+   "fa": "روشن کردن"
+  },
+  "aus+schalten": {
+   "scene": [
+    "📱",
+    "📴"
+   ],
+   "en": "switch off",
+   "fa": "خاموش کردن"
+  },
+  "aus+probieren": {
+   "scene": [
+    "🧪",
+    "💡"
+   ],
+   "en": "try out",
+   "fa": "امتحان کردن"
+  },
+  "aus+drucken": {
+   "scene": [
+    "🖨️",
+    "📄"
+   ],
+   "en": "print out",
+   "fa": "پرینت گرفتن"
+  },
+  "aus+packen": {
+   "scene": [
+    "🎁",
+    "🧸"
+   ],
+   "en": "unpack, unwrap",
+   "fa": "باز کردن (بسته، چمدان)"
+  },
+  "aus+suchen": {
+   "scene": [
+    "🍦🍧🍨",
+    "🍦"
+   ],
+   "en": "choose, pick out",
+   "fa": "انتخاب کردن"
+  },
+  "aus+ruhen": {
+   "scene": [
+    "😮‍💨",
+    "😌"
+   ],
+   "en": "rest",
+   "fa": "استراحت کردن"
+  },
+  "aus+sprechen": {
+   "scene": [
+    "👄",
+    "🔊"
+   ],
+   "en": "pronounce",
+   "fa": "تلفظ کردن"
+  },
+  "aus+fallen": {
+   "scene": [
+    "📅",
+    "❌"
+   ],
+   "en": "be cancelled",
+   "fa": "برگزار نشدن، لغو شدن"
+  },
+  "aus+rechnen": {
+   "scene": [
+    "🔢",
+    "🟰"
+   ],
+   "en": "work out, calculate",
+   "fa": "حساب کردن"
+  },
+  "auf+geben": {
+   "scene": [
+    "😣",
+    "🏳️"
+   ],
+   "en": "give up",
+   "fa": "تسلیم شدن، دست کشیدن"
+  },
+  "auf+heben": {
+   "scene": [
+    "📄⬇️",
+    "🫴"
+   ],
+   "en": "pick up; keep",
+   "fa": "از زمین برداشتن؛ نگه داشتن"
+  },
+  "auf+laden": {
+   "scene": [
+    "🪫",
+    "🔋"
+   ],
+   "en": "charge",
+   "fa": "شارژ کردن"
+  },
+  "auf+bauen": {
+   "scene": [
+    "🧰",
+    "⛺"
+   ],
+   "en": "put up, build up",
+   "fa": "برپا کردن، سر هم کردن"
+  },
+  "auf+hängen": {
+   "scene": [
+    "🧥",
+    "🪝"
+   ],
+   "en": "hang up",
+   "fa": "آویزان کردن"
+  },
+  "auf+nehmen": {
+   "scene": [
+    "🎤",
+    "⏺️"
+   ],
+   "en": "record",
+   "fa": "ضبط کردن"
+  },
+  "auf+legen": {
+   "scene": [
+    "📞",
+    "🔇"
+   ],
+   "en": "hang up (the phone)",
+   "fa": "تلفن را قطع کردن"
+  },
+  "auf+schließen": {
+   "scene": [
+    "🔒",
+    "🔓"
+   ],
+   "en": "unlock",
+   "fa": "قفل را باز کردن"
+  },
+  "auf+fallen": {
+   "scene": [
+    "⚪⚪🔴",
+    "👁️"
+   ],
+   "en": "be noticed, stand out",
+   "fa": "به چشم آمدن"
+  },
+  "ab+schließen": {
+   "scene": [
+    "🚪",
+    "🔒"
+   ],
+   "en": "lock; complete",
+   "fa": "قفل کردن؛ به پایان رساندن"
+  },
+  "ab+fliegen": {
+   "scene": [
+    "🛫",
+    "☁️"
+   ],
+   "en": "take off, depart",
+   "fa": "پرواز کردن (از مبدأ)"
+  },
+  "ab+lehnen": {
+   "scene": [
+    "🤝",
+    "🙅"
+   ],
+   "en": "decline, refuse",
+   "fa": "رد کردن"
+  },
+  "ab+brechen": {
+   "scene": [
+    "🎓",
+    "💔"
+   ],
+   "en": "break off, quit",
+   "fa": "نیمه‌کاره رها کردن"
+  },
+  "ab+trocknen": {
+   "scene": [
+    "💧",
+    "🍽️"
+   ],
+   "en": "dry (off)",
+   "fa": "خشک کردن (با حوله)"
+  },
+  "ab+heben": {
+   "scene": [
+    "🏧",
+    "💶"
+   ],
+   "en": "withdraw (money); take off",
+   "fa": "پول از حساب برداشتن؛ از زمین بلند شدن"
+  },
+  "ab+stellen": {
+   "scene": [
+    "🚲",
+    "🅿️"
+   ],
+   "en": "put down, park; turn off",
+   "fa": "گذاشتن، پارک کردن؛ قطع کردن"
+  },
+  "ab+hängen": {
+   "scene": [
+    "🤔",
+    "🌦️"
+   ],
+   "en": "depend (on)",
+   "fa": "بستگی داشتن"
+  },
+  "ab+reisen": {
+   "scene": [
+    "🏨",
+    "🧳"
+   ],
+   "en": "leave, set off (on a journey)",
+   "fa": "راهی سفر شدن، ترک کردن (هتل)"
+  },
+  "ein+geben": {
+   "scene": [
+    "⌨️",
+    "🔑"
+   ],
+   "en": "enter, type in",
+   "fa": "وارد کردن (اطلاعات)"
+  },
+  "ein+zahlen": {
+   "scene": [
+    "💶",
+    "🏦"
+   ],
+   "en": "pay in, deposit",
+   "fa": "پول به حساب ریختن"
+  },
+  "ein+stellen": {
+   "scene": [
+    "🧑‍💼",
+    "🏢"
+   ],
+   "en": "hire; adjust",
+   "fa": "استخدام کردن؛ تنظیم کردن"
+  },
+  "ein+richten": {
+   "scene": [
+    "⬜",
+    "🛋️"
+   ],
+   "en": "furnish, set up",
+   "fa": "چیدن (خانه)، راه انداختن"
+  },
+  "ein+fallen": {
+   "scene": [
+    "🤔",
+    "💡"
+   ],
+   "en": "occur to, come to mind",
+   "fa": "به ذهن رسیدن، یاد آمدن"
+  },
+  "mit+teilen": {
+   "scene": [
+    "✉️",
+    "👥"
+   ],
+   "en": "inform, let know",
+   "fa": "اطلاع دادن"
+  },
+  "mit+spielen": {
+   "scene": [
+    "🙋",
+    "⚽"
+   ],
+   "en": "join in (a game)",
+   "fa": "هم‌بازی شدن"
+  },
+  "vor+kommen": {
+   "scene": [
+    "🚶",
+    "🤷"
+   ],
+   "en": "happen, occur",
+   "fa": "پیش آمدن"
+  },
+  "vor+ziehen": {
+   "scene": [
+    "☕🍵",
+    "🍵"
+   ],
+   "en": "prefer",
+   "fa": "ترجیح دادن"
+  },
+  "nach+holen": {
+   "scene": [
+    "⏰",
+    "📚"
+   ],
+   "en": "catch up on, do later",
+   "fa": "جبران کردن، بعداً انجام دادن"
+  },
+  "nach+schlagen": {
+   "scene": [
+    "❓",
+    "📖"
+   ],
+   "en": "look up",
+   "fa": "در کتاب پیدا کردن"
+  },
+  "zurück+gehen": {
+   "scene": [
+    "🚶",
+    "↩️"
+   ],
+   "en": "go back",
+   "fa": "برگشتن، عقب رفتن"
+  },
+  "zurück+zahlen": {
+   "scene": [
+    "💶",
+    "↩️"
+   ],
+   "en": "pay back",
+   "fa": "پول را پس دادن"
+  },
+  "weg+laufen": {
+   "scene": [
+    "🐕",
+    "💨"
+   ],
+   "en": "run away",
+   "fa": "فرار کردن"
+  },
+  "weg+fahren": {
+   "scene": [
+    "🚗",
+    "🏞️"
+   ],
+   "en": "go away (by car, train)",
+   "fa": "رفتن (با وسیله)، به سفر رفتن"
+  },
+  "los+lassen": {
+   "scene": [
+    "✊",
+    "🎈"
+   ],
+   "en": "let go",
+   "fa": "رها کردن"
+  },
+  "um+tauschen": {
+   "scene": [
+    "👕",
+    "👔"
+   ],
+   "en": "exchange",
+   "fa": "عوض کردن (جنس)"
+  },
+  "um+sehen": {
+   "scene": [
+    "👀",
+    "🔄"
+   ],
+   "en": "look around",
+   "fa": "دور و بر را نگاه کردن"
+  },
+  "um+fallen": {
+   "scene": [
+    "🏺",
+    "💥"
+   ],
+   "en": "fall over",
+   "fa": "واژگون شدن، افتادن"
+  },
+  "zusammen+passen": {
+   "scene": [
+    "🧩",
+    "💞"
+   ],
+   "en": "go together, match",
+   "fa": "به هم آمدن"
+  },
+  "zu+lassen": {
+   "scene": [
+    "🙋",
+    "👍"
+   ],
+   "en": "allow; leave shut",
+   "fa": "اجازه دادن؛ بسته گذاشتن"
+  },
+  "zu+sagen": {
+   "scene": [
+    "💌",
+    "🙆"
+   ],
+   "en": "say yes, accept (an invitation)",
+   "fa": "قبول کردن (دعوت)"
+  },
+  "weiter+gehen": {
+   "scene": [
+    "🚶",
+    "➡️"
+   ],
+   "en": "go on",
+   "fa": "ادامه دادن (به راه)"
+  },
+  "hin+legen": {
+   "scene": [
+    "🧍",
+    "🛌"
+   ],
+   "en": "lie down",
+   "fa": "دراز کشیدن"
+  },
+  "raus+bringen": {
+   "scene": [
+    "🗑️",
+    "🚛"
+   ],
+   "en": "take out",
+   "fa": "بیرون بردن"
+  },
+  "fest+legen": {
+   "scene": [
+    "🗓️",
+    "📌"
+   ],
+   "en": "fix, set",
+   "fa": "تعیین کردن"
+  },
+  "durch+führen": {
+   "scene": [
+    "📋",
+    "🏁"
+   ],
+   "en": "carry out",
+   "fa": "اجرا کردن"
+  }
+ }
+}

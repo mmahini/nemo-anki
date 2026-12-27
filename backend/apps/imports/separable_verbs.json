@@ -831,6 +831,384 @@
    "base": "schreiben",
    "English": "krank (ill) + schreiben: the doctor writes that you're ill.",
    "Persian": "krank (مریض) + schreiben: دکتر می‌نویسد که مریضی."
+  },
+  "anbieten": {
+   "prefix": "an",
+   "base": "bieten",
+   "English": "bieten (offer) + an = contact: you hold it out until it reaches the other person.",
+   "Persian": "bieten (عرضه کردن) + an = تماس: چیزی را جلو می‌بری تا به طرف مقابل برسد."
+  },
+  "anmelden": {
+   "prefix": "an",
+   "base": "melden",
+   "English": "melden (report) + an = contact: you report and get attached to the list.",
+   "Persian": "melden (خبر دادن) + an = تماس: خبر می‌دهی و اسمت به فهرست می‌چسبد."
+  },
+  "anschauen": {
+   "prefix": "an",
+   "base": "schauen",
+   "English": "schauen (look) + an: your look lands on something and stays there.",
+   "Persian": "schauen (نگاه کردن) + an: نگاهت روی چیزی می‌نشیند و می‌ماند."
+  },
+  "anhören": {
+   "prefix": "an",
+   "base": "hören",
+   "English": "hören (hear) + an: your ears land on one thing and stay with it to the end.",
+   "Persian": "hören (شنیدن) + an: گوشت روی یک چیز می‌نشیند و با آن می‌ماند."
+  },
+  "anhalten": {
+   "prefix": "an",
+   "base": "halten",
+   "English": "halten (hold) + an = contact: the vehicle is held at a point.",
+   "Persian": "halten (نگه داشتن) + an = تماس: وسیله کنار یک نقطه نگه داشته می‌شود."
+  },
+  "anprobieren": {
+   "prefix": "an",
+   "base": "probieren",
+   "English": "probieren (try) + an: you try it on your body.",
+   "Persian": "probieren (امتحان کردن) + an: آن را روی بدنت امتحان می‌کنی."
+  },
+  "ansprechen": {
+   "prefix": "an",
+   "base": "sprechen",
+   "English": "sprechen (speak) + an: your words reach someone. The person is accusative.",
+   "Persian": "sprechen (حرف زدن) + an: حرفت به کسی می‌رسد. آن شخص آکوزاتیو است."
+  },
+  "anklicken": {
+   "prefix": "an",
+   "base": "klicken",
+   "English": "klicken + an = contact: the mouse touches the link.",
+   "Persian": "klicken (کلیک کردن) + an = تماس: ماوس به لینک می‌خورد."
+  },
+  "einschalten": {
+   "prefix": "ein",
+   "base": "schalten",
+   "English": "schalten (switch) + ein = into: you bring the current into the device. The same as anmachen, a little more formal.",
+   "Persian": "schalten (کلید زدن) + ein = به داخل: برق را به داخل دستگاه می‌فرستی. همان anmachen، کمی رسمی‌تر."
+  },
+  "ausschalten": {
+   "prefix": "aus",
+   "base": "schalten",
+   "English": "schalten (switch) + aus = out: the current goes out. The opposite of einschalten.",
+   "Persian": "schalten (کلید زدن) + aus = بیرون: برق بیرون می‌رود. برعکسِ einschalten."
+  },
+  "ausprobieren": {
+   "prefix": "aus",
+   "base": "probieren",
+   "English": "probieren (try) + aus = to the end: you try it until you know how it works.",
+   "Persian": "probieren (امتحان کردن) + aus = تا آخر: آن‌قدر امتحانش می‌کنی تا ببینی چطور است."
+  },
+  "ausdrucken": {
+   "prefix": "aus",
+   "base": "drucken",
+   "English": "drucken (print) + aus = out: the paper comes out of the printer.",
+   "Persian": "drucken (چاپ کردن) + aus = بیرون: کاغذ از پرینتر بیرون می‌آید."
+  },
+  "auspacken": {
+   "prefix": "aus",
+   "base": "packen",
+   "English": "packen (pack) + aus = out: you take it out of the packaging. The opposite of einpacken.",
+   "Persian": "packen (بستن) + aus = بیرون: از بسته‌بندی بیرونش می‌آوری. برعکسِ einpacken."
+  },
+  "aussuchen": {
+   "prefix": "aus",
+   "base": "suchen",
+   "English": "suchen (look for) + aus = out: you look, and take one out of many.",
+   "Persian": "suchen (گشتن) + aus = بیرون: می‌گردی و یکی را از بین همه بیرون می‌کشی."
+  },
+  "ausruhen": {
+   "prefix": "aus",
+   "base": "ruhen",
+   "English": "ruhen (rest) + aus = to the end: you rest until the tiredness is out.",
+   "Persian": "ruhen (آرام گرفتن) + aus = تا آخر: استراحت می‌کنی تا خستگی از تنت بیرون برود."
+  },
+  "aussprechen": {
+   "prefix": "aus",
+   "base": "sprechen",
+   "English": "sprechen (speak) + aus = out: the word comes out of your mouth.",
+   "Persian": "sprechen (حرف زدن) + aus = بیرون: کلمه از دهانت بیرون می‌آید."
+  },
+  "ausfallen": {
+   "prefix": "aus",
+   "base": "fallen",
+   "English": "fallen (fall) + aus = out: the lesson falls out of the timetable.",
+   "Persian": "fallen (افتادن) + aus = بیرون: کلاس از برنامه بیرون می‌افتد."
+  },
+  "ausrechnen": {
+   "prefix": "aus",
+   "base": "rechnen",
+   "English": "rechnen (calculate) + aus = to the end: until the result comes out.",
+   "Persian": "rechnen (حساب کردن) + aus = تا آخر: حساب می‌کنی تا جواب بیرون بیاید."
+  },
+  "aufgeben": {
+   "prefix": "auf",
+   "base": "geben",
+   "English": "geben (give) + auf = up: exactly like English “give up”.",
+   "Persian": "geben (دادن) + auf = بالا: دست‌ها را بالا می‌بری و تحویل می‌دهی، مثل give up انگلیسی."
+  },
+  "aufheben": {
+   "prefix": "auf",
+   "base": "heben",
+   "English": "heben (lift) + auf = up: you lift it up from the floor. Then also: you keep it.",
+   "Persian": "heben (بلند کردن) + auf = بالا: از زمین بلندش می‌کنی. بعد هم: نگهش می‌داری."
+  },
+  "aufladen": {
+   "prefix": "auf",
+   "base": "laden",
+   "English": "laden (load) + auf = up: you load it up to full.",
+   "Persian": "laden (بار کردن) + auf = بالا: تا بالا پرش می‌کنی."
+  },
+  "aufbauen": {
+   "prefix": "auf",
+   "base": "bauen",
+   "English": "bauen (build) + auf = up: it grows upwards.",
+   "Persian": "bauen (ساختن) + auf = بالا: ساخته می‌شود و بالا می‌آید."
+  },
+  "aufhängen": {
+   "prefix": "auf",
+   "base": "hängen",
+   "English": "hängen (hang) + auf = up: up onto the hook.",
+   "Persian": "hängen (آویزان کردن) + auf = بالا: بالا، روی قلاب."
+  },
+  "aufnehmen": {
+   "prefix": "auf",
+   "base": "nehmen",
+   "English": "nehmen (take) + auf = up: the device takes up the sound and keeps it.",
+   "Persian": "nehmen (گرفتن) + auf = بالا: دستگاه صدا را برمی‌دارد و نگه می‌دارد."
+  },
+  "auflegen": {
+   "prefix": "auf",
+   "base": "legen",
+   "English": "legen (lay) + auf = on top: in the old days you laid the receiver back on the phone.",
+   "Persian": "legen (گذاشتن) + auf = روی: قدیم گوشی را روی تلفن می‌گذاشتی."
+  },
+  "aufschließen": {
+   "prefix": "auf",
+   "base": "schließen",
+   "English": "schließen (shut, lock) + auf = open: with the key you turn “locked” into “open”. The opposite of abschließen.",
+   "Persian": "schließen (بستن) + auf = باز: با کلید، «بسته» را به «باز» تبدیل می‌کنی. برعکسِ abschließen."
+  },
+  "auffallen": {
+   "prefix": "auf",
+   "base": "fallen",
+   "English": "fallen (fall) + auf: it falls on your eye. The person who notices is in the dative.",
+   "Persian": "fallen (افتادن) + auf: چشمت به آن می‌افتد. کسی که متوجه می‌شود داتیو است."
+  },
+  "abschließen": {
+   "prefix": "ab",
+   "base": "schließen",
+   "English": "schließen (shut) + ab = cut off: the door is shut off from outside. Also: you shut off a course of study, so it's done.",
+   "Persian": "schließen (بستن) + ab = جدا شدن: در بسته می‌شود و از بیرون جدا. دوره‌ی تحصیل را هم می‌بندی، یعنی تمامش می‌کنی."
+  },
+  "abfliegen": {
+   "prefix": "ab",
+   "base": "fliegen",
+   "English": "fliegen (fly) + ab = away from: the plane leaves the ground and the place.",
+   "Persian": "fliegen (پرواز کردن) + ab = دور از: هواپیما از زمین و از آن‌جا جدا می‌شود."
+  },
+  "ablehnen": {
+   "prefix": "ab",
+   "base": "lehnen",
+   "English": "lehnen (lean) + ab = away from: you lean away from it. The opposite of annehmen.",
+   "Persian": "lehnen (تکیه دادن) + ab = دور از: خودت را از آن کنار می‌کشی. برعکسِ annehmen."
+  },
+  "abbrechen": {
+   "prefix": "ab",
+   "base": "brechen",
+   "English": "brechen (break) + ab = off: it's broken off before the end.",
+   "Persian": "brechen (شکستن) + ab = کنده شدن: قبل از پایان می‌شکند و کنده می‌شود."
+  },
+  "abtrocknen": {
+   "prefix": "ab",
+   "base": "trocknen",
+   "English": "trocknen (dry) + ab = off: you wipe the water off.",
+   "Persian": "trocknen (خشک کردن) + ab = کندن: آب را از روی آن پاک می‌کنی."
+  },
+  "abheben": {
+   "prefix": "ab",
+   "base": "heben",
+   "English": "heben (lift) + ab = off, away: you lift money off your account; a plane lifts off the ground.",
+   "Persian": "heben (بلند کردن) + ab = کنده شدن: پول را از حساب برمی‌داری؛ هواپیما هم از زمین کنده می‌شود."
+  },
+  "abstellen": {
+   "prefix": "ab",
+   "base": "stellen",
+   "English": "stellen (put) + ab = away from you: you put it down and leave it.",
+   "Persian": "stellen (گذاشتن) + ab = دور از خودت: زمینش می‌گذاری و رهایش می‌کنی."
+  },
+  "abhängen": {
+   "prefix": "ab",
+   "base": "hängen",
+   "English": "hängen (hang) + ab: it hangs from something else, so that decides. With von + dative.",
+   "Persian": "hängen (آویزان بودن) + ab: از چیز دیگری آویزان است، پس آن تعیین می‌کند. با von + داتیو."
+  },
+  "abreisen": {
+   "prefix": "ab",
+   "base": "reisen",
+   "English": "reisen (travel) + ab = away from: your journey takes you away from here.",
+   "Persian": "reisen (سفر کردن) + ab = دور از: سفر تو را از اینجا دور می‌کند."
+  },
+  "eingeben": {
+   "prefix": "ein",
+   "base": "geben",
+   "English": "geben (give) + ein = into: you give it into the computer.",
+   "Persian": "geben (دادن) + ein = به داخل: آن را به داخل کامپیوتر می‌دهی."
+  },
+  "einzahlen": {
+   "prefix": "ein",
+   "base": "zahlen",
+   "English": "zahlen (pay) + ein = into: the money goes into the account. The opposite of abheben.",
+   "Persian": "zahlen (پرداختن) + ein = به داخل: پول به داخل حساب می‌رود. برعکسِ abheben."
+  },
+  "einstellen": {
+   "prefix": "ein",
+   "base": "stellen",
+   "English": "stellen (put) + ein = into: you put a person into the firm, or a device into the right setting.",
+   "Persian": "stellen (گذاشتن) + ein = به داخل: کسی را به داخل شرکت می‌آوری، یا دستگاه را روی حالت درست می‌گذاری."
+  },
+  "einrichten": {
+   "prefix": "ein",
+   "base": "richten",
+   "English": "richten (set up) + ein = into: you put everything in its place inside.",
+   "Persian": "richten (تنظیم کردن) + ein = به داخل: همه‌چیز را داخل خانه سر جایش می‌گذاری."
+  },
+  "einfallen": {
+   "prefix": "ein",
+   "base": "fallen",
+   "English": "fallen (fall) + ein = into: the idea falls into your head. The person is in the dative.",
+   "Persian": "fallen (افتادن) + ein = به داخل: فکر به داخل سرت می‌افتد. شخص داتیو است."
+  },
+  "mitteilen": {
+   "prefix": "mit",
+   "base": "teilen",
+   "English": "teilen (share) + mit = with: you share the news with someone.",
+   "Persian": "teilen (تقسیم کردن) + mit = همراه: خبر را با کسی تقسیم می‌کنی."
+  },
+  "mitspielen": {
+   "prefix": "mit",
+   "base": "spielen",
+   "English": "spielen (play) + mit = with: you play along with the others.",
+   "Persian": "spielen (بازی کردن) + mit = همراه: همراه بقیه بازی می‌کنی."
+  },
+  "vorkommen": {
+   "prefix": "vor",
+   "base": "kommen",
+   "English": "kommen (come) + vor = in front: it comes up in front of you now and then.",
+   "Persian": "kommen (آمدن) + vor = جلو: گاهی جلویت پیش می‌آید. دقیقاً «پیش آمدن» فارسی."
+  },
+  "vorziehen": {
+   "prefix": "vor",
+   "base": "ziehen",
+   "English": "ziehen (pull) + vor = to the front: you pull one thing in front of the others.",
+   "Persian": "ziehen (کشیدن) + vor = جلو: یکی را جلوتر از بقیه می‌کشی."
+  },
+  "nachholen": {
+   "prefix": "nach",
+   "base": "holen",
+   "English": "holen (fetch) + nach = after: you fetch afterwards what you missed.",
+   "Persian": "holen (آوردن) + nach = بعد از: چیزی را که جا مانده بعداً می‌آوری."
+  },
+  "nachschlagen": {
+   "prefix": "nach",
+   "base": "schlagen",
+   "English": "schlagen (hit, flip) + nach = after: you go after a word and flip the book open.",
+   "Persian": "schlagen (زدن) + nach = دنبال: دنبال یک کلمه می‌روی و کتاب را ورق می‌زنی."
+  },
+  "zurückgehen": {
+   "prefix": "zurück",
+   "base": "gehen",
+   "English": "gehen + zurück = back.",
+   "Persian": "gehen (رفتن) + zurück = برگشت."
+  },
+  "zurückzahlen": {
+   "prefix": "zurück",
+   "base": "zahlen",
+   "English": "zahlen (pay) + zurück = back: the money goes back to its owner.",
+   "Persian": "zahlen (پرداختن) + zurück = برگشت: پول به صاحبش برمی‌گردد."
+  },
+  "weglaufen": {
+   "prefix": "weg",
+   "base": "laufen",
+   "English": "laufen (run) + weg = away.",
+   "Persian": "laufen (دویدن) + weg = دور: می‌دود و دور می‌شود."
+  },
+  "wegfahren": {
+   "prefix": "weg",
+   "base": "fahren",
+   "English": "fahren (drive, go) + weg = away.",
+   "Persian": "fahren (راندن) + weg = دور: سوار می‌شوی و دور می‌شوی."
+  },
+  "loslassen": {
+   "prefix": "los",
+   "base": "lassen",
+   "English": "lassen (let) + los = loose: you let it be loose.",
+   "Persian": "lassen (گذاشتن) + los = رها: می‌گذاری آزاد شود."
+  },
+  "umtauschen": {
+   "prefix": "um",
+   "base": "tauschen",
+   "English": "tauschen (swap) + um = a change: one thing for another.",
+   "Persian": "tauschen (تعویض کردن) + um = عوض شدن: یکی را با دیگری عوض می‌کنی."
+  },
+  "umsehen": {
+   "prefix": "um",
+   "base": "sehen",
+   "English": "sehen (see) + um = around: your eyes go round the room.",
+   "Persian": "sehen (دیدن) + um = دور: چشمت دور اتاق می‌چرخد."
+  },
+  "umfallen": {
+   "prefix": "um",
+   "base": "fallen",
+   "English": "fallen (fall) + um = over: what stood upright tips over.",
+   "Persian": "fallen (افتادن) + um = این‌رو به آن‌رو: چیزی که ایستاده بود، چپه می‌شود."
+  },
+  "zusammenpassen": {
+   "prefix": "zusammen",
+   "base": "passen",
+   "English": "passen (fit) + zusammen = together.",
+   "Persian": "passen (جور بودن) + zusammen = با هم: با هم جورند."
+  },
+  "zulassen": {
+   "prefix": "zu",
+   "base": "lassen",
+   "English": "lassen (let) + zu = towards: you let it come to you. Or, with zu = shut: you leave it shut.",
+   "Persian": "lassen (گذاشتن) + zu = به سوی: می‌گذاری به سمتت بیاید. یا با zu = بسته: بسته می‌گذاری‌اش."
+  },
+  "zusagen": {
+   "prefix": "zu",
+   "base": "sagen",
+   "English": "sagen (say) + zu = towards: you say yes towards someone. The opposite of absagen.",
+   "Persian": "sagen (گفتن) + zu = رو به سوی: رو به کسی «بله» می‌گویی. برعکسِ absagen."
+  },
+  "weitergehen": {
+   "prefix": "weiter",
+   "base": "gehen",
+   "English": "gehen + weiter = on, further.",
+   "Persian": "gehen (رفتن) + weiter = جلوتر: نمی‌ایستی و می‌روی."
+  },
+  "hinlegen": {
+   "prefix": "hin",
+   "base": "legen",
+   "English": "legen (lay) + hin: you lay yourself down at a place.",
+   "Persian": "legen (خواباندن) + hin: خودت را به جایی می‌بری و می‌خوابانی."
+  },
+  "rausbringen": {
+   "prefix": "raus",
+   "base": "bringen",
+   "English": "bringen (bring) + raus = out.",
+   "Persian": "bringen (آوردن، بردن) + raus = بیرون."
+  },
+  "festlegen": {
+   "prefix": "fest",
+   "base": "legen",
+   "English": "legen (lay) + fest = firm: you lay it down so it can't move.",
+   "Persian": "legen (گذاشتن) + fest = ثابت: جایی می‌گذاری‌اش که دیگر تکان نخورد."
+  },
+  "durchführen": {
+   "prefix": "durch",
+   "base": "führen",
+   "English": "führen (lead) + durch = through: you lead it through from beginning to end.",
+   "Persian": "führen (هدایت کردن) + durch = از میان: کار را از اول تا آخر پیش می‌بری."
   }
  }
 }
