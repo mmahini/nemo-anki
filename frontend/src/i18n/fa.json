@@ -38,11 +38,6 @@
   "home": {
     "greeting": "سلام، {{name}} 👋",
     "greetingNoName": "خوش آمدی 👋",
-    "booksTitle": "کتاب‌ها",
-    "booksBody": "PDF کتاب درسی را آپلود کن و واژگان هر درس را از آن بیرون بکش.",
-    "reelsTitle": "ریلز",
-    "reelsNew": "{{count}} جدید",
-    "reelsBody": "ویدئوهای کوتاه از مدرس‌های زبان، متناسب با زبان‌های تو.",
     "continueTitle": "ادامه بده",
     "startTitle": "شروع کن",
     "continueBtn": "ادامه",
@@ -54,9 +49,6 @@
     "dayTitle": "{{date}}: {{count}} کارت",
     "removeBookmark": "برداشتن نشان — حذف {{name}} از خانه",
     "noBookmarks": "دستهٔ نشان‌شده‌ای نداری. از منوی ⋯ هر دسته نشانش کن تا اینجا بماند.",
-    "podcastsTitle": "پادکست‌ها",
-    "podcastsBody": "پادکست آلمانی گوش بده، با متنی که همراه صدا جلو می‌رود.",
-    "podcastsNew": "{{count}} تازه",
     "addFirstTitle": "اولین کارت‌هایت را اضافه کن",
     "addFirstBody": "یک لیست کلمه بچسبان، درسی از یک کتاب بردار، یا دستهٔ انکی‌ات را بیاور. کارت‌ها خودشان ساخته می‌شوند.",
     "addTitle": "کارت جدید اضافه کن",
@@ -64,7 +56,8 @@
     "addBtn": "افزودن کارت",
     "addManual": "یا دستی در {{deck}} بنویس",
     "addManualNoDeck": "یا خودت یک دسته بساز",
-    "exploreTitle": "ببین، گوش کن، بخوان"
+    "learnTopics_one": "{{count}} موضوع",
+    "learnTopics_other": "{{count}} موضوع"
   },
   "studyBuddy": {
     "title": "همراه مطالعه",
