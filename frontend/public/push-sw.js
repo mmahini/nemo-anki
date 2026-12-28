@@ -2,6 +2,13 @@
 // workbox.importScripts) so push notifications work alongside the normal
 // precache/update machinery, without switching to injectManifest mode.
 
+// On the old domain a new version takes over at once instead of waiting for the
+// "update now" button: until it does, the cached app keeps opening there and
+// never sends anyone to anki.nemowise.com (see src/lib/site.ts).
+if (self.location.hostname === "anki.nemoapps.xyz") {
+  self.addEventListener("install", () => self.skipWaiting());
+}
+
 self.addEventListener("push", (event) => {
   let data = {};
   try {
