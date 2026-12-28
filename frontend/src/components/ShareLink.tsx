@@ -22,7 +22,29 @@ async function copyText(text: string, field: HTMLInputElement | null): Promise<b
 }
 
 /**
+ * Copy a link that may still be on its way. Call it straight from the click:
+ * Safari refuses a copy that only starts once the server has answered.
+ */
+async function copyWhenReady(link: Promise<string>): Promise<boolean> {
+  try {
+    const blob = link.then((text) => new Blob([text], { type: "text/plain" }));
+    await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+    return true;
+  } catch {
+    try {
+      await navigator.clipboard.writeText(await link);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
+/**
  * The owner's side of a share link: copy it, and see who has joined. Shown inside a Modal, for decks and podcast folders alike.
+ *
+ * Whichever link it shows is copied right away, and it says so. Where the browser
+ * won't allow that, it says nothing and there is still the button.
  *
  * A folder has two links, without and with the episodes' text. It asks which one
  * to share, starting at "without" every time.
@@ -46,7 +68,10 @@ export default function ShareLink({
   const [link, setLink] = useState<ShareLinkState | null>(null);
   const [withText, setWithText] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
+  // The link that was copied last: the tick belongs to that one only.
+  const [copiedUrl, setCopiedUrl] = useState("");
+  // The button says so for a moment, then offers to copy again.
+  const [justCopied, setJustCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const field = useRef<HTMLInputElement>(null);
 
@@ -57,12 +82,35 @@ export default function ShareLink({
     onPeople?.(state.people.length);
   }
 
+  function urlOf(state: ShareLinkState | null, text: boolean): string {
+    const token = text ? state?.transcript_token : state?.token;
+    return token ? shareUrl(kind, token) : "";
+  }
+
+  function markCopied(copied: string) {
+    setCopiedUrl(copied);
+    setJustCopied(true);
+  }
+
+  /** Copy the link in `state` as soon as it is there. */
+  function autoCopy(state: Promise<ShareLinkState>, isStale = () => false) {
+    const ready = state.then((l) => {
+      const found = urlOf(l, withText);
+      if (!found) throw new Error("no link");
+      return found;
+    });
+    copyWhenReady(ready).then(async (ok) => {
+      if (ok && !isStale()) markCopied(await ready);
+    });
+  }
+
   // The first time, opening the sheet is what makes the link. One that was
   // turned off (an older version could) stays off until the owner makes a new one.
   useEffect(() => {
     let stale = false;
-    request("GET")
-      .then((l) => (l.token || l.turned_off ? l : request("POST")))
+    const state = request("GET").then((l) => (l.token || l.turned_off ? l : request("POST")));
+    autoCopy(state, () => stale);
+    state
       .then((l) => !stale && show(l))
       .catch((err) => !stale && setError(message(err)));
     return () => {
@@ -73,24 +121,29 @@ export default function ShareLink({
   }, []);
 
   useEffect(() => {
-    if (!copied) return;
-    const id = setTimeout(() => setCopied(false), 3000);
+    if (!justCopied) return;
+    const id = setTimeout(() => setJustCopied(false), 3000);
     return () => clearTimeout(id);
-  }, [copied]);
+  }, [justCopied]);
 
-  const token = withText ? link?.transcript_token : link?.token;
-  const url = token ? shareUrl(kind, token) : "";
+  const url = urlOf(link, withText);
+  const copied = !!url && copiedUrl === url;
 
   async function copy() {
     setError(null);
-    if (await copyText(url, field.current)) setCopied(true);
+    if (await copyText(url, field.current)) markCopied(url);
     else setError(t("shareLink.copyFailed"));
+  }
+
+  function choose(value: boolean) {
+    setWithText(value);
+    const chosen = urlOf(link, value);
+    if (chosen) copyWhenReady(Promise.resolve(chosen)).then((ok) => ok && markCopied(chosen));
   }
 
   async function run(action: () => Promise<ShareLinkState>) {
     setBusy(true);
     setError(null);
-    setCopied(false);
     try {
       show(await action());
     } catch (err) {
@@ -100,7 +153,11 @@ export default function ShareLink({
     }
   }
 
-  const change = (method: ShareLinkMethod) => run(() => request(method));
+  function turnOn() {
+    const state = request("POST");
+    autoCopy(state);
+    run(() => state);
+  }
 
   function remove(email: string) {
     const warning = t(url ? "shareLink.confirmRemoveLinkOn" : "shareLink.confirmRemove", { who: email });
@@ -118,7 +175,7 @@ export default function ShareLink({
       {link?.turned_off ? (
         <>
           <p className="decklink__lede">{t(`shareLink.${kind}Off`)}</p>
-          <button className="btn btn--primary decklink__copy" disabled={busy} onClick={() => change("POST")}>
+          <button className="btn btn--primary decklink__copy" disabled={busy} onClick={turnOn}>
             {t("shareLink.turnOn")}
           </button>
         </>
@@ -134,10 +191,7 @@ export default function ShareLink({
                     type="radio"
                     name="share-transcript"
                     checked={withText === value}
-                    onChange={() => {
-                      setWithText(value);
-                      setCopied(false);
-                    }}
+                    onChange={() => choose(value)}
                   />
                   {t(value ? "podcasts.withTranscript" : "podcasts.withoutTranscript")}
                 </label>
@@ -157,17 +211,17 @@ export default function ShareLink({
               onFocus={(e) => e.currentTarget.select()}
             />
             <button
-              className={`btn btn--primary decklink__copy${copied ? " is-done" : ""}`}
+              className={`btn btn--primary decklink__copy${copied && justCopied ? " is-done" : ""}`}
               disabled={!url || busy}
               onClick={copy}
             >
-              {copied ? t("shareLink.copiedBtn") : t("shareLink.copyBtn")}
+              {copied && justCopied ? t("shareLink.copiedBtn") : t("shareLink.copyBtn")}
             </button>
           </div>
         </>
       )}
       <p className="decklink__status" role="status">
-        {copied && <span className="decklink__ok">✓ {t("shareLink.copied")}</span>}
+        {copied && <span className="decklink__ok">✅ {t("shareLink.copied")}</span>}
       </p>
       {error && <p className="auth__error">{error}</p>}
 

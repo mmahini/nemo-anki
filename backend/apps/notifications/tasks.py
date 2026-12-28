@@ -10,13 +10,13 @@ from pywebpush import WebPushException, webpush
 
 from apps.accounts.models import User
 from apps.notifications.management.commands.poll_telegram_updates import (
-    SUPPORTED_LANGUAGES,
     _edit_message_with_photo,
     _main_menu_keyboard,
     _proposal_caption,
     _proposal_keyboard,
 )
 from apps.notifications.models import PendingTelegramCard
+from apps.notifications.reminder_text import count_words, digest_text, reminder_text
 
 
 # How far past the reminder time a send still goes out (late) instead of
@@ -106,7 +106,7 @@ def check_weekly_digests(now=None):
 
 
 def _weekly_stats(user, since) -> dict:
-    """reviews/retention/leeches for the digest message. `retention` mirrors
+    """words/reviews/retention/leeches for the digest message. `retention` mirrors
     apps.cards.views.StatsOverviewView._range_totals: of the answers on
     cards that were already in the `review` state, the share not rated
     Again (Hard counts as a pass) — None if there were no such answers."""
@@ -116,26 +116,17 @@ def _weekly_stats(user, since) -> dict:
     mature = logs.filter(state_before=CardState.REVIEW).count()
     mature_pass = logs.filter(state_before=CardState.REVIEW, rating__gt=1).count()
     return {
+        "words": count_words(user, since),
         "reviews": logs.count(),
         "retention": round(mature_pass / mature, 4) if mature else None,
         "leeches": Card.objects.filter(deck__user=user, is_leech=True, reverse_of__isnull=True).count(),
     }
 
 
-def _digest_text(stats: dict) -> str:
-    if not stats["reviews"]:
-        return "📊 No reviews this week — your decks are waiting whenever you're ready."
-    retention = f"{round(stats['retention'] * 100)}% retention" if stats["retention"] is not None else "no retention data yet"
-    leech_part = f", {stats['leeches']} card(s) stuck (leeches)" if stats["leeches"] else ""
-    return f"📊 This week: {stats['reviews']} reviews, {retention}{leech_part}."
-
-
-@shared_task
-def send_reminder_push(user_id, local_date_iso):
-    user = User.objects.filter(id=user_id).first()
-    if not user:
-        return
-    payload = json.dumps({"title": "Time to study", "body": "Your daily Nemo Anki reminder."})
+def _send_push(user, title: str, body: str) -> None:
+    """To every browser the user turned notifications on in; forgets the ones
+    that are gone. Clicking it opens the app."""
+    payload = json.dumps({"title": title, "body": body, "url": "/app"})
     for sub in user.push_subscriptions.all():
         try:
             webpush(
@@ -150,6 +141,18 @@ def send_reminder_push(user_id, local_date_iso):
         except WebPushException as e:
             if e.response is not None and e.response.status_code in (404, 410):
                 sub.delete()
+
+
+def _is_digest_day(local_date_iso: str) -> bool:
+    return date.fromisoformat(local_date_iso).weekday() == DIGEST_WEEKDAY
+
+
+@shared_task
+def send_reminder_push(user_id, local_date_iso):
+    user = User.objects.filter(id=user_id).first()
+    if not user:
+        return
+    _send_push(user, *reminder_text(user, digest_day=_is_digest_day(local_date_iso)))
     User.objects.filter(id=user_id).update(study_reminder_last_sent=local_date_iso)
 
 
@@ -242,14 +245,7 @@ def send_reminder_telegram(user_id, local_date_iso):
     user = User.objects.filter(id=user_id).select_related("telegram_link").first()
     if not user or not (hasattr(user, "telegram_link") and user.telegram_link.chat_id):
         return
-    language = user.telegram_link.default_language
-    if language in SUPPORTED_LANGUAGES:
-        text = f"⏰ Time to study — ready to review some {SUPPORTED_LANGUAGES[language]}?"
-    else:
-        text = (
-            "⏰ Time to study — your daily Nemo Anki reminder. "
-            "Set your language with /lang de or /lang en to get more from these reminders."
-        )
+    text = "\n".join(reminder_text(user, digest_day=_is_digest_day(local_date_iso)))
     requests.post(
         f"https://api.telegram.org/bot{settings.TELEGRAM_BOT_TOKEN}/sendMessage",
         json={
@@ -268,22 +264,7 @@ def send_digest_push(user_id, local_date_iso):
     if not user:
         return
     since = date.fromisoformat(local_date_iso) - timedelta(days=7)
-    text = _digest_text(_weekly_stats(user, since))
-    payload = json.dumps({"title": "Your week in review", "body": text})
-    for sub in user.push_subscriptions.all():
-        try:
-            webpush(
-                subscription_info={
-                    "endpoint": sub.endpoint,
-                    "keys": {"p256dh": sub.p256dh, "auth": sub.auth},
-                },
-                data=payload,
-                vapid_private_key=settings.VAPID_PRIVATE_KEY,
-                vapid_claims={"sub": f"mailto:{settings.VAPID_SUBJECT_EMAIL}"},
-            )
-        except WebPushException as e:
-            if e.response is not None and e.response.status_code in (404, 410):
-                sub.delete()
+    _send_push(user, *digest_text(user, _weekly_stats(user, since)))
     User.objects.filter(id=user_id).update(study_digest_last_sent=local_date_iso)
 
 
@@ -293,7 +274,7 @@ def send_digest_telegram(user_id, local_date_iso):
     if not user or not (hasattr(user, "telegram_link") and user.telegram_link.chat_id):
         return
     since = date.fromisoformat(local_date_iso) - timedelta(days=7)
-    text = _digest_text(_weekly_stats(user, since))
+    text = "\n".join(digest_text(user, _weekly_stats(user, since)))
     requests.post(
         f"https://api.telegram.org/bot{settings.TELEGRAM_BOT_TOKEN}/sendMessage",
         json={
@@ -315,21 +296,7 @@ def send_buddy_nudge_push(user_id, message):
     user = User.objects.filter(id=user_id).first()
     if not user:
         return
-    payload = json.dumps({"title": "Your study buddy says hi", "body": message})
-    for sub in user.push_subscriptions.all():
-        try:
-            webpush(
-                subscription_info={
-                    "endpoint": sub.endpoint,
-                    "keys": {"p256dh": sub.p256dh, "auth": sub.auth},
-                },
-                data=payload,
-                vapid_private_key=settings.VAPID_PRIVATE_KEY,
-                vapid_claims={"sub": f"mailto:{settings.VAPID_SUBJECT_EMAIL}"},
-            )
-        except WebPushException as e:
-            if e.response is not None and e.response.status_code in (404, 410):
-                sub.delete()
+    _send_push(user, "Your study buddy says hi", message)
 
 
 @shared_task
