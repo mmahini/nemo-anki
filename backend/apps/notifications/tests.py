@@ -9,6 +9,7 @@ from django.utils import timezone
 from pywebpush import WebPushException
 from rest_framework.test import APITestCase
 
+from apps.accounts.languages import UI_LANGUAGES
 from apps.cards.models import Card, CardState, ReviewLog
 from apps.decks.models import Deck, DeckConfig
 
@@ -18,8 +19,8 @@ from .management.commands.poll_telegram_updates import (
     process_telegram_update,
 )
 from .models import PendingTelegramCard, PushSubscription, TelegramLink, TelegramPollerState
+from .reminder_text import DIGESTS, REMINDERS, digest_text, reminder_text
 from .tasks import (
-    _digest_text,
     _weekly_stats,
     check_study_reminders,
     check_weekly_digests,
@@ -268,8 +269,8 @@ class WeeklyStatsTests(APITestCase):
 
     def test_no_reviews_returns_none_retention(self):
         stats = _weekly_stats(self.user, self.since)
-        self.assertEqual(stats, {"reviews": 0, "retention": None, "leeches": 0})
-        self.assertIn("No reviews", _digest_text(stats))
+        self.assertEqual(stats, {"words": 0, "reviews": 0, "retention": None, "leeches": 0})
+        self.assertIn("quiet week", digest_text(self.user, stats)[1])
 
     def test_counts_reviews_and_computes_retention(self):
         self._log(rating=3, state_before=CardState.REVIEW)  # pass
@@ -278,8 +279,9 @@ class WeeklyStatsTests(APITestCase):
         stats = _weekly_stats(self.user, self.since)
         self.assertEqual(stats["reviews"], 3)
         self.assertEqual(stats["retention"], 0.5)
-        text = _digest_text(stats)
-        self.assertIn("3 reviews", text)
+        self.assertEqual(stats["words"], 1)
+        text = digest_text(self.user, stats)[1]
+        self.assertIn("Words: 1 · Reviews: 3", text)
         self.assertIn("50%", text)
 
     def test_counts_leeches(self):
@@ -288,7 +290,7 @@ class WeeklyStatsTests(APITestCase):
         self._log(rating=3, state_before=CardState.REVIEW)
         stats = _weekly_stats(self.user, self.since)
         self.assertEqual(stats["leeches"], 1)
-        self.assertIn("stuck", _digest_text(stats))
+        self.assertIn("Tricky cards: 1", digest_text(self.user, stats)[1])
 
     def test_no_reviews_omits_leech_mention(self):
         # A quiet week — even with a leech sitting around, lead with "come
@@ -297,7 +299,7 @@ class WeeklyStatsTests(APITestCase):
         self.card.save(update_fields=["is_leech"])
         stats = _weekly_stats(self.user, self.since)
         self.assertEqual(stats["reviews"], 0)
-        self.assertNotIn("stuck", _digest_text(stats))
+        self.assertNotIn("Tricky", digest_text(self.user, stats)[1])
 
 
 class SendReminderPushTests(APITestCase):
@@ -494,19 +496,106 @@ class SendReminderTelegramTests(APITestCase):
         self.assertIn("❓ Help", button_texts)
 
     @patch("apps.notifications.tasks.requests.post")
-    def test_mentions_selected_language_when_set(self, mock_post):
-        self.user.telegram_link.default_language = "de"
-        self.user.telegram_link.save(update_fields=["default_language"])
+    def test_speaks_the_interface_language(self, mock_post):
+        self.user.ui_language = "fa"
+        self.user.save(update_fields=["ui_language"])
         send_reminder_telegram(self.user.id, "2026-08-01")
-        _, kwargs = mock_post.call_args
-        self.assertIn("German", kwargs["json"]["text"])
-        self.assertNotIn("/lang", kwargs["json"]["text"])
+        title, body = REMINDERS["fa"]["fresh"][0]
+        self.assertEqual(mock_post.call_args.kwargs["json"]["text"], f"{title}\n{body}")
 
-    @patch("apps.notifications.tasks.requests.post")
-    def test_prompts_for_lang_when_no_default_language(self, mock_post):
-        send_reminder_telegram(self.user.id, "2026-08-01")
-        _, kwargs = mock_post.call_args
-        self.assertIn("/lang", kwargs["json"]["text"])
+
+class ReminderTextTests(APITestCase):
+    """What the daily reminder says, for different ways of having studied."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(email="learner@example.com")
+        self.deck = Deck.objects.create(
+            user=self.user, name="German", config=DeckConfig.objects.create(user=self.user)
+        )
+        self.now = datetime(2026, 8, 20, 12, 0, tzinfo=dt_timezone.utc)
+
+    def _study(self, days_ago, words=1):
+        cards = Card.objects.bulk_create(Card(deck=self.deck, front=f"w{days_ago}-{i}") for i in range(words))
+        ReviewLog.objects.bulk_create(
+            ReviewLog(card=c, user=self.user, rating=3, state_before="new", state_after="review", prev_snapshot={})
+            for c in cards
+        )
+        ReviewLog.objects.filter(card__in=cards).update(reviewed_at=self.now - timedelta(days=days_ago))
+        return cards
+
+    def _on(self, days_later=0, **kwargs):
+        with patch("django.utils.timezone.now", return_value=self.now + timedelta(days=days_later)):
+            return reminder_text(self.user, **kwargs)
+
+    def _kind(self, days_later=0, **kwargs):
+        """Which kind of text it was, by its fixed parts."""
+        title, body = self._on(days_later, **kwargs)
+        for kind, texts in REMINDERS["en"].items():
+            for t, b in texts:
+                if title.startswith(t.split("{")[0]) and title.endswith(t.split("}")[-1]) and body[:12] == b[:12]:
+                    return kind
+        self.fail(f"unknown text: {title} / {body}")
+
+    def test_every_language_has_every_text(self):
+        self.assertEqual(set(REMINDERS), set(UI_LANGUAGES))
+        self.assertEqual(set(DIGESTS), set(UI_LANGUAGES))
+        shape = {kind: len(texts) for kind, texts in REMINDERS["en"].items()}
+        numbers = dict(today=5, streak=5, next=6, week=5, month=5)
+        for language, kinds in REMINDERS.items():
+            self.assertEqual({k: len(v) for k, v in kinds.items()}, shape, language)
+            self.assertEqual(set(DIGESTS[language]), set(DIGESTS["en"]), language)
+            for title, body in (pair for texts in kinds.values() for pair in texts):
+                # Phones cut longer ones off.
+                self.assertLessEqual(len(title.format(**numbers)), 48, title)
+                self.assertLessEqual(len(body.format(**numbers)), 110, body)
+
+    def test_never_studied(self):
+        self.assertEqual(self._kind(), "fresh")
+
+    def test_already_studied_today(self):
+        self._study(0, words=3)
+        self.assertIn("3 reviews today", self._on()[0])
+
+    def test_running_streak(self):
+        for day in (1, 2, 3):
+            self._study(day)
+        self.assertEqual(self._kind(), "streak")
+        self.assertIn("3", " ".join(self._on()))
+
+    def test_missed_yesterday_puts_the_streak_first(self):
+        for day in (2, 3, 4):
+            self._study(day, words=20)
+        self.assertEqual(self._kind(), "frozen")
+        self.assertIn("3-day streak", self._on()[0])
+
+    def test_streak_week_and_month_take_turns(self):
+        self._study(15, words=30)
+        for day in (1, 2):
+            self._study(day, words=10)
+        texts = set()
+        kinds = set()
+        for day in range(3):
+            # Keep yesterday studied as the days go by.
+            if day:
+                self._study(-day + 1)
+            kinds.add(self._kind(day))
+            texts.add(self._on(day))
+        self.assertEqual(kinds, {"streak", "week", "month"})
+        self.assertEqual(len(texts), 3)
+
+    def test_week_is_left_to_the_summary_on_its_day(self):
+        self._study(1, words=12)
+        self.assertEqual(self._kind(), "week")
+        self.assertEqual(self._kind(digest_day=True), "nudge")
+
+    def test_away_for_long(self):
+        self._study(200, words=30)
+        self.assertEqual(self._kind(), "comeback")
+
+    def test_two_directions_of_a_card_are_one_word(self):
+        cards = self._study(1, words=12)
+        Card.objects.filter(pk=cards[1].pk).update(reverse_of=cards[0])
+        self.assertIn("11 words", self._on()[0])
 
 
 @override_settings(TELEGRAM_BOT_TOKEN="test-token")
@@ -530,7 +619,7 @@ class SendDigestTelegramTests(APITestCase):
         args, kwargs = mock_post.call_args
         self.assertIn("test-token", args[0])
         self.assertEqual(kwargs["json"]["chat_id"], 999)
-        self.assertIn("This week: 1 reviews, 100% retention", kwargs["json"]["text"])
+        self.assertIn("Reviews: 1 · Remembered: 100%", kwargs["json"]["text"])
         self.assertIn("reply_markup", kwargs["json"])
         self.user.refresh_from_db()
         self.assertEqual(self.user.study_digest_last_sent, date(2026, 8, 3))
