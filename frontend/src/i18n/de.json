@@ -479,7 +479,7 @@
     "mnemonicShowTitle": "Merkhilfe zeigen",
     "customReview": "Eigene Wiederholung",
     "customReviewHint": "Ausgewählte Karten dieses Decks durchgehen, ohne ihre Termine zu ändern",
-    "newLimit": "Aus diesem Deck kommen höchstens {{max}} neue Karten pro Tag.",
+    "newLimit": "{{language}}: höchstens {{max}} neue Karten pro Tag, aus allen deinen Decks zusammen.",
     "changeLimit": "Tageslimit ändern"
   },
   "activity": {
@@ -950,14 +950,11 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "dailyLimitsTitle": "Tägliche Lernlimits pro Deck",
     "help": {
       "reviews": "Wiederholungen pro Tag: So viele Karten umfasst deine Lernrunde an einem Tag. Neue Karten zählen mit.",
       "newMax": "Neue Karten (max.): Höchstens so viele neue Karten kommen pro Tag dazu.",
       "newMin": "Neue Karten (min.): So viele Plätze sind zuerst für neue Karten reserviert. Sie kommen also immer dran, auch wenn viele Wiederholungen fällig sind.",
-      "subdecks": "Wenn du ein Deck lernst, gelten seine Limits auch für seine Unterdecks.",
-      "language": "Diese Limits gelten gemeinsam für alle deine Decks, deren Karten in dieser Sprache sind (die Sprache auf der Vorderseite der Karte).",
-      "languageStricter": "Die Limits der einzelnen Decks gelten weiterhin, es zählt also immer das strengere. Für die Mindestzahl neuer Karten einer Sprache ist in der Tagesrunde immer Platz."
+      "language": "Jede Sprache hat ein gemeinsames Tageslimit für alle deine Decks mit Karten in dieser Sprache (die Sprache auf der Vorderseite der Karte). Einzelne Decks haben keine eigenen Limits."
     },
     "reviewsPerDay": "Wiederholungen pro Tag",
     "newMin": "Neue Karten (min.)",
@@ -965,29 +962,26 @@
     "saving": "Wird gespeichert…",
     "saved": "Gespeichert.",
     "saveFailed": "Das Speichern hat nicht geklappt. Versuch es noch einmal.",
-    "noDecks": "Du hast noch keine Decks.",
     "error": {
       "minOverMax": "Das Minimum darf nicht größer als das Maximum sein.",
       "minOverReviews": "Das Minimum darf nicht größer als die Zahl der Wiederholungen pro Tag sein.",
       "range": "Gib ganze Zahlen von 0 bis {{max}} ein."
     },
     "languageLimitsTitle": "Tägliche Limits pro Sprache",
-    "noLimit": "Kein Limit",
-    "languageLimited": "Mit Limit",
     "cardCount_one": "{{count}} Karte",
-    "cardCount_other": "{{count}} Karten"
+    "cardCount_other": "{{count}} Karten",
+    "noLanguage": "Karten ohne Sprache",
+    "noLanguages": "Sobald du Karten hast oder eine Lernsprache auswählst, stehen ihre Tageslimits hier."
   },
   "dailyLimits": {
     "title": "Wie viel pro Tag?",
-    "lede": "Wähl aus, wie viel du jeden Tag lernen möchtest. Die Zahlen gelten für jedes Deck einzeln, und du kannst sie jederzeit in den Einstellungen ändern.",
+    "lede": "Wähl aus, wie viel du jeden Tag lernen möchtest. Die Zahlen gelten für eine ganze Sprache, also für alle ihre Decks zusammen, und du kannst sie jederzeit in den Einstellungen ändern.",
     "newLabel": "Neue Wörter pro Tag",
     "newHint": "Karten, die du zum ersten Mal siehst.",
     "totalLabel": "Karten pro Tag insgesamt",
     "totalHint": "Neue Wörter plus Wiederholungen von früheren. Jedes neue Wort kommt ein paar Mal wieder. Nimm hier also eine viel höhere Zahl als oben.",
     "recommended": "empfohlen",
-    "notNow": "Jetzt nicht",
-    "settingsTitle": "Dein Tagespensum",
-    "settingsHelp": "Gilt für jedes deiner Decks, auch für neue. Decks, für die du weiter unten eigene Limits festgelegt hast, behalten diese."
+    "notNow": "Jetzt nicht"
   },
   "learn": {
     "title": "Lernen",

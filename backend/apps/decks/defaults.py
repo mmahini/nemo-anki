@@ -72,12 +72,8 @@ _NAMES = {
 }
 
 
-# The config every deck starts on; other places look it up by this name too.
-DEFAULT_CONFIG_NAME = "Default"
-
-
 def default_config(user) -> DeckConfig:
-    cfg, _ = DeckConfig.objects.get_or_create(user=user, name=DEFAULT_CONFIG_NAME)
+    cfg, _ = DeckConfig.objects.get_or_create(user=user, name="Default")
     return cfg
 
 

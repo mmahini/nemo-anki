@@ -12,7 +12,7 @@ class DeckAdmin(admin.ModelAdmin):
 
 @admin.register(DeckConfig)
 class DeckConfigAdmin(admin.ModelAdmin):
-    list_display = ("name", "user", "new_per_day", "reviews_per_day", "starting_ease")
+    list_display = ("name", "user", "starting_ease")
     search_fields = ("name", "user__email")
 
 

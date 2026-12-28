@@ -14,7 +14,7 @@ function Choices({
   onPick,
 }: {
   label: string;
-  hint: string;
+  hint?: string;
   choices: readonly number[];
   value: number;
   recommended: number;
@@ -26,7 +26,7 @@ function Choices({
   return (
     <fieldset className="langpick__group">
       <legend className="langpick__legend">{label}</legend>
-      <p className="langpick__hint">{hint}</p>
+      {hint && <p className="langpick__hint">{hint}</p>}
       <div className="langpick__chips">
         {all.map((n) => (
           <button
@@ -45,13 +45,14 @@ function Choices({
   );
 }
 
-/** How much to study a day: new words, and cards in all. Shared by onboarding,
- * the one-time question and Settings. */
+/** How much to study a day in one language: new words, and cards in all. */
 export default function DailyLimitsPicker({
   value,
+  hints = true,
   onChange,
 }: {
   value: DailyLimits;
+  hints?: boolean;
   onChange: (next: DailyLimits) => void;
 }) {
   const { t } = useTranslation();
@@ -68,7 +69,7 @@ export default function DailyLimitsPicker({
     <div className="langpick">
       <Choices
         label={t("dailyLimits.newLabel")}
-        hint={t("dailyLimits.newHint")}
+        hint={hints ? t("dailyLimits.newHint") : undefined}
         choices={NEW_PER_DAY_CHOICES}
         value={value.new_per_day}
         recommended={RECOMMENDED_NEW}
@@ -76,7 +77,7 @@ export default function DailyLimitsPicker({
       />
       <Choices
         label={t("dailyLimits.totalLabel")}
-        hint={t("dailyLimits.totalHint")}
+        hint={hints ? t("dailyLimits.totalHint") : undefined}
         choices={REVIEWS_PER_DAY_CHOICES.filter((n) => n >= value.new_per_day)}
         value={value.reviews_per_day}
         recommended={recommendedReviews(value.new_per_day)}

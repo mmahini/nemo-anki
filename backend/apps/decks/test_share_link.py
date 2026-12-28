@@ -20,7 +20,7 @@ from apps.cards.models import (
 )
 
 from . import mirrors
-from .models import Deck, DeckConfig, DeckShareLink
+from .models import Deck, DeckConfig, DeckShareLink, LanguageLimit
 
 User = get_user_model()
 
@@ -254,10 +254,11 @@ class ViewerStudyTests(ShareLinkCase):
             f"/api/custom-reviews/{res.data['id']}/answer/", {"card": card, "rating": 3}
         )
         self.assertEqual(res.data["knew"], 1)
-        res = self.as_viewer.put(f"/api/decks/{self.copy.id}/limits/", {"new_per_day": 1}, format="json")
+        # The viewer's own limits hold on the copy, and stay theirs.
+        lang = self.copy.language or "none"
+        res = self.as_viewer.put(f"/api/language-limits/{lang}/", {"new_per_day": 1}, format="json")
         self.assertEqual(res.status_code, 200)
-        self.deck.config.refresh_from_db()
-        self.assertEqual(self.deck.config.new_per_day, 20)
+        self.assertFalse(LanguageLimit.objects.exclude(user=self.copy.user).exists())
         self.assertEqual(len(self.as_viewer.get(f"/api/decks/{self.copy.id}/study/").data), 1)
         res = self.as_viewer.patch(f"/api/decks/{self.copy.id}/", {"bookmarked": True}, format="json")
         self.assertTrue(res.data["bookmarked"])

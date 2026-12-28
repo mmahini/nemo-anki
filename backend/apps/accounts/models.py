@@ -81,7 +81,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     onboarded_at = models.DateTimeField(null=True, blank=True)
     # When the user chose their daily study limits, or was asked and kept what
     # they had. Null means "still to be asked", which the app does once. The
-    # limits themselves are on their Default DeckConfig (apps.decks.defaults).
+    # limits themselves are per language (apps.decks.models.LanguageLimit).
     daily_limits_asked_at = models.DateTimeField(null=True, blank=True)
     # Permission to send usage events to the analytics service (core.cdp and the
     # browser pixel). Null means "not asked yet" and counts as no: nothing is

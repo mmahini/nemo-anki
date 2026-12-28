@@ -1,6 +1,8 @@
 from rest_framework import serializers
 
-from .models import Deck, DeckConfig
+from apps.cards.queue import NO_LANGUAGE
+
+from .models import Deck, DeckConfig, LanguageLimit
 
 
 class DeckConfigSerializer(serializers.ModelSerializer):
@@ -10,12 +12,12 @@ class DeckConfigSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "created_at"]
 
 
-REVIEWS_PER_DAY_CHOICES = [25, 50, 75, 100, 150, 200, 350, 500]
+REVIEWS_PER_DAY_CHOICES = [25, 50, 75, 100, 150, 200, 250, 350, 500]
 MAX_NEW_PER_DAY = 500
 
 
-class DeckLimitsSerializer(serializers.Serializer):
-    """A deck's daily study limits (stored on its DeckConfig)."""
+class LanguageLimitSerializer(serializers.Serializer):
+    """A language's daily study limits (see LanguageLimit)."""
 
     reviews_per_day = serializers.ChoiceField(choices=REVIEWS_PER_DAY_CHOICES)
     new_min_per_day = serializers.IntegerField(min_value=0, max_value=MAX_NEW_PER_DAY)
@@ -34,13 +36,6 @@ class DeckLimitsSerializer(serializers.Serializer):
         return attrs
 
 
-class DailyLimitsSerializer(serializers.Serializer):
-    """The two numbers a user picks for all their decks at once."""
-
-    new_per_day = serializers.IntegerField(min_value=0, max_value=MAX_NEW_PER_DAY)
-    reviews_per_day = serializers.ChoiceField(choices=REVIEWS_PER_DAY_CHOICES)
-
-
 class DeckSerializer(serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
     # Study counts injected by the view (avoids N+1 in the serializer).
@@ -51,6 +46,7 @@ class DeckSerializer(serializers.ModelSerializer):
     orphaned = serializers.SerializerMethodField()
     shared_with = serializers.SerializerMethodField()
     card_count = serializers.SerializerMethodField()
+    # The daily limits of the language the deck is in, injected with the counts.
     limits = serializers.SerializerMethodField()
     # Listed on Home. Writable: true pins the deck, false removes it for good
     # (DeckDetailView hands the change to apps.decks.bookmarks).
@@ -115,11 +111,9 @@ class DeckSerializer(serializers.ModelSerializer):
         return []
 
     def get_limits(self, obj) -> dict:
-        cfg = obj.config
-        return {
-            "reviews_per_day": cfg.reviews_per_day,
-            "new_min_per_day": cfg.new_min_per_day,
-            "new_per_day": cfg.new_per_day,
+        return getattr(obj, "_limits", None) or {
+            "language": obj.language or NO_LANGUAGE,
+            **LanguageLimit().as_dict(),
         }
 
     def get_card_count(self, obj) -> int:
