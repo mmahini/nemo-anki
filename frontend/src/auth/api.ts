@@ -209,6 +209,9 @@ export type AuthUser = {
   subscription: SubscriptionSummary;
   /** Has the welcome flow been completed? False routes into /welcome. */
   onboarded: boolean;
+  /** Asked how much they want to study a day? False asks once — see
+   * components/DailyLimitsPrompt.tsx. */
+  daily_limits_asked: boolean;
   /** Django admin access — gates the "enable support alerts" push opt-in. */
   is_staff: boolean;
   /** This user's own invite code — the `?ref=` value in links they share. */
@@ -314,6 +317,10 @@ export type DeckCounts = {
  * daily round, new cards included; `new_min_per_day` of its slots are kept for
  * new cards; `new_per_day` caps new cards per day. */
 export type DeckLimits = { reviews_per_day: number; new_min_per_day: number; new_per_day: number };
+
+/** How much the user wants to study a day, for every deck without limits of its
+ * own. Each deck counts separately. */
+export type DailyLimits = Pick<DeckLimits, "new_per_day" | "reviews_per_day">;
 
 export const REVIEWS_PER_DAY_CHOICES = [25, 50, 75, 100, 150, 200, 350, 500] as const;
 export const MAX_NEW_PER_DAY = 500;
@@ -459,6 +466,7 @@ export function updateMe(
       | "ui_language"
       | "learning_languages"
       | "known_languages"
+      | "daily_limits_asked"
       | "onboarded"
       | "study_reminder_time"
       | "study_reminder_timezone"
@@ -520,6 +528,14 @@ export function updateDeck(
  * preset first if it shares one, so other decks never change with it. */
 export function updateDeckLimits(id: number, limits: DeckLimits): Promise<Deck> {
   return jsonRequest<Deck>(`/api/decks/${id}/limits/`, { method: "PUT", body: JSON.stringify(limits) });
+}
+
+export function fetchDailyLimits(): Promise<DailyLimits> {
+  return jsonRequest<DailyLimits>("/api/daily-limits/", { method: "GET" });
+}
+
+export function updateDailyLimits(limits: DailyLimits): Promise<DailyLimits> {
+  return jsonRequest<DailyLimits>("/api/daily-limits/", { method: "PUT", body: JSON.stringify(limits) });
 }
 
 /** One front language the user has cards in; `limits` null = no limit. */

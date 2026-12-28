@@ -478,7 +478,9 @@
     "mnemonicCardTitle": "Von der KI eine Merkhilfe für diese Karte erstellen lassen",
     "mnemonicShowTitle": "Merkhilfe zeigen",
     "customReview": "Eigene Wiederholung",
-    "customReviewHint": "Ausgewählte Karten dieses Decks durchgehen, ohne ihre Termine zu ändern"
+    "customReviewHint": "Ausgewählte Karten dieses Decks durchgehen, ohne ihre Termine zu ändern",
+    "newLimit": "Aus diesem Deck kommen höchstens {{max}} neue Karten pro Tag.",
+    "changeLimit": "Tageslimit ändern"
   },
   "activity": {
     "dayStreak": "Tage in Folge",
@@ -974,6 +976,18 @@
     "languageLimited": "Mit Limit",
     "cardCount_one": "{{count}} Karte",
     "cardCount_other": "{{count}} Karten"
+  },
+  "dailyLimits": {
+    "title": "Wie viel pro Tag?",
+    "lede": "Wähl aus, wie viel du jeden Tag lernen möchtest. Die Zahlen gelten für jedes Deck einzeln, und du kannst sie jederzeit in den Einstellungen ändern.",
+    "newLabel": "Neue Wörter pro Tag",
+    "newHint": "Karten, die du zum ersten Mal siehst.",
+    "totalLabel": "Karten pro Tag insgesamt",
+    "totalHint": "Neue Wörter plus Wiederholungen von früheren. Jedes neue Wort kommt ein paar Mal wieder. Nimm hier also eine viel höhere Zahl als oben.",
+    "recommended": "empfohlen",
+    "notNow": "Jetzt nicht",
+    "settingsTitle": "Dein Tagespensum",
+    "settingsHelp": "Gilt für jedes deiner Decks, auch für neue. Decks, für die du weiter unten eigene Limits festgelegt hast, behalten diese."
   },
   "learn": {
     "title": "Lernen",

@@ -467,7 +467,9 @@
     "mnemonicCardTitle": "Bu kart için yapay zekâyla hafıza ipucu oluştur",
     "mnemonicShowTitle": "Hafıza ipucunu göster",
     "customReview": "Özel tekrar",
-    "customReviewHint": "Bu desteden seçtiğin kartların üzerinden, tekrar zamanlarını değiştirmeden geç"
+    "customReviewHint": "Bu desteden seçtiğin kartların üzerinden, tekrar zamanlarını değiştirmeden geç",
+    "newLimit": "Bu desteden günde en fazla {{max}} yeni kart gelir.",
+    "changeLimit": "Günlük limiti değiştir"
   },
   "activity": {
     "dayStreak": "günlük seri",
@@ -958,6 +960,18 @@
     "languageLimited": "Limitli",
     "cardCount_one": "{{count}} kart",
     "cardCount_other": "{{count}} kart"
+  },
+  "dailyLimits": {
+    "title": "Günde ne kadar?",
+    "lede": "Her gün ne kadar çalışmak istediğini seç. Sayılar her deste için ayrı geçerlidir; istediğin zaman Ayarlar'dan değiştirebilirsin.",
+    "newLabel": "Günlük yeni kelime",
+    "newHint": "İlk kez gördüğün kartlar.",
+    "totalLabel": "Günlük toplam kart",
+    "totalHint": "Yeni kelimeler ve öncekilerin tekrarları. Her yeni kelime birkaç kez geri gelir, bu yüzden bu sayıyı yukarıdakinden çok daha yüksek seç.",
+    "recommended": "önerilen",
+    "notNow": "Şimdi değil",
+    "settingsTitle": "Günlük miktarın",
+    "settingsHelp": "Yeniler dahil her desten için geçerlidir. Aşağıda kendi limitini belirlediğin desteler o limitleri korur."
   },
   "learn": {
     "title": "Öğren",

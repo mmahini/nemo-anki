@@ -20,8 +20,12 @@ class UserAdmin(DjangoUserAdmin):
         ("Feature flags", {"fields": ("feature_flags",)}),
         ("Permissions", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         # Clearing onboarded_at sends this user back through the welcome flow —
-        # handy for re-testing it against a real account.
-        ("Important dates", {"fields": ("last_login", "date_joined", "onboarded_at")}),
+        # handy for re-testing it against a real account. Clearing
+        # daily_limits_asked_at asks them again how much they want to study.
+        (
+            "Important dates",
+            {"fields": ("last_login", "date_joined", "onboarded_at", "daily_limits_asked_at")},
+        ),
     )
     add_fieldsets = (
         (None, {"classes": ("wide",), "fields": ("email", "password1", "password2")}),

@@ -292,6 +292,15 @@ export default function DeckCards() {
           </dl>
         )}
 
+        {/* Most of the deck is still to come: say why, and where to change it.
+            Not on a deck that runs on its owner's limits. */}
+        {(deck.is_owner || deck.view_only) && deck.counts.unseen > deck.counts.new && (
+          <p className="deckhero__limit">
+            <span>{t("deckCards.newLimit", { max: deck.limits.new_per_day })}</span>
+            <Link to={`/app/settings?deck=${id}`}>{t("deckCards.changeLimit")}</Link>
+          </p>
+        )}
+
         <div className="deckhero__actions">
           {!empty && (
             <button

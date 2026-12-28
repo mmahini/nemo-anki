@@ -1,11 +1,13 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
-import { updateMe } from "../auth/api";
+import { fetchDailyLimits, updateDailyLimits, updateMe, type DailyLimits } from "../auth/api";
 import { applyLanguage, UI_LANGUAGES, uiLanguage, type UiLanguage } from "../i18n";
+import DailyLimitsPicker from "../components/DailyLimitsPicker";
 import LanguagePicker from "../components/LanguagePicker";
+import { RECOMMENDED_LIMITS } from "../lib/dailyLimits";
 import { pendingSharePath } from "../lib/shareLink";
 import { hasReferralGift } from "../lib/referral";
 import { BOOKS_ENABLED } from "../lib/features";
@@ -66,6 +68,14 @@ export default function Welcome() {
   const [known, setKnown] = useState<string[]>(
     user?.known_languages?.length ? user.known_languages : ["en"],
   );
+  // How much to study a day. What they have now, when they replay this; our
+  // suggestion until then. `limitsPicked`: they chose something here.
+  const [limits, setLimits] = useState<DailyLimits>(RECOMMENDED_LIMITS);
+  const [limitsPicked, setLimitsPicked] = useState(false);
+  useEffect(() => {
+    if (user?.daily_limits_asked) fetchDailyLimits().then(setLimits).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -85,6 +95,10 @@ export default function Welcome() {
     setSaving(true);
     setError(null);
     try {
+      if (limitsPicked || !user?.daily_limits_asked) {
+        // Never worth being stuck here for: if it fails, the app asks again.
+        await updateDailyLimits(limits).catch(() => {});
+      }
       await updateMe({
         display_name: name.trim(),
         ui_language: lang,
@@ -190,6 +204,19 @@ export default function Welcome() {
         <span className="wgrade wgrade--easy">{t("study.easy")}</span>
       </div>
       <p className="wstep__note">{t("welcome.reviewNote")}</p>
+    </div>,
+
+    <div className="wstep" key="limits">
+      <Nemo />
+      <h1 className="wstep__title">{t("dailyLimits.title")}</h1>
+      <p className="wstep__lede">{t("dailyLimits.lede")}</p>
+      <DailyLimitsPicker
+        value={limits}
+        onChange={(next) => {
+          setLimits(next);
+          setLimitsPicked(true);
+        }}
+      />
     </div>,
 
     <div className="wstep" key="reels">
