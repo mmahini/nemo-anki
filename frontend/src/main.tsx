@@ -4,25 +4,39 @@ import App from "./App";
 import { initPwaUpdates } from "./pwa";
 import "./styles.css";
 import { applyLanguage, startLanguage } from "./i18n";
-import { CANONICAL_ORIGIN, LEGACY_HOST } from "./lib/site";
+import { CANONICAL_ORIGIN, leavesLegacyDomain } from "./lib/site";
 
-// anki.nemowise.com is the canonical domain; anki.nemoapps.xyz is the old one.
-// Send signed-out visitors over. Signed-in users stay put: the session lives in
-// this origin's localStorage, so moving them would sign them out.
-if (location.hostname === LEGACY_HOST && !localStorage.getItem("nemo-anki.auth")) {
+const installed =
+  (navigator as { standalone?: boolean }).standalone === true ||
+  window.matchMedia("(display-mode: standalone)").matches;
+
+if (
+  leavesLegacyDomain({
+    hostname: location.hostname,
+    pathname: location.pathname,
+    signedIn: !!localStorage.getItem("nemo-anki.auth"),
+    installed,
+  })
+) {
+  // Nothing else may start here: a share link would be joined on this domain
+  // while the browser is on its way to the other one.
   location.replace(CANONICAL_ORIGIN + location.pathname + location.search + location.hash);
+} else {
+  start();
 }
 
-initPwaUpdates();
+function start() {
+  initPwaUpdates();
 
-// Load the language before the first paint, so the page doesn't start in English
-// and flip. If it can't be loaded, English is there.
-applyLanguage(startLanguage(), { remember: false })
-  .catch(() => {})
-  .finally(() => {
-    ReactDOM.createRoot(document.getElementById("root")!).render(
-      <React.StrictMode>
-        <App />
-      </React.StrictMode>,
-    );
-  });
+  // Load the language before the first paint, so the page doesn't start in English
+  // and flip. If it can't be loaded, English is there.
+  applyLanguage(startLanguage(), { remember: false })
+    .catch(() => {})
+    .finally(() => {
+      ReactDOM.createRoot(document.getElementById("root")!).render(
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>,
+      );
+    });
+}
