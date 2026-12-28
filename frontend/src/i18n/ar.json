@@ -31,10 +31,21 @@
     "channelTelegram": "Telegram",
     "connectTelegram": "ربط Telegram",
     "waitingForTelegram": "بانتظار الضغط على زر Start في Telegram…",
-    "telegramConnected": "تم ربط Telegram",
     "disconnectingTelegram": "جارٍ إلغاء الربط…",
     "confirmDisconnectTelegram": "هل تريد إلغاء ربط Telegram؟ لن تصلك التذكيرات هناك حتى تعيد الربط.",
     "telegramUnavailable": "تذكيرات Telegram غير متاحة بعد."
+  },
+  "telegram": {
+    "lede": "أنشئ بطاقات واحصل على تذكيرات دون فتح التطبيق.",
+    "featCards": "أرسل كلمة أو جملة لتتحول إلى بطاقة.",
+    "featVoice": "يمكنك أيضًا إرسال رسائل صوتية وصور.",
+    "featReminder": "احصل على تذكيرك اليومي هناك.",
+    "connected": "متصل",
+    "open": "فتح Telegram",
+    "disconnect": "إلغاء الربط",
+    "timeout": "لم يصلنا رد من Telegram. أعد الربط واضغط على زر Start في البوت.",
+    "disconnectFailed": "تعذّر إلغاء الربط، حاول مرة أخرى.",
+    "connectFirst": "للحصول على التذكير في Telegram، اربطه أولًا."
   },
   "home": {
     "greeting": "مرحبًا {{name}} 👋",
@@ -66,7 +77,7 @@
     "addBtn": "إضافة بطاقات",
     "addManual": "أو اكتب بطاقة بنفسك في {{deck}}",
     "addManualNoDeck": "أو أنشئ مجموعة بنفسك",
-    "exploreTitle": "تعلّم وشاهد واستمع",
+    "exploreTitle": "المزيد في التطبيق",
     "reelsTitle": "ريلز",
     "reelsNew": "{{count}} جديد",
     "reelsBody": "فيديوهات قصيرة من صنّاع محتوى يعلّمون اللغات، مختارة حسب لغاتك.",
@@ -77,7 +88,8 @@
     "learnTopics_two": "موضوعان",
     "learnTopics_few": "{{count}} مواضيع",
     "learnTopics_many": "{{count}} موضوعًا",
-    "learnTopics_other": "{{count}} موضوع"
+    "learnTopics_other": "{{count}} موضوع",
+    "settingsBody": "الحدود اليومية والتذكيرات وTelegram."
   },
   "studyBuddy": {
     "title": "رفيق الدراسة",

@@ -31,10 +31,21 @@
     "channelTelegram": "Telegram",
     "connectTelegram": "Telegram’ı bağla",
     "waitingForTelegram": "Telegram’da Başlat’a basman bekleniyor…",
-    "telegramConnected": "Telegram bağlandı",
     "disconnectingTelegram": "Bağlantı kesiliyor…",
     "confirmDisconnectTelegram": "Telegram bağlantısı kesilsin mi? Yeniden bağlayana kadar oradan hatırlatma almazsın.",
     "telegramUnavailable": "Telegram hatırlatmaları henüz kurulmadı."
+  },
+  "telegram": {
+    "lede": "Uygulamayı açmadan kart oluştur ve hatırlatma al.",
+    "featCards": "Bir kelime ya da cümle gönder, karta dönüşsün.",
+    "featVoice": "Sesli mesaj ve fotoğraf da gönderebilirsin.",
+    "featReminder": "Günlük hatırlatmanı oradan al.",
+    "connected": "Bağlı",
+    "open": "Telegram’ı aç",
+    "disconnect": "Bağlantıyı kes",
+    "timeout": "Telegram’dan yanıt gelmedi. Yeniden bağla ve botta Başlat’a bas.",
+    "disconnectFailed": "Bağlantı kesilemedi. Tekrar dene.",
+    "connectFirst": "Hatırlatmayı Telegram’dan almak için önce onu bağla."
   },
   "home": {
     "greeting": "Merhaba {{name}} 👋",
@@ -57,14 +68,15 @@
     "addBtn": "Kart ekle",
     "addManual": "Ya da {{deck}} destesine elle kart yaz",
     "addManualNoDeck": "Ya da kendin bir deste oluştur",
-    "exploreTitle": "Öğren, izle, dinle",
+    "exploreTitle": "Uygulamada daha fazlası",
     "reelsTitle": "Reels",
     "reelsNew": "{{count}} yeni",
     "reelsBody": "Dil öğreten içerik üreticilerinden, senin dillerine göre seçilmiş kısa videolar.",
     "podcastsTitle": "Podcastler",
     "podcastsBody": "Koleksiyonlara ayrılmış Almanca podcastler dinle.",
     "learnTopics_one": "{{count}} konu",
-    "learnTopics_other": "{{count}} konu"
+    "learnTopics_other": "{{count}} konu",
+    "settingsBody": "Günlük limitler, hatırlatmalar ve Telegram."
   },
   "studyBuddy": {
     "title": "Çalışma arkadaşı",
