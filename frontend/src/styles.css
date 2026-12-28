@@ -1664,13 +1664,6 @@ kbd {
 .usermenu__item--stacked { flex-direction: column; align-items: flex-start; gap: 6px; }
 .usermenu__itemlabel { font-weight: 600; }
 .usermenu__badge { display: inline-block; max-width: 100%; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--line-soft); color: var(--ink-soft); }
-.usermenu__reminderchannels { display: flex; gap: 6px; }
-.usermenu__chip {
-  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
-  background: none; color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; cursor: pointer;
-}
-.usermenu__chip--active { background: var(--brand); border-color: var(--brand); color: #fff; }
-.usermenu__chip:disabled { opacity: 0.6; cursor: default; }
 
 /* Account group (AI-usage chip + avatar) pinned to the right of the bar — so
    the avatar stays top-right even when the chip is absent. */
@@ -2318,7 +2311,7 @@ kbd {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
   padding: 12px 16px; text-decoration: none; color: inherit;
 }
-/* The bookmark button brings its own space on that side. */
+/* The buttons bring their own space on that side. */
 .contdeck__main:not(:last-child) { padding-inline-end: 6px; }
 .contdeck__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .contdeck__path { font-size: 0.74rem; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -2326,7 +2319,10 @@ kbd {
 .contdeck__counts { font-size: 0.82rem; color: var(--ink-soft); }
 /* How much of the deck is still untouched — a quiet aside, not a call to action. */
 .contdeck__unseen { font-size: 0.74rem; color: var(--ink-faint); }
-.contdeck__cta { flex: none; }
+.contdeck__cta { flex: none; align-self: center; margin-inline-start: 8px; }
+.contdeck__cta:hover { text-decoration: none; }
+.contdeck__cta:last-child { margin-inline-end: 16px; }
+.contdeck__cta:not(:last-child) { margin-inline-end: 6px; }
 /* Bookmark toggle — filled because the deck is bookmarked; pressing it takes
    the deck off Home. */
 .contdeck__unmark {
@@ -2387,10 +2383,10 @@ kbd {
   .addcta--hero .addcta__actions { width: 100%; }
 }
 
-/* Explore — Learn / Reels / Podcasts, always one row of equal tiles. Tints come
+/* Explore — Learn / Reels / Podcasts / Settings, equal tiles two by two. Tints come
    from the deck accents, not the article colours, which mean gender. */
 .explore { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.explore__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.explore__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .exptile {
   --tint: #7048e8;
   height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 8px 12px;
@@ -2401,6 +2397,7 @@ kbd {
 }
 .exptile--reels { --tint: #0b7285; }
 .exptile--podcasts { --tint: #c2410c; }
+.exptile--settings { --tint: #475569; }
 .exptile:hover { border-color: var(--tint); box-shadow: var(--shadow-md); text-decoration: none; }
 .exptile__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: #fff; background: var(--tint); }
 .exptile__icon svg { width: 24px; height: 24px; }
@@ -2409,9 +2406,9 @@ kbd {
 .exptile__body { grid-column: 1 / -1; font-size: 0.82rem; line-height: 1.6; color: var(--ink-soft); }
 @media (max-width: 640px) {
   .explore__grid { gap: 8px; }
-  .exptile { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 7px; padding: 14px 6px 12px; }
+  .exptile { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 7px; padding: 14px 10px 12px; }
   .exptile__title { font-size: 0.9rem; }
-  .exptile__body { display: none; }
+  .exptile__body { grid-column: auto; font-size: 0.78rem; line-height: 1.5; text-align: center; }
 }
 
 /* Study Buddy — one collapsed line on Home; opens to the pairing controls
@@ -3219,6 +3216,37 @@ body.reels-immersive .reels-feed__pill {
   .ipreview__nav .btn { padding-inline: 12px; }
   .ipreview__nav kbd { display: none; }
 }
+
+/* ---------- Settings: Telegram and the daily reminder ---------- */
+.settings__lede { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.7; color: var(--ink-soft); }
+.settings__section.tgcard {
+  --tg: #229ed9;
+  display: grid; justify-items: start; gap: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tg) 12%, transparent), transparent 65%), var(--surface);
+  border-color: color-mix(in srgb, var(--tg) 28%, var(--line));
+}
+.tgcard p { margin: 0; }
+.tgcard__head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px; width: 100%; }
+.tgcard__icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #37bbfe, #007dbb); }
+.tgcard__icon svg { width: 28px; height: 28px; margin-inline-end: 2px; }
+.tgcard__titles { flex: 1 1 200px; min-width: 0; }
+.tgcard__titles h2 { margin: 0; }
+.tgcard__titles p { font-size: 0.88rem; line-height: 1.6; color: var(--ink-soft); }
+.tgcard__status { padding: 4px 12px; border-radius: 999px; background: rgba(31, 157, 87, 0.12); color: #177a43; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.tgcard__features { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.92rem; line-height: 1.6; }
+/* Telegram's blue, a step darker so white text on it stays readable. */
+.tgcard__btn { justify-content: center; min-width: 200px; background: #0b76b0; border-color: #0b76b0; color: #fff; }
+.tgcard__btn:hover { background: #09639a; color: #fff; text-decoration: none; }
+.tgcard__wait { display: grid; gap: 12px; font-size: 0.9rem; font-weight: 600; }
+.tgcard__pulse { display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; border-radius: 50%; background: var(--tg); animation: tg-pulse 1.2s ease-in-out infinite; }
+.tgcard__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tgcard__disconnect { color: var(--again); }
+@keyframes tg-pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .tgcard__pulse { animation: none; } }
+.reminder { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.reminder .input { width: auto; min-width: 130px; }
+.reminder__channels { display: flex; flex-wrap: wrap; gap: 8px; }
+.reminder .langchip:disabled { opacity: 0.5; cursor: default; }
 
 /* ---------- Settings: daily limits per language ---------- */
 .settings { display: grid; gap: 16px; max-width: 860px; }

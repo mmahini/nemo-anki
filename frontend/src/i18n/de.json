@@ -31,10 +31,21 @@
     "channelTelegram": "Telegram",
     "connectTelegram": "Telegram verbinden",
     "waitingForTelegram": "Drück in Telegram auf „Start“, wir warten so lange…",
-    "telegramConnected": "Telegram verbunden",
     "disconnectingTelegram": "Wird getrennt…",
     "confirmDisconnectTelegram": "Telegram trennen? Du bekommst dort dann keine Erinnerungen mehr, bis du es wieder verbindest.",
     "telegramUnavailable": "Erinnerungen über Telegram sind noch nicht eingerichtet."
+  },
+  "telegram": {
+    "lede": "Erstell Karten und lass dich erinnern, ohne die App zu öffnen.",
+    "featCards": "Schick ein Wort oder einen Satz, daraus wird eine Karte.",
+    "featVoice": "Sprachnachrichten und Fotos gehen auch.",
+    "featReminder": "Bekomm deine tägliche Erinnerung dort.",
+    "connected": "Verbunden",
+    "open": "Telegram öffnen",
+    "disconnect": "Trennen",
+    "timeout": "Von Telegram kam keine Antwort. Verbinde es noch einmal und drück im Bot auf „Start“.",
+    "disconnectFailed": "Das Trennen hat nicht geklappt. Versuch es noch einmal.",
+    "connectFirst": "Verbinde zuerst Telegram, um die Erinnerung dort zu bekommen."
   },
   "home": {
     "greeting": "Hallo, {{name}} 👋",
@@ -58,14 +69,15 @@
     "addBtn": "Karten hinzufügen",
     "addManual": "Oder schreib selbst eine Karte in {{deck}}",
     "addManualNoDeck": "Oder erstell selbst ein Deck",
-    "exploreTitle": "Lernen, schauen, hören",
+    "exploreTitle": "Mehr in der App",
     "reelsTitle": "Reels",
     "reelsNew": "{{count}} neu",
     "reelsBody": "Kurze Videos von Leuten, die Sprachen unterrichten, passend zu deinen Sprachen.",
     "podcastsTitle": "Podcasts",
     "podcastsBody": "Hör deutsche Podcasts, nach Sammlungen sortiert.",
     "learnTopics_one": "{{count}} Thema",
-    "learnTopics_other": "{{count}} Themen"
+    "learnTopics_other": "{{count}} Themen",
+    "settingsBody": "Tageslimits, Erinnerungen und Telegram."
   },
   "studyBuddy": {
     "title": "Lernpartner",

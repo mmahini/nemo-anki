@@ -31,10 +31,21 @@
     "channelTelegram": "تلگرام",
     "connectTelegram": "اتصال به تلگرام",
     "waitingForTelegram": "منتظریم توی تلگرام دکمه‌ی Start رو بزنی…",
-    "telegramConnected": "تلگرام وصل شد",
     "disconnectingTelegram": "در حال قطع اتصال…",
     "confirmDisconnectTelegram": "قطع اتصال تلگرام؟\n\nدریافت یادآوری‌ها از طریق تلگرام متوقف می‌شود. هر زمان بخواهید می‌توانید دوباره وصل کنید.",
     "telegramUnavailable": "یادآوری تلگرام هنوز راه‌اندازی نشده."
+  },
+  "telegram": {
+    "lede": "بدون باز کردن برنامه کارت بساز و یادآوری بگیر.",
+    "featCards": "یک کلمه یا جمله بفرست تا کارت شود.",
+    "featVoice": "پیام صوتی و عکس هم می‌توانی بفرستی.",
+    "featReminder": "یادآوری روزانه‌ات را همان‌جا بگیر.",
+    "connected": "وصل است",
+    "open": "باز کردن تلگرام",
+    "disconnect": "قطع اتصال",
+    "timeout": "از تلگرام خبری نشد. دوباره اتصال را بزن و توی ربات دکمهٔ Start را بزن.",
+    "disconnectFailed": "اتصال قطع نشد، دوباره امتحان کن.",
+    "connectFirst": "برای گرفتن یادآوری در تلگرام، اول آن را وصل کن."
   },
   "home": {
     "greeting": "سلام، {{name}} 👋",
@@ -57,14 +68,15 @@
     "addBtn": "افزودن کارت",
     "addManual": "یا دستی در {{deck}} بنویس",
     "addManualNoDeck": "یا خودت یک دسته بساز",
-    "exploreTitle": "یاد بگیر، ببین، گوش کن",
+    "exploreTitle": "بخش‌های دیگر",
     "reelsTitle": "ریلز",
     "reelsNew": "{{count}} جدید",
     "reelsBody": "ویدئوهای کوتاه از مدرس‌های زبان، متناسب با زبان‌های تو.",
     "podcastsTitle": "پادکست‌ها",
     "podcastsBody": "پادکست‌های آلمانی، مرتب‌شده در مجموعه‌ها.",
     "learnTopics_one": "{{count}} موضوع",
-    "learnTopics_other": "{{count}} موضوع"
+    "learnTopics_other": "{{count}} موضوع",
+    "settingsBody": "سقف روزانه، یادآوری و اتصال تلگرام."
   },
   "studyBuddy": {
     "title": "همراه مطالعه",

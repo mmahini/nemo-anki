@@ -17,8 +17,8 @@ function byRecency(a: Deck, b: Deck): number {
 }
 
 /**
- * Home's main block: the user's bookmarked decks, each one tap from its study
- * session. The system bookmarks the decks a user studies (see
+ * Home's main block: the user's bookmarked decks. A row opens the deck, as on
+ * the decks page; its button goes straight to studying. The system bookmarks the decks a user studies (see
  * apps/decks/bookmarks.py); they can add more from a deck's ⋯ menu, and take
  * one off right here with the bookmark button — it then stays off. Someone who
  * hasn't studied anything yet gets their top-level decks with cards waiting
@@ -68,10 +68,7 @@ export default function ContinueDecks({
             const path = d.full_name.split("::").slice(0, -1).join(" › ");
             return (
               <li key={d.id} className={`contdeck${d === lead ? " contdeck--lead" : ""}`}>
-                <Link
-                  className="contdeck__main"
-                  to={left > 0 ? `/app/study/${d.id}` : `/app/decks/${d.id}`}
-                >
+                <Link className="contdeck__main" to={`/app/decks/${d.id}`}>
                   <span className="contdeck__text">
                     {path && <span className="contdeck__path">{path}</span>}
                     <span className="contdeck__name">{d.name}</span>
@@ -90,12 +87,15 @@ export default function ContinueDecks({
                       </span>
                     )}
                   </span>
-                  {left > 0 && (
-                    <span className={`btn ${d === lead ? "btn--primary" : "btn--ghost btn--sm"} contdeck__cta`}>
-                      {newcomer ? t("home.startBtn") : t("home.continueBtn")}
-                    </span>
-                  )}
                 </Link>
+                {left > 0 && (
+                  <Link
+                    className={`btn ${d === lead ? "btn--primary" : "btn--ghost btn--sm"} contdeck__cta`}
+                    to={`/app/study/${d.id}`}
+                  >
+                    {newcomer ? t("home.startBtn") : t("home.continueBtn")}
+                  </Link>
+                )}
                 {d.bookmarked && onUnbookmark && (
                   <button
                     type="button"

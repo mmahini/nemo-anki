@@ -31,10 +31,21 @@
     "channelTelegram": "Telegram",
     "connectTelegram": "Connect Telegram",
     "waitingForTelegram": "Waiting for you to press Start in Telegram…",
-    "telegramConnected": "Telegram connected",
     "disconnectingTelegram": "Disconnecting…",
     "confirmDisconnectTelegram": "Disconnect Telegram? You'll stop getting reminders there until you reconnect.",
     "telegramUnavailable": "Telegram reminders aren't set up yet."
+  },
+  "telegram": {
+    "lede": "Make cards and get reminders without opening the app.",
+    "featCards": "Send a word or sentence and it becomes a card.",
+    "featVoice": "Voice messages and photos work too.",
+    "featReminder": "Get your daily study reminder there.",
+    "connected": "Connected",
+    "open": "Open Telegram",
+    "disconnect": "Disconnect",
+    "timeout": "We didn't hear from Telegram. Connect again and press Start in the bot.",
+    "disconnectFailed": "Couldn't disconnect — try again.",
+    "connectFirst": "To get the reminder in Telegram, connect it first."
   },
   "home": {
     "greeting": "Hi, {{name}} 👋",
@@ -57,14 +68,15 @@
     "addBtn": "Add cards",
     "addManual": "Or write one by hand in {{deck}}",
     "addManualNoDeck": "Or make a deck yourself",
-    "exploreTitle": "Learn, watch, listen",
+    "exploreTitle": "More in the app",
     "reelsTitle": "Reels",
     "reelsNew": "{{count}} new",
     "reelsBody": "Short videos from language-teaching creators, picked for your languages.",
     "podcastsTitle": "Podcasts",
     "podcastsBody": "Listen to German podcasts, sorted into collections.",
     "learnTopics_one": "{{count}} topic",
-    "learnTopics_other": "{{count}} topics"
+    "learnTopics_other": "{{count}} topics",
+    "settingsBody": "Daily study limits, reminders and Telegram."
   },
   "studyBuddy": {
     "title": "Study Buddy",

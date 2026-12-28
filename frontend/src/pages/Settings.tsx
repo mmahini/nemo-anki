@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import AnalyticsChoice from "../components/AnalyticsChoice";
+import StudyReminder from "../components/StudyReminder";
+import TelegramConnect from "../components/TelegramConnect";
 import { limitLanguageName } from "../lib/languages";
 import { IMPRINT_URL } from "../lib/privacyPolicy";
 import {
@@ -179,7 +181,8 @@ function LanguageLimitsRow({
   );
 }
 
-/** Settings: how much to study a day in each language, and privacy.
+/** Settings: how much to study a day in each language, Telegram, the daily
+ * reminder, and privacy.
  * `?language=<code>` (from a deck's page) goes to that language's limits. */
 export default function Settings() {
   const { t } = useTranslation();
@@ -205,15 +208,6 @@ export default function Settings() {
     if (!loading && wanted) document.getElementById(TARGET_ID)?.scrollIntoView({ block: "center" });
   }, [loading, wanted]);
 
-  if (loading || error) {
-    return (
-      <div className="settings">
-        <PageHead title={t("settings.title")} />
-        <div className={`panel${error ? " panel--error" : ""}`}>{error ?? t("common.loading")}</div>
-      </div>
-    );
-  }
-
   return (
     <div className="settings">
       <PageHead title={t("settings.title")} />
@@ -227,7 +221,9 @@ export default function Settings() {
           <li>{t("settings.help.newMin")}</li>
         </ul>
 
-        {languages.length === 0 ? (
+        {loading || error ? (
+          <p className={error ? "limits__msg limits__msg--error" : "field__hint"}>{error ?? t("common.loading")}</p>
+        ) : languages.length === 0 ? (
           <p className="field__hint">{t("settings.noLanguages")}</p>
         ) : (
           <ul className="limits">
@@ -244,6 +240,9 @@ export default function Settings() {
           </ul>
         )}
       </section>
+
+      <TelegramConnect />
+      <StudyReminder />
 
       <section className="settings__section" id="privacy">
         <h2>{t("privacy.title")}</h2>

@@ -63,7 +63,7 @@ _VOICE_MAX_BYTES = 10 * 1024 * 1024
 # with the flow that uses them, mirroring the voice caps above.
 _PHOTO_MAX_BYTES = 10 * 1024 * 1024
 
-_CONNECT_FIRST_TEXT = 'Connect your account first — open Nemo Anki and tap "Connect Telegram".'
+_CONNECT_FIRST_TEXT = 'Connect your account first — open Nemo Anki, go to Settings and tap "Connect Telegram".'
 
 _CONNECTED_WELCOME_TEXT = (
     "✅ Connected!\n\n"
