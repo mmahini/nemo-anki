@@ -4,12 +4,11 @@ import App from "./App";
 import { initPwaUpdates } from "./pwa";
 import "./styles.css";
 import { applyLanguage, startLanguage } from "./i18n";
+import { CANONICAL_ORIGIN, LEGACY_HOST } from "./lib/site";
 
 // anki.nemowise.com is the canonical domain; anki.nemoapps.xyz is the old one.
 // Send signed-out visitors over. Signed-in users stay put: the session lives in
 // this origin's localStorage, so moving them would sign them out.
-const LEGACY_HOST = "anki.nemoapps.xyz";
-const CANONICAL_ORIGIN = "https://anki.nemowise.com";
 if (location.hostname === LEGACY_HOST && !localStorage.getItem("nemo-anki.auth")) {
   location.replace(CANONICAL_ORIGIN + location.pathname + location.search + location.hash);
 }

@@ -5,6 +5,8 @@
  * sign-in / OTP round-trip, then sent with verify-otp and cleared.
  */
 
+import { linkOrigin } from "./site";
+
 const REF_KEY = "nemo-anki.ref";
 /** Set after verify-otp granted the reward; the welcome flow shows the gift
  * banner and this dies with the tab. */
@@ -54,5 +56,5 @@ export function hasReferralGift(): boolean {
 
 /** The invite link the current user shares. */
 export function referralLink(code: string): string {
-  return `${window.location.origin}/?ref=${code}`;
+  return `${linkOrigin()}/?ref=${code}`;
 }
