@@ -2,11 +2,24 @@
 // workbox.importScripts) so push notifications work alongside the normal
 // precache/update machinery, without switching to injectManifest mode.
 
-// On the old domain a new version takes over at once instead of waiting for the
-// "update now" button: until it does, the cached app keeps opening there and
-// never sends anyone to anki.nemowise.com (see src/lib/site.ts).
+// The old domain only sends people on to anki.nemowise.com (src/lib/site.ts), and
+// that needs the current version. So there a new version takes over at once,
+// without waiting for the "update now" button. The first time, it also reloads
+// the windows that are open: they would go on running the old code, which makes
+// share links with the old address, until they are closed.
 if (self.location.hostname === "anki.nemoapps.xyz") {
   self.addEventListener("install", () => self.skipWaiting());
+  self.addEventListener("activate", (event) => event.waitUntil(reloadWindowsOnce()));
+}
+
+async function reloadWindowsOnce() {
+  const done = await caches.open("legacy-windows-reloaded");
+  if (await done.match("/")) return;
+  await done.put("/", new Response("1"));
+  await self.clients.claim();
+  const windows = await self.clients.matchAll({ type: "window" });
+  // Not awaited: the reload itself waits for this worker to finish activating.
+  for (const w of windows) w.navigate(w.url).catch(() => {});
 }
 
 self.addEventListener("push", (event) => {
