@@ -6,10 +6,12 @@ import {
   fetchActivity,
   fetchCustomReviews,
   fetchDecks,
+  fetchLanguageLimits,
   fetchReelsUnseenCount,
   updateDeck,
   type CustomReviewSummary,
   type Deck,
+  type LanguageLimitRow,
   type ReviewActivity,
 } from "../auth/api";
 import { useAuth } from "../auth/AuthContext";
@@ -33,12 +35,17 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
   const [newReels, setNewReels] = useState(0);
   // Custom review rounds left half-way, so they can be picked up again.
+  // What is left today per language: one budget for all the decks in it.
+  const [languages, setLanguages] = useState<LanguageLimitRow[] | null>(null);
   const [rounds, setRounds] = useState<CustomReviewSummary[]>([]);
 
   useEffect(() => {
     fetchDecks()
       .then(setDecks)
       .catch((err) => setError(err instanceof Error ? err.message : t("common.error")));
+    fetchLanguageLimits()
+      .then(setLanguages)
+      .catch(() => {});
     fetchActivity()
       .then(setActivity)
       .catch(() => {});
@@ -52,13 +59,15 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Deck.counts on a parent deck already rolls up its descendants (see
-  // deck_counts() in the backend), so only top-level decks give the true total.
+  // New and due cards come from the languages, not the decks: decks of one
+  // language share its daily limits, so adding up theirs would count cards twice.
+  // Cards being learned have no limit; a parent deck's count already includes its
+  // sub-decks, so only top-level decks are added up.
   const remaining =
     decks &&
-    decks
-      .filter((d) => d.parent === null)
-      .reduce((sum, d) => sum + d.counts.new + d.counts.learning + d.counts.due, 0);
+    languages &&
+    languages.reduce((sum, l) => sum + l.today.new + l.today.due, 0) +
+      decks.filter((d) => d.parent === null).reduce((sum, d) => sum + d.counts.learning, 0);
 
   // An account can have decks and still have nothing to study (a fresh one gets
   // an empty deck), so what counts as "new here" is cards, not decks.

@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
-from apps.decks.models import Deck, DeckConfig
+from apps.decks.models import Deck, DeckConfig, LanguageLimit
 from apps.subscriptions.models import AiUsage
 from apps.subscriptions.plans import TRIAL_DAILY_AI_LIMIT
 
@@ -683,7 +683,8 @@ class BulkImportRepeatTests(APITestCase):
 
 
 class DailyLimitQueueTests(TestCase):
-    """The study queue honours a deck's daily limits: `reviews_per_day` is the
+    """The study queue honours a language's daily limits (here the one of cards
+    without a language, as nothing depends on which): `reviews_per_day` is the
     whole round (new cards included), `new_per_day` caps new cards and
     `new_min_per_day` keeps slots for new cards even with a review backlog."""
 
@@ -692,8 +693,9 @@ class DailyLimitQueueTests(TestCase):
 
         self.S = CardState
         self.user = User.objects.create_user(email="limits@example.com")
-        self.cfg = DeckConfig.objects.create(
-            user=self.user, name="Default", reviews_per_day=25, new_per_day=10, new_min_per_day=0
+        self.cfg = DeckConfig.objects.create(user=self.user, name="Default")
+        self.limit = LanguageLimit.objects.create(
+            user=self.user, language="none", reviews_per_day=25, new_per_day=10
         )
         self.root = Deck.objects.create(user=self.user, name="Book", config=self.cfg)
         self.child = Deck.objects.create(user=self.user, name="Ch1", parent=self.root, config=self.cfg)
@@ -717,9 +719,8 @@ class DailyLimitQueueTests(TestCase):
 
     def _set(self, **kw):
         for k, v in kw.items():
-            setattr(self.cfg, k, v)
-        self.cfg.save()
-        self.root.refresh_from_db()
+            setattr(self.limit, k, v)
+        self.limit.save()
 
     def test_reviews_fill_the_round_and_crowd_out_new_without_a_minimum(self):
         self._cards(self.root, self.S.REVIEW, 40)
@@ -773,7 +774,7 @@ class DailyLimitQueueTests(TestCase):
         card.save()
         self.assertEqual(self._queue(), (0, 24))
 
-    def test_parent_deck_pools_its_subtree_under_its_own_limits(self):
+    def test_parent_deck_pools_its_subtree(self):
         self._cards(self.root, self.S.REVIEW, 15)
         self._cards(self.child, self.S.REVIEW, 15)
         self._cards(self.child, self.S.NEW, 10)
@@ -807,20 +808,14 @@ class DailyLimitQueueTests(TestCase):
 
 class LanguageLimitQueueTests(TestCase):
     """Per-language limits (LanguageLimit) are one daily budget shared by every
-    deck whose cards are in that front language; deck limits still apply, so
-    the stricter wins."""
+    deck whose cards are in that front language. Decks have none of their own."""
 
     def setUp(self):
-        from apps.decks.models import LanguageLimit
-
         from .models import CardState
 
         self.S = CardState
-        self.LanguageLimit = LanguageLimit
         self.user = User.objects.create_user(email="lang-limits@example.com")
-        self.cfg = DeckConfig.objects.create(
-            user=self.user, name="Default", reviews_per_day=200, new_per_day=20, new_min_per_day=0
-        )
+        self.cfg = DeckConfig.objects.create(user=self.user, name="Default")
         self.de1 = Deck.objects.create(user=self.user, name="DE 1", config=self.cfg, language="de")
         self.de2 = Deck.objects.create(user=self.user, name="DE 2", config=self.cfg, language="de")
         self.en = Deck.objects.create(user=self.user, name="EN", config=self.cfg, language="en")
@@ -835,7 +830,7 @@ class LanguageLimitQueueTests(TestCase):
         ]
 
     def _limit(self, lang="de", **kw):
-        return self.LanguageLimit.objects.create(user=self.user, language=lang, **kw)
+        return LanguageLimit.objects.create(user=self.user, language=lang, **kw)
 
     def _answer(self, cards, state_before):
         for c in cards:
@@ -867,33 +862,33 @@ class LanguageLimitQueueTests(TestCase):
         self._answer(new1[:4], self.S.NEW)
         self.assertEqual(self._queue(self.de2), (2, 0))
 
-    def test_stricter_of_deck_and_language_wins(self):
-        self._cards(self.de1, self.S.REVIEW, 60)
-        self._cards(self.de1, self.S.NEW, 30)
-        self._limit(reviews_per_day=50, new_per_day=15)
-        # Language is stricter on reviews; the deck (new max 20) isn't.
-        self.assertEqual(self._queue(self.de1), (0, 50))
-        # Deck stricter: 25-card round.
-        self.cfg.reviews_per_day = 25
-        self.cfg.save()
-        self.de1.refresh_from_db()
-        self.assertEqual(self._queue(self.de1), (0, 25))
+    def test_a_language_nobody_set_has_the_defaults_for_all_its_decks(self):
+        new1 = self._cards(self.de1, self.S.NEW, 60)
+        self._cards(self.de2, self.S.NEW, 60)
+        self.assertEqual(self._queue(self.de1), (20, 0))
+        self._answer(new1[:15], self.S.NEW)
+        self.assertEqual(self._queue(self.de2), (5, 0))
+
+    def test_decks_without_a_language_share_one_budget(self):
+        a, b = (Deck.objects.create(user=self.user, name=n, config=self.cfg) for n in "AB")
+        new = self._cards(a, self.S.NEW, 30)
+        self._cards(b, self.S.NEW, 30)
+        self._limit("none", new_per_day=8)
+        self._answer(new[:3], self.S.NEW)
+        self.assertEqual(self._queue(b), (5, 0))
+
+    def test_answers_to_cards_deleted_since_count_nowhere(self):
+        deck = Deck.objects.create(user=self.user, name="A", config=self.cfg)
+        new = self._cards(deck, self.S.NEW, 30)
+        self._answer(new[:3], self.S.NEW)
+        ReviewLog.objects.filter(user=self.user).update(card=None)
+        self.assertEqual(self._queue(deck), (20, 0))
 
     def test_language_minimum_guarantees_new_cards(self):
         self._cards(self.de1, self.S.REVIEW, 60)
         self._cards(self.de1, self.S.NEW, 30)
         self._limit(reviews_per_day=50, new_min_per_day=8, new_per_day=15)
-        # Deck has no minimum of its own, but the language one still holds.
         self.assertEqual(self._queue(self.de1), (8, 42))
-
-    def test_language_minimum_is_still_capped_by_the_deck(self):
-        self._cards(self.de1, self.S.REVIEW, 60)
-        self._cards(self.de1, self.S.NEW, 30)
-        self._limit(reviews_per_day=50, new_min_per_day=8, new_per_day=15)
-        self.cfg.new_per_day = 3
-        self.cfg.save()
-        self.de1.refresh_from_db()
-        self.assertEqual(self._queue(self.de1), (3, 47))
 
     def test_deck_in_another_language_is_unaffected(self):
         self._cards(self.en, self.S.REVIEW, 60)
@@ -923,7 +918,7 @@ class LanguageLimitQueueTests(TestCase):
         q = study_queue(root, self.now, limit=0)
         langs = [c.language or c.deck.language for c in q]
         self.assertEqual(langs.count("de"), 5)
-        self.assertEqual(len(q), 20)
+        self.assertEqual(langs.count("en"), 20)  # each language its own budget
 
     def test_deck_list_counts_match_the_queue(self):
         from .queue import bulk_deck_counts, deck_counts

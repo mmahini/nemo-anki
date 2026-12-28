@@ -3,17 +3,20 @@ import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext";
-import { fetchDailyLimits, updateDailyLimits, updateMe, type DailyLimits } from "../auth/api";
-import DailyLimitsPicker from "./DailyLimitsPicker";
+import { fetchLanguageLimits, updateMe } from "../auth/api";
+import { limitsByLanguage, saveLanguageLimits, type LimitsByLanguage } from "../lib/dailyLimits";
+import LanguageLimitsPicker from "./LanguageLimitsPicker";
 import Modal from "./Modal";
 
 /** Asks people who were here before onboarding did how much they want to study a
- * day. Once: closing it counts as an answer too, and keeps what they have. */
+ * day, in each of their languages. Once: closing it counts as an answer too, and
+ * keeps what they have. */
 export default function DailyLimitsPrompt({ onSaved }: { onSaved: () => void }) {
   const { t } = useTranslation();
   const { user, refreshUser } = useAuth();
   const { pathname } = useLocation();
-  const [value, setValue] = useState<DailyLimits | null>(null);
+  const [languages, setLanguages] = useState<string[]>([]);
+  const [value, setValue] = useState<LimitsByLanguage>({});
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
@@ -22,12 +25,18 @@ export default function DailyLimitsPrompt({ onSaved }: { onSaved: () => void }) 
   const ask = !!user?.onboarded && user.daily_limits_asked === false && !done;
 
   useEffect(() => {
+    if (!ask) return;
     // If this fails, they are asked the next time the app opens.
-    if (ask) fetchDailyLimits().then(setValue).catch(() => {});
+    fetchLanguageLimits()
+      .then((rows) => {
+        setValue(limitsByLanguage(rows));
+        setLanguages(rows.map((r) => r.language));
+      })
+      .catch(() => {});
   }, [ask]);
 
-  // Settings has the same question on the page.
-  if (!ask || !value || /^\/app\/settings\/?$/.test(pathname)) return null;
+  // No language yet: nothing to ask about. Settings has the limits on the page.
+  if (!ask || languages.length === 0 || /^\/app\/settings\/?$/.test(pathname)) return null;
 
   function dismiss() {
     setDone(true);
@@ -35,11 +44,10 @@ export default function DailyLimitsPrompt({ onSaved }: { onSaved: () => void }) 
   }
 
   async function save() {
-    if (!value) return;
     setSaving(true);
     setError(false);
     try {
-      await updateDailyLimits(value);
+      await saveLanguageLimits(languages, value);
       setDone(true);
       refreshUser().catch(() => {});
       onSaved();
@@ -65,7 +73,11 @@ export default function DailyLimitsPrompt({ onSaved }: { onSaved: () => void }) 
       }
     >
       <p className="dailypick__lede">{t("dailyLimits.lede")}</p>
-      <DailyLimitsPicker value={value} onChange={setValue} />
+      <LanguageLimitsPicker
+        languages={languages}
+        value={value}
+        onChange={(language, limits) => setValue((v) => ({ ...v, [language]: limits }))}
+      />
       {error && <p className="auth__error" role="alert">{t("settings.saveFailed")}</p>}
     </Modal>
   );

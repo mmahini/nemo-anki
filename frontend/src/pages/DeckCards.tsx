@@ -16,6 +16,7 @@ import {
   type Deck,
   type DraftCard,
 } from "../auth/api";
+import { limitLanguageName } from "../lib/languages";
 
 import CardEditor from "../components/CardEditor";
 import CardImages from "../components/CardImages";
@@ -90,7 +91,7 @@ function IconShare() {
 export default function DeckCards() {
   const { deckId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const id = Number(deckId);
   const [deck, setDeck] = useState<Deck | null>(null);
   const [allDecks, setAllDecks] = useState<Deck[]>([]);
@@ -293,11 +294,16 @@ export default function DeckCards() {
         )}
 
         {/* Most of the deck is still to come: say why, and where to change it.
-            Not on a deck that runs on its owner's limits. */}
+            Not on a deck that is someone else's to study. */}
         {(deck.is_owner || deck.view_only) && deck.counts.unseen > deck.counts.new && (
           <p className="deckhero__limit">
-            <span>{t("deckCards.newLimit", { max: deck.limits.new_per_day })}</span>
-            <Link to={`/app/settings?deck=${id}`}>{t("deckCards.changeLimit")}</Link>
+            <span>
+              {t("deckCards.newLimit", {
+                language: limitLanguageName(deck.limits.language, i18n.language, t),
+                max: deck.limits.new_per_day,
+              })}
+            </span>
+            <Link to={`/app/settings?language=${deck.limits.language}`}>{t("deckCards.changeLimit")}</Link>
           </p>
         )}
 

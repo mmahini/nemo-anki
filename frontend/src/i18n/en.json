@@ -468,7 +468,7 @@
     "mnemonicShowTitle": "Show the memory aid",
     "customReview": "Custom review",
     "customReviewHint": "Go over chosen cards of this deck without changing their schedule",
-    "newLimit": "Up to {{max}} new cards a day from this deck.",
+    "newLimit": "{{language}}: up to {{max}} new cards a day, from all your decks together.",
     "changeLimit": "Change the daily limit"
   },
   "activity": {
@@ -934,14 +934,11 @@
   },
   "settings": {
     "title": "Settings",
-    "dailyLimitsTitle": "Daily study limits per deck",
     "help": {
       "reviews": "Daily reviews: how many cards one day's study round holds. New cards count toward it too.",
       "newMax": "New cards — max: at most this many new cards are introduced per day.",
       "newMin": "New cards — min: this many slots are kept for new cards first, so they always make it into the day's round even when lots of reviews are due.",
-      "subdecks": "When you study a deck, its limits cover its sub-decks too.",
-      "language": "These limits are one shared budget for all your decks whose cards are in that language (the language on the front of the card).",
-      "languageStricter": "Each deck's own limits still apply inside it, so whichever is stricter wins. The minimum new cards for a language are always kept a place in the day's round."
+      "language": "Each language has one daily budget, shared by all your decks with cards in it (the language on the front of the card). Decks have no limits of their own."
     },
     "reviewsPerDay": "Daily reviews",
     "newMin": "New cards (min)",
@@ -949,29 +946,26 @@
     "saving": "Saving…",
     "saved": "Saved.",
     "saveFailed": "Couldn't save — try again.",
-    "noDecks": "You don't have any decks yet.",
     "error": {
       "minOverMax": "The minimum can't be more than the maximum.",
       "minOverReviews": "The minimum can't be more than the daily reviews.",
       "range": "Enter whole numbers from 0 to {{max}}."
     },
     "languageLimitsTitle": "Daily limits per language",
-    "noLimit": "No limit",
-    "languageLimited": "Limited",
     "cardCount_one": "{{count}} card",
-    "cardCount_other": "{{count}} cards"
+    "cardCount_other": "{{count}} cards",
+    "noLanguage": "Cards without a language",
+    "noLanguages": "Once you have cards or pick a language to learn, its daily limits show up here."
   },
   "dailyLimits": {
     "title": "How much a day?",
-    "lede": "Choose how much you want to study each day. The numbers count for each deck, and you can change them in Settings at any time.",
+    "lede": "Choose how much you want to study each day. The numbers count for a whole language, all its decks together, and you can change them in Settings at any time.",
     "newLabel": "New words a day",
     "newHint": "Cards you see for the first time.",
     "totalLabel": "Cards a day in all",
     "totalHint": "New words plus reviews of earlier ones. Every new word comes back a few times, so make this a lot higher than the number above.",
     "recommended": "suggested",
-    "notNow": "Not now",
-    "settingsTitle": "Your daily amount",
-    "settingsHelp": "Counts for each of your decks, including new ones. Decks with their own limits, set further down, keep those."
+    "notNow": "Not now"
   },
   "learn": {
     "title": "Learn",

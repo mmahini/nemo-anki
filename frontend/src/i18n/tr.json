@@ -468,7 +468,7 @@
     "mnemonicShowTitle": "Hafıza ipucunu göster",
     "customReview": "Özel tekrar",
     "customReviewHint": "Bu desteden seçtiğin kartların üzerinden, tekrar zamanlarını değiştirmeden geç",
-    "newLimit": "Bu desteden günde en fazla {{max}} yeni kart gelir.",
+    "newLimit": "{{language}}: tüm destelerinden toplam günde en fazla {{max}} yeni kart.",
     "changeLimit": "Günlük limiti değiştir"
   },
   "activity": {
@@ -934,14 +934,11 @@
   },
   "settings": {
     "title": "Ayarlar",
-    "dailyLimitsTitle": "Deste başına günlük çalışma limitleri",
     "help": {
       "reviews": "Günlük tekrar: Bir günlük çalışma turunda kaç kart olacağı. Yeni kartlar da buna dahildir.",
       "newMax": "Yeni kart (en çok): Günde en fazla bu kadar yeni kart gösterilir.",
       "newMin": "Yeni kart (en az): Önce yeni kartlara bu kadar yer ayrılır; böylece bekleyen tekrar çok olsa bile günün turuna mutlaka girerler.",
-      "subdecks": "Bir desteyi çalışırken limitleri alt desteleri için de geçerlidir.",
-      "language": "Bu limitler, kartları o dilde olan (kartın ön yüzündeki dil) tüm destelerin için tek bir ortak bütçedir.",
-      "languageStricter": "Her destenin kendi limitleri yine geçerlidir; hangisi daha düşükse o uygulanır. Bir dil için belirlenen en az yeni kart sayısına günün turunda her zaman yer ayrılır."
+      "language": "Her dilin, kartları o dilde olan (kartın ön yüzündeki dil) tüm destelerin için ortak bir günlük limiti vardır. Destelerin kendi limiti yoktur."
     },
     "reviewsPerDay": "Günlük tekrar",
     "newMin": "Yeni kart (en az)",
@@ -949,29 +946,26 @@
     "saving": "Kaydediliyor…",
     "saved": "Kaydedildi.",
     "saveFailed": "Kaydedilemedi. Tekrar dene.",
-    "noDecks": "Henüz desten yok.",
     "error": {
       "minOverMax": "En az değeri, en çok değerinden büyük olamaz.",
       "minOverReviews": "En az değeri, günlük tekrar sayısından büyük olamaz.",
       "range": "0 ile {{max}} arasında bir tam sayı gir."
     },
     "languageLimitsTitle": "Dil başına günlük limitler",
-    "noLimit": "Limit yok",
-    "languageLimited": "Limitli",
     "cardCount_one": "{{count}} kart",
-    "cardCount_other": "{{count}} kart"
+    "cardCount_other": "{{count}} kart",
+    "noLanguage": "Dili belirtilmemiş kartlar",
+    "noLanguages": "Kartların olduğunda ya da öğreneceğin bir dil seçtiğinde günlük limitleri burada görünür."
   },
   "dailyLimits": {
     "title": "Günde ne kadar?",
-    "lede": "Her gün ne kadar çalışmak istediğini seç. Sayılar her deste için ayrı geçerlidir; istediğin zaman Ayarlar'dan değiştirebilirsin.",
+    "lede": "Her gün ne kadar çalışmak istediğini seç. Sayılar bir dilin tamamı, yani o dildeki tüm destelerin toplamı için geçerlidir; istediğin zaman Ayarlar'dan değiştirebilirsin.",
     "newLabel": "Günlük yeni kelime",
     "newHint": "İlk kez gördüğün kartlar.",
     "totalLabel": "Günlük toplam kart",
     "totalHint": "Yeni kelimeler ve öncekilerin tekrarları. Her yeni kelime birkaç kez geri gelir, bu yüzden bu sayıyı yukarıdakinden çok daha yüksek seç.",
     "recommended": "önerilen",
-    "notNow": "Şimdi değil",
-    "settingsTitle": "Günlük miktarın",
-    "settingsHelp": "Yeniler dahil her desten için geçerlidir. Aşağıda kendi limitini belirlediğin desteler o limitleri korur."
+    "notNow": "Şimdi değil"
   },
   "learn": {
     "title": "Öğren",

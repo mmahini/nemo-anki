@@ -49,6 +49,12 @@ export function languageName(language: string, ui: string): string {
   }
 }
 
+/** The name of a language with daily limits. The backend calls the cards that
+ * have no language "none", and they have limits too. */
+export function limitLanguageName(language: string, ui: string, t: (key: string) => string): string {
+  return language === "none" ? t("settings.noLanguage") : languageName(language, ui);
+}
+
 export function languageLabel(code: string): string {
   const lang = LANGUAGES.find((l) => l.code === code);
   if (!lang) return code;
