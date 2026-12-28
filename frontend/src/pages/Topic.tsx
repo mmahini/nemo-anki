@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { uiLanguage } from "../i18n";
+import { linkOrigin } from "../lib/site";
 import { asUiLang, findTopic, publicTopicPath, topicUrl, type UiLang } from "../lib/topics";
 
 /**
@@ -54,7 +55,7 @@ export default function Topic() {
    * account: the system share sheet where there is one, else copy the link. */
   async function share() {
     if (!topic) return;
-    const url = window.location.origin + publicTopicPath(topic, ui);
+    const url = linkOrigin() + publicTopicPath(topic, ui);
     if (navigator.share) {
       try {
         await navigator.share({ title: topic.title[ui], text: topic.summary[ui], url });

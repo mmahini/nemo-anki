@@ -5,6 +5,8 @@
  * waits here until they are through.
  */
 
+import { linkOrigin } from "./site";
+
 export type ShareKind = "deck" | "folder";
 
 const PREFIX: Record<ShareKind, string> = { deck: "/d/", folder: "/p/" };
@@ -18,7 +20,7 @@ function sharePath(kind: ShareKind, token: string): string {
 }
 
 export function shareUrl(kind: ShareKind, token: string): string {
-  return window.location.origin + sharePath(kind, token);
+  return linkOrigin() + sharePath(kind, token);
 }
 
 /** A share link is a key: whoever has it can use it. Keep it out of analytics. */
