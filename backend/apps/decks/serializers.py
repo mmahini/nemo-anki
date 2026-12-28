@@ -34,6 +34,13 @@ class DeckLimitsSerializer(serializers.Serializer):
         return attrs
 
 
+class DailyLimitsSerializer(serializers.Serializer):
+    """The two numbers a user picks for all their decks at once."""
+
+    new_per_day = serializers.IntegerField(min_value=0, max_value=MAX_NEW_PER_DAY)
+    reviews_per_day = serializers.ChoiceField(choices=REVIEWS_PER_DAY_CHOICES)
+
+
 class DeckSerializer(serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
     # Study counts injected by the view (avoids N+1 in the serializer).

@@ -467,7 +467,9 @@
     "mnemonicCardTitle": "Generate an AI memory aid for this card",
     "mnemonicShowTitle": "Show the memory aid",
     "customReview": "Custom review",
-    "customReviewHint": "Go over chosen cards of this deck without changing their schedule"
+    "customReviewHint": "Go over chosen cards of this deck without changing their schedule",
+    "newLimit": "Up to {{max}} new cards a day from this deck.",
+    "changeLimit": "Change the daily limit"
   },
   "activity": {
     "dayStreak": "day streak",
@@ -958,6 +960,18 @@
     "languageLimited": "Limited",
     "cardCount_one": "{{count}} card",
     "cardCount_other": "{{count}} cards"
+  },
+  "dailyLimits": {
+    "title": "How much a day?",
+    "lede": "Choose how much you want to study each day. The numbers count for each deck, and you can change them in Settings at any time.",
+    "newLabel": "New words a day",
+    "newHint": "Cards you see for the first time.",
+    "totalLabel": "Cards a day in all",
+    "totalHint": "New words plus reviews of earlier ones. Every new word comes back a few times, so make this a lot higher than the number above.",
+    "recommended": "suggested",
+    "notNow": "Not now",
+    "settingsTitle": "Your daily amount",
+    "settingsHelp": "Counts for each of your decks, including new ones. Decks with their own limits, set further down, keep those."
   },
   "learn": {
     "title": "Learn",

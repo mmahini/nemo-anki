@@ -1,23 +1,30 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import AnalyticsChoice from "../components/AnalyticsChoice";
+import DailyLimitsPicker from "../components/DailyLimitsPicker";
 import { languageName } from "../lib/languages";
 import { IMPRINT_URL } from "../lib/privacyPolicy";
 import {
   MAX_NEW_PER_DAY,
   REVIEWS_PER_DAY_CHOICES,
   clearLanguageLimits,
+  fetchDailyLimits,
   fetchDecks,
   fetchLanguageLimits,
+  updateDailyLimits,
   updateDeckLimits,
   updateLanguageLimits,
+  type DailyLimits,
   type Deck,
   type DeckLimits,
   type LanguageLimitRow,
 } from "../auth/api";
 import PageHead from "../components/PageHead";
+
+/** The row a `?deck=` link points at. */
+const TARGET_ID = "limits-target";
 
 type RowStatus = "idle" | "saving" | "saved" | "error";
 
@@ -146,8 +153,50 @@ function LimitsEditor({
   );
 }
 
+/** The amount for every deck without limits of its own (asked in onboarding). */
+function DailyLimitsSection({ saved, onSaved }: { saved: DailyLimits; onSaved: (l: DailyLimits) => void }) {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState(saved);
+  const [status, setStatus] = useState<RowStatus>("idle");
+  const dirty = draft.new_per_day !== saved.new_per_day || draft.reviews_per_day !== saved.reviews_per_day;
+
+  async function save() {
+    setStatus("saving");
+    try {
+      onSaved(await updateDailyLimits(draft));
+      setStatus("saved");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <section className="settings__section">
+      <h2>{t("dailyLimits.settingsTitle")}</h2>
+      <p className="settings__lede">{t("dailyLimits.settingsHelp")}</p>
+      <DailyLimitsPicker
+        value={draft}
+        onChange={(next) => {
+          setDraft(next);
+          setStatus("idle");
+        }}
+      />
+      <div className="dailypick__save">
+        <button className="btn btn--primary" onClick={save} disabled={!dirty || status === "saving"}>
+          {t(status === "saving" ? "settings.saving" : "common.save")}
+        </button>
+        {(status === "saved" || status === "error") && (
+          <p className={`limits__msg${status === "error" ? " limits__msg--error" : ""}`} role="status">
+            {t(status === "error" ? "settings.saveFailed" : "settings.saved")}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /** One deck's daily limits: the review round size plus the new-card min/max. */
-function DeckLimitsRow({ deck, onSaved }: { deck: Deck; onSaved: (d: Deck) => void }) {
+function DeckLimitsRow({ deck, target, onSaved }: { deck: Deck; target: boolean; onSaved: (d: Deck) => void }) {
   const [draft, setDraft] = useState<DeckLimits>(deck.limits);
   const [status, setStatus] = useState<RowStatus>("idle");
   const depth = deck.full_name.split("::").length - 1;
@@ -165,7 +214,11 @@ function DeckLimitsRow({ deck, onSaved }: { deck: Deck; onSaved: (d: Deck) => vo
   }
 
   return (
-    <li className="limits__row" style={{ ["--depth" as string]: depth }}>
+    <li
+      id={target ? TARGET_ID : undefined}
+      className={`limits__row${target ? " limits__row--target" : ""}`}
+      style={{ ["--depth" as string]: depth }}
+    >
       <div className="limits__deck">
         <span className="limits__name">{deck.name}</span>
         {depth > 0 && <span className="limits__path">{deck.full_name.split("::").slice(0, -1).join(" › ")}</span>}
@@ -186,7 +239,15 @@ function DeckLimitsRow({ deck, onSaved }: { deck: Deck; onSaved: (d: Deck) => vo
 }
 
 /** One front language's shared limits, or "no limit". */
-function LanguageLimitsRow({ row, onSaved }: { row: LanguageLimitRow; onSaved: (r: LanguageLimitRow) => void }) {
+function LanguageLimitsRow({
+  row,
+  target,
+  onSaved,
+}: {
+  row: LanguageLimitRow;
+  target: boolean;
+  onSaved: (r: LanguageLimitRow) => void;
+}) {
   const { t, i18n } = useTranslation();
   const [draft, setDraft] = useState<DeckLimits | null>(row.limits);
   const [status, setStatus] = useState<RowStatus>("idle");
@@ -211,7 +272,7 @@ function LanguageLimitsRow({ row, onSaved }: { row: LanguageLimitRow; onSaved: (
 
   const id = `lang-${row.language}`;
   return (
-    <li className="limits__row">
+    <li id={target ? TARGET_ID : undefined} className={`limits__row${target ? " limits__row--target" : ""}`}>
       <div className="limits__deck limits__deck--lang">
         <span className="limits__name">
           {languageName(row.language, i18n.language)}
@@ -245,20 +306,27 @@ function LanguageLimitsRow({ row, onSaved }: { row: LanguageLimitRow; onSaved: (
   );
 }
 
-/** Settings: daily study limits per language and per deck, and privacy. */
+/** Settings: how much to study a day, daily limits per language and per deck, and
+ * privacy. `?deck=<id>` (from the deck's page) goes to that deck's limits. */
 export default function Settings() {
   const { t } = useTranslation();
   const [decks, setDecks] = useState<Deck[]>([]);
   const [languages, setLanguages] = useState<LanguageLimitRow[]>([]);
+  const [daily, setDaily] = useState<DailyLimits | null>(null);
+  const [params] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const showDecks = useCallback((ds: Deck[]) => setDecks(ds.filter((d) => d.is_owner || d.view_only)), []);
+
   useEffect(() => {
     let cancelled = false;
-    Promise.all([fetchDecks(), fetchLanguageLimits()])
-      .then(([ds, ls]) => {
+    // The daily amount is optional here: the rest works without it.
+    Promise.all([fetchDecks(), fetchLanguageLimits(), fetchDailyLimits().catch(() => null)])
+      .then(([ds, ls, amount]) => {
         if (cancelled) return;
-        setDecks(ds.filter((d) => d.is_owner || d.view_only));
+        showDecks(ds);
+        setDaily(amount);
         setLanguages(ls);
       })
       .catch((e) => !cancelled && setError(e instanceof Error ? e.message : t("common.error")))
@@ -268,6 +336,17 @@ export default function Settings() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // What holds the deck back: its language's limit when that is the lower one,
+  // else its own.
+  const wanted = decks.find((d) => d.id === Number(params.get("deck")));
+  const wantedLanguage = languages.find(
+    (l) => wanted && l.language === wanted.language && l.limits && l.limits.new_per_day <= wanted.limits.new_per_day,
+  )?.language;
+  const wantedId = wanted?.id;
+  useEffect(() => {
+    if (!loading && wantedId) document.getElementById(TARGET_ID)?.scrollIntoView({ block: "center" });
+  }, [loading, wantedId]);
 
   if (loading || error) {
     return (
@@ -282,6 +361,17 @@ export default function Settings() {
     <div className="settings">
       <PageHead title={t("settings.title")} />
 
+      {daily && (
+        <DailyLimitsSection
+          saved={daily}
+          onSaved={(l) => {
+            setDaily(l);
+            // Decks without their own limits just changed with it.
+            fetchDecks().then(showDecks).catch(() => {});
+          }}
+        />
+      )}
+
       {languages.length > 0 && (
         <section className="settings__section">
           <h2>{t("settings.languageLimitsTitle")}</h2>
@@ -294,6 +384,7 @@ export default function Settings() {
               <LanguageLimitsRow
                 key={row.language}
                 row={row}
+                target={row.language === wantedLanguage}
                 onSaved={(saved) =>
                   setLanguages((ls) => ls.map((x) => (x.language === saved.language ? saved : x)))
                 }
@@ -320,6 +411,7 @@ export default function Settings() {
               <DeckLimitsRow
                 key={d.id}
                 deck={d}
+                target={d.id === wantedId && !wantedLanguage}
                 onSaved={(saved) => setDecks((ds) => ds.map((x) => (x.id === saved.id ? { ...x, ...saved } : x)))}
               />
             ))}

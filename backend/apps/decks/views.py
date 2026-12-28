@@ -9,16 +9,22 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.models import mark_daily_limits_asked
 from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
 from core.share_links import find_link, link_state
 
 from .access import ensure_editable
 from .bookmarks import set_bookmarked
-from .defaults import default_config
+from .defaults import DEFAULT_CONFIG_NAME, default_config
 from .mirrors import join, own_deck, refresh_all
 from .models import Deck, DeckConfig, DeckShare, DeckShareLink, LanguageLimit
-from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
+from .serializers import (
+    DailyLimitsSerializer,
+    DeckConfigSerializer,
+    DeckLimitsSerializer,
+    DeckSerializer,
+)
 
 
 def _with_counts(deck, now):
@@ -446,9 +452,10 @@ class DeckAutotypeView(APIView):
 
 class DeckLimitsView(APIView):
     """PUT/PATCH /api/decks/<id>/limits/ — the Settings page's per-deck daily
-    limits. Every deck starts on the user's shared "Default" config, so when
-    the deck's config is used by any other deck it is first copied and the
-    copy given to this deck alone: changing one deck never moves another."""
+    limits. Every deck starts on the user's shared "Default" config, so that
+    one (and any config another deck uses) is first copied and the copy given
+    to this deck alone: changing one deck never moves another, nor the limits
+    the user chose for all their decks (DailyLimitsView)."""
 
     permission_classes = [IsAuthenticated]
 
@@ -465,7 +472,10 @@ class DeckLimitsView(APIView):
         serializer = DeckLimitsSerializer(data={**current, **request.data})
         serializer.is_valid(raise_exception=True)
         with transaction.atomic():
-            if Deck.objects.filter(config=cfg).exclude(id=deck.id).exists():
+            if (
+                cfg.name == DEFAULT_CONFIG_NAME
+                or Deck.objects.filter(config=cfg).exclude(id=deck.id).exists()
+            ):
                 cfg.pk = None
                 cfg._state.adding = True
                 # Never "Default": that name is looked up with get_or_create.
@@ -476,10 +486,38 @@ class DeckLimitsView(APIView):
             for field, value in serializer.validated_data.items():
                 setattr(cfg, field, value)
             cfg.save()
+            mark_daily_limits_asked(request.user)
         _with_counts(deck, timezone.now())
         return Response(DeckSerializer(deck, context={"request": request}).data)
 
     patch = put
+
+
+class DailyLimitsView(APIView):
+    """GET/PUT /api/daily-limits/ — how much the user wants to study a day,
+    asked in onboarding and changed in Settings. Stored on their "Default"
+    config, so it covers every deck, now and later, that wasn't given limits of
+    its own. It applies to each of those decks separately."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return Response(DailyLimitsSerializer(default_config(request.user)).data)
+
+    def put(self, request):
+        serializer = DailyLimitsSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        with transaction.atomic():
+            cfg = default_config(request.user)
+            cfg.new_per_day = serializer.validated_data["new_per_day"]
+            cfg.reviews_per_day = serializer.validated_data["reviews_per_day"]
+            # A deck that was alone on this config may have set a minimum on it.
+            cfg.new_min_per_day = min(
+                cfg.new_min_per_day, cfg.new_per_day, cfg.reviews_per_day
+            )
+            cfg.save(update_fields=["new_per_day", "reviews_per_day", "new_min_per_day"])
+            mark_daily_limits_asked(request.user)
+        return Response(serializer.data)
 
 
 def _limits_dict(obj) -> dict:
@@ -542,6 +580,7 @@ class LanguageLimitDetailView(APIView):
         obj, _ = LanguageLimit.objects.update_or_create(
             user=request.user, language=lang, defaults=serializer.validated_data
         )
+        mark_daily_limits_asked(request.user)
         return Response({"language": lang, "limits": _limits_dict(obj)})
 
     def delete(self, request, lang):

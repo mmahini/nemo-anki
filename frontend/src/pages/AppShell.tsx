@@ -1,7 +1,8 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import DailyLimitsPrompt from "../components/DailyLimitsPrompt";
 import InstallPrompt from "../components/InstallPrompt";
 import InviteButton from "../components/InviteButton";
 import AiLimitBanner from "../components/AiLimitBanner";
@@ -100,6 +101,7 @@ export default function AppShell() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const navigation = useNavigationType();
+  const [limitsSaved, setLimitsSaved] = useState(0);
   // A page opened from a link starts at its top; going back keeps the place the
   // browser restores.
   useLayoutEffect(() => {
@@ -134,7 +136,10 @@ export default function AppShell() {
         {/* Mobile-browser visitors get a one-time Add-to-Home-Screen nudge. */}
         <InstallPrompt />
 
-        <main className="shell__main">
+        <DailyLimitsPrompt onSaved={() => setLimitsSaved((n) => n + 1)} />
+
+        {/* New limits change today's counts: the key loads the page afresh. */}
+        <main className="shell__main" key={limitsSaved}>
           <Outlet />
         </main>
 

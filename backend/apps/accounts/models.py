@@ -79,6 +79,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     # which is what routes a fresh account into it. A timestamp rather than a
     # boolean so we can tell *when* someone joined the flow as it changes.
     onboarded_at = models.DateTimeField(null=True, blank=True)
+    # When the user chose their daily study limits, or was asked and kept what
+    # they had. Null means "still to be asked", which the app does once. The
+    # limits themselves are on their Default DeckConfig (apps.decks.defaults).
+    daily_limits_asked_at = models.DateTimeField(null=True, blank=True)
     # Permission to send usage events to the analytics service (core.cdp and the
     # browser pixel). Null means "not asked yet" and counts as no: nothing is
     # sent until the user has said yes. See the /privacy page.
@@ -136,6 +140,13 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def has_flag(self, flag: str) -> bool:
         return flag in self.effective_flags
+
+
+def mark_daily_limits_asked(user: User) -> None:
+    """The user has dealt with their daily limits, so don't ask any more."""
+    if user.daily_limits_asked_at is None:
+        user.daily_limits_asked_at = timezone.now()
+        user.save(update_fields=["daily_limits_asked_at"])
 
 
 def _generate_otp_code() -> str:
