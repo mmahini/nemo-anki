@@ -1,20 +1,42 @@
 # Nemo Anki
 
-A spaced-repetition flashcard app with Anki's proven scheduling, built for
-learning **German** (Menschen) and **English** (Oxford Word Skills). Cards come
-in three types — **vocab**, **sentence**, **grammar** — with phonetic readings,
-German article colour-coding (der/die/das), and an AI **Import** flow that turns
-a pasted book section into editable cards.
+**An AI language tutor built around real Anki-style spaced repetition, for German and English.**
 
-- **Backend**: Django 5 + Django REST Framework
-- **Frontend**: React 18 + TypeScript (Vite)
-- **Database**: PostgreSQL 16
-- **Local orchestration**: Docker Compose (Docker Desktop)
+[**Live app: anki.nemowise.com**](https://anki.nemowise.com)
+
+[![Nemo Anki landing page](docs/assets/landing.png)](https://anki.nemowise.com)
+
+Paste a page from your coursebook and the AI drafts the flashcards. Then review
+them on Anki's proven schedule, and practise reading, writing and conversation
+with the same vocabulary.
+
+## Features
+
+- **Spaced repetition**: a faithful SM-2 scheduler with Again / Hard / Good / Easy grading
+- **AI import**: turns pasted text into editable vocab, sentence and grammar cards
+- **Made for each language**: der/die/das colour-coding, plurals and conjugations for German; collocations and IPA for English
+- **Practice**: translation exercises with AI feedback, and conversation with an AI partner
+- **Books, podcasts and Reels**: learn from real material and turn new words into cards
+- **Learn**: in-depth German grammar topics in English and Persian
+- **Study together**: study buddies, and a classroom view for teachers
+- **Reminders**: Web Push and Telegram, in an installable PWA
+
+![Pasted text turned into flashcards by the AI](docs/assets/ai-import.png)
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 18, TypeScript, Vite |
+| Backend | Django 5, Django REST Framework, Celery |
+| Data | PostgreSQL 16, Redis |
+| AI | Google Gemini |
+| Local setup | Docker Compose |
 
 ## Quick start
 
 ```bash
-cp .env.example .env   # (a working .env with the dev Gemini key is included)
+cp .env.example .env   # add GEMINI_API_KEY to enable the AI features
 docker compose up --build
 ```
 
@@ -25,10 +47,12 @@ Then open:
 - Health check: <http://localhost:8004/api/health/>
 - Django admin: <http://localhost:8004/admin/> (`make createsuperuser` first)
 
-Sign in with any email — the 5-digit code is shown on the verify screen (email
-delivery isn't wired yet). New accounts start with an empty deck list; create
-your own decks (and nest them) from the Decks page, or run
-`make seed-decks` to load the ready-made Menschen + Oxford Word Skills trees.
+Sign in with any email. Without a `RESEND_API_KEY` (the local default) the 5-digit
+code is shown on the verify screen; with one, it is emailed.
+
+New accounts start with an empty deck list. Create your own decks (and nest them)
+from the Decks page, or run `make seed-decks` to load the ready-made Menschen +
+Oxford Word Skills trees.
 
 ## Repo layout
 
@@ -62,3 +86,9 @@ docs/       Anki research, review-UX research, deploy plan, design notes
 - [docs/FUTURE.md](docs/FUTURE.md) — deferred ideas / backlog (e.g. background book processing)
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) — day-to-day workflow
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — services, endpoints, structure
+
+## Contributors
+
+[mmahini](https://github.com/mmahini) ·
+[ameneyazdian101](https://github.com/ameneyazdian101) ·
+[ssalehi2112](https://github.com/ssalehi2112)
