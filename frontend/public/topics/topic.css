@@ -304,3 +304,29 @@ b.cN, b.cA, b.cD { font-weight: 700; }
 .pair .ppG, .sentence .ppG { color: var(--kl); }
 /* Linker words (zu, um, ohne, statt) in the infinitive-zu topic */
 .pair .c0, .sentence .c0, .ex .c0, .say .c0 { color: var(--k0); }
+
+/* Genitive (adjective-endings topic, and any later one about the genitive). */
+:root { --gen: #a21caf; }
+:root[data-theme="dark"] { --gen: #e58af0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --gen: #e58af0; } }
+.cG, .pair .cG, .sentence .cG { color: var(--gen); } .badge.G { background: var(--gen); }
+
+/* Adjective endings: a filled chip is the signal ("the flag") in the noun's
+   gender colour; a dotted underline is an ending at rest. */
+.sig { color: var(--surface); background: var(--ink); border-radius: 4px; padding: 0 .2em; margin: 0 1px; font-weight: 700; }
+.sig.m { background: var(--der); } .sig.f { background: var(--die); } .sig.n { background: var(--das); }
+.sig.p { background: var(--pl); color: #1c2230; }
+.rest { font-weight: 700; color: var(--muted); border-bottom: 2px dotted var(--muted); }
+.amap td { white-space: nowrap; font-family: var(--de); direction: ltr; text-align: left; vertical-align: middle; }
+.amap th { text-align: center; vertical-align: middle; }
+.amap .z-e { background: color-mix(in srgb, var(--k0) 15%, var(--surface)); }
+.amap .z-en { background: color-mix(in srgb, var(--muted) 9%, var(--surface)); }
+.amap { direction: ltr; }
+/* Scroll from the case labels, and keep them in view on a phone. */
+.scroll:has(> .amap) { direction: ltr; }
+.amap { font-size: .8rem; }
+.amap th, .amap td { padding-inline: 5px; }
+.amap th:first-child { position: sticky; left: 0; background: var(--surface); }
+.zkey { display: inline-block; width: 1em; height: 1em; border-radius: 4px; vertical-align: -2px; border: 1px solid var(--line); }
+.zkey.z-e { background: color-mix(in srgb, var(--k0) 15%, var(--surface)); }
+.zkey.z-en { background: color-mix(in srgb, var(--muted) 9%, var(--surface)); }

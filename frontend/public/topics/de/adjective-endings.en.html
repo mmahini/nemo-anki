@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjective endings: one flag per phrase</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+a.topic-link { color: var(--brand); font-weight: 600; }
+.drill .opts { flex-wrap: wrap; gap: 8px; }
+.drill .opts button { min-width: 56px; }
+.drill .fb { min-height: 5.5em; display: grid; gap: 6px; align-content: start; }
+.vlist .why { margin-top: 6px; border-inline-start: 3px solid var(--line); padding-inline-start: 10px; font-size: .94rem; }
+.same { font-family: var(--de); direction: ltr; text-align: left; font-size: .95rem; }
+.sheet { display: grid; gap: 14px; justify-items: center; }
+.sheet img { width: 100%; max-width: 440px; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+.sheet__row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.flags td, .flags th { text-align: center; }
+.steps { margin: 0; padding-inline-start: 1.4em; display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+<main>
+<header class="topic-head">
+<p class="kicker">German grammar · adjectives (Adjektivdeklination)</p>
+<h1>Adjective endings: one flag per phrase</h1>
+<p class="lead">You learn three big tables, forty-eight boxes in all. A week later you still say <span class="de">ein gute Kaffee</span> or <span class="de">der guter Kaffee</span>. The tables aren't wrong. They just hide the one question that produces all of them: <strong>has the word in front already shown the gender and case, or does the adjective have to do it?</strong></p>
+</header>
+
+<section>
+<h2>The whole picture in one image</h2>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 206" aria-hidden="true">
+<rect x="6" y="30" width="70" height="32" rx="9" style="fill:color-mix(in srgb, var(--der) 14%, var(--surface));stroke:var(--der);stroke-width:1.6"/><text x="41.0" y="47" style="fill:var(--der);font-size:15px">der</text>
+<rect x="84" y="30" width="96" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="132.0" y="47" style="fill:var(--ink);font-size:15px">gute</text>
+<rect x="188" y="30" width="126" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="251.0" y="47" style="fill:var(--ink);font-size:15px">Kaffee</text>
+<line x1="16" y1="30" x2="16" y2="6" style="stroke:var(--ink);stroke-width:1.8"/><path d="M16 6h24l-5 7 5 7h-24z" style="fill:var(--der)"/><text x="26" y="13.5" style="fill:var(--surface);font-size:11px">r</text>
+<rect x="6" y="96" width="70" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="41.0" y="113" style="fill:var(--ink);font-size:15px">ein</text>
+<rect x="84" y="96" width="96" height="32" rx="9" style="fill:color-mix(in srgb, var(--der) 14%, var(--surface));stroke:var(--der);stroke-width:1.6"/><text x="132.0" y="113" style="fill:var(--der);font-size:15px">guter</text>
+<rect x="188" y="96" width="126" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="251.0" y="113" style="fill:var(--ink);font-size:15px">Kaffee</text>
+<line x1="94" y1="96" x2="94" y2="72" style="stroke:var(--ink);stroke-width:1.8"/><path d="M94 72h24l-5 7 5 7h-24z" style="fill:var(--der)"/><text x="104" y="79.5" style="fill:var(--surface);font-size:11px">r</text>
+<rect x="6" y="162" width="70" height="32" rx="9" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3"/>
+<rect x="84" y="162" width="96" height="32" rx="9" style="fill:color-mix(in srgb, var(--der) 14%, var(--surface));stroke:var(--der);stroke-width:1.6"/><text x="132.0" y="179" style="fill:var(--der);font-size:15px">guter</text>
+<rect x="188" y="162" width="126" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="251.0" y="179" style="fill:var(--ink);font-size:15px">Kaffee</text>
+<line x1="94" y1="162" x2="94" y2="138" style="stroke:var(--ink);stroke-width:1.8"/><path d="M94 138h24l-5 7 5 7h-24z" style="fill:var(--der)"/><text x="104" y="145.5" style="fill:var(--surface);font-size:11px">r</text>
+</svg>
+<figcaption>Every noun phrase needs <strong>one flag</strong>: an ending that shows gender and case. Here it is the <strong>r</strong> of <span class="de">der</span>. If the article carries the flag, the adjective can rest. If the article's hands are empty (<span class="de">ein</span>), or there is no article, the adjective carries it.</figcaption>
+</figure>
+<p>Throughout this page, a filled chip <span class="de"><span class="sig m">er</span></span> is the flag, in the colour of the noun's gender: <span class="gM">blue for der</span>, <span class="gN">green for das</span>, <span class="gF">red for die</span>, <span class="gP">yellow for plural</span>. A dotted line <span class="de"><span class="rest">e</span></span> is an ending at rest.</p>
+</section>
+
+<section>
+<h2>1. First: does the adjective need an ending at all?</h2>
+<p>Only when it stands <strong>in front of its noun</strong>. After <span class="de">sein, werden, bleiben</span> it stays bare.</p>
+<div class="pair"><div>Der Kaffee ist gut. <span class="muted tr">The coffee is good.</span></div><div>D<span class="sig m">er</span> gut<span class="rest">e</span> Kaffee ist teuer. <span class="muted tr">The good coffee is expensive.</span></div></div>
+</section>
+
+<section>
+<h2>2. The flags: you know them already</h2>
+<p>They are simply the endings of <span class="de">der, die, das</span>. Say <span class="de">der, den, dem, des</span> and you have said the first column.</p>
+<div class="scroll"><table class="amap flags"><thead><tr><th></th><th class="gM">der</th><th class="gN">das</th><th class="gF">die</th><th class="gP">plural</th></tr></thead><tbody><tr><th><span class="badge N">Nom</span></th><td style="text-align:center"><span class="sig m">er</span></td><td style="text-align:center"><span class="sig n">es</span></td><td style="text-align:center"><span class="sig f">e</span></td><td style="text-align:center"><span class="sig p">e</span></td></tr><tr><th><span class="badge A">Akk</span></th><td style="text-align:center"><span class="sig m">en</span></td><td style="text-align:center"><span class="sig n">es</span></td><td style="text-align:center"><span class="sig f">e</span></td><td style="text-align:center"><span class="sig p">e</span></td></tr><tr><th><span class="badge D">Dat</span></th><td style="text-align:center"><span class="sig m">em</span></td><td style="text-align:center"><span class="sig n">em</span></td><td style="text-align:center"><span class="sig f">er</span></td><td style="text-align:center"><span class="sig p">en</span></td></tr><tr><th><span class="badge G">Gen</span></th><td style="text-align:center"><span class="sig m">es</span></td><td style="text-align:center"><span class="sig n">es</span></td><td style="text-align:center"><span class="sig f">er</span></td><td style="text-align:center"><span class="sig p">er</span></td></tr></tbody></table></div>
+<p class="muted">Not sure which case you need? That is a separate question, answered in <a class="topic-link" href="/app/learn/de/cases" target="_top">the cases topic</a>. For the gender, see <a class="topic-link" href="/app/learn/de/gender" target="_top">der, die, das</a>.</p>
+</section>
+
+<section>
+<h2>3. Two questions give you every ending</h2>
+<div class="card">
+<h3>Question 1: is the flag already up?</h3>
+<p><strong>No</strong>, because there is no article, or it is a bare <span class="de">ein, kein, mein</span>. Then the adjective takes the flag:</p>
+<div class="pair"><div>gut<span class="sig m">er</span> Kaffee <span class="muted tr">good coffee</span></div><div>ein gut<span class="sig n">es</span> Brot <span class="muted tr">a good loaf</span></div><div>mit gut<span class="sig f">er</span> Suppe <span class="muted tr">with good soup</span></div></div>
+<p><strong>Yes</strong>. Then the adjective rests, and you ask question 2.</p>
+</div>
+<div class="card">
+<h3>Question 2: is the article in its dictionary form?</h3>
+<p>The dictionary form is the one you learn with the noun: <span class="de">der, das, die, eine</span>, in the singular. Then the resting ending is <strong>-e</strong>:</p>
+<div class="pair"><div>d<span class="sig m">er</span> gut<span class="rest">e</span> Kaffee <span class="muted tr">the good coffee</span></div><div>ein<span class="sig f">e</span> gut<span class="rest">e</span> Suppe <span class="muted tr">a good soup</span></div></div>
+<p>If the article has <strong>changed</strong> (<span class="de">den, dem, des</span>, feminine <span class="de">der</span>), or the noun is <strong>plural</strong>, it is <strong>-en</strong>:</p>
+<div class="pair"><div>für d<span class="sig m">en</span> gut<span class="rest">en</span> Kaffee <span class="muted tr">for the good coffee</span></div><div>mit d<span class="sig f">er</span> gut<span class="rest">en</span> Suppe <span class="muted tr">with the good soup</span></div><div>d<span class="sig p">ie</span> gut<span class="rest">en</span> Freunde <span class="muted tr">the good friends</span></div></div>
+</div>
+<div class="note"><p><strong>In one line:</strong> flag missing → the adjective carries it. Flag up → <strong>-e</strong> after the dictionary form, <strong>-en</strong> everywhere else.</p></div>
+</section>
+
+<section>
+<h2>4. Ending lab</h2>
+<p>Pick a word in front, a noun and a case. Before you look at the reasons, answer the two questions yourself.</p>
+<div class="card drill">
+<div class="seg" id="labType"></div>
+<div class="seg" id="labNoun"></div>
+<div class="seg" id="labCase"></div>
+<div id="labOut"></div>
+</div>
+</section>
+
+<section>
+<h2>5. The full map: after der, after ein, after nothing</h2>
+<p>These are the classic tables, with the same adjective everywhere so that only the ending moves. Look at the <strong>shapes</strong>: <span class="zkey z-e"></span> is the small -e corner, <span class="zkey z-en"></span> is the large -en area, and white boxes are where the adjective carries the flag.</p>
+<div class="card">
+<h3>A. After <span class="de">der, die, das</span></h3>
+<p>The flag is always on the article, so the adjective only ever rests. Five boxes have -e, all the others -en.</p>
+<div class="scroll" data-map="def"></div>
+<p class="muted">The same after:</p><p class="same">dieser, jeder, jener, mancher, welcher? · Plural: diese, jene, welche?, alle, beide, solche</p>
+</div>
+<div class="card">
+<h3>B. After <span class="de">ein, eine</span></h3>
+<p>Almost the same map. Only <strong>three boxes</strong> differ, exactly where <span class="de">ein</span> has no ending. <span class="de">ein</span> has no plural, so that column shows <span class="de">meine</span>.</p>
+<div class="scroll" data-map="ein"></div>
+<p class="muted">The same after:</p><p class="same">kein, mein, dein, sein, ihr, unser, euer, irgendein · Plural: keine, meine, deine …</p>
+</div>
+<div class="card">
+<h3>C. With no article</h3>
+<p>Nobody else can carry the flag, so the adjective looks just like the endings of <span class="de">der, die, das</span>. The two exceptions are the genitive <span class="de">guten Kaffees, guten Brotes</span>: there the noun's own <strong>-s</strong> is the flag.</p>
+<div class="scroll" data-map="none"></div>
+<p class="muted">The same after (plural):</p><p class="same">viele, wenige, einige, mehrere, zwei, drei, zehn …</p>
+</div>
+</section>
+
+<section>
+<h2>6. The whole thing on one page, to print</h2>
+<p>All the tables, the two questions and the special forms, in colour on a single A4 page. Put it above your desk.</p>
+<div class="card sheet">
+<a href="/topics/de/adjective-endings-sheet.en.pdf" target="_blank" rel="noopener"><img src="/topics/de/adjective-endings-sheet.en.png" width="1000" height="1414" loading="lazy" alt="One-page colour chart of German adjective endings after der, after ein and with no article, singular and plural"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/adjective-endings-sheet.en.pdf" target="_blank" rel="noopener">Open and print (PDF)</a>
+<a class="pub-btn" href="/topics/de/adjective-endings-sheet.en.pdf" download="Adjektivendungen-en.pdf">Download</a></div>
+</div>
+</section>
+
+<section>
+<h2>7. Same noun, flag in a different place</h2>
+<p>The gender and case stay the same in each pair. Only the word in front changes, and the ending follows.</p>
+<div class="pair"><div>D<span class="sig n">as</span> neu<span class="rest">e</span> Auto ist rot. <span class="muted tr">The new car is red.</span></div><div>Mein neu<span class="sig n">es</span> Auto ist rot. <span class="muted tr">My new car is red.</span></div></div>
+<p><span class="de">das</span> shows the <strong>s</strong>; <span class="de">mein</span> shows nothing, so the adjective does.</p>
+<div class="pair"><div>mit d<span class="sig n">em</span> kalt<span class="rest">en</span> Wasser <span class="muted tr">with the cold water</span></div><div>mit kalt<span class="sig n">em</span> Wasser <span class="muted tr">with cold water</span></div></div>
+<p>Take the article away and its <strong>m</strong> moves to the adjective.</p>
+<div class="pair"><div>All<span class="sig p">e</span> alt<span class="rest">en</span> Freunde kommen. <span class="muted tr">All the old friends are coming.</span></div><div>Viel<span class="sig p">e</span> alt<span class="sig p">e</span> Freunde kommen. <span class="muted tr">Many old friends are coming.</span></div></div>
+<p><span class="de">alle</span> behaves like an article. <span class="de">viele</span> behaves like another adjective, so both words get the same ending.</p>
+</section>
+
+<section>
+<h2>8. Two or more adjectives</h2>
+<p>They stand side by side and all do the same thing. Work out one ending and copy it.</p>
+<div class="pair"><div>ein gut<span class="sig m">er</span>, stark<span class="sig m">er</span> Kaffee <span class="muted tr">a good, strong coffee</span></div><div>d<span class="sig m">er</span> gut<span class="rest">e</span>, stark<span class="rest">e</span> Kaffee <span class="muted tr">the good, strong coffee</span></div></div>
+<p>Words like <span class="de">sehr, ganz, wirklich</span> describe the adjective, not the noun, so they never get an ending: <span class="de">ein sehr gut<span class="sig m">er</span> Kaffee</span>.</p>
+</section>
+
+<section>
+<h2>9. Special forms: the stem changes, the ending doesn't</h2>
+<div class="scroll"><table>
+<thead><tr><th>Adjective</th><th>In front of a noun</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td class="de">dunkel, flexibel</td><td><span class="de">ein dunkl<span class="sig m">er</span> Raum</span><br><span class="muted tr">a dark room</span></td><td>Words in <strong>-el</strong> drop the e, because two weak e's in a row are hard to say.</td></tr>
+<tr><td class="de">teuer, sauer</td><td><span class="de">ein<span class="sig f">e</span> teur<span class="rest">e</span> Uhr</span><br><span class="muted tr">an expensive watch</span></td><td>After <strong>eu</strong> or <strong>au</strong>, -er drops its e as well. Other -er words usually keep it: <span class="de">ein bitter<span class="sig m">er</span> Tee</span>.</td></tr>
+<tr><td class="de">hoch</td><td><span class="de">ein hoh<span class="sig m">er</span> Berg</span><br><span class="muted tr">a high mountain</span></td><td>The <strong>c</strong> disappears, and the h between vowels is silent.</td></tr>
+<tr><td class="de">rosa, lila</td><td><span class="de">ein rosa Kleid</span><br><span class="muted tr">a pink dress</span></td><td>They end in a full vowel and take no ending at all.</td></tr>
+<tr><td class="de">Berliner, Wiener</td><td><span class="de">d<span class="sig f">ie</span> Berliner Mauer</span><br><span class="muted tr">the Berlin Wall</span></td><td>City names in <strong>-er</strong> are fixed and keep their capital letter.</td></tr>
+<tr><td class="de">deutsch → Deutscher</td><td><span class="de">ein Deutsch<span class="sig m">er</span>, d<span class="sig m">er</span> Deutsch<span class="rest">e</span></span><br><span class="muted tr">a German, the German (man)</span></td><td>An adjective used as a noun gets a capital, but still follows the two questions.</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>10. Traps for English speakers</h2>
+<div class="card">
+<h3>English adjectives never change</h3>
+<p>So the ending is easy to forget, especially with no article, where German needs it most.</p>
+<p class="no">Ich trinke gern kalt Wasser.</p><p class="ok">Ich trinke gern kalt<span class="sig n">es</span> Wasser.</p>
+<p class="muted">I like drinking cold water.</p>
+</div>
+<div class="card">
+<h3>Showing the flag twice</h3>
+<p>Once you know <span class="de">guter</span>, it's tempting to use it everywhere. After <span class="de">der</span> the flag is already up.</p>
+<p class="no">der guter Film</p><p class="ok">d<span class="sig m">er</span> gut<span class="rest">e</span> Film</p>
+<p class="muted">the good film</p>
+</div>
+<div class="card">
+<h3>The -er of unser and euer isn't a flag</h3>
+<p>It belongs to the word, like the <em>r</em> of "our". <span class="de">unser</span> works exactly like <span class="de">mein</span>.</p>
+<p class="no">unser neue Nachbar</p><p class="ok">unser neu<span class="sig m">er</span> Nachbar</p>
+<p class="muted">our new neighbour</p>
+</div>
+<div class="card">
+<h3>"A good one"</h3>
+<p>English needs "one". German drops the noun and leaves the ending standing: <span class="de">Ich suche ein<span class="sig m">en</span> gut<span class="rest">en</span>.</span> <span class="muted">(einen Arzt: a good one)</span></p>
+</div>
+<div class="card">
+<h3>Comparing adds its own -er</h3>
+<p>First build "better" (<span class="de">besser</span>), then add the normal ending: <span class="de">ein besser<span class="sig m">er</span> Plan</span>, <span class="de">d<span class="sig m">er</span> besser<span class="rest">e</span> Plan</span>. <span class="muted">a better plan, the better plan</span></p>
+</div>
+</section>
+
+<section>
+<h2>11. Where the model stops</h2>
+<ul class="ppwhy">
+<li>"One flag" means <strong>at least one</strong>. After <span class="de">viele</span> or between several adjectives you will see it repeated.</li>
+<li>The genitive without an article (<span class="de">trotz schlechten Wetters</span>) is mostly written. In speech you will rarely need it.</li>
+<li><span class="de">manche, solche, beide</span> and <span class="de">irgendwelche</span> waver in the plural: you will read both <span class="de">manche alten Häuser</span> and <span class="de">manche alte Häuser</span>. Neither is a mistake you need to worry about.</li>
+<li>Why rest is -e here and -en there is history, not logic. "Dictionary form" is a memory hook that happens to fit every box.</li>
+<li>In fast speech <span class="de">-en</span> and <span class="de">-em</span> sound almost alike. People will understand you; the difference matters most in writing.</li>
+</ul>
+<p>What to learn as a chunk: short phrases you say often, such as <span class="de">guten Morgen</span>, <span class="de">mit freundlichen Grüßen</span>, <span class="de">zum ersten Mal</span>. They keep the pattern in your ear.</p>
+</section>
+
+<section>
+<h2>12. Which words carry the flag?</h2>
+<p>The ending depends on the word in front, so here are the common ones, each with its reason.</p>
+<input class="vsearch" id="vsearch" type="search" placeholder="Search: viele, unser, every …" aria-label="Search the words">
+<div class="seg" id="vfilter"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</section>
+
+<section>
+<h2>13. Practice: which ending?</h2>
+<p>Don't reach for a table. Ask: is the flag already up? If so, is the article in its dictionary form?</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>14. Check yourself</h2>
+<div id="quiz" style="display:grid;gap:10px"></div>
+</section>
+
+<section>
+<div class="note"><p><strong>The whole map:</strong> <a class="topic-link" href="/app/learn/de/gender" target="_top">the gender</a> and <a class="topic-link" href="/app/learn/de/cases" target="_top">the case</a> decide what the flag looks like. This topic decides who carries it: the article if it can, otherwise the adjective.</p></div>
+</section>
+</main>
+<script>
+window.TOPIC = {
+ "np": {
+  "def": {
+   "m": "the good coffee",
+   "n": "the good bread",
+   "f": "the good soup",
+   "p": "the good friends"
+  },
+  "dies": {
+   "m": "this good coffee",
+   "n": "this good bread",
+   "f": "this good soup",
+   "p": "these good friends"
+  },
+  "ein": {
+   "m": "a good coffee",
+   "n": "a good loaf of bread",
+   "f": "a good soup",
+   "p": "good friends"
+  },
+  "unser": {
+   "m": "our good coffee",
+   "n": "our good bread",
+   "f": "our good soup",
+   "p": "our good friends"
+  },
+  "none": {
+   "m": "good coffee",
+   "n": "good bread",
+   "f": "good soup",
+   "p": "good friends"
+  }
+ },
+ "frameTr": {
+  "N": "Here is {x}.",
+  "Np": "Here are {x}.",
+  "A": "for {x}",
+  "D": "with {x}",
+  "G": "because of {x}"
+ },
+ "step": {
+  "art": "Is the flag up? Yes, {w} carries it. The adjective rests.",
+  "naked": "Is the flag up? No, {w} has no ending of its own here.",
+  "none": "Is the flag up? No, there is no article at all.",
+  "restE": "{w} is in its singular dictionary form, so the resting ending is <strong>-e</strong>.",
+  "restEn": "{w} is no longer the dictionary form, so the resting ending is <strong>-en</strong>.",
+  "restPl": "The noun is plural, so the resting ending is <strong>-en</strong>.",
+  "flag": "So the adjective carries it: {e}.",
+  "gen": "There is no article, but the noun shows its own genitive <strong>-s</strong>. That is the flag, so the adjective rests with <strong>-en</strong>.",
+  "einPl": "<span class=\"de\">ein</span> has no plural. Simply leave it out."
+ },
+ "types": {
+  "all": "All",
+  "der": "like der",
+  "ein": "like ein",
+  "zero": "like no article"
+ },
+ "wmean": {
+  "der": "the",
+  "dieser": "this",
+  "jeder": "every, each",
+  "jener": "that (formal)",
+  "welcher": "which?",
+  "mancher": "many a, some",
+  "solche": "such",
+  "alle": "all",
+  "alles": "all, everything",
+  "beide": "both",
+  "im": "in the, at the, to the, from the",
+  "zur": "to the (feminine)",
+  "ein": "a (masculine, neuter)",
+  "eine": "a (feminine)",
+  "kein": "no, not a",
+  "keine-pl": "no (plural)",
+  "mein": "my",
+  "meine-pl": "my (plural)",
+  "dein": "your (informal)",
+  "sein": "his, its",
+  "ihr": "her, their / your (formal)",
+  "unser": "our",
+  "euer": "your (plural, informal)",
+  "irgendein": "any, some … or other",
+  "so-ein": "such a, what a",
+  "none": "no word in front",
+  "zwei": "numbers",
+  "viele": "many",
+  "wenige": "few",
+  "einige": "some, a few",
+  "mehrere": "several",
+  "ein-paar": "a few, a couple of",
+  "viel": "much, little",
+  "mehr": "more",
+  "etwas": "something, nothing",
+  "annas": "Anna's, Tom's …",
+  "dessen": "whose"
+ },
+ "wtr": {
+  "der": "The small café is new.",
+  "dieser": "This old tree is ill.",
+  "jeder": "I write down every new word.",
+  "jener": "On that cold evening he stayed at home.",
+  "welcher": "Which red jacket is yours?",
+  "mancher": "Many a good plan fails.",
+  "solche": "Everyone makes small mistakes like that.",
+  "alle": "All new pupils get a book.",
+  "alles": "I wish you all the best.",
+  "beide": "Both little children are asleep.",
+  "im": "We're meeting in the little café.",
+  "zur": "I'm going to the new doctor.",
+  "ein": "We're looking for a quiet room.",
+  "eine": "I have a quick question.",
+  "kein": "That's not a good plan.",
+  "keine-pl": "We have no free seats left.",
+  "mein": "My little brother is learning German.",
+  "meine-pl": "My old friends live in Berlin.",
+  "dein": "Is that your new bike?",
+  "sein": "His old computer is broken.",
+  "ihr": "Her new dress is blue.",
+  "unser": "Our new neighbour is nice.",
+  "euer": "Your big dog is lovely.",
+  "irgendein": "Do you have any good book?",
+  "so-ein": "What a beautiful day!",
+  "none": "I like drinking black coffee.",
+  "zwei": "She has two small children.",
+  "viele": "Many young people move to Berlin.",
+  "wenige": "Only a few old houses are still standing.",
+  "einige": "I have some good ideas.",
+  "mehrere": "There are several good reasons.",
+  "ein-paar": "We have a few nice neighbours.",
+  "viel": "I drink a lot of cold water.",
+  "mehr": "We need more fresh air.",
+  "etwas": "Is there anything new?",
+  "annas": "Anna's new job is tiring.",
+  "dessen": "That's Tom, whose new car is red."
+ },
+ "wwhy": {
+  "der": "<span class=\"de\">das</span> shows the s, so the adjective rests. Dictionary form: -e.",
+  "dieser": "<span class=\"de\">dieser</span> has the same ending as <span class=\"de\">der</span>: flag up. Dictionary form: -e.",
+  "jeder": "<span class=\"de\">jedes</span> ends like <span class=\"de\">das</span>: flag up, unchanged form, so -e.",
+  "jener": "<span class=\"de\">jenem</span> carries the m of <span class=\"de\">dem</span>. Changed form, so -en.",
+  "welcher": "<span class=\"de\">welche</span> ends like <span class=\"de\">die</span>: flag up, feminine dictionary form, so -e.",
+  "mancher": "<span class=\"de\">mancher</span> ends like <span class=\"de\">der</span>, so -e. In the plural, usage wavers.",
+  "solche": "<span class=\"de\">solche</span> usually acts like an article. Plural, so -en.",
+  "alle": "<span class=\"de\">alle</span> acts like the plural article <span class=\"de\">die</span>: always -en after it.",
+  "alles": "<span class=\"de\">alles</span> carries the s. The adjective is used as a noun, but still rests with -e.",
+  "beide": "<span class=\"de\">beide</span> acts like <span class=\"de\">die</span> in the plural, so -en.",
+  "im": "<span class=\"de\">im = in dem</span>. The article is hidden, but its m is there. Changed form, so -en.",
+  "zur": "<span class=\"de\">zur = zu der</span>. The r is the dative flag. Changed from <span class=\"de\">die</span>, so -en.",
+  "ein": "<span class=\"de\">ein</span> is bare. The adjective has to show the s of <span class=\"de\">das</span>.",
+  "eine": "<span class=\"de\">eine</span> already ends like <span class=\"de\">die</span>: flag up, dictionary form, so -e.",
+  "kein": "<span class=\"de\">kein</span> is <span class=\"de\">ein</span> with a k: bare, so the adjective shows the r.",
+  "keine-pl": "<span class=\"de\">keine</span> carries the plural flag. Plural always gives -en.",
+  "mein": "<span class=\"de\">mein</span> is bare in the masculine nominative, so the adjective shows the r.",
+  "meine-pl": "<span class=\"de\">meine</span> carries the flag. Plural, so -en.",
+  "dein": "<span class=\"de\">dein</span> is bare, so the adjective shows the s of <span class=\"de\">das</span>.",
+  "sein": "<span class=\"de\">sein</span> is bare, so the adjective shows the r of <span class=\"de\">der</span>.",
+  "ihr": "<span class=\"de\">ihr</span> ends in r, but that r is part of the word. It counts as bare.",
+  "unser": "The -er is part of <span class=\"de\">unser</span>, not a flag. It counts as bare, like <span class=\"de\">mein</span>.",
+  "euer": "The -er is part of <span class=\"de\">euer</span>, not a flag. The adjective shows the r.",
+  "irgendein": "It is just <span class=\"de\">ein</span> with a longer start: bare, so the adjective shows the s.",
+  "so-ein": "Only <span class=\"de\">ein</span> counts, and it is bare. The adjective shows the r.",
+  "none": "Nothing in front, so the adjective takes the n of <span class=\"de\">den</span>.",
+  "zwei": "Numbers have no ending, so the adjective carries the plural flag.",
+  "viele": "<span class=\"de\">viele</span> behaves like an adjective itself. Both words get the same ending.",
+  "wenige": "Works like <span class=\"de\">viele</span>: a quantity adjective, same ending on both.",
+  "einige": "Works like <span class=\"de\">viele</span>: same ending on both words.",
+  "mehrere": "Works like <span class=\"de\">viele</span>: same ending on both words.",
+  "ein-paar": "<span class=\"de\">ein paar</span> never changes, so it can't carry the plural flag.",
+  "viel": "Without an ending, <span class=\"de\">viel</span> shows nothing. The adjective takes the s.",
+  "mehr": "<span class=\"de\">mehr</span> never changes, so the adjective takes the e of <span class=\"de\">die</span>.",
+  "etwas": "They never change. The adjective becomes a neuter noun and shows the s of <span class=\"de\">das</span>.",
+  "annas": "A name says nothing about the gender of <span class=\"de\">Job</span>, so the adjective shows the r.",
+  "dessen": "<span class=\"de\">dessen</span> points back to Tom, not to <span class=\"de\">Auto</span>. The adjective shows the s."
+ },
+ "drillTr": [
+  "That's a good film.",
+  "The new neighbour is nice.",
+  "I'm buying a new phone.",
+  "I like drinking cold water.",
+  "I'm looking for a good doctor.",
+  "We live in a small town.",
+  "It tastes better with fresh bread.",
+  "The old houses are beautiful.",
+  "There are many old houses here.",
+  "Our new teacher comes from Vienna.",
+  "That's my little sister.",
+  "We're going out despite the bad weather.",
+  "Which red dress do you mean?",
+  "I have no good ideas today."
+ ],
+ "drillWhy": [
+  "<span class=\"de\">ein</span> is bare, so the adjective carries the r of <span class=\"de\">der Film</span>.",
+  "<span class=\"de\">der</span> carries the flag and is the dictionary form: -e.",
+  "<span class=\"de\">ein</span> is bare, so the adjective shows the s of <span class=\"de\">das Handy</span>.",
+  "No article. The adjective takes the s of <span class=\"de\">das Wasser</span>.",
+  "<span class=\"de\">einen</span> carries the n. Changed form, so -en.",
+  "<span class=\"de\">einer</span> carries the dative r. Changed from <span class=\"de\">eine</span>, so -en.",
+  "<span class=\"de\">mit</span> takes the dative and there is no article, so the adjective takes the m of <span class=\"de\">dem</span>.",
+  "<span class=\"de\">die</span> carries the flag, but the noun is plural: -en.",
+  "<span class=\"de\">viele</span> acts like an adjective, so the next one gets the same ending.",
+  "The -er of <span class=\"de\">unser</span> is part of the word, not a flag. The adjective shows the r.",
+  "<span class=\"de\">meine</span> carries the e. Feminine dictionary form, so -e.",
+  "Genitive with no article: the -s of <span class=\"de\">Wetters</span> is the flag, so the adjective rests with -en.",
+  "<span class=\"de\">welches</span> carries the s like <span class=\"de\">das</span>. Unchanged form, so -e.",
+  "<span class=\"de\">keine</span> carries the flag, and the noun is plural: -en."
+ ],
+ "quizTr": [
+  "That's the fast train.",
+  "Today is a beautiful day.",
+  "My new car is blue.",
+  "I'm taking the last bus.",
+  "I like strong tea.",
+  "She has long hair.",
+  "All the little children are playing outside.",
+  "The house is old.",
+  "That's a dark room.",
+  "We have two free rooms."
+ ],
+ "quizWhy": [
+  "<span class=\"de\">der</span> already shows the r, so the adjective rests with -e.",
+  "<span class=\"de\">ein</span> is bare, so the adjective shows the r.",
+  "<span class=\"de\">mein</span> is bare, and it is <span class=\"de\">das Auto</span>: s.",
+  "<span class=\"de\">dem</span> already shows the m. Changed form, so -en, not a second m.",
+  "<span class=\"de\">mögen</span> takes the accusative: <span class=\"de\">den Tee</span>. With no article, the n moves to the adjective.",
+  "Plural with no article: the e of <span class=\"de\">die</span> goes on the adjective.",
+  "<span class=\"de\">alle</span> acts like <span class=\"de\">die</span>, and it is plural: -en.",
+  "After <span class=\"de\">sein</span> the adjective stays bare.",
+  "<span class=\"de\">dunkel</span> drops its e, and <span class=\"de\">ein</span> is bare, so the s is on the adjective.",
+  "Numbers show nothing, so the adjective carries the plural e."
+ ],
+ "ui": {
+  "cols": {
+   "m": "der (masculine)",
+   "n": "das (neuter)",
+   "f": "die (feminine)",
+   "p": "plural"
+  },
+  "count": "{n} words",
+  "next": "Next",
+  "again": "Start over",
+  "drillCount": "{i} of {n} · correct: {s}",
+  "pick": "Pick one.",
+  "tryAgain": "Not quite. Ask again: is the flag already up?"
+ }
+};
+</script>
+<script src="/topics/de/adjective-endings.js"></script>
+</body>
+</html>

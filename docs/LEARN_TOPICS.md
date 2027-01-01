@@ -14,6 +14,7 @@ document and a topic disagree, fix whichever one is wrong.
 | `sentence-frame` | One frame with numbered positions explains `denn` (position 0), `deshalb` (position 1) and `weil` (verb to the end): one model instead of three lists. |
 | `cases` | Three questions (wer? / wen? / wem?) decide the article. Wo? is a dot (dative), Wohin? is an arrow (accusative). Dative verbs are grouped by *why* they are dative. |
 | `gender` | Learn the article and noun as one chunk, the way German children do, and read the clues (endings, meaning groups, the last word of a compound), each marked with how reliable it is. |
+| `adjective-endings` | One flag per phrase: the gender/case ending (r, s, e, n, m) has to show once. If the word in front carries it, the adjective rests (-e after the singular dictionary form, otherwise -en); if not, the adjective carries it. Two questions instead of three tables. |
 | `perfekt` | How Germans actually speak about the past. Build any participle from its parts. haben or sein follows the A→B picture: movement or a change of state takes sein. |
 | `verb-prepositions` | Every preposition is a picture (auf = arrow at a target, an = touching, über = hovering over, vor = standing in front of you). The picture gives the meaning, and the movement gives the case, by the same dot/arrow rule as `cases`. |
 | `separable-verbs` | A separable prefix is a direction (an = contact, aus = out, auf = up/open, zu = shut, ein = into, ab = away…). Prefix + verb = meaning, read in three layers: the literal direction, the picture carried on to a state (on/off, open/closed, finished), and idioms to learn as chunks. Covers every everyday first part: `her/hin`, the double agents (`über, um, durch …`: literal movement splits), and nouns, adjectives and verbs as first parts. |
@@ -176,6 +177,17 @@ everything else with `esc()`; never put raw data into `innerHTML`.
 | Equation lab | `.eq` of `.eqbox` (part + part = result, each with a small picture and meaning) | `separable-verbs` |
 | Worked scene | One everyday object drawn in SVG (a form) with each verb pointing at what it does, then a card per verb | `separable-verbs` (ausfüllen, ankreuzen) |
 
+| Form map | `.amap` table with `.z-e` / `.z-en` areas: same words in every box, so only the ending moves | `adjective-endings` |
+| Printable sheet | One A4 page as PDF, shown as a PNG preview with open and download buttons | `adjective-endings` |
+
+**Printable sheets.** When a topic has tables worth keeping on the wall, add
+`frontend/scripts/sheets/<lang>-<slug>.html` (one file, both languages through
+`?ui=`), build its tables from the topic's own `.js` so the two can't drift
+apart, and run `python3 frontend/scripts/make_topic_sheets.py`. It writes
+`<slug>-sheet.<ui>.pdf` and `.png` next to the topic and fails if the sheet is
+longer than one page. Link the PDF with `target="_blank"`: printing the topic
+page itself doesn't work inside the app's iframe.
+
 Reuse these before inventing new ones. If a topic needs something new, put its
 CSS in a `<style>` block in the page when only that page uses it, or in a
 commented section of `topic.css` when more than one will.
@@ -203,7 +215,8 @@ accusative and teal is dative").
 | Outside the clause / linker, auxiliary verb | `--k0` (amber) | `.c0`, `.aux` |
 | Vorfeld (first position) | `--vf` (blue) | `.c1` |
 | Verb bracket | `--kl` (red) | `.c2` |
-| Nominative / accusative / dative | `--nom` / `--akk` / `--dat` | `.cN` / `.cA` / `.cD`, `.badge.N/A/D` |
+| Nominative / accusative / dative / genitive | `--nom` / `--akk` / `--dat` / `--gen` | `.cN` / `.cA` / `.cD` / `.cG`, `.badge.N/A/D/G` |
+| Ending that shows gender + case / ending at rest | gender colour / `--muted` | `.sig.m/.f/.n/.p` (filled chip) / `.rest` (dotted) |
 | der / die / das / plural | `--der` blue / `--die` red / `--das` green / `--pl` yellow | `.gM` / `.gF` / `.gN` / `.gP` |
 | Separable prefix | `--sep` (purple) | `.ppP` |
 
