@@ -53,6 +53,18 @@ def call(method, url, body=None):
         return json.loads(data) if data else None
 
 
+def list_routes():
+    """Every route, in order. Render returns 20 per page unless told otherwise,
+    and the last ones (/learn/*, /*) are the ones this script depends on."""
+    rows = call("GET", API + "?limit=100")
+    if len(rows) >= 100:
+        sys.exit("100+ routes: list_routes() needs to follow the cursor")
+    routes = sorted((r["route"] for r in rows), key=lambda r: r["priority"])
+    if not any(r["source"] == "/*" for r in routes):
+        sys.exit("No /* route in the list, so it looks incomplete. Nothing changed.")
+    return routes
+
+
 def is_live(dest):
     try:
         with urllib.request.urlopen(SITE + dest, timeout=20) as r:
@@ -80,7 +92,7 @@ def main():
     ap.add_argument("--wait-live", action="store_true")
     args = ap.parse_args()
     dry = args.dry_run
-    current = [r["route"] for r in call("GET", API)]
+    current = list_routes()
     have = {(r["type"], r["source"], r["destination"]): r for r in current if r["source"].startswith("/learn")}
     want = wanted()
     if args.wait_live:
@@ -90,23 +102,26 @@ def main():
         if rule not in have:
             print("add", *rule)
             if not dry:
-                call("POST", API, {"type": rule[0], "source": rule[1], "destination": rule[2], "priority": 0})
+                call("POST", API, {"type": rule[0], "source": rule[1], "destination": rule[2],
+                                   # the catch-all goes near the end, never in front of the pages
+                                   "priority": len(current) - 1 if rule[1] == "/learn/*" else 0})
     for rule, r in have.items():
         if rule not in want:
             print("delete", *rule)
             if not dry:
                 call("DELETE", f"{API}/{r['id']}")
+    if dry:
+        return  # the order can only be checked once the rules exist
     # The catch-alls must come after the exact rules and /* last of all.
-    routes = sorted((r["route"] for r in call("GET", API)), key=lambda r: r["priority"])
+    routes = list_routes()
     order = [r["source"] for r in routes]
     if order[-1] != "/*" or order.index("/learn/*") < max(i for i, s in enumerate(order) if s.startswith("/learn/") and s != "/learn/*"):
         r = next(r for r in routes if r["source"] == "/learn/*")
         print("move /learn/* after the exact rules")
-        if not dry:
-            call("DELETE", f"{API}/{r['id']}")
-            call("POST", API, {"type": "rewrite", "source": "/learn/*", "destination": "/learn/404.html",
-                               "priority": order.index("/*") - 1})
-    for r in sorted((r["route"] for r in call("GET", API)), key=lambda r: r["priority"]):
+        call("DELETE", f"{API}/{r['id']}")
+        call("POST", API, {"type": "rewrite", "source": "/learn/*", "destination": "/learn/404.html",
+                           "priority": order.index("/*") - 1})
+    for r in list_routes():
         print(r["priority"], r["type"], r["source"], "->", r["destination"])
 
 
