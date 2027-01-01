@@ -7,7 +7,10 @@
  *  3. add its code to UI_LANGUAGES in backend/apps/accounts/languages.py.
  *
  * This is only what the app is written in. What someone learns or already
- * understands is lib/languages.ts, and must not be derived from this list. */
+ * understands is lib/languages.ts, and must not be derived from this list.
+ *
+ * Adding one also needs every Learn topic in it, or the build fails: see
+ * docs/LEARN_TOPICS.md, "Every interface language". */
 export const UI_LANGUAGES = [
   { code: "en", name: "English", dir: "ltr", locale: "en-GB" },
   { code: "fa", name: "فارسی", dir: "rtl", locale: "fa-IR" },

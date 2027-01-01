@@ -130,7 +130,7 @@ rather than inline whenever there are two or more.
 ## 3. Reusable parts
 
 All shared styling is in `frontend/public/topics/topic.css`. Interactive
-behaviour lives in one script per topic (`<slug>.js`) shared by both language
+behaviour lives in one script per topic (`<slug>.js`) shared by all language
 pages.
 
 ### The data contract
@@ -186,14 +186,15 @@ idea in one line, the tables and lists, the tests, and the mistakes; leave out
 the explanations. Put it just before the first practice section, under an
 unnumbered heading.
 
-- Source: `frontend/scripts/sheets/<lang>-<slug>.html`, one file for both
-  languages (`L("فارسی", "English")`). The look is in `sheet.css`, the helpers
+- Source: `frontend/scripts/sheets/<lang>-<slug>.html`, one file for every
+  language (`L("فارسی", "English")`; the others are in
+  `sheets/i18n/<slug>.<ui>.json`, and `--strings` adds the texts still missing). The look is in `sheet.css`, the helpers
   and the colour markup (`[A:den]`, `‹German›`) in `sheet.js`.
 - Take verbs, meanings and pictures from the topic (`S.topic(slug)`), so the
   two can't drift apart. `.js` data is handed over through `TOPIC_SHEET`.
 - Run `python3 frontend/scripts/make_topic_sheets.py [slug]`. It writes
   `<slug>-sheet.<ui>.pdf` and `.png` next to the topic and fails if the sheet is
-  longer than one page. Look at both PNGs.
+  longer than one page. Look at the PNGs.
 - Link the PDF with `target="_blank"`: printing the topic page itself doesn't
   work inside the app's iframe.
 
@@ -243,25 +244,37 @@ accusative and teal is dative").
 
 ---
 
-## 5. Two languages
+## 5. Every interface language
 
-Every topic ships in **Persian (`fa`) and English (`en`)**, as two separate
-files written for their own readers.
+A topic ships in **every language the app has** (`frontend/src/i18n/languages.ts`:
+en, fa, de, ar, tr), as separate files written for their own readers. The build
+fails if one is missing.
 
 - Write each one natively; don't translate sentence by sentence. Traps
-  sections differ by language (principle 10).
-- `fa` pages: `<html lang="fa" dir="rtl">`. Address the reader as «تو», keep
-  sentences short and plain, and use the established terms: آکوزاتیو، داتیو،
-  نومیناتیو، حرف اضافه، حرف تعریف، حالت.
-- `en` pages: plain, friendly British English; address the reader as "you".
-- **German inside Persian text** must sit in an element with `class="de"` (or
+  sections and asides that compare languages differ (principle 10).
+- Same skeleton everywhere: same ids, sections, numbering, widgets, and the
+  same keys and list lengths in `window.TOPIC`.
+- Address the reader informally: «تو», "you" (plain British English), `du`,
+  أنت, `sen`. Keep sentences short and plain.
+- Established terms. fa: آکوزاتیو، داتیو، نومیناتیو، حرف اضافه، حرف تعریف، حالت.
+  ar: الأكوزاتيف، الداتيف، أداة التعريف، حرف الجر، السابقة، اسم المفعول (Partizip II).
+  tr: artikel, edat, ön ek, mastar, ayrılabilen fiiller, yan cümle.
+- `fa` and `ar` are `dir="rtl"`. Digits are Persian in `fa`, Latin elsewhere.
+- **The German page** explains in simple German (about B1). Where the others
+  translate, it gives a short paraphrase or synonym, never the same sentence
+  again. Its traps are mistakes every learner makes.
+- A new interface language means: its page for every topic, its
+  `scripts/sheets/i18n/` files and printed sheets, titles in `topics.ts`, and
+  the texts in `chrome.js` and `build/topicsSeo.ts`.
+- **German inside Persian or Arabic text** must sit in an element with `class="de"` (or
   inside `.pair`, `.ex`, `.sentence`, `.say`), which sets `direction: ltr`.
   Otherwise punctuation jumps to the wrong end. This happened once, in the
   practice card: a German example rendered RTL with its full stop on the left.
   Any new widget that shows German needs an LTR rule.
 - Translations sit in `.muted.tr` right under the German.
-- Both pages must have the **same set of keys** in `window.TOPIC`. A missing
-  key shows up as an empty line, so check for empties (see the checklist).
+- **Check with** `node frontend/scripts/check_topic_languages.mjs [slug] [--ui ar,tr]`:
+  it compares each page with the English one (structure, `TOPIC` keys, empty or
+  untranslated texts, lost German examples).
 
 ---
 
@@ -271,19 +284,18 @@ files written for their own readers.
 frontend/public/topics/
   topic.css                  shared styles + colour system + public chrome
   chrome.js                  public header, share button, call to action
-  <lang>/<slug>.en.html      English page
-  <lang>/<slug>.fa.html      Persian page
+  <lang>/<slug>.<ui>.html    one page per interface language
   <lang>/<slug>.js           shared German data + widgets
 frontend/src/lib/topics.ts   the catalogue (order, level, title, summary)
 frontend/src/pages/Learn.tsx the shelf
-frontend/src/pages/Topic.tsx the reader (iframe + fa/en switch + share)
+frontend/src/pages/Topic.tsx the reader (iframe + language menu + share)
 frontend/build/topicsSeo.ts  public URLs, SEO <head>, topic list, sitemap
 frontend/scripts/make_og_images.py   share-preview images
 ```
 
 - **Register** the topic in `TOPICS` in `frontend/src/lib/topics.ts`: `slug`,
   `language`, `level` (CEFR band, e.g. `"A2–B1"`), and `title` and `summary`
-  in both `en` and `fa`. Array order is shelf order, so put a topic after the
+  in every interface language. Array order is shelf order, so put a topic after the
   one it builds on.
 - Pages are **plain static HTML**: no build step, no modules, no framework, no
   CDN, no web fonts beyond the self-hosted ones in `topic.css`. Scripts are a
@@ -311,15 +323,15 @@ and found by search engines:
 | Address | Serves |
 | --- | --- |
 | `/learn/<lang>/<slug>` | the Persian page (default) |
-| `/learn/<lang>/<slug>/en` | the English page |
-| `/learn/<lang>` and `/learn/<lang>/en` | the topic list, generated |
-| `/sitemap.xml` | every public page with its hreflang pair, generated |
+| `/learn/<lang>/<slug>/<ui>` | the page in `en`, `de`, `ar` or `tr` |
+| `/learn/<lang>` and `/learn/<lang>/<ui>` | the topic list, generated |
+| `/sitemap.xml` | every public page with its hreflang links, generated |
 
 - **Nothing to do per topic beyond registering it.** `build/topicsSeo.ts`
   reads `topics.ts` and, at build time, adds the following to each page's
   `<head>`:
   - the description (the topic's `summary`) and a canonical URL
-  - `hreflang` fa/en links, Open Graph and Twitter tags
+  - `hreflang` links, Open Graph and Twitter tags
   - JSON-LD (`LearningResource` + `BreadcrumbList`)
   - `window.TOPIC_META` and `chrome.js`
 
@@ -328,7 +340,7 @@ and found by search engines:
 - **Don't hand-write SEO tags** into a topic page; change `topics.ts` (the
   `title` and `summary` are what search results and link previews show, so
   write them well).
-- `chrome.js` adds the public header (Nemo Anki, all topics, language switch,
+- `chrome.js` adds the public header (Nemo Anki, all topics, language menu,
   share) and the end panel (share + call to action). It does nothing inside
   the app's iframe. Sharing uses the system share sheet where there is one,
   otherwise its own sheet: copy link, Telegram, WhatsApp, X, email.
@@ -336,18 +348,23 @@ and found by search engines:
   after adding a topic and commit the new `public/og/topics/<lang>-<slug>.png`.
   Without it, the page falls back to the generic image.
 - **Server:** the build also writes each public page as a real file,
-  `dist/learn/<lang>/<slug>[/en]/index.html`. Render only finds that file
+  `dist/learn/<lang>/<slug>[/<ui>]/index.html`. Render only finds that file
   when the address ends in `/`, so each public address has an exact rewrite
   to its file. A `/learn/*` rule after them sends every other address to
   `dist/learn/404.html`, a bilingual not-found page that links to the topic
   list. **This is automatic:** on every push to main that touches the
   topics, `.github/workflows/learn-routes.yml` waits for the deploy and runs
-  `frontend/scripts/sync_render_routes.py`, which adds the topic's two rules
+  `frontend/scripts/sync_render_routes.py`, which adds the topic's rules (one per language)
   and keeps the order right. If that workflow fails, the new topic's address
   shows the not-found page; rerun it from the Actions tab, or run the script
   by hand with `RENDER_API_KEY` from `.secrets/deploy.env`.
   Don't use placeholder rewrites (`/learn/:lang/:slug`): when the target file
   is missing, Render answers 200 with an empty body.
+- **Reading language:** the app opens topics in the language last picked in the
+  menu (kept on the device, `src/lib/topicLanguage.ts`), else in the interface
+  language. A public address always shows its own language.
+- Topic pages are cached by the service worker when they're read, not all up
+  front: there are too many of them.
 - `/learn`, `/sitemap.xml` and `/robots.txt` are in the service worker's
   `navigateFallbackDenylist` with `/topics/`.
 
@@ -360,14 +377,14 @@ and found by search engines:
    and add a bridge**. If it has its own model, **create a new topic** and
    link the two.
 2. **Collect the content**: the model, its contrast pairs, its real
-   exceptions, the traps for English and for Persian speakers, and a
+   exceptions, the traps for speakers of each page language, and a
    reference list in which every item has a reason.
 3. **Check the German.** Every example must be natural and correct, and
    every highlighted article must have the right case and gender. When a
    model claims a case, check each item against it; anything that doesn't fit
    goes in the honest-limits section.
 4. **Write the `.js`** first (data + widgets, reusing the parts above), then
-   the **`en` page**, then the **`fa` page**, written natively.
+   the **`en` page**, then the **other languages**, written natively.
    If learners meet the structure on imported cards, also add a rule to
    `frontend/src/lib/hintTopics.ts`, so a card's grammar hint links to the
    topic (`infinitive-zu` does this). When the backend shows a topic's
@@ -399,22 +416,23 @@ Content
       correctly.
 
 Technical
-- [ ] Registered in `topics.ts` with title and summary in both languages.
+- [ ] Registered in `topics.ts` with title and summary in every language.
 - [ ] Start the `frontend` dev server and open
-      `/topics/<lang>/<slug>.en.html` and `.fa.html`. Click through every
+      `/topics/<lang>/<slug>.<ui>.html` in each language. Click through every
       widget; run each drill and the practice deck to the end.
 - [ ] In the browser console, check that no list item renders an empty
       meaning, translation or why (e.g. count
       `[...document.querySelectorAll('#vlist .why')].filter(x => !x.textContent.trim())`).
-- [ ] German renders LTR on the Persian page, including inside widgets.
+- [ ] `check_topic_languages.mjs` says `ok`, and its warnings were looked at.
+- [ ] German renders LTR on the Persian and Arabic pages, including inside widgets.
 - [ ] No console errors from the topic page.
 - [ ] `npm run build` passes in `frontend/`.
-- [ ] Printable sheet made (fa + en, one page), both PNGs looked at, and
+- [ ] Printable sheet made (every language, one page), PNGs looked at, and
       embedded before the first practice section.
 - [ ] Share-preview image generated (`public/og/topics/<lang>-<slug>.png`).
 - [ ] Before testing a new build, unregister the service worker and clear
       caches in the browser, or you may be looking at the old files.
-- [ ] With `vite preview`, open `/learn/<lang>/<slug>` and `/en` on a phone
+- [ ] With `vite preview`, open `/learn/<lang>/<slug>` and another language on a phone
       size and a desktop size: header, share sheet, end panel and links
       between topics all work.
 - [ ] After merge, the **Learn routes** workflow passed, and the page is live at

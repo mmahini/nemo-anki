@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edatlı fiiller: listeyi değil, resmi öğren</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; height: auto; display: block; direction: ltr; }
+.pic svg text { font-family: var(--de); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+#verbBox { display: flex; flex-direction: column; gap: 10px; }
+.vlist summary .badge { font-size: .66rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--brand) 6%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.why .sign { font-family: var(--de); direction: ltr; unicode-bidi: isolate; color: var(--muted); font-weight: 700; }
+.pcard .say .badge { font-size: .8rem; vertical-align: middle; }
+.pcard .pmean, .pcard .pask { text-align: center; }
+.pcard .pask { font-weight: 600; }
+.pcard .opts { flex-wrap: wrap; }
+.pcard .pout { display: flex; flex-direction: column; gap: 8px; }
+.pcard .pout:empty { display: none; }
+.pcard .ex { font-family: var(--de); direction: ltr; text-align: center; }
+.pcard .tr { text-align: center; }
+#vlistwrap[hidden], #vprac[hidden] { display: none !important; }
+#vmode button { font-family: var(--ui); }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">Almanca dilbilgisi · Edatlı fiiller (Verben mit Präpositionen)</p>
+<h1>Edatlı fiiller: listeyi değil, resmi öğren</h1>
+<p class="lead"><span class="de">warten auf</span>, <span class="de">denken an</span>, <span class="de">Angst haben vor</span>… Her liste “ezberle, geç” der. Ezberlersin, bir hafta sonra da ağzından <span class="de">ich warte dich</span> çıkar. Oysa bu edatlar rastgele değil. <strong>Her edatın bir resmi var.</strong> Resmi bir kez gördün mü fiil de anlam kazanır, hâl de.</p>
+</header>
+
+<section>
+<h2>Tek cümlede fikir</h2>
+<div class="note">
+<p><strong>Anlamı edat verir, hâli hareket verir.</strong></p>
+<p class="muted">Zihnin oraya mı gidiyor? <b class="cA">Akkusativ</b>. Zaten orada mı? <b class="cD">Dativ</b>. Bu, <a class="topic-link" href="/app/learn/de/cases" target="_top">hâller konusundaki iki hâlli edatlardan</a> bildiğin nokta ve ok kuralının aynısı; bu kez kitaplar ve masalar yerine düşünceler ve duygular için.</p>
+</div>
+</section>
+
+<section>
+<h2>1. Dört resim</h2>
+<p>Bu fiillerin çoğu dört edattan birini kullanır. Her edat küçük bir sahnedir:</p>
+<div class="pics">
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--akk)" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle cx="22" cy="34" r="9" style="fill:var(--ink)"/>
+<path d="M36 34H112" style="stroke:var(--akk);stroke-width:2.5;stroke-dasharray:6 4" marker-end="url(#ah)"/>
+<circle cx="134" cy="34" r="15" style="fill:none;stroke:var(--akk);stroke-width:2"/>
+<circle cx="134" cy="34" r="7" style="fill:var(--akk)"/>
+<text x="80" y="66" style="fill:var(--akk)">auf</text>
+</svg>
+<p><strong>İlerideki bir hedefe çevrilmiş ok.</strong> Beklemek, ummak, iple çekmek: zihnin, gelmekte olan bir şeye nişan alır.</p>
+<p class="de">warten auf · hoffen auf · sich freuen auf</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<rect x="112" y="8" width="10" height="52" rx="2" style="fill:var(--ink)"/>
+<circle cx="96" cy="34" r="15" style="fill:color-mix(in srgb, var(--brand) 14%, var(--surface));stroke:var(--brand);stroke-width:2"/>
+<path d="M30 34H70" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:3 4"/>
+<text x="80" y="70" style="fill:var(--ink)">an</text>
+</svg>
+<p><strong>Dokunmak.</strong> Birini düşündüğünde düşüncelerin ona dokunur.</p>
+<p class="de">denken an · sich erinnern an</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--akk)" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect x="52" y="40" width="56" height="18" rx="4" style="fill:color-mix(in srgb, var(--akk) 10%, var(--surface));stroke:var(--muted);stroke-width:1.5"/>
+<path d="M34 46Q80 -4 126 46" style="fill:none;stroke:var(--akk);stroke-width:2.5;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+<text x="80" y="72" style="fill:var(--akk)">über</text>
+</svg>
+<p><strong>Bir şeyin üzerinde süzülmek.</strong> Bir konu hakkında konuşurken ona yukarıdan, bütünüyle bakarsın.</p>
+<p class="de">sprechen über · nachdenken über</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<circle cx="40" cy="38" r="9" style="fill:var(--ink)"/>
+<rect x="74" y="8" width="44" height="56" rx="6" style="fill:color-mix(in srgb, var(--dat) 14%, var(--surface));stroke:var(--dat);stroke-width:2"/>
+<circle cx="96" cy="36" r="3" style="fill:var(--dat)"/>
+<text x="140" y="38" style="fill:var(--dat)">vor</text>
+</svg>
+<p><strong>Önünde dikilen bir şey.</strong> Korku budur: o şey oradadır, yolunu keser, sen de durursun.</p>
+<p class="de">Angst haben vor · warnen vor</p>
+</div>
+
+</div>
+<p class="muted">Renk, hâli şimdiden ele veriyor: <b class="cA">turuncu</b> resimlerde hareket var (Akkusativ), <b class="cD">camgöbeğinde</b> yok (Dativ). İki yöne de gidebilen tek edat <span class="de">an</span>. Birazdan ona da geleceğiz.</p>
+</section>
+
+<section>
+<h2>2. Hâl, hareketi izler</h2>
+<p>İşin şaşırtıcı yanı bu: hâl için de ayrı bir liste gerekmiyor. <span class="de">liegen / legen</span> ile sorduğun soruyu sor: <strong>zihin oraya mı gidiyor, yoksa zaten orada mı?</strong></p>
+<div class="pair">Ich denke an <b class="cA">den</b> Urlaub. <span class="muted tr">Tatili düşünüyorum. (düşüncem oraya gidiyor → Akk)</span><br>Ich arbeite an <b class="cD">dem</b> Projekt. <span class="muted tr">Proje üzerinde çalışıyorum. (zaten başındayım → Dat)</span></div>
+<div class="scroll">
+<table>
+<thead><tr><th>Edat</th><th>Fiillerle</th><th>Neden</th></tr></thead>
+<tbody>
+<tr><td class="de">auf</td><td><b class="cA">neredeyse hep Akk</b></td><td>Ok hedefe doğru uçar. Dativ isteyen birkaç fiilde hareket yoktur, bir şeyin <em>üzerinde durulur</em>: <span class="de">bestehen auf <b class="cD">dem</b> Recht</span> (hakkında diretmek), <span class="de">basieren auf <b class="cD">einer</b> Geschichte</span> (bir hikâyeye dayanmak).</td></tr>
+<tr><td class="de">über</td><td><b class="cA">hep Akk</b></td><td>Zihnin bütün konunun üzerinden geçer.</td></tr>
+<tr><td class="de">an</td><td><b class="cA">Akk</b> ya da <b class="cD">Dat</b></td><td>Düşünce yola çıkıp dokunuyorsa Akk (<span class="de">denken, sich erinnern, glauben, sich gewöhnen</span>). Zaten oradaysan, temas hâlindeysen Dat (<span class="de">arbeiten, teilnehmen, leiden, zweifeln</span>).</td></tr>
+<tr><td class="de">vor</td><td><b class="cD">hep Dat</b></td><td>O şey öylece önünde durur. Kimse ona doğru gitmez; korkunun özü de budur.</td></tr>
+<tr><td class="de">in</td><td><b class="cA">Akk</b></td><td>İçine düşersin ya da dalarsın: <span class="de">sich verlieben in <b class="cA">ihn</b></span> (ona âşık olmak), <span class="de">sich einmischen in <b class="cA">das</b> Gespräch</span> (konuşmaya karışmak).</td></tr>
+<tr><td class="de">unter</td><td><b class="cD">Dat</b></td><td>Üstüne bir ağırlık çöker ve altında kalırsın: <span class="de">leiden unter <b class="cD">dem</b> Stress</span> (stresten bunalmak).</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Soru kelimesi de bunu gösterir: <span class="de">Auf <b class="cA">wen</b> wartest du?</span> (Akkusativ), ama <span class="de">Vor <b class="cD">wem</b> hast du Angst?</span> (Dativ).</p>
+</section>
+
+<section>
+<h2>3. Tek fiil, birkaç resim</h2>
+<p>Resimlerin gerçekten işlediğinin en iyi kanıtı: aynı fiilin edatını değiştirince anlamı da değişir ve yeni anlam her seferinde resme uyar.</p>
+<div class="card">
+<h3><span class="de">sich freuen</span></h3>
+<div class="pair">Ich freue mich auf <b class="cA">das</b> Wochenende. <span class="muted tr">Hafta sonunu iple çekiyorum. (ileride → auf)</span><br>Ich freue mich über <b class="cA">das</b> Geschenk. <span class="muted tr">Hediyeye sevindim. (burada, ona bakıp seviniyorum → über)</span></div>
+</div>
+<div class="card">
+<h3><span class="de">denken · nachdenken · halten</span></h3>
+<div class="pair">Ich denke an <b class="cA">dich</b>. <span class="muted tr">Seni düşünüyorum. (düşüncelerim sana dokunuyor)</span><br>Ich denke über <b class="cA">die</b> Frage nach. <span class="muted tr">Soru üzerine düşünüyorum. (ona yukarıdan bakıyorum)</span><br>Was hältst du von <b class="cD">dem</b> Plan? <span class="muted tr">Plan hakkında ne düşünüyorsun? (görüş soruyorum)</span></div>
+<p class="muted">Türkçede üçü de <em>düşünmek</em>. Almancada farkı edat yaratır.</p>
+</div>
+<div class="card">
+<h3><span class="de">schreiben an</span>: iki hâl, iki anlam</h3>
+<div class="pair">Ich schreibe an <b class="cA">meine</b> Oma. <span class="muted tr">Büyükanneme yazıyorum. (mektup ona gidiyor → Akk)</span><br>Sie schreibt an <b class="cD">ihrem</b> Roman. <span class="muted tr">Romanı üzerinde çalışıyor, onu yazıyor. (başında oturuyor → Dat)</span></div>
+</div>
+<div class="card">
+<h3><span class="de">leiden an · leiden unter</span></h3>
+<div class="pair">Er leidet an <b class="cD">einer</b> Allergie. <span class="muted tr">Alerjisi var, ondan çekiyor. (hastalık ona yapışmış)</span><br>Viele leiden unter <b class="cD">dem</b> Stress. <span class="muted tr">Birçok kişi stresten bunalıyor. (yukarıdan bastıran bir ağırlık)</span></div>
+</div>
+</section>
+
+<section>
+<h2>4. Hiç değişmeyenler</h2>
+<p><span class="de">mit, von, nach, zu, aus</span> her zaman Dativ, <span class="de">für, um</span> her zaman Akkusativ ister. Bunları <a class="topic-link" href="/app/learn/de/cases" target="_top">hâller konusundan</a> zaten biliyorsun; fiillerle de aynen öyle davranırlar. Anlamları da çoğunlukla bildiğin anlamdır:</p>
+<div class="card">
+<p><span class="de">sprechen mit <b class="cD">meiner</b> Mutter</span>: biriyle</p>
+<p><span class="de">träumen von <b class="cD">einem</b> Haus</span>, <span class="de">erzählen von <b class="cD">der</b> Reise</span>: bir şeyden, bir şey hakkında</p>
+<p><span class="de">fragen nach <b class="cD">dem</b> Weg</span>, <span class="de">suchen nach <b class="cD">einer</b> Lösung</span>: <span class="de">nach</span> = henüz elinde olmayan bir şeye uzanmak</p>
+<p><span class="de">sich interessieren für <b class="cA">Musik</b></span>, <span class="de">sich bedanken für <b class="cA">die</b> Hilfe</span>: bir şey için</p>
+<p><span class="de">bitten um <b class="cA">Hilfe</b></span>, <span class="de">sich kümmern um <b class="cA">die</b> Kinder</span>, <span class="de">es geht um <b class="cA">die</b> Zukunft</span>: <span class="de">um</span> = etrafında; istediğin ya da önemsediğin şeyin çevresinde dönersin</p>
+</div>
+</section>
+
+<section>
+<h2>5. Sormak ve geri işaret etmek: worauf? darauf.</h2>
+<p>Edat, soruda da “onu, ona, ondan” derken de kaybolmaz. Eşyalarda onu <span class="de">wo-</span> ya da <span class="de">da-</span> ile birleştir (ünlüden önce araya bir <span class="de">r</span> girer). İnsanlarda edatı olduğu gibi bırak, arkasına zamir koy.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Şey: soru</th><th>Şey: cevap</th><th>Kişi</th></tr></thead>
+<tbody>
+<tr><td class="de">Worauf wartest du?</td><td class="de">Ich warte darauf.</td><td class="de">Auf wen? – Auf dich.</td></tr>
+<tr><td class="de">Woran denkst du?</td><td class="de">Ich denke daran.</td><td class="de">An wen? – An meine Mutter.</td></tr>
+<tr><td class="de">Worüber sprecht ihr?</td><td class="de">Wir sprechen darüber.</td><td class="de">Über wen? – Über ihn.</td></tr>
+<tr><td class="de">Wovor hast du Angst?</td><td class="de">Ich habe Angst davor.</td><td class="de">Vor wem? – Vor ihm.</td></tr>
+<tr><td class="de">Wofür interessierst du dich?</td><td class="de">Ich interessiere mich dafür.</td><td class="de">Für wen? – Für sie.</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="de">da-</span> ileriye, koca bir cümleye de işaret edebilir:</p>
+<div class="pair">Ich freue mich <b>darauf</b>, dich zu sehen. <span class="muted tr">Seni göreceğim için sabırsızlanıyorum.</span><br>Ich warte <b>darauf</b>, dass du anrufst. <span class="muted tr">Aramanı bekliyorum.</span></div>
+</section>
+
+<section>
+<h2>6. Türkçeden gelen tuzaklar</h2>
+<p>Türkçede edatın işini çoğu zaman bir ek görür: <em>-i, -e, -den, -le</em>. Hataların çoğu bu eki kelimesi kelimesine çevirmekten ya da edatı hiç söylememekten doğar. Kazanan her zaman Almanca resimdir:</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Türkçe</th><th>Almanca</th><th>Resim</th></tr></thead>
+<tbody>
+<tr><td>biri<em>ni</em> beklemek</td><td class="de">warten auf</td><td>gelmekte olana nişan alır; edatsız olmaz</td></tr>
+<tr><td>biri<em>ni</em> düşünmek</td><td class="de">denken an</td><td>düşünce ona dokunur; edatsız olmaz</td></tr>
+<tr><td>bir şey<em>den</em> korkmak</td><td class="de">Angst haben vor</td><td>önünde dikiliyor; <span class="de">von</span> değil</td></tr>
+<tr><td>bir şey<em>le</em> ilgilenmek</td><td class="de">sich interessieren für</td><td>kalıp: <span class="de">für</span>; <span class="de">mit</span> değil</td></tr>
+<tr><td>bir şey<em>e</em> katılmak</td><td class="de">teilnehmen an + Dat</td><td>zaten oradasın; <span class="de">zu</span> değil</td></tr>
+<tr><td>biri<em>ne</em> âşık olmak</td><td class="de">sich verlieben in + Akk</td><td>içine düşersin</td></tr>
+<tr><td>bir şey<em>e</em> bağlı olmak</td><td class="de">abhängen von</td><td>oradan gelir; <span class="de">zu</span> ya da <span class="de">an</span> değil</td></tr>
+<tr><td>bir şey<em>i</em> rica etmek</td><td class="de">bitten um</td><td>istediğin şeyin etrafında dönersin</td></tr>
+<tr><td>bir şey<em>e</em> başlamak</td><td class="de">anfangen mit</td><td>işle birlikte yola çıkarsın</td></tr>
+<tr><td>biri<em>ne</em> gülmek</td><td class="de">lachen über</td><td>ona yukarıdan bakarsın; <span class="de">zu</span> değil</td></tr>
+</tbody>
+</table>
+</div>
+<p>Bir tuzak daha: Türkçedeki -e, Almancada otomatik olarak Dativ demek değildir. <em>Sana güveniyorum</em> = <span class="de">Ich verlasse mich auf <b class="cA">dich</b></span>, <em>havaya alıştım</em> = <span class="de">Ich habe mich an <b class="cA">das</b> Wetter gewöhnt</span>. Oraya doğru bir hareket var, o yüzden Akkusativ. Bazen de Türkçe yardım eder: <em>tahtadan oluşmak</em> = <span class="de">aus Holz bestehen</span>, <em>biriyle konuşmak</em> = <span class="de">mit jemandem sprechen</span>.</p>
+<p class="no">Ich warte dich.</p>
+<p class="ok">Ich warte auf dich.</p>
+</section>
+
+<section>
+<h2>7. Resmin yetmediği yer</h2>
+<div class="note">
+<p>Resimler bir hafıza kancasıdır, fizik yasası değil. Sık kullanılan fiillerin çoğunu açıklar, yeni bir fiille karşılaşınca da iyi tahmin etmeni sağlar. <span class="de">sich interessieren für</span> ya da <span class="de">es geht um</span> gibi birkaç eşleşmeyi ise olduğu gibi öğrenirsin.</p>
+<p>Bu yüzden her fiili, ismi artikeliyle öğrendiğin gibi öğren: <strong>fiil + edat + hâl tek parça</strong> (<span class="de">warten auf + Akk</span>). Resim de onu aklında tutan neden olsun.</p>
+</div>
+</section>
+
+<section>
+<h2>8. Bütün fiiller: neden bu edat, neden bu hâl?</h2>
+<p class="muted">Her fiil, edatını ve hâlini <strong>neden</strong> aldığını söyler. İstersen <strong>liste</strong> olarak oku, istersen <strong>alıştırma kartlarına</strong> geç: fiili görürsün, önce edatı, sonra Akk ya da Dat’ı seçersin, kart da ikisinin ardındaki resmi gösterir. <b class="cA">Turuncu</b> Akkusativ, <b class="cD">camgöbeği</b> Dativ.</p>
+<div class="card" id="verbBox">
+<div class="seg" id="vmode" role="group"></div>
+<div class="seg" id="vfilter" role="group" aria-label="Edat"></div>
+<div id="vlistwrap" style="display:flex;flex-direction:column;gap:10px">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="warten, beklemek…" aria-label="Fiil ara" autocomplete="off">
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+<div id="vprac" hidden></div>
+</div>
+</section>
+
+<section>
+<h2>Hepsi tek sayfada, yazdırmak için</h2>
+<p>Bu konunun özü tek bir A4 sayfasında, tekrar için: dört resim, bütün fiiller edatı ve hâliyle birlikte, bir de <span class="de">worauf / darauf</span>. Renkler yukarıdakilerle aynı.</p>
+<div class="card sheet">
+<a href="/topics/de/verb-prepositions-sheet.tr.pdf" target="_blank" rel="noopener"><img src="/topics/de/verb-prepositions-sheet.tr.png" width="1000" height="1414" loading="lazy" alt="Tek sayfalık renkli özet: dört resim, edatı ve hâliyle bütün fiiller, worauf / darauf"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/verb-prepositions-sheet.tr.pdf" target="_blank" rel="noopener">Aç ve yazdır (PDF)</a>
+<a class="pub-btn" href="/topics/de/verb-prepositions-sheet.tr.pdf" download="Verben-mit-Praepositionen-tr.pdf">İndir</a></div>
+</div>
+</section>
+
+<section>
+<h2>9. Alıştırma: hangi edat?</h2>
+<p>Listeye uzanma. Önce sahneyi canlandır: geliyor mu, dokunuyor mu, üzerinde mi süzülüyorsun, yoksa önünde mi dikiliyor?</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>10. Kendini dene: hangi hâl?</h2>
+<p>Her boşluk için sor: zihin oraya mı gidiyor, yoksa zaten orada mı? Yoksa bu, hâli hiç değişmeyen edatlardan biri mi?</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>Haritanın tamamı:</strong> hâl sana ismin rolünü söyler, iki hâlli edatlar eşyaların yerini gösterir, fiiller de aynı resimleri düşüncelere ve duygulara taşır. Liste ezberleme. Resmi öğren.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  groups: { all: "Hepsi", auf: "auf", an: "an", ueber: "über", vor: "vor", inunter: "in · unter", fixed: "sabit hâlli" },
+  vmean: {
+    "warten-auf": "beklemek", "hoffen-auf": "ummak", "freuen-auf": "iple çekmek", "achten-auf": "dikkat etmek",
+    "aufpassen-auf": "göz kulak olmak", "konzentrieren-auf": "odaklanmak", "verlassen-auf": "güvenmek",
+    "vorbereiten-auf": "hazırlanmak", "reagieren-auf": "tepki vermek", "antworten-auf": "(soruyu) cevaplamak",
+    "verzichten-auf": "vazgeçmek", "bestehen-auf": "ısrar etmek, diretmek", "basieren-auf": "dayanmak",
+    "denken-an": "düşünmek (birini)", "erinnern-an": "hatırlamak", "glauben-an": "inanmak", "gewoehnen-an": "alışmak",
+    "schreiben-an-A": "(birine) yazmak", "wenden-an": "başvurmak", "arbeiten-an": "üzerinde çalışmak",
+    "schreiben-an-D": "(kitap) yazmakta olmak", "teilnehmen-an": "katılmak", "leiden-an": "(hastalıktan) çekmek",
+    "zweifeln-an": "şüphe etmek", "erkennen-an": "-den tanımak",
+    "sprechen-ueber": "hakkında konuşmak", "nachdenken-ueber": "üzerine düşünmek", "freuen-ueber": "sevinmek",
+    "aergern-ueber": "sinirlenmek", "lachen-ueber": "gülmek", "beschweren-ueber": "şikâyet etmek",
+    "diskutieren-ueber": "tartışmak", "informieren-ueber": "bilgi edinmek", "wundern-ueber": "şaşırmak",
+    "angst-vor": "korkmak", "fuerchten-vor": "korkmak, ürkmek", "warnen-vor": "uyarmak", "schuetzen-vor": "korumak",
+    "fliehen-vor": "kaçmak", "ekeln-vor": "iğrenmek", "respekt-vor": "saygı duymak",
+    "verlieben-in": "âşık olmak", "einmischen-in": "karışmak", "leiden-unter": "(stresten) bunalmak",
+    "sprechen-mit": "konuşmak (biriyle)", "aufhoeren-mit": "bırakmak", "anfangen-mit": "başlamak", "traeumen-von": "hayal etmek",
+    "erzaehlen-von": "anlatmak", "abhaengen-von": "bağlı olmak", "halten-von": "görüşü olmak", "fragen-nach": "sormak (bir şeyi)",
+    "suchen-nach": "aramak", "riechen-nach": "kokmak", "interessieren-fuer": "ilgilenmek", "bedanken-fuer": "teşekkür etmek",
+    "entscheiden-fuer": "karar kılmak, seçmek", "bitten-um": "rica etmek", "kuemmern-um": "ilgilenmek, bakmak", "gehen-um": "söz konusu olmak",
+    "gratulieren-zu": "kutlamak", "einladen-zu": "davet etmek", "bestehen-aus": "-den oluşmak"
+  },
+  vtr: {
+    "warten-auf": "Otobüsü bekliyorum.", "hoffen-auf": "Havanın güzel olmasını umuyoruz.", "freuen-auf": "Tatili iple çekiyorum.",
+    "achten-auf": "Trafiğe dikkat et!", "aufpassen-auf": "Bebeğe göz kulak olur musun?", "konzentrieren-auf": "Sınava odaklanıyorum.",
+    "verlassen-auf": "Bana güvenebilirsin.", "vorbereiten-auf": "Görüşmeye hazırlanıyorum.", "reagieren-auf": "Habere nasıl tepki verdi?",
+    "antworten-auf": "Lütfen sorumu cevapla.", "verzichten-auf": "Bugün tatlıdan vazgeçiyorum.", "bestehen-auf": "Hakkında diretiyor.",
+    "basieren-auf": "Film gerçek bir hikâyeye dayanıyor.",
+    "denken-an": "Sık sık seni düşünüyorum.", "erinnern-an": "İlk günü hatırlıyorum.", "glauben-an": "Sana inanıyorum. (başaracağına)",
+    "gewoehnen-an": "Havaya alıştım.", "schreiben-an-A": "Büyükanneme yazıyorum.", "wenden-an": "Lütfen resepsiyona başvurun.",
+    "arbeiten-an": "Proje üzerinde çalışıyorum.", "schreiben-an-D": "Romanını yazmakla meşgul.", "teilnehmen-an": "Kursa katılıyorum.",
+    "leiden-an": "Alerjisi var.", "zweifeln-an": "Hikâyesinden şüphe ediyorum.", "erkennen-an": "Seni sesinden tanıyorum.",
+    "sprechen-ueber": "Film hakkında konuşuyoruz.", "nachdenken-ueber": "Sorduğun soru üzerine düşünüyorum.", "freuen-ueber": "Hediyeye seviniyorum.",
+    "aergern-ueber": "Gürültüye sinirleniyorum.", "lachen-ueber": "Herkes fıkraya gülüyor.", "beschweren-ueber": "Yemekten şikâyet ediyor.",
+    "diskutieren-ueber": "Geleceği tartışıyoruz.", "informieren-ueber": "Kurs hakkında bilgi ediniyorum.", "wundern-ueber": "Cevabına şaşırıyorum.",
+    "angst-vor": "Köpekten korkuyor.", "fuerchten-vor": "Çocuk karanlıktan korkuyor.", "warnen-vor": "Seni fırtınaya karşı uyarıyorum.",
+    "schuetzen-vor": "Krem güneşten korur.", "fliehen-vor": "Savaştan kaçtılar.", "ekeln-vor": "Örümceklerden iğreniyorum.",
+    "respekt-vor": "Öğretmenime saygı duyuyorum.",
+    "verlieben-in": "Ona âşık oldu.", "einmischen-in": "Benim işlerime karışma!", "leiden-unter": "Birçok kişi stresten bunalıyor.",
+    "sprechen-mit": "Annemle konuşuyorum.", "aufhoeren-mit": "Sigarayı bırakıyor.", "anfangen-mit": "İşe başlıyoruz.",
+    "traeumen-von": "Deniz kenarında bir ev hayal ediyorum.", "erzaehlen-von": "Bana geziyi anlat!", "abhaengen-von": "Bu, havaya bağlı.",
+    "halten-von": "Plan hakkında ne düşünüyorsun?", "fragen-nach": "Yolu soruyor.", "suchen-nach": "Bir çözüm arıyoruz.",
+    "riechen-nach": "Burası kahve kokuyor.", "interessieren-fuer": "Müzikle ilgileniyorum.", "bedanken-fuer": "Yardım için teşekkür ederim.",
+    "entscheiden-fuer": "Kırmızı elbisede karar kılıyorum.", "bitten-um": "Senden bir ricam var.", "kuemmern-um": "Çocuklarla o ilgileniyor.",
+    "gehen-um": "Söz konusu olan gelecek.", "gratulieren-zu": "Doğum gününü kutlarım.", "einladen-zu": "Seni partiye davet ediyorum.",
+    "bestehen-aus": "Masa ahşaptan yapılmış."
+  },
+  vwhy: {
+    "warten-auf": "<b>auf</b>: zihnin, gelmekte olan otobüse nişan alır. Otobüs daha gelmedi, düşüncen ona doğru gidiyor, bu yüzden <b class=\"cA\">Akk</b>.",
+    "hoffen-auf": "<b>auf</b>: umut, hâlâ ileride duran bir şeye çevrilidir. Ona doğru bir hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "freuen-auf": "<b>auf</b>: tatil hâlâ ileride ve sevincin ona doğru uçuyor, bu yüzden <b class=\"cA\">Akk</b>. Çoktan gelmiş bir şey olsaydı <span class=\"de\">über</span> derdin.",
+    "achten-auf": "<b>auf</b>: dikkatin, trafiğe çevrilmiş bir oktur. Ona doğru gider, bu yüzden <b class=\"cA\">Akk</b>.",
+    "aufpassen-auf": "<b>auf</b>: gözlerin bebeğe çevrili, birazdan ne yapacağını kolluyorsun. Dikkatin ona doğru gidiyor, bu yüzden <b class=\"cA\">Akk</b>.",
+    "konzentrieren-auf": "<b>auf</b>: bütün dikkatin tek bir hedefe çevrili. Ona doğru hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "verlassen-auf": "<b>auf</b>: ağırlığını birine doğru bırakırsın ve seni tutacağına güvenirsin. Ona doğru hareket var, bu yüzden <b class=\"cA\">Akk</b>. Türkçedeki “sana” seni Dativ’e götürmesin.",
+    "vorbereiten-auf": "<b>auf</b>: hazırlık, yaklaşan bir olaya nişan alır. Olay ileride, sen ona doğru gidiyorsun, bu yüzden <b class=\"cA\">Akk</b>.",
+    "reagieren-auf": "<b>auf</b>: tepkin, habere geri atılan bir oktur. Ona doğru gider, bu yüzden <b class=\"cA\">Akk</b>.",
+    "antworten-auf": "<b>auf</b>: cevabın soruya nişan alır ve ona uçar, bu yüzden <b class=\"cA\">Akk</b>. (Kişi ise edatsız Dativ alır: <span class=\"de\">antworte mir</span>.)",
+    "verzichten-auf": "<b>auf</b>: isteğin tatlıya çevrili, ama oraya gitmemeye karar veriyorsun. Yine de ok hedefe bakıyor, bu yüzden <b class=\"cA\">Akk</b>.",
+    "bestehen-auf": "<b>auf</b> = üzerinde: hakkının üzerinde dimdik durur, bir adım bile kıpırdamazsın. Hareket yok, bu yüzden <b class=\"cD\">Dat</b>. Dativ isteyen az sayıdaki <span class=\"de\">auf</span> fiilinden biri; nedenini de resim söylüyor.",
+    "basieren-auf": "<b>auf</b> = üzerinde: film, temelinin üzerinde duran bir ev gibi bir hikâyeye oturur. Hiçbir şey hareket etmez, bu yüzden <b class=\"cD\">Dat</b>.",
+    "denken-an": "<b>an</b>: düşüncelerin yola çıkar ve o kişiye dokunur. Oraya gidiyorlar, bu yüzden <b class=\"cA\">Akk</b>.",
+    "erinnern-an": "<b>an</b>: hafızan geriye uzanır ve o güne dokunur. Oraya gidiyor, bu yüzden <b class=\"cA\">Akk</b>.",
+    "glauben-an": "<b>an</b>: güvenin uzanıp birine tutunur. Ona doğru hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "gewoehnen-an": "<b>an</b>: bir şeye adım adım yaklaşırsın, sonunda yanında olması sana normal gelir. Oraya doğru hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "schreiben-an-A": "<b>an</b>: mektup büyükanneye doğru yola çıkar ve ona ulaşır. Ona gidiyor, bu yüzden <b class=\"cA\">Akk</b>. (Karşılaştır: <span class=\"de\">an ihrem Roman</span>, Dativ.)",
+    "wenden-an": "<b>an</b>: yardım için dönüp birine gidersin. Ona doğru hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "arbeiten-an": "<b>an</b>: ellerin zaten projenin üzerinde. Zaten oradasın, temas var, bu yüzden <b class=\"cD\">Dat</b>.",
+    "schreiben-an-D": "<b>an</b>: romanının başında oturuyor, onunla zaten temas hâlinde. Zaten orada, bu yüzden <b class=\"cD\">Dat</b>. (Karşılaştır: <span class=\"de\">an meine Oma</span>, Akkusativ.)",
+    "teilnehmen-an": "<b>an</b>: kursun zaten bir parçasısın, içindesin. Hareket yok, bu yüzden <b class=\"cD\">Dat</b>. Türkçedeki “kursa” seni hareket varmış gibi yanıltmasın.",
+    "leiden-an": "<b>an</b>: hastalık sana yapışmış ve orada kalıyor. Zaten orada, bu yüzden <b class=\"cD\">Dat</b>.",
+    "zweifeln-an": "<b>an</b>: şüphen hikâyeye yapışır ve orada kalır. Zaten orada, bu yüzden <b class=\"cD\">Dat</b>.",
+    "erkennen-an": "<b>an</b>: ses, o kişinin üzerinde zaten bulunan bir özelliktir; onu bundan tanırsın. Hiçbir şey hareket etmez, bu yüzden <b class=\"cD\">Dat</b>.",
+    "sprechen-ueber": "<b>über</b>: filmin üzerinde süzülür, hepsine yukarıdan bakarsın. Zihnin konunun üzerinden geçer, bu yüzden <b class=\"cA\">Akk</b>.",
+    "nachdenken-ueber": "<b>über</b>: zihnin sorunun üzerinde bir uçtan öbür uca yürür. Üzerinden geçen bir hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "freuen-ueber": "<b>über</b>: hediye çoktan burada, sevinçle ona bakıyorsun. Fiillerle <span class=\"de\">über</span> her zaman <b class=\"cA\">Akk</b> ister: zihin üzerinden geçer.",
+    "aergern-ueber": "<b>über</b>: öfken gürültünün üzerine yayılır. Üzerinden geçen bir hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "lachen-ueber": "<b>über</b>: gülüşün fıkranın üzerinden geçer, ona yukarıdan bakarsın. Hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "beschweren-ueber": "<b>über</b>: yemeği baştan sona gözden geçirir, kusurunu bulursun. Zihnin üzerinden geçer, bu yüzden <b class=\"cA\">Akk</b>.",
+    "diskutieren-ueber": "<b>über</b>: herkes konuya dört bir yandan, yukarıdan bakar. Üzerinden geçen bir hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "informieren-ueber": "<b>über</b>: kursa yukarıdan, genel bir bakış atarsın. Üzerinden geçen bir hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "wundern-ueber": "<b>über</b>: cevabını gözden geçirirsin ve şaşırırsın. Zihnin üzerinden geçer, bu yüzden <b class=\"cA\">Akk</b>.",
+    "angst-vor": "<b>vor</b>: köpek önünde dikiliyor, o da duruyor. Kimse köpeğe doğru gitmiyor, bu yüzden <b class=\"cD\">Dat</b>. Türkçedeki “köpekten” yüzünden insanın dilinin ucuna <span class=\"de\">von</span> gelir; dikkat.",
+    "fuerchten-vor": "<b>vor</b>: karanlık, çocuğun önünde bir duvar gibi duruyor. Öylece duruyor, bu yüzden <b class=\"cD\">Dat</b>.",
+    "warnen-vor": "<b>vor</b>: fırtına ileride, yolunun üzerinde duruyor, ben de onu gösteriyorum. Yerinden kıpırdamıyor, bu yüzden <b class=\"cD\">Dat</b>.",
+    "schuetzen-vor": "<b>vor</b>: güneş önünde, krem de aranızda bir kalkan gibi duruyor. Hiçbir şey hareket etmez, bu yüzden <b class=\"cD\">Dat</b>.",
+    "fliehen-vor": "<b>vor</b>: savaş önlerinde duruyordu, onlar da ondan kaçtı. Tehlike orada öylece duruyor, bu yüzden <b class=\"cD\">Dat</b>.",
+    "ekeln-vor": "<b>vor</b>: örümcek tam önünde, sen geri çekiliyorsun. O yerinde duruyor, bu yüzden <b class=\"cD\">Dat</b>.",
+    "respekt-vor": "<b>vor</b>: öğretmenin önünde duruyor, sen de saygıdan yerinden kıpırdamıyorsun. Hareket yok, bu yüzden <b class=\"cD\">Dat</b>.",
+    "verlieben-in": "<b>in</b>: aşka, o kişinin içine düşersin. Bir şeyin içine doğru hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "einmischen-in": "<b>in</b>: başkasının işinin içine dalarsın. İçeri doğru hareket var, bu yüzden <b class=\"cA\">Akk</b>.",
+    "leiden-unter": "<b>unter</b>: stres üstünde bir ağırlık gibi durur, sen de altında kalırsın. Kimse hareket etmez, bu yüzden <b class=\"cD\">Dat</b>.",
+    "sprechen-mit": "<b>mit</b> = ile: biriyle konuşursun. Hâli sabit bir edat: <span class=\"de\">mit</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "aufhoeren-mit": "<b>mit</b> = ile: o ana kadar yaptığın işle ilişkini kesersin. <span class=\"de\">mit</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "anfangen-mit": "<b>mit</b> = ile: işle birlikte yola çıkarsın. <span class=\"de\">mit</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "traeumen-von": "<b>von</b> = -den: hayalin bir evden söz eder. <span class=\"de\">von</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "erzaehlen-von": "<b>von</b> = -den: anlattıkların geziden gelir; “geziden bahsetmek” gibi. <span class=\"de\">von</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "abhaengen-von": "<b>von</b> = -den: cevap havadan gelir, ona asılıdır. Türkçede “havaya bağlı” deriz, Almancada yön terstir. <span class=\"de\">von</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "halten-von": "<b>von</b> = hakkında: planla ilgili görüşün. <span class=\"de\">von</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "fragen-nach": "<b>nach</b> = peşinden: henüz bilmediğin bir şeye (yola) uzanırsın. <span class=\"de\">nach</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "suchen-nach": "<b>nach</b> = peşinden: henüz elinde olmayan bir çözüme uzanırsın. <span class=\"de\">nach</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "riechen-nach": "<b>nach</b> = peşinden, gibi: koku seni kahveye götürür. Türkçede edat yok (“kahve kokuyor”), Almancada şart. <span class=\"de\">nach</span> her zaman <b class=\"cD\">Dat</b> ister.",
+    "interessieren-fuer": "<b>für</b> = için: ardında bir resim olmayan kalıp, tek parça olarak öğren. Türkçedeki “müzikle” yüzünden <span class=\"de\">mit</span> deme. <span class=\"de\">für</span> her zaman <b class=\"cA\">Akk</b> ister.",
+    "bedanken-fuer": "<b>für</b> = için: yardım için teşekkür, tıpkı Türkçedeki gibi. <span class=\"de\">für</span> her zaman <b class=\"cA\">Akk</b> ister.",
+    "entscheiden-fuer": "<b>für</b> = için, -den yana: kararın kırmızı elbiseden yana. <span class=\"de\">für</span> her zaman <b class=\"cA\">Akk</b> ister.",
+    "bitten-um": "<b>um</b> = etrafında: ricanla, istediğin şeyin etrafında dönersin. <span class=\"de\">um</span> her zaman <b class=\"cA\">Akk</b> ister. Rica ettiğin kişi de Akkusativ’dir: <span class=\"de\">dich</span>, “senden” değil.",
+    "kuemmern-um": "<b>um</b> = etrafında: çocukların etrafında pervane olursun. <span class=\"de\">um</span> her zaman <b class=\"cA\">Akk</b> ister.",
+    "gehen-um": "<b>um</b> = etrafında: konuşma geleceğin etrafında döner. <span class=\"de\">um</span> her zaman <b class=\"cA\">Akk</b> ister.",
+    "gratulieren-zu": "<b>zu</b> = -e: kutlama, o güne yöneliktir. <span class=\"de\">zu</span> her zaman <b class=\"cD\">Dat</b> ister (<span class=\"de\">zu dem → zum</span>).",
+    "einladen-zu": "<b>zu</b> = -e: birini partiye davet edersin, tıpkı Türkçedeki gibi. <span class=\"de\">zu</span> her zaman <b class=\"cD\">Dat</b> ister (<span class=\"de\">zu der → zur</span>).",
+    "bestehen-aus": "<b>aus</b> = -den: masa ahşaptan yapılmış, tıpkı Türkçedeki gibi. <span class=\"de\">aus</span> her zaman <b class=\"cD\">Dat</b> ister."
+  },
+  drillTr: ["Seni bekliyorum.", "Sık sık büyükannemi düşünüyorum.", "Film hakkında konuşuyoruz.", "Köpekten korkuyor.",
+    "Yakında cuma! Hafta sonunu iple çekiyorum.", "Teşekkürler! Hediyene çok sevindim.", "Yeni bir kitap üzerinde çalışıyor.",
+    "Müzikle ilgileniyorum.", "Çocuklara göz kulak olabilir misin?", "İlk günümüzü hatırlıyor musun?", "Birçok kişi stresten bunalıyor.",
+    "Ona âşık oldu.", "Senden yardım rica ediyorum.", "Seni fırtınaya karşı uyarıyorum."],
+  drillWhy: [
+    '<span class="de">auf</span>: beklemek, gelmekte olan birine nişan almaktır. Türkçede yalnız “seni” deriz, Almancada edat şart.',
+    '<span class="de">an</span>: düşüncelerin ona dokunuyor.',
+    '<span class="de">über</span>: filmin bütününe yukarıdan bakıyorsun.',
+    '<span class="de">vor</span>: köpek önünde dikiliyor. Tuzak, Türkçedeki “köpekten”, yani <span class="de">von</span>.',
+    '<span class="de">auf</span>: hafta sonu hâlâ ileride.',
+    '<span class="de">über</span>: hediye çoktan burada. Aynı fiil, başka resim.',
+    '<span class="de">an</span> + Dativ: zaten başında, çalışıyor.',
+    '<span class="de">für</span>: sabitlerden biri. Tek parça olarak öğren; Türkçedeki “müzikle” yanıltmasın.',
+    '<span class="de">auf</span>: dikkatin çocuklara çevrili.',
+    '<span class="de">an</span>: hafızan geriye uzanıp o güne dokunuyor.',
+    '<span class="de">unter</span>: stres yukarıdan bastırıyor.',
+    '<span class="de">in</span>: aşkın içine düşüyorsun.',
+    '<span class="de">um</span>: rica ederken, istediğin şeyin etrafında dönersin. <span class="de">für</span> değil.',
+    '<span class="de">vor</span>: fırtına önünde bir duvar gibi duruyor.'
+  ],
+  quizTr: ["Tatili düşünüyorum.", "Proje üzerinde çalışıyorum.", "Treni bekliyoruz.", "Sınavdan korkuyor.",
+    "Sorun hakkında konuşuyoruz.", "Film gerçek bir hikâyeye dayanıyor.", "Kursa katılıyorum.", "Havaya alıştım.",
+    "Patronla konuşuyorum.", "Politikayla ilgileniyorum."],
+  quizWhy: [
+    'Düşüncelerin tatile doğru gidiyor → Akkusativ: <span class="de">den</span>.',
+    'Zaten projenin başındasın → Dativ: <span class="de">dem</span>.',
+    'Beklemek ileriye nişan alır → Akkusativ: <span class="de">den</span>.',
+    'Fiillerle <span class="de">vor</span> her zaman Dativ ister; dişilin Dativ’i <span class="de">der</span>’dir.',
+    'Fiillerle <span class="de">über</span> her zaman Akkusativ ister: <span class="de">das</span>.',
+    'Hareket yok, bir şeyin üzerinde duruyor → Dativ: <span class="de">einer</span>.',
+    'Zaten kursun içindesin → Dativ: <span class="de">dem</span>.',
+    'Hava sana normal gelene kadar ona yaklaştın → Akkusativ: <span class="de">das</span>.',
+    '<span class="de">mit</span> her zaman Dativ ister: <span class="de">dem</span>.',
+    '<span class="de">für</span> her zaman Akkusativ ister; dişil <span class="de">die</span> olarak kalır.'
+  ],
+  ui: {
+    count: "{n} fiil", next: "Sonraki", again: "Baştan başla",
+    modeList: "Liste", modeCards: "Alıştırma kartları", askPrep: "Hangi edat?", askCase: "Peki hangi hâl?",
+    bothRight: "İkisi de doğru. Ardındaki resim:", notQuite: "Tam değil. Ardındaki resim:",
+    drillCount: "{i} / {n} · doğru: {s}", pick: "Birini seç.", tryAgain: "Tam değil. Zihin oraya mı gidiyor, yoksa zaten orada mı?"
+  }
+};
+</script>
+<script src="/topics/de/verb-prepositions.js"></script>
+</body>
+</html>

@@ -1,11 +1,17 @@
 /**
- * The privacy policy shown at /privacy, in both interface languages.
+ * The privacy policy shown at /privacy, in Persian and English.
  *
  * It describes what the code really does. When a feature starts storing
  * something new, or sending data to another service, update both languages here
  * and the date below in the same change.
  */
-import type { UiLang } from "./topics";
+/** The policy is written in fewer languages than the interface has: everyone
+ * else reads the English one. */
+export type PolicyLang = "en" | "fa";
+
+export function asPolicyLang(lang: string | undefined): PolicyLang {
+  return lang?.startsWith("fa") ? "fa" : "en";
+}
 
 export const PRIVACY_UPDATED = "2026-12-27";
 export const CONTACT_EMAIL = "z.motemanni@gmail.com";
@@ -14,7 +20,7 @@ export const IMPRINT_URL = "https://nemowise.com/impressum.html";
 type Block = string | { list: string[] };
 export type PolicySection = { id: string; title: string; body: Block[] };
 
-export const PRIVACY: Record<UiLang, PolicySection[]> = {
+export const PRIVACY: Record<PolicyLang, PolicySection[]> = {
   en: [
     {
       id: "controller",

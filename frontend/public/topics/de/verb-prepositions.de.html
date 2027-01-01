@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verben mit Präpositionen: Lern das Bild, nicht die Liste</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; height: auto; display: block; direction: ltr; }
+.pic svg text { font-family: var(--de); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+#verbBox { display: flex; flex-direction: column; gap: 10px; }
+.vlist summary .badge { font-size: .66rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--brand) 6%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.why .sign { font-family: var(--de); direction: ltr; unicode-bidi: isolate; color: var(--muted); font-weight: 700; }
+.pcard .say .badge { font-size: .8rem; vertical-align: middle; }
+.pcard .pmean, .pcard .pask { text-align: center; }
+.pcard .pask { font-weight: 600; }
+.pcard .opts { flex-wrap: wrap; }
+.pcard .pout { display: flex; flex-direction: column; gap: 8px; }
+.pcard .pout:empty { display: none; }
+.pcard .ex { font-family: var(--de); direction: ltr; text-align: center; }
+.pcard .tr { text-align: center; }
+#vlistwrap[hidden], #vprac[hidden] { display: none !important; }
+#vmode button { font-family: var(--ui); }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">Deutsche Grammatik · Verben mit Präpositionen</p>
+<h1>Verben mit Präpositionen: Lern das Bild, nicht die Liste</h1>
+<p class="lead"><span class="de">warten auf</span>, <span class="de">denken an</span>, <span class="de">Angst haben vor</span>… Bei jeder Liste heißt es: „Das musst du auswendig lernen.“ Du lernst sie also, und eine Woche später sagst du <span class="de">ich warte für dich</span>. Dabei sind diese Verbindungen kein Zufall. <strong>Jede Präposition hat ein Bild.</strong> Siehst du das Bild, verstehst du das Verb und auch den Fall.</p>
+</header>
+
+<section>
+<h2>Die Idee in einem Satz</h2>
+<div class="note">
+<p><strong>Die Präposition gibt dir die Bedeutung. Die Bewegung gibt dir den Fall.</strong></p>
+<p class="muted">Gehen deine Gedanken erst dorthin? <b class="cA">Akkusativ</b>. Sind sie schon dort? <b class="cD">Dativ</b>. Es ist dieselbe Regel mit Punkt und Pfeil wie bei den <a class="topic-link" href="/app/learn/de/cases" target="_top">Wechselpräpositionen im Thema „Fälle“</a>. Nur geht es jetzt um Gedanken und Gefühle statt um Bücher und Tische.</p>
+</div>
+</section>
+
+<section>
+<h2>1. Vier Bilder</h2>
+<p>Die meisten dieser Verben haben eine von vier Präpositionen. Jede davon ist eine kleine Szene:</p>
+<div class="pics">
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--akk)" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle cx="22" cy="34" r="9" style="fill:var(--ink)"/>
+<path d="M36 34H112" style="stroke:var(--akk);stroke-width:2.5;stroke-dasharray:6 4" marker-end="url(#ah)"/>
+<circle cx="134" cy="34" r="15" style="fill:none;stroke:var(--akk);stroke-width:2"/>
+<circle cx="134" cy="34" r="7" style="fill:var(--akk)"/>
+<text x="80" y="66" style="fill:var(--akk)">auf</text>
+</svg>
+<p><strong>Ein Pfeil fliegt auf ein Ziel zu.</strong> Warten, hoffen, sich freuen: Deine Gedanken zielen auf etwas, das noch kommt.</p>
+<p class="de">warten auf · hoffen auf · sich freuen auf</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<rect x="112" y="8" width="10" height="52" rx="2" style="fill:var(--ink)"/>
+<circle cx="96" cy="34" r="15" style="fill:color-mix(in srgb, var(--brand) 14%, var(--surface));stroke:var(--brand);stroke-width:2"/>
+<path d="M30 34H70" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:3 4"/>
+<text x="80" y="70" style="fill:var(--ink)">an</text>
+</svg>
+<p><strong>Berührung.</strong> Wenn du an jemanden denkst, berühren deine Gedanken diese Person.</p>
+<p class="de">denken an · sich erinnern an</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--akk)" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect x="52" y="40" width="56" height="18" rx="4" style="fill:color-mix(in srgb, var(--akk) 10%, var(--surface));stroke:var(--muted);stroke-width:1.5"/>
+<path d="M34 46Q80 -4 126 46" style="fill:none;stroke:var(--akk);stroke-width:2.5;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+<text x="80" y="72" style="fill:var(--akk)">über</text>
+</svg>
+<p><strong>Du schwebst darüber.</strong> Wenn du über ein Thema sprichst, siehst du es von oben, und zwar ganz.</p>
+<p class="de">sprechen über · nachdenken über</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<circle cx="40" cy="38" r="9" style="fill:var(--ink)"/>
+<rect x="74" y="8" width="44" height="56" rx="6" style="fill:color-mix(in srgb, var(--dat) 14%, var(--surface));stroke:var(--dat);stroke-width:2"/>
+<circle cx="96" cy="36" r="3" style="fill:var(--dat)"/>
+<text x="140" y="38" style="fill:var(--dat)">vor</text>
+</svg>
+<p><strong>Etwas steht vor dir.</strong> So ist Angst: Die Sache steht da und versperrt dir den Weg, und du bleibst stehen.</p>
+<p class="de">Angst haben vor · warnen vor</p>
+</div>
+
+</div>
+<p class="muted">Schon die Farbe verrät den Fall: In den <b class="cA">orangen</b> Bildern gibt es eine Bewegung (Akkusativ), im <b class="cD">blaugrünen</b> gibt es keine (Dativ). Nur <span class="de">an</span> kann beides. Mehr dazu kommt gleich.</p>
+</section>
+
+<section>
+<h2>2. Der Fall folgt der Bewegung</h2>
+<p>Jetzt kommt die Überraschung: Auch für den Fall brauchst du keine extra Liste. Stell dieselbe Frage wie bei <span class="de">liegen / legen</span>: <strong>Reisen die Gedanken dorthin, oder sind sie schon dort?</strong></p>
+<div class="pair">Ich denke an <b class="cA">den</b> Urlaub. <span class="muted tr">Ich bin im Büro, aber meine Gedanken reisen ans Meer. (dorthin → Akk)</span><br>Ich arbeite an <b class="cD">dem</b> Projekt. <span class="muted tr">Ich sitze schon davor und mache etwas. (schon dort → Dat)</span></div>
+<div class="scroll">
+<table>
+<thead><tr><th>Präposition</th><th>Bei Verben</th><th>Warum</th></tr></thead>
+<tbody>
+<tr><td class="de">auf</td><td><b class="cA">fast immer Akk</b></td><td>Der Pfeil fliegt zum Ziel. Bei den wenigen Verben mit Dativ bewegt sich nichts, sie <em>stehen fest auf</em> etwas: <span class="de">bestehen auf <b class="cD">dem</b> Recht</span> (nicht nachgeben), <span class="de">basieren auf <b class="cD">einer</b> Geschichte</span> (sie ist das Fundament).</td></tr>
+<tr><td class="de">über</td><td><b class="cA">immer Akk</b></td><td>Deine Gedanken wandern über das ganze Thema.</td></tr>
+<tr><td class="de">an</td><td><b class="cA">Akk</b> oder <b class="cD">Dat</b></td><td>Akk, wenn die Gedanken losgehen und etwas berühren (<span class="de">denken, sich erinnern, glauben, sich gewöhnen</span>). Dat, wenn du schon dort bist und Kontakt hast (<span class="de">arbeiten, teilnehmen, leiden, zweifeln</span>).</td></tr>
+<tr><td class="de">vor</td><td><b class="cD">immer Dat</b></td><td>Die Sache steht einfach vor dir. Niemand geht auf sie zu, denn genau das ist Angst.</td></tr>
+<tr><td class="de">in</td><td><b class="cA">Akk</b></td><td>Du fällst oder gehst hinein: <span class="de">sich verlieben in <b class="cA">ihn</b></span>, <span class="de">sich einmischen in <b class="cA">das</b> Gespräch</span>.</td></tr>
+<tr><td class="de">unter</td><td><b class="cD">Dat</b></td><td>Ein Gewicht drückt auf dich, und du bleibst darunter: <span class="de">leiden unter <b class="cD">dem</b> Stress</span>.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Auch das Fragewort zeigt den Fall: <span class="de">Auf <b class="cA">wen</b> wartest du?</span> (Akkusativ), aber <span class="de">Vor <b class="cD">wem</b> hast du Angst?</span> (Dativ).</p>
+</section>
+
+<section>
+<h2>3. Ein Verb, mehrere Bilder</h2>
+<p>Hier ist der beste Beweis für die Bilder: Dasselbe Verb bekommt mit einer anderen Präposition eine andere Bedeutung, und sie passt jedes Mal zum Bild.</p>
+<div class="card">
+<h3><span class="de">sich freuen</span></h3>
+<div class="pair">Ich freue mich auf <b class="cA">das</b> Wochenende. <span class="muted tr">Heute ist erst Mittwoch. (es kommt noch → auf)</span><br>Ich freue mich über <b class="cA">das</b> Geschenk. <span class="muted tr">Ich habe es gerade ausgepackt. (es ist da, ich betrachte es → über)</span></div>
+</div>
+<div class="card">
+<h3><span class="de">denken · nachdenken · halten</span></h3>
+<div class="pair">Ich denke an <b class="cA">dich</b>. <span class="muted tr">Du bist in meinem Kopf. (meine Gedanken berühren dich)</span><br>Ich denke über <b class="cA">die</b> Frage nach. <span class="muted tr">Ich suche in Ruhe eine Antwort. (ich sehe die Frage von oben)</span><br>Was hältst du von <b class="cD">dem</b> Plan? <span class="muted tr">Findest du ihn gut oder schlecht? (eine Meinung)</span></div>
+</div>
+<div class="card">
+<h3><span class="de">schreiben an</span>: beide Fälle, zwei Bedeutungen</h3>
+<div class="pair">Ich schreibe an <b class="cA">meine</b> Oma. <span class="muted tr">Sie bekommt einen Brief von mir. (der Brief reist zu ihr → Akk)</span><br>Sie schreibt an <b class="cD">ihrem</b> Roman. <span class="muted tr">Ihr Buch ist noch nicht fertig. (sie sitzt schon daran → Dat)</span></div>
+</div>
+<div class="card">
+<h3><span class="de">leiden an · leiden unter</span></h3>
+<div class="pair">Er leidet an <b class="cD">einer</b> Allergie. <span class="muted tr">Das ist seine Krankheit. (sie hängt an ihm)</span><br>Viele leiden unter <b class="cD">dem</b> Stress. <span class="muted tr">Der Stress macht ihr Leben schwer. (ein Gewicht drückt von oben)</span></div>
+</div>
+</section>
+
+<section>
+<h2>4. Die Präpositionen, die sich nie ändern</h2>
+<p><span class="de">mit, von, nach, zu, aus</span> stehen immer mit dem Dativ, <span class="de">für, um</span> immer mit dem Akkusativ. Du kennst sie schon aus dem <a class="topic-link" href="/app/learn/de/cases" target="_top">Thema „Fälle“</a>, und bei Verben ist es genauso. Auch ihre Bedeutung ist meistens die normale:</p>
+<div class="card">
+<p><span class="de">sprechen mit <b class="cD">meiner</b> Mutter</span>: zusammen mit einer anderen Person</p>
+<p><span class="de">träumen von <b class="cD">einem</b> Haus</span>, <span class="de">erzählen von <b class="cD">der</b> Reise</span>: Das ist das Thema, daher kommt die Geschichte.</p>
+<p><span class="de">fragen nach <b class="cD">dem</b> Weg</span>, <span class="de">suchen nach <b class="cD">einer</b> Lösung</span>: Bei <span class="de">nach</span> streckst du die Hand nach etwas aus, das du noch nicht hast.</p>
+<p><span class="de">sich interessieren für <b class="cA">Musik</b></span>, <span class="de">sich bedanken für <b class="cA">die</b> Hilfe</span>: Hier ist <span class="de">für</span> einfach fest.</p>
+<p><span class="de">bitten um <b class="cA">Hilfe</b></span>, <span class="de">sich kümmern um <b class="cA">die</b> Kinder</span>, <span class="de">es geht um <b class="cA">die</b> Zukunft</span>: Bei <span class="de">um</span> kreist du um die Sache, die du willst oder die dir wichtig ist.</p>
+</div>
+</section>
+
+<section>
+<h2>5. Fragen und zurückzeigen: worauf? darauf.</h2>
+<p>Die Präposition bleibt auch in der Frage und in der kurzen Antwort. Bei Sachen klebst du sie an <span class="de">wo-</span> oder <span class="de">da-</span> (vor einem Vokal kommt ein <span class="de">r</span> dazwischen). Bei Personen bleibt die Präposition allein, und danach kommt ein Pronomen.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Sache: Frage</th><th>Sache: Antwort</th><th>Person</th></tr></thead>
+<tbody>
+<tr><td class="de">Worauf wartest du?</td><td class="de">Ich warte darauf.</td><td class="de">Auf wen? – Auf dich.</td></tr>
+<tr><td class="de">Woran denkst du?</td><td class="de">Ich denke daran.</td><td class="de">An wen? – An meine Mutter.</td></tr>
+<tr><td class="de">Worüber sprecht ihr?</td><td class="de">Wir sprechen darüber.</td><td class="de">Über wen? – Über ihn.</td></tr>
+<tr><td class="de">Wovor hast du Angst?</td><td class="de">Ich habe Angst davor.</td><td class="de">Vor wem? – Vor ihm.</td></tr>
+<tr><td class="de">Wofür interessierst du dich?</td><td class="de">Ich interessiere mich dafür.</td><td class="de">Für wen? – Für sie.</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="de">da-</span> kann auch nach vorn zeigen, auf einen ganzen Satz:</p>
+<div class="pair">Ich freue mich <b>darauf</b>, dich zu sehen. <span class="muted tr">Worauf? Auf unser Treffen.</span><br>Ich warte <b>darauf</b>, dass du anrufst. <span class="muted tr">Worauf? Auf ein Telefonat mit dir.</span></div>
+</section>
+
+<section>
+<h2>6. Typische Fehler</h2>
+<p>Die meisten Fehler entstehen, wenn man die Präposition Wort für Wort aus einer anderen Sprache übersetzt. Im Deutschen gewinnt aber das deutsche Bild:</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Oft gehört, aber falsch</th><th>Richtig</th><th>Das Bild</th></tr></thead>
+<tbody>
+<tr><td class="de"><em>für</em> den Bus warten</td><td class="de">warten auf</td><td>der Pfeil zielt auf das, was kommt</td></tr>
+<tr><td class="de"><em>für</em> Hilfe bitten</td><td class="de">bitten um</td><td>du kreist um das, was du willst</td></tr>
+<tr><td class="de"><em>für</em> eine Lösung suchen</td><td class="de">suchen nach</td><td>du streckst die Hand danach aus</td></tr>
+<tr><td class="de">Angst <em>von</em> dem Hund haben</td><td class="de">Angst haben vor</td><td>er steht vor dir</td></tr>
+<tr><td class="de"><em>zu</em> dir denken</td><td class="de">denken an</td><td>die Gedanken berühren dich</td></tr>
+<tr><td class="de">sich <em>zu</em> dem Urlaub freuen</td><td class="de">sich freuen auf</td><td>der Pfeil zielt auf das, was kommt</td></tr>
+<tr><td class="de">sich <em>in</em> Musik interessieren</td><td class="de">sich interessieren für</td><td>fest: <span class="de">für</span></td></tr>
+<tr><td class="de"><em>in</em> dem Kurs teilnehmen</td><td class="de">teilnehmen an + Dat</td><td>du bist schon dabei, mit Kontakt</td></tr>
+<tr><td class="de">sich <em>mit</em> ihm verlieben</td><td class="de">sich verlieben in + Akk</td><td>du fällst hinein</td></tr>
+<tr><td class="de"><em>auf</em> dem Wetter abhängen</td><td class="de">abhängen von</td><td>von dort kommt die Entscheidung</td></tr>
+</tbody>
+</table>
+</div>
+<p class="no">Ich warte für dich.</p>
+<p class="ok">Ich warte auf dich.</p>
+</section>
+
+<section>
+<h2>7. Wo das Bild aufhört</h2>
+<div class="note">
+<p>Die Bilder sind eine Merkhilfe und kein Naturgesetz. Sie erklären die meisten häufigen Verben, und bei einem neuen Verb helfen sie dir beim Raten. Ein paar Verbindungen musst du einfach lernen, zum Beispiel <span class="de">sich interessieren für</span> oder <span class="de">es geht um</span>.</p>
+<p>Mach es also wie bei einem Nomen und seinem Artikel: Lern <strong>Verb + Präposition + Fall als ein Stück</strong> (<span class="de">warten auf + Akk</span>). Das Bild sorgt dafür, dass es im Kopf bleibt.</p>
+</div>
+</section>
+
+<section>
+<h2>8. Alle Verben: warum diese Präposition, warum dieser Fall?</h2>
+<p class="muted">Bei jedem Verb steht, <strong>warum</strong> es diese Präposition und diesen Fall hat. Lies die Verben als <strong>Liste</strong> oder nimm die <strong>Übungskarten</strong>: Du siehst das Verb, wählst zuerst die Präposition und dann Akk oder Dat. Danach zeigt dir die Karte das Bild dahinter. <b class="cA">Orange</b> ist Akkusativ, <b class="cD">Blaugrün</b> ist Dativ.</p>
+<div class="card" id="verbBox">
+<div class="seg" id="vmode" role="group"></div>
+<div class="seg" id="vfilter" role="group" aria-label="Präposition"></div>
+<div id="vlistwrap" style="display:flex;flex-direction:column;gap:10px">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="warten, denken…" aria-label="Verben suchen" autocomplete="off">
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+<div id="vprac" hidden></div>
+</div>
+</section>
+
+<section>
+<h2>Alles auf einer Seite zum Ausdrucken</h2>
+<p>Das ganze Thema auf einer A4-Seite zum Wiederholen: die vier Bilder, alle Verben mit Präposition und Fall und dazu <span class="de">worauf / darauf</span>. Die Farben sind dieselben wie oben.</p>
+<div class="card sheet">
+<a href="/topics/de/verb-prepositions-sheet.de.pdf" target="_blank" rel="noopener"><img src="/topics/de/verb-prepositions-sheet.de.png" width="1000" height="1414" loading="lazy" alt="Farbiges Übersichtsblatt: die vier Bilder, alle Verben mit Präposition und Fall und worauf / darauf"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/verb-prepositions-sheet.de.pdf" target="_blank" rel="noopener">Öffnen und drucken (PDF)</a>
+<a class="pub-btn" href="/topics/de/verb-prepositions-sheet.de.pdf" download="Verben-mit-Praepositionen-de.pdf">Herunterladen</a></div>
+</div>
+</section>
+
+<section>
+<h2>9. Übung: Welche Präposition passt?</h2>
+<p>Denk nicht an die Liste. Stell dir zuerst die Szene vor: Kommt etwas, berührst du es, schwebst du darüber, oder steht es vor dir?</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>10. Teste dich selbst: Welcher Fall?</h2>
+<p>Frag dich bei jeder Lücke: Gehen die Gedanken dorthin, oder sind sie schon dort? Oder ist es eine der festen Präpositionen?</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>Die ganze Landkarte:</strong> Der Fall zeigt dir die Rolle jedes Nomens. Die Wechselpräpositionen zeigen dir, wo etwas ist oder wohin es kommt. Und die Verben nehmen dieselben Bilder mit in die Welt der Gedanken und Gefühle. Lern keine Liste. Lern das Bild.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  groups: { all: "Alle", auf: "auf", an: "an", ueber: "über", vor: "vor", inunter: "in · unter", fixed: "fester Fall" },
+  vmean: {
+    "warten-auf": "bleiben, bis es kommt", "hoffen-auf": "sich etwas wünschen", "freuen-auf": "Vorfreude haben", "achten-auf": "genau hinsehen",
+    "aufpassen-auf": "beschützen", "konzentrieren-auf": "nur daran denken", "verlassen-auf": "vertrauen",
+    "vorbereiten-auf": "vorher üben", "reagieren-auf": "etwas dazu tun", "antworten-auf": "eine Antwort geben",
+    "verzichten-auf": "freiwillig nicht nehmen", "bestehen-auf": "nicht nachgeben", "basieren-auf": "als Grundlage haben",
+    "denken-an": "im Kopf haben", "erinnern-an": "nicht vergessen haben", "glauben-an": "Vertrauen haben", "gewoehnen-an": "normal finden",
+    "schreiben-an-A": "einen Brief schicken", "wenden-an": "um Hilfe bitten", "arbeiten-an": "etwas herstellen",
+    "schreiben-an-D": "einen Text verfassen", "teilnehmen-an": "mitmachen", "leiden-an": "krank sein",
+    "zweifeln-an": "nicht ganz glauben", "erkennen-an": "sehen, wer es ist",
+    "sprechen-ueber": "ein Thema haben", "nachdenken-ueber": "gründlich überlegen", "freuen-ueber": "jetzt froh sein",
+    "aergern-ueber": "wütend sein", "lachen-ueber": "lustig finden", "beschweren-ueber": "sagen: nicht gut!",
+    "diskutieren-ueber": "Meinungen sagen", "informieren-ueber": "Infos sammeln", "wundern-ueber": "überrascht sein",
+    "angst-vor": "sich fürchten", "fuerchten-vor": "Angst haben", "warnen-vor": "sagen: Vorsicht!", "schuetzen-vor": "sicher machen",
+    "fliehen-vor": "schnell weglaufen", "ekeln-vor": "eklig finden", "respekt-vor": "Achtung haben",
+    "verlieben-in": "Liebe fühlen", "einmischen-in": "sich ungefragt beteiligen", "leiden-unter": "es schwer haben",
+    "sprechen-mit": "ein Gespräch haben", "aufhoeren-mit": "nicht weitermachen", "anfangen-mit": "beginnen", "traeumen-von": "sich sehr wünschen",
+    "erzaehlen-von": "berichten", "abhaengen-von": "noch offen sein", "halten-von": "eine Meinung haben", "fragen-nach": "wissen wollen",
+    "suchen-nach": "finden wollen", "riechen-nach": "einen Duft haben", "interessieren-fuer": "spannend finden", "bedanken-fuer": "Danke sagen",
+    "entscheiden-fuer": "wählen", "bitten-um": "höflich fragen", "kuemmern-um": "sorgen, pflegen", "gehen-um": "das Thema sein",
+    "gratulieren-zu": "Glück wünschen", "einladen-zu": "sagen: Komm doch!", "bestehen-aus": "gemacht sein"
+  },
+  vtr: {
+    "warten-auf": "Ich stehe an der Haltestelle, er ist noch nicht da.", "hoffen-auf": "Morgen soll bitte die Sonne scheinen.", "freuen-auf": "Bald habe ich frei, das wird schön!",
+    "achten-auf": "Vorsicht, hier fahren viele Autos!", "aufpassen-auf": "Ich muss kurz weg. Bleibst du bei dem Kleinen?", "konzentrieren-auf": "Ich lerne und denke an nichts anderes.",
+    "verlassen-auf": "Ich helfe dir ganz sicher.", "vorbereiten-auf": "Ich überlege vorher, was ich sagen will.", "reagieren-auf": "Was hat sie gesagt oder getan, als sie es gehört hat?",
+    "antworten-auf": "Ich habe dich etwas gefragt und möchte es wissen.", "verzichten-auf": "Heute esse ich nichts Süßes.", "bestehen-auf": "Er will genau das, was ihm zusteht.",
+    "basieren-auf": "Das ist alles wirklich passiert.",
+    "denken-an": "Du bist oft in meinem Kopf.", "erinnern-an": "Ich weiß noch genau, wie alles angefangen hat.", "glauben-an": "Ich bin sicher, dass du es schaffst.",
+    "gewoehnen-an": "Am Anfang war es mir zu kalt, jetzt ist es normal.", "schreiben-an-A": "Sie bekommt bald einen Brief von mir.", "wenden-an": "Dort hilft man Ihnen.",
+    "arbeiten-an": "Es ist noch nicht fertig, ich bin gerade dabei.", "schreiben-an-D": "Ihr Buch ist noch nicht fertig.", "teilnehmen-an": "Ich bin jede Woche dabei.",
+    "leiden-an": "Im Frühling muss er immer niesen.", "zweifeln-an": "Ich bin nicht sicher, dass sie stimmt.", "erkennen-an": "Ich höre dich am Telefon und weiß sofort, wer du bist.",
+    "sprechen-ueber": "Er ist unser Thema nach dem Kino.", "nachdenken-ueber": "Gib mir etwas Zeit, dann antworte ich dir.", "freuen-ueber": "Ich habe es gerade ausgepackt. Wie schön!",
+    "aergern-ueber": "Es ist so laut, das macht mich wütend!", "lachen-ueber": "Alle finden ihn lustig.", "beschweren-ueber": "Er sagt zum Kellner: „Die Suppe ist kalt!“",
+    "diskutieren-ueber": "Jeder sagt, was später passieren soll.", "informieren-ueber": "Ich frage, wann er beginnt und was er kostet.", "wundern-ueber": "Das habe ich nicht erwartet.",
+    "angst-vor": "Er bellt, und sie geht lieber auf die andere Straßenseite.", "fuerchten-vor": "Nachts soll das Licht an bleiben.", "warnen-vor": "Bleib zu Hause, draußen wird es gefährlich!",
+    "schuetzen-vor": "Mit ihr wird die Haut nicht rot.", "fliehen-vor": "In ihrer Heimat war es zu gefährlich.", "ekeln-vor": "Diese Tiere mit acht Beinen finde ich schrecklich.",
+    "respekt-vor": "Sie weiß viel und ist streng, aber fair.",
+    "verlieben-in": "Seit dem ersten Treffen hat sie Herzklopfen.", "einmischen-in": "Das geht dich nichts an!", "leiden-unter": "Sie haben zu viel Arbeit und schlafen schlecht.",
+    "sprechen-mit": "Wir telefonieren gerade.", "aufhoeren-mit": "Ab heute nimmt er keine Zigarette mehr.", "anfangen-mit": "Es ist acht Uhr, los geht’s!",
+    "traeumen-von": "Ein Zuhause am Strand ist mein großer Wunsch.", "erzaehlen-von": "Wie war es? Was hast du gesehen?", "abhaengen-von": "Bei Sonne ja, bei Regen nein.",
+    "halten-von": "Findest du ihn gut oder schlecht?", "fragen-nach": "Er sagt: „Entschuldigung, wie komme ich zum Bahnhof?“", "suchen-nach": "Wir haben ein Problem und wissen noch nicht weiter.",
+    "riechen-nach": "Jemand hat gerade eine Kanne gekocht.", "interessieren-fuer": "Ich höre viele Lieder und gehe oft ins Konzert.", "bedanken-fuer": "Du hast mir geholfen, das war nett.",
+    "entscheiden-fuer": "Das blaue lasse ich im Geschäft.", "bitten-um": "Kannst du bitte etwas für mich tun?", "kuemmern-um": "Sie kocht für sie und bringt sie ins Bett.",
+    "gehen-um": "Das Thema ist das Leben in zwanzig Jahren.", "gratulieren-zu": "Alles Gute, heute wirst du ein Jahr älter!", "einladen-zu": "Ich feiere am Samstag. Komm doch auch!",
+    "bestehen-aus": "Das ist sein Material."
+  },
+  vwhy: {
+    "warten-auf": "<b>auf</b>: Deine Gedanken zielen auf den Bus, der noch kommt. Er ist nicht da, die Gedanken gehen zu ihm hin, also <b class=\"cA\">Akk</b>.",
+    "hoffen-auf": "<b>auf</b>: Die Hoffnung zielt auf etwas, das noch vor dir liegt. Sie bewegt sich dorthin, also <b class=\"cA\">Akk</b>.",
+    "freuen-auf": "<b>auf</b>: Der Urlaub kommt erst noch, und deine Freude fliegt schon zu ihm hin, also <b class=\"cA\">Akk</b>. Wäre er schon da, würdest du <span class=\"de\">über</span> sagen.",
+    "achten-auf": "<b>auf</b>: Deine Aufmerksamkeit ist ein Pfeil, der auf den Verkehr zielt. Sie geht dorthin, also <b class=\"cA\">Akk</b>.",
+    "aufpassen-auf": "<b>auf</b>: Deine Augen zielen auf das Baby, damit nichts passiert. Die Aufmerksamkeit geht zu ihm hin, also <b class=\"cA\">Akk</b>.",
+    "konzentrieren-auf": "<b>auf</b>: Alle deine Gedanken zielen auf einen einzigen Punkt. Sie gehen dorthin, also <b class=\"cA\">Akk</b>.",
+    "verlassen-auf": "<b>auf</b>: Du lässt dich fallen und weißt, dass die Person dich fängt. Die Bewegung geht zu ihr hin, also <b class=\"cA\">Akk</b>.",
+    "vorbereiten-auf": "<b>auf</b>: Die Vorbereitung zielt auf etwas, das bald kommt. Sie bewegt sich dorthin, also <b class=\"cA\">Akk</b>.",
+    "reagieren-auf": "<b>auf</b>: Die Reaktion fliegt wie ein Ball zurück und zielt auf die Nachricht. Sie geht dorthin, also <b class=\"cA\">Akk</b>.",
+    "antworten-auf": "<b>auf</b>: Deine Antwort zielt auf die Frage und fliegt zu ihr hin, also <b class=\"cA\">Akk</b>. (Die Person steht im Dativ ohne Präposition: <span class=\"de\">antworte mir</span>.)",
+    "verzichten-auf": "<b>auf</b>: Dein Wunsch zielt auf den Nachtisch, aber du gehst nicht hin. Das Ziel bleibt trotzdem ein Ziel, also <b class=\"cA\">Akk</b>.",
+    "bestehen-auf": "<b>auf</b> = oben auf: Du stehst fest auf deinem Recht und gehst keinen Schritt zurück. Nichts bewegt sich, also <b class=\"cD\">Dat</b>. Das ist eins der wenigen Verben mit <span class=\"de\">auf</span> und Dativ, und das Bild zeigt dir den Grund.",
+    "basieren-auf": "<b>auf</b> = oben auf: Der Film steht auf einer Geschichte wie ein Haus auf seinem Fundament. Nichts bewegt sich, also <b class=\"cD\">Dat</b>.",
+    "denken-an": "<b>an</b>: Deine Gedanken gehen los und berühren die Person. Sie bewegen sich dorthin, also <b class=\"cA\">Akk</b>.",
+    "erinnern-an": "<b>an</b>: Deine Erinnerung geht zurück und berührt diesen Tag. Sie bewegt sich dorthin, also <b class=\"cA\">Akk</b>.",
+    "glauben-an": "<b>an</b>: Dein Vertrauen streckt die Hand aus und hält sich an jemandem fest. Es geht zu der Person hin, also <b class=\"cA\">Akk</b>.",
+    "gewoehnen-an": "<b>an</b>: Du kommst der Sache immer näher, bis sie sich normal anfühlt. Du bewegst dich dorthin, also <b class=\"cA\">Akk</b>.",
+    "schreiben-an-A": "<b>an</b>: Der Brief reist zur Oma und kommt bei ihr an. Er bewegt sich zu ihr hin, also <b class=\"cA\">Akk</b>. (Vergleiche: <span class=\"de\">an ihrem Roman</span>, Dativ.)",
+    "wenden-an": "<b>an</b>: Du drehst dich zu jemandem um und holst dir dort Hilfe. Du gehst dorthin, also <b class=\"cA\">Akk</b>.",
+    "arbeiten-an": "<b>an</b>: Deine Hände sind schon am Projekt. Der Kontakt ist schon da, also <b class=\"cD\">Dat</b>.",
+    "schreiben-an-D": "<b>an</b>: Sie sitzt an ihrem Roman und hat schon Kontakt mit ihm. Sie ist schon dort, also <b class=\"cD\">Dat</b>. (Vergleiche: <span class=\"de\">an meine Oma</span>, Akkusativ.)",
+    "teilnehmen-an": "<b>an</b>: Du bist schon ein Teil des Kurses und bist dabei. Nichts bewegt sich, also <b class=\"cD\">Dat</b>.",
+    "leiden-an": "<b>an</b>: Die Krankheit hängt an dir und bleibt dort. Der Kontakt ist schon da, also <b class=\"cD\">Dat</b>.",
+    "zweifeln-an": "<b>an</b>: Dein Zweifel klebt an der Geschichte und bleibt dort. Er ist schon da, also <b class=\"cD\">Dat</b>.",
+    "erkennen-an": "<b>an</b>: Die Stimme ist ein Merkmal, das schon an der Person ist. Daran siehst du, wer es ist. Nichts bewegt sich, also <b class=\"cD\">Dat</b>.",
+    "sprechen-ueber": "<b>über</b>: Ihr schwebt über dem Film und seht ihn ganz von oben. Die Gedanken wandern über das Thema, also <b class=\"cA\">Akk</b>.",
+    "nachdenken-ueber": "<b>über</b>: Deine Gedanken wandern über die Frage, von einer Seite zur anderen. Das ist eine Bewegung, also <b class=\"cA\">Akk</b>.",
+    "freuen-ueber": "<b>über</b>: Das Geschenk ist schon da, und dein Blick wandert fröhlich darüber. Bei Verben wie diesem steht <span class=\"de\">über</span> immer mit <b class=\"cA\">Akk</b>.",
+    "aergern-ueber": "<b>über</b>: Dein Ärger breitet sich über den Lärm aus. Er bewegt sich darüber, also <b class=\"cA\">Akk</b>.",
+    "lachen-ueber": "<b>über</b>: Dein Lachen geht über den Witz hinweg, du siehst ihn von oben. Das ist eine Bewegung, also <b class=\"cA\">Akk</b>.",
+    "beschweren-ueber": "<b>über</b>: Dein Blick geht über das Essen und findet, was nicht gut ist. Er bewegt sich darüber, also <b class=\"cA\">Akk</b>.",
+    "diskutieren-ueber": "<b>über</b>: Alle sehen sich das Thema von oben und von jeder Seite an. Die Gedanken wandern darüber, also <b class=\"cA\">Akk</b>.",
+    "informieren-ueber": "<b>über</b>: Du holst dir einen Überblick und siehst den Kurs von oben. Dein Blick wandert darüber, also <b class=\"cA\">Akk</b>.",
+    "wundern-ueber": "<b>über</b>: Du betrachtest seine Antwort von oben und bist überrascht. Deine Gedanken wandern darüber, also <b class=\"cA\">Akk</b>.",
+    "angst-vor": "<b>vor</b>: Der Hund steht vor ihr, und sie bleibt stehen. Niemand geht auf ihn zu, also <b class=\"cD\">Dat</b>. Viele Lernende sagen hier <span class=\"de\">von</span>, aber das ist falsch.",
+    "fuerchten-vor": "<b>vor</b>: Die Dunkelheit steht wie eine Wand vor dem Kind. Sie steht einfach da, also <b class=\"cD\">Dat</b>.",
+    "warnen-vor": "<b>vor</b>: Der Sturm steht dir im Weg, und ich zeige auf ihn. Er bleibt dort, also <b class=\"cD\">Dat</b>.",
+    "schuetzen-vor": "<b>vor</b>: Die Sonne steht vor dir, und die Creme ist wie ein Schild dazwischen. Nichts bewegt sich, also <b class=\"cD\">Dat</b>.",
+    "fliehen-vor": "<b>vor</b>: Der Krieg stand vor ihnen, deshalb sind sie weggelaufen. Die Gefahr selbst steht einfach da, also <b class=\"cD\">Dat</b>.",
+    "ekeln-vor": "<b>vor</b>: Die Spinne ist direkt vor dir, und du gehst einen Schritt zurück. Sie bleibt dort, also <b class=\"cD\">Dat</b>.",
+    "respekt-vor": "<b>vor</b>: Die Lehrerin steht vor dir, und du bleibst aus Respekt ruhig stehen. Nichts bewegt sich, also <b class=\"cD\">Dat</b>.",
+    "verlieben-in": "<b>in</b>: Du fällst in die Liebe hinein, in die andere Person. Das ist eine Bewegung nach innen, also <b class=\"cA\">Akk</b>.",
+    "einmischen-in": "<b>in</b>: Du drängst dich in die Sachen von jemand anderem hinein. Das ist eine Bewegung nach innen, also <b class=\"cA\">Akk</b>.",
+    "leiden-unter": "<b>unter</b>: Der Stress liegt wie ein Gewicht auf dir, und du bleibst darunter. Nichts bewegt sich, also <b class=\"cD\">Dat</b>.",
+    "sprechen-mit": "<b>mit</b> = gemeinsam: Zu einem Gespräch gehören zwei. Der Fall ist fest: <span class=\"de\">mit</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "aufhoeren-mit": "<b>mit</b> zeigt, was du gerade tust: Genau diese Sache beendest du. <span class=\"de\">mit</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "anfangen-mit": "<b>mit</b> zeigt, was du als Erstes tust: Die Arbeit ist der Start. <span class=\"de\">mit</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "traeumen-von": "<b>von</b> nennt das Thema: Das Haus ist der Inhalt deines Traums. <span class=\"de\">von</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "erzaehlen-von": "<b>von</b> zeigt, woher etwas kommt: Die Geschichte kommt aus der Reise. <span class=\"de\">von</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "abhaengen-von": "<b>von</b> zeigt, woher etwas kommt: Die Entscheidung hängt am Wetter und kommt von dort. <span class=\"de\">von</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "halten-von": "<b>von</b> nennt das Thema: Es geht um deine Meinung zum Plan. <span class=\"de\">von</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "fragen-nach": "<b>nach</b>: Du streckst die Hand nach etwas aus, das du noch nicht hast, hier nach dem Weg. <span class=\"de\">nach</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "suchen-nach": "<b>nach</b>: Du streckst die Hand nach einer Lösung aus, die du noch nicht hast. <span class=\"de\">nach</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "riechen-nach": "<b>nach</b>: Der Geruch zeigt in eine Richtung, und dort ist der Kaffee. <span class=\"de\">nach</span> steht immer mit <b class=\"cD\">Dat</b>.",
+    "interessieren-fuer": "<b>für</b>: eine feste Verbindung ohne Bild, also lern sie als ein Stück. <span class=\"de\">für</span> steht immer mit <b class=\"cA\">Akk</b>.",
+    "bedanken-fuer": "<b>für</b> nennt den Grund: Dein Dank ist die Antwort auf die Hilfe. <span class=\"de\">für</span> steht immer mit <b class=\"cA\">Akk</b>.",
+    "entscheiden-fuer": "<b>für</b> ist das Gegenteil von <span class=\"de\">gegen</span>: Du sagst Ja zu dem roten Kleid. <span class=\"de\">für</span> steht immer mit <b class=\"cA\">Akk</b>.",
+    "bitten-um": "<b>um</b> = rundherum: Deine Bitte kreist um das, was du haben möchtest. <span class=\"de\">um</span> steht immer mit <b class=\"cA\">Akk</b>. Viele Lernende sagen hier <span class=\"de\">für</span>, aber das ist falsch.",
+    "kuemmern-um": "<b>um</b> = rundherum: Deine Sorge legt sich wie ein Arm um die Kinder. <span class=\"de\">um</span> steht immer mit <b class=\"cA\">Akk</b>.",
+    "gehen-um": "<b>um</b> = rundherum: Das Gespräch kreist um die Zukunft. <span class=\"de\">um</span> steht immer mit <b class=\"cA\">Akk</b>.",
+    "gratulieren-zu": "<b>zu</b> nennt den Anlass: Die Glückwünsche gehören zum Geburtstag. <span class=\"de\">zu</span> steht immer mit <b class=\"cD\">Dat</b> (<span class=\"de\">zu dem → zum</span>).",
+    "einladen-zu": "<b>zu</b> zeigt das Ziel: Die Person soll zur Party kommen. <span class=\"de\">zu</span> steht immer mit <b class=\"cD\">Dat</b> (<span class=\"de\">zu der → zur</span>).",
+    "bestehen-aus": "<b>aus</b> nennt das Material: Aus Holz ist der Tisch entstanden. <span class=\"de\">aus</span> steht immer mit <b class=\"cD\">Dat</b>."
+  },
+  drillTr: ["Du bist noch nicht da, ich bleibe hier stehen.", "Sie ist oft in meinem Kopf.", "Er ist unser Thema nach dem Kino.", "Er bellt, und sie geht lieber weg.",
+    "Morgen habe ich frei, das wird schön!", "Ich habe es gerade ausgepackt, es ist toll.", "Es ist noch nicht fertig.",
+    "Ich höre viele Lieder und gehe oft ins Konzert.", "Ich muss kurz weg. Bleibst du bei ihnen?", "Weißt du noch, wie alles angefangen hat?", "Sie haben zu viel Arbeit und schlafen schlecht.",
+    "Seit dem ersten Treffen hat sie Herzklopfen.", "Ich schaffe es nicht allein. Kannst du etwas für mich tun?", "Bleib zu Hause, draußen wird es gefährlich!"],
+  drillWhy: [
+    '<span class="de">auf</span>: Das Warten zielt auf jemanden, der noch kommt. <span class="de">für</span> ist hier der typische Fehler.',
+    '<span class="de">an</span>: Deine Gedanken berühren sie.',
+    '<span class="de">über</span>: Ihr seht den ganzen Film von oben.',
+    '<span class="de">vor</span>: Der Hund steht vor ihr. <span class="de">von</span> ist hier der typische Fehler.',
+    '<span class="de">auf</span>: Das Wochenende kommt erst noch.',
+    '<span class="de">über</span>: Das Geschenk ist schon da. Dasselbe Verb, aber ein anderes Bild.',
+    '<span class="de">an</span> + Dativ: Er sitzt schon daran und arbeitet.',
+    '<span class="de">für</span>: eine der festen Verbindungen. Lern sie als ein Stück.',
+    '<span class="de">auf</span>: Deine Aufmerksamkeit zielt auf die Kinder.',
+    '<span class="de">an</span>: Deine Erinnerung geht zurück und berührt diesen Tag.',
+    '<span class="de">unter</span>: Der Stress drückt von oben.',
+    '<span class="de">in</span>: Man fällt in die Liebe hinein.',
+    '<span class="de">um</span>: Die Bitte kreist um das, was du haben möchtest. <span class="de">für</span> ist auch hier der typische Fehler.',
+    '<span class="de">vor</span>: Der Sturm steht wie eine Wand vor dir.'
+  ],
+  quizTr: ["Ich bin im Büro, aber im Kopf schon am Meer.", "Ich sitze schon davor, es ist noch nicht fertig.", "Wir stehen am Bahnsteig, er ist noch nicht da.", "Sie schläft schlecht, weil sie nicht durchfallen will.",
+    "Wir sitzen zusammen und sagen, was nicht gut ist.", "Das ist alles wirklich passiert.", "Ich bin jede Woche dabei.", "Am Anfang war es mir zu kalt, jetzt ist es normal.",
+    "Wir sitzen in seinem Büro und reden.", "Ich lese jeden Tag, was die Regierung macht."],
+  quizWhy: [
+    'Deine Gedanken reisen zum Urlaub → Akkusativ: <span class="de">den</span>.',
+    'Du bist schon am Projekt → Dativ: <span class="de">dem</span>.',
+    'Das Warten zielt nach vorn → Akkusativ: <span class="de">den</span>.',
+    '<span class="de">vor</span> steht bei diesen Verben immer mit dem Dativ. Der feminine Dativ ist <span class="de">der</span>.',
+    '<span class="de">über</span> steht bei diesen Verben immer mit dem Akkusativ: <span class="de">das</span>.',
+    'Nichts bewegt sich, der Film steht fest auf der Geschichte → Dativ: <span class="de">einer</span>.',
+    'Du bist schon im Kurs dabei → Dativ: <span class="de">dem</span>.',
+    'Du bist dem Wetter immer näher gekommen, bis es normal war → Akkusativ: <span class="de">das</span>.',
+    '<span class="de">mit</span> steht immer mit dem Dativ: <span class="de">dem</span>.',
+    '<span class="de">für</span> steht immer mit dem Akkusativ. Feminin bleibt <span class="de">die</span>.'
+  ],
+  ui: {
+    count: "{n} Verben", next: "Weiter", again: "Von vorn",
+    modeList: "Liste", modeCards: "Übungskarten", askPrep: "Welche Präposition?", askCase: "Und welcher Fall?",
+    bothRight: "Beides richtig. Das ist das Bild dahinter:", notQuite: "Noch nicht ganz. Das ist das Bild dahinter:",
+    drillCount: "{i} von {n} · richtig: {s}", pick: "Wähle eine Antwort.", tryAgain: "Noch nicht. Gehen die Gedanken dorthin, oder sind sie schon dort?"
+  }
+};
+</script>
+<script src="/topics/de/verb-prepositions.js"></script>
+</body>
+</html>

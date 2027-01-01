@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - frontend/src/lib/topics.ts
+      - frontend/src/i18n/languages.ts
       - frontend/public/topics/**
       - frontend/build/topicsSeo.ts
       - frontend/scripts/sync_render_routes.py

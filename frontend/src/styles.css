@@ -3402,6 +3402,10 @@ body.reels-immersive .reels-feed__pill {
 .topic__bar .practice__back { margin: 0; }
 .topic__tools { display: flex; align-items: center; gap: 8px; }
 .topic__share { display: inline-flex; align-items: center; gap: 6px; }
+.topic__lang { display: inline-flex; align-items: center; gap: 6px; position: relative; color: var(--muted); }
+.topic__lang svg { position: absolute; inset-inline-start: 10px; pointer-events: none; }
+.topic__langselect { font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink); background-color: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding-block: 7px; padding-inline: 32px 10px; min-height: 36px; cursor: pointer; }
+.learn__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .topic__frame { display: block; width: 100%; border: 0; background: transparent; }
 .topic__loading { margin-bottom: 12px; }
 

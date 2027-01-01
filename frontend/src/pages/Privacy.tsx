@@ -3,9 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import AnalyticsChoice from "../components/AnalyticsChoice";
-import { CONTACT_EMAIL, IMPRINT_URL, PRIVACY, PRIVACY_UPDATED } from "../lib/privacyPolicy";
+import { asPolicyLang, CONTACT_EMAIL, IMPRINT_URL, PRIVACY, PRIVACY_UPDATED, type PolicyLang } from "../lib/privacyPolicy";
 import { usePageLanguage, uiLanguage } from "../i18n";
-import { asUiLang, type UiLang } from "../lib/topics";
 
 /** Public privacy policy. Opens in the interface language; `?lang=fa|en` picks
  * one for visitors who aren't signed in (and for links from the /learn pages). */
@@ -13,9 +12,9 @@ export default function Privacy() {
   const { i18n } = useTranslation();
   const [params] = useSearchParams();
   const asked = params.get("lang");
-  const lang: UiLang =
-    asked === "fa" || asked === "en" ? asked : asUiLang(i18n.language);
-  const other: UiLang = lang === "fa" ? "en" : "fa";
+  const lang: PolicyLang =
+    asked === "fa" || asked === "en" ? asked : asPolicyLang(i18n.language);
+  const other: PolicyLang = lang === "fa" ? "en" : "fa";
   const t = usePageLanguage(lang);
   const ui = uiLanguage(i18n.language);
 
@@ -42,7 +41,7 @@ export default function Privacy() {
           {uiLanguage(other).name}
         </Link>
       </nav>
-      {asUiLang(ui.code) !== ui.code && (
+      {asPolicyLang(ui.code) !== ui.code && (
         <p className="legal__note" lang={ui.code} dir={ui.dir}>{i18n.t("common.englishOnly")}</p>
       )}
       <h1>{t("privacy.title")}</h1>

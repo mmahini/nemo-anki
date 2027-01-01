@@ -30,34 +30,35 @@ body { font-size: 9pt; } h1 { font-size: 21pt; } .page { gap: 0; }
 </head>
 <body>
 <div class="page" id="page"></div>
+<script src="sheet.js"></script>
 <script src="../../public/topics/de/adjective-endings.js"></script>
 <script>
 (function () {
-  var ui = /ui=en/.test(location.search) ? "en" : "fa", m = ADJ.mark;
-  document.documentElement.lang = ui;
-  document.documentElement.classList.toggle("rtl", ui === "fa");
-  document.documentElement.dataset.theme = "light";
+  var m = ADJ.mark;
   function d(s) { return '<span class="de">' + m(s) + "</span>"; }
-  var S = {
-    fa: {
+  // ‹…› is German, with ADJ.mark's colours.
+  function text(v) { return typeof v === "string" ? v.replace(/‹([^›]*)›/g, function (_m, s) { return d(s); }) : v.map(text); }
+  var S = SHEET.L(
+    {
       tag: "هر گروه اسمی یک پرچم",
-      q1: "<strong>۱. پرچم بالا رفته؟</strong><br>نه (بدون حرف تعریف، یا " + d("ein / mein") + " لخت): صفت پرچم را برمی‌دارد: " + d("ein gut[er|m] Kaffee"),
-      q2: "<strong>۲. اگر بله: حرف تعریف همان شکلِ فرهنگ لغت است؟</strong><br>بله، مفرد (" + d("der, das, die, eine") + "): " + d("{-e}") + "<br>عوض شده یا جمع: " + d("{-en}"),
-      k: ["پرچم (جنس و حالت)", "صفت استراحت می‌کند: " + d("-e"), "صفت استراحت می‌کند: " + d("-en"), "سفید: پرچم دست صفت است"],
+      q1: "<strong>۱. پرچم بالا رفته؟</strong><br>نه (بدون حرف تعریف، یا ‹ein / mein› لخت): صفت پرچم را برمی‌دارد: ‹ein gut[er|m] Kaffee›",
+      q2: "<strong>۲. اگر بله: حرف تعریف همان شکلِ فرهنگ لغت است؟</strong><br>بله، مفرد (‹der, das, die, eine›): ‹{-e}›<br>عوض شده یا جمع: ‹{-en}›",
+      k: ["پرچم (جنس و حالت)", "صفت استراحت می‌کند: ‹-e›", "صفت استراحت می‌کند: ‹-en›", "سفید: پرچم دست صفت است"],
       a1: "بعد از حرف تعریف معین", a2: "بعد از حرف تعریف نامعین", a3: "بدون حرف تعریف: مثل پایانه‌های der / das / die",
-      same: "همین‌طور بعد از:", gen: "* دو استثنا: پرچم " + d("-s") + " خودِ اسم است",
+      same: "همین‌طور بعد از:", gen: "* دو استثنا: پرچم ‹-s› خودِ اسم است",
       pl: "در جمع", spec: "شکل‌های خاص",
     },
-    en: {
+    {
       tag: "One flag per phrase",
-      q1: "<strong>1. Is the flag already up?</strong><br>No (no article, or a bare " + d("ein / mein") + "): the adjective carries it: " + d("ein gut[er|m] Kaffee"),
-      q2: "<strong>2. If so: is the article in its dictionary form?</strong><br>Yes, singular (" + d("der, das, die, eine") + "): " + d("{-e}") + "<br>Changed, or plural: " + d("{-en}"),
-      k: ["the flag (gender + case)", "adjective rests: " + d("-e"), "adjective rests: " + d("-en"), "white: the adjective carries the flag"],
+      q1: "<strong>1. Is the flag already up?</strong><br>No (no article, or a bare ‹ein / mein›): the adjective carries it: ‹ein gut[er|m] Kaffee›",
+      q2: "<strong>2. If so: is the article in its dictionary form?</strong><br>Yes, singular (‹der, das, die, eine›): ‹{-e}›<br>Changed, or plural: ‹{-en}›",
+      k: ["the flag (gender + case)", "adjective rests: ‹-e›", "adjective rests: ‹-en›", "white: the adjective carries the flag"],
       a1: "after the definite article", a2: "after the indefinite article", a3: "no article: same endings as der / das / die",
-      same: "The same after:", gen: "* two exceptions: the noun's own " + d("-s") + " is the flag",
+      same: "The same after:", gen: "* two exceptions: the noun's own ‹-s› is the flag",
       pl: "in the plural", spec: "special forms",
-    },
-  }[ui];
+    }
+  );
+  Object.keys(S).forEach(function (k) { S[k] = text(S[k]); });
   function t(s) { return '<span class="t">' + s + "</span>"; }
   function h(n, de, x) { return "<h2><i>" + n + "</i>" + de + t(x) + "</h2>"; }
   var cols = { m: "der", n: "das", f: "die", p: "Plural" }, sg = ["m", "n", "f"];
@@ -77,7 +78,7 @@ body { font-size: 9pt; } h1 { font-size: 21pt; } .page { gap: 0; }
       [["dunkel", "ein dunkl[er|m] Raum"], ["flexibel", "ein[e|f] flexibl{e} Lösung"], ["teuer", "ein[e|f] teur{e} Uhr"], ["sauer", "saur[e|p] Äpfel"], ["hoch", "ein hoh[er|m] Berg"], ["rosa, lila", "ein rosa Kleid"]].map(function (x) {
         return '<div><span class="a">' + x[0] + " →</span> " + m(x[1]) + "</div>";
       }).join("") + "</div></div>" +
-    "<footer><span>Nemo Anki</span><span>anki.nemowise.com/learn/de/adjective-endings" + (ui === "en" ? "/en" : "") + "</span></footer>";
+    "<footer><span>Nemo Anki</span><span>" + SHEET.address() + "</span></footer>";
 
   // The stepped line around the small corner, as in the classic tables.
   ["A1", "A2"].forEach(function (id) {
@@ -88,6 +89,9 @@ body { font-size: 9pt; } h1 { font-size: 21pt; } .page { gap: 0; }
   });
   var g = document.querySelectorAll("#A3 tbody tr")[3];
   [1, 2].forEach(function (i) { g.cells[i].insertAdjacentHTML("beforeend", " *"); });
+  var page = document.getElementById("page");
+  if (SHEET.done()) page.classList.add("over");
+  document.fonts.ready.then(function () { if (page.scrollHeight > page.clientHeight + 1) page.classList.add("over"); });
 })();
 </script>
 </body>

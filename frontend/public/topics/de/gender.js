@@ -97,7 +97,7 @@
   [["m", "Löffel"], ["f", "Gabel"], ["n", "Messer"], ["n", "Bier"], ["m", "Wein"], ["f", "Sonne"], ["m", "Iran"], ["f", "Schweiz"],
    ["m", "Käse"], ["n", "Interesse"], ["m", "Gedanke"], ["f", "Antwort"], ["n", "Essen"], ["n", "Leben"], ["n", "Wasser"],
    ["m", "Vater"], ["f", "Woche"], ["f", "Nacht"], ["n", "Jahr"], ["m", "Monat"], ["m", "Mond"], ["n", "Gewitter"], ["m", "Kuchen"], ["m", "Knochen"], ["n", "Geld"],
-   ["m", "Schnee"], ["m", "Wind"], ["n", "Schwein"], ["f", "Maus"], ["m", "Bus"], ["n", "Herz"], ["n", "Ohr"]
+   ["m", "Schnee"], ["m", "Wind"], ["n", "Schwein"], ["f", "Maus"], ["m", "Bus"], ["n", "Herz"], ["n", "Ohr"], ["m", "Sprung"], ["m", "Schwung"], ["m", "Dung"]
   ].forEach(function (x) { EXACT[x[1].toLowerCase()] = x[0]; });
   // Common last parts of compounds: the last word decides the gender.
   var HEADS = { haus: "n", "tür": "f", zimmer: "n", schrank: "m", tisch: "m", stuhl: "m", buch: "n", tag: "m", zeit: "f",

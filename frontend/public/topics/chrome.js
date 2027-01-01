@@ -4,30 +4,53 @@
  * iframe with the app's own bar, so nothing is added there.
  *
  * window.TOPIC_META is generated per page by build/topicsSeo.ts:
- *   { ui, kind: "topic"|"hub", title, summary, url, alt, hub }
+ *   { ui, kind: "topic"|"hub", title, summary, url, langs: [{ code, name, url }], hub }
  */
 (function () {
   var M = window.TOPIC_META;
   if (!M || window.self !== window.top) return;
-  var fa = M.ui === "fa";
-  var S = fa
-    ? {
-        share: "اشتراک‌گذاری", topics: "همه‌ی درس‌ها", other: "English", copy: "کپی لینک", copied: "لینک کپی شد",
-        email: "ایمیل", close: "بستن",
-        endTitle: "این درس به کارت آمد؟", endText: "برای کسی که آلمانی یاد می‌گیرد بفرستش.",
-        ctaTitle: "با Nemo Anki تمرین کن", ctaText: "فلش‌کارت با تکرار فاصله‌دار واقعی، کتاب با ترجمه‌ی کنار متن، و ویدیوهای کوتاه آموزشی. رایگان شروع کن.",
-        cta: "شروع رایگان", more: "درس‌های دیگر", privacy: "حریم خصوصی", imprint: "مشخصات قانونی"
-      }
-    : {
-        share: "Share", topics: "All topics", other: "فارسی", copy: "Copy link", copied: "Link copied",
-        email: "Email", close: "Close",
-        endTitle: "Found this useful?", endText: "Send it to someone who's learning German.",
-        ctaTitle: "Practise it with Nemo Anki", ctaText: "Flashcards with real spaced repetition, books with inline translations, and short teaching videos. Free to start.",
-        cta: "Start free", more: "More topics", privacy: "Privacy", imprint: "Imprint"
-      };
+  var S = {
+    fa: {
+      share: "اشتراک‌گذاری", topics: "همه‌ی درس‌ها", lang: "زبان توضیح", copy: "کپی لینک", copied: "لینک کپی شد",
+      email: "ایمیل", close: "بستن",
+      endTitle: "این درس به کارت آمد؟", endText: "برای کسی که آلمانی یاد می‌گیرد بفرستش.",
+      ctaTitle: "با Nemo Anki تمرین کن", ctaText: "فلش‌کارت با تکرار فاصله‌دار واقعی، کتاب با ترجمه‌ی کنار متن، و ویدیوهای کوتاه آموزشی. رایگان شروع کن.",
+      cta: "شروع رایگان", more: "درس‌های دیگر", privacy: "حریم خصوصی", imprint: "مشخصات قانونی"
+    },
+    en: {
+      share: "Share", topics: "All topics", lang: "Read in", copy: "Copy link", copied: "Link copied",
+      email: "Email", close: "Close",
+      endTitle: "Found this useful?", endText: "Send it to someone who's learning German.",
+      ctaTitle: "Practise it with Nemo Anki", ctaText: "Flashcards with real spaced repetition, books with inline translations, and short teaching videos. Free to start.",
+      cta: "Start free", more: "More topics", privacy: "Privacy", imprint: "Imprint"
+    },
+    de: {
+      share: "Teilen", topics: "Alle Themen", lang: "Lesen auf", copy: "Link kopieren", copied: "Link kopiert",
+      email: "E-Mail", close: "Schließen",
+      endTitle: "Hat dir das geholfen?", endText: "Schick es jemandem, der Deutsch lernt.",
+      ctaTitle: "Übe es mit Nemo Anki", ctaText: "Karteikarten mit echter verteilter Wiederholung, Bücher mit Übersetzung direkt im Text und kurze Lernvideos. Der Start ist kostenlos.",
+      cta: "Kostenlos starten", more: "Mehr Themen", privacy: "Datenschutz", imprint: "Impressum"
+    },
+    ar: {
+      share: "مشاركة", topics: "كل الدروس", lang: "لغة القراءة", copy: "نسخ الرابط", copied: "تم نسخ الرابط",
+      email: "البريد الإلكتروني", close: "إغلاق",
+      endTitle: "هل أفادك هذا الدرس؟", endText: "أرسله إلى شخص يتعلّم الألمانية.",
+      ctaTitle: "تدرّب عليه مع Nemo Anki", ctaText: "بطاقات تعليمية بتكرار متباعد حقيقي، وكتب مع ترجمة داخل النص، وفيديوهات تعليمية قصيرة. البداية مجانية.",
+      cta: "ابدأ مجانًا", more: "دروس أخرى", privacy: "الخصوصية", imprint: "البيانات القانونية"
+    },
+    tr: {
+      share: "Paylaş", topics: "Tüm konular", lang: "Okuma dili", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı",
+      email: "E-posta", close: "Kapat",
+      endTitle: "İşine yaradı mı?", endText: "Almanca öğrenen birine gönder.",
+      ctaTitle: "Nemo Anki ile pratik yap", ctaText: "Gerçek aralıklı tekrarla bilgi kartları, metnin içinde çevirisi olan kitaplar ve kısa ders videoları. Başlamak ücretsiz.",
+      cta: "Ücretsiz başla", more: "Diğer konular", privacy: "Gizlilik", imprint: "Yasal bilgiler"
+    }
+  }[M.ui];
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   var ICON_SHARE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+
+  var ICON_LANG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg>';
 
   /* ---------- sharing ---------- */
   var toastTimer;
@@ -120,7 +143,7 @@
   [].forEach.call(document.querySelectorAll('a[href^="/app/learn/"]'), function (a) {
     var m = a.getAttribute("href").match(/^\/app\/learn\/([a-z]{2})\/([a-z0-9-]+)\/?$/);
     if (!m) return;
-    a.setAttribute("href", "/learn/" + m[1] + "/" + m[2] + (fa ? "" : "/en"));
+    a.setAttribute("href", "/learn/" + m[1] + "/" + m[2] + (M.ui === "fa" ? "" : "/" + M.ui));
     a.removeAttribute("target");
   });
 
@@ -137,12 +160,32 @@
     all.textContent = S.topics;
     nav.appendChild(all);
   }
-  var other = el("a", "pub-link pub-link--lang");
-  other.href = M.alt;
-  other.hreflang = fa ? "en" : "fa";
-  other.lang = fa ? "en" : "fa";
-  other.textContent = S.other;
-  nav.appendChild(other);
+  // Language menu: plain links, so they work for search engines too. The app
+  // opens topics in the language picked here (src/lib/topicLanguage.ts).
+  var menu = el("details", "pub-lang");
+  var current = el("summary", "pub-link", ICON_LANG + "<span></span>");
+  current.setAttribute("aria-label", S.lang);
+  menu.appendChild(current);
+  var list = el("div", "pub-lang__list");
+  M.langs.forEach(function (l) {
+    var a = el("a", "pub-link");
+    a.href = l.url;
+    a.hreflang = a.lang = l.code;
+    a.textContent = l.name;
+    if (l.code === M.ui) {
+      a.setAttribute("aria-current", "true");
+      current.lastChild.textContent = l.name;
+      current.lastChild.lang = l.code;
+    }
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("nemo-anki.topicLanguage", l.code); } catch (e) { /* storage blocked */ }
+    });
+    list.appendChild(a);
+  });
+  menu.appendChild(list);
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; current.focus(); } });
+  nav.appendChild(menu);
   nav.appendChild(shareButton("pub-btn--icon"));
   inner.appendChild(nav);
   bar.appendChild(inner);
@@ -177,7 +220,7 @@
   end.appendChild(cta);
   var legal = el("p", "pub-legal");
   var priv = el("a", null, S.privacy);
-  priv.href = "/privacy?lang=" + (fa ? "fa" : "en");
+  priv.href = "/privacy?lang=" + (M.ui === "fa" ? "fa" : "en");
   var imp = el("a", null, S.imprint);
   imp.href = "https://nemowise.com/impressum.html";
   legal.appendChild(priv);

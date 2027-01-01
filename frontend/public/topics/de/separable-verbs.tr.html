@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayrılabilen fiiller: ön ek bir yöndür (trennbare Verben)</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; max-width: 150px; height: auto; display: block; direction: ltr; margin: 0 auto; }
+.scene { font-size: 1.5rem; line-height: 1.3; white-space: nowrap; }
+.scene i { font-style: normal; font-size: 1rem; color: var(--sep); }
+.vlist .eq { margin-bottom: 8px; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--sep) 7%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.fig svg text { font-family: var(--de); text-anchor: middle; dominant-baseline: middle; }
+#labBox, #verbBox { display: flex; flex-direction: column; gap: 12px; }
+#labOut { display: flex; flex-direction: column; gap: 10px; }
+#labPre button { font-family: var(--de); }
+.eq { display: flex; align-items: stretch; justify-content: center; gap: 4px; direction: ltr; flex-wrap: wrap; }
+.eqbox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--bg); border-radius: 12px; padding: 6px 8px; min-width: 0; text-align: center; }
+.eqbox svg { width: 46px; height: auto; }
+.eqbox small { font-family: var(--ui); color: var(--muted); font-size: .76rem; }
+.eqbase b { font-size: 1.05rem; }
+.eqres { background: color-mix(in srgb, var(--sep) 10%, var(--surface)); }
+.eqres .de { font-size: 1.15rem; font-weight: 700; }
+.eqop { align-self: center; font-weight: 700; color: var(--muted); font-size: 1.2rem; }
+#labOut .ex, .vlist .ex { font-family: var(--de); direction: ltr; text-align: left; }
+.qopts { flex-direction: column; align-items: stretch; direction: ltr; }
+.qopts button { font-family: var(--de); text-align: left; }
+.pairs td { font-family: var(--de); }
+.pairs td .muted { font-family: var(--ui); }
+.pairs td.de { direction: ltr; text-align: left; }
+.pairs td.m { font-family: var(--ui); }
+:root[dir="rtl"] .pairs td.m { direction: rtl; text-align: right; }
+:root[dir="rtl"] #labBase, :root[dir="rtl"] #labPre, :root[dir="rtl"] #vfilter { direction: ltr; }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">Almanca dilbilgisi · Ayrılabilen fiiller (trennbare Verben)</p>
+<h1>anmachen, aufmachen, ausmachen: ön ek bir yöndür</h1>
+<p class="lead"><span class="de">anmachen, aufmachen, ausmachen, zumachen, mitmachen…</span> Hepsi <span class="de">machen</span>’a benzediği için çoğu kişi bunları birbiriyle ilgisiz beş kelime gibi ezberler. Bir hafta sonra da <span class="de">Mach bitte das Fenster an</span> der; oysa bu, pencereyi lamba gibi yakmasını istemektir. Hâlbuki ilk parça rastgele değil. <strong>Her ön ek küçük bir yön resmidir</strong>: bir şeye değmek, dışarı, yukarı, kapalı, içeri, uzağa. On dört resim öğren, yüzlerce fiil kendini açıklamaya başlar. Ardından günlük Almancada karşına çıkan öbür ilk parçalar geliyor, <span class="de">raus</span>’tan <span class="de">kennenlernen</span>’e kadar.</p>
+</header>
+
+<section>
+<h2>Bütün resim tek görselde</h2>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<g style="stroke:var(--line);stroke-width:2">
+<path d="M160 100L66 34M160 100L254 34M160 100L54 100M160 100L266 100M160 100L66 166M160 100L254 166"/>
+</g>
+<rect x="118" y="80" width="84" height="40" rx="12" style="fill:var(--ink)"/>
+<text x="160" y="100" style="fill:var(--surface);font-weight:700;font-size:16px">machen</text>
+<g style="font-size:15px;font-weight:700;fill:var(--sep)">
+<text x="66" y="24">an</text><text x="254" y="24">aus</text><text x="44" y="92">auf</text><text x="276" y="92">zu</text><text x="66" y="156">mit</text><text x="254" y="156">nach</text>
+</g>
+<g style="font-size:11px;fill:var(--muted);font-family:var(--ui)">
+<text x="66" y="42">yakmak, açmak</text><text x="254" y="42">söndürmek</text><text x="44" y="110">açmak</text><text x="276" y="110">kapatmak</text><text x="66" y="174">katılmak</text><text x="254" y="174">taklit etmek</text>
+</g>
+</svg>
+<figcaption>Bir fiil, altı yön. <span class="de">machen</span> eylemdir; mor ön ek onun <strong>hangi yöne</strong> gittiğini söyler: <span class="de">an</span> = temas (açık), <span class="de">aus</span> = dışarı (sönük), <span class="de">auf</span> = yukarı ve açık, <span class="de">zu</span> = kapalı, <span class="de">mit</span> = başkalarıyla birlikte, <span class="de">nach</span> = birinin peşinden.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>1. Formül</h2>
+<div class="note">
+<p><strong><span class="ppP">ön ek</span> (ne yöne?) + fiil (ne yapıyorsun?) = anlam</strong></p>
+</div>
+<div class="pair"><b class="ppP">aus</b> + steigen (adım atmak, çıkmak) = <b>aussteigen</b> <span class="muted tr">dışarı adım atmak: otobüsten inmek</span><br><b class="ppP">ein</b> + steigen = <b>einsteigen</b> <span class="muted tr">içeri adım atmak: otobüse binmek</span><br><b class="ppP">um</b> + steigen = <b>umsteigen</b> <span class="muted tr">birinden öbürüne adım atmak: aktarma yapmak</span></div>
+<p>Ön ekler tuhaf heceler değildir. Neredeyse hepsi <strong>zaten bildiğin küçük sözcüklerdir</strong>: edatlar (<span class="de">an, auf, aus, mit, nach, vor, zu</span>) ya da zarflar (<span class="de">zurück</span> geri, <span class="de">weg</span> uzağa, <span class="de">los</span> haydi, yola). Fiilden kopabilmeleri de bundandır: kendi başlarına birer sözcüktürler.</p>
+<p>Türkçede böyle ön ekler yok, ama benzer ikililer var: <em>geri vermek, geri gelmek, içeri girmek, yukarı çıkmak</em>. Yönü burada da öndeki sözcük söyler. Almanca iki parçayı sözlükte bitişik yazar, <span class="de">anmachen</span>, cümlede ise ayırıp ön eki sona yollar: <span class="de">Mach das Licht <b class="ppP">an</b>.</span> = “Işığı aç.”</p>
+</section>
+
+<section>
+<h2>2. On dört resim</h2>
+<p>Her resimde koyu nokta hareket eden şeydir, <b class="ppP">mor ok</b> ön ektir, gri ise yerdir. Önce resmi oku, sonra altındaki fiilleri.</p>
+<div class="pics" id="pics"></div>
+</section>
+
+<section>
+<h2>3. Üç katman: ne kadarını tahmin edebilirsin?</h2>
+<p>Her fiil aynı kolaylıkta okunmaz. Üç katman düşün. Noktaları bu konudaki her fiilin yanında göreceksin.</p>
+<ul class="rules">
+<li><h3><span class="lvl">●●●</span> 1. katman: gerçek yön</h3>
+<p>Ön ek tam olarak resimdekini söyler. <span class="de">aussteigen</span> (inmek, dışarı çıkmak), <span class="de">zurückgeben</span> (geri vermek), <span class="de">mitnehmen</span> (yanına almak). Bunları ilk görüşte tahmin edersin.</p></li>
+<li><h3><span class="lvl">●●○</span> 2. katman: resim sürüyor</h3>
+<p>Yön bir duruma dönüşür. Aradaki adımı bir kez görünce gerisi açıktır:</p>
+<div class="pair"><b class="ppP">an</b> temas → çalışıyor, başladı: <span class="de">anmachen, anfangen</span><br><b class="ppP">aus</b> dışarı → sönük, boş, sonuna kadar: <span class="de">ausmachen, austrinken, ausfüllen</span><br><b class="ppP">auf</b> yukarı → açık; hepsi bitti: <span class="de">aufmachen, aufessen</span><br><b class="ppP">zu</b> kapalı; bir de birine doğru: <span class="de">zumachen, zuhören</span><br><b class="ppP">ein</b> bir yerin içine → bir durumun içine: <span class="de">einschlafen</span><br><b class="ppP">ab</b> bir şeyden ayrılıp uzağa → iptal: <span class="de">absagen, abnehmen</span><br><b class="ppP">vor</b> önde, önceden: <span class="de">vorstellen, vorbereiten</span><br><b class="ppP">nach</b> peşinden → taklit, üstüne gitme: <span class="de">nachmachen, nachdenken</span></div></li>
+<li><h3><span class="lvl">●○○</span> 3. katman: deyimleşmiş olanlar</h3>
+<p>Resim tarihte bir yerlerde var, ama bugün anlamı ondan çıkaramazsın: <span class="de">aufhören</span> (bırakmak, kesmek), <span class="de">aussehen</span> (görünmek). Bunları örnek cümlesiyle birlikte kalıp olarak öğren (14. bölüm).</p></li>
+</ul>
+<p>İyi haber: günlük ayrılabilen fiillerin çoğu 1. ya da 2. katmandadır.</p>
+</section>
+
+<section>
+<h2>4. Laboratuvar: bir fiil kur</h2>
+<p>Önce yalın bir fiil, sonra bir ön ek seç. Toplamı, neden o anlama geldiğini ve bir cümleyi göreceksin.</p>
+<div class="card" id="labBox">
+<div class="seg" id="labBase" role="group" aria-label="Fiil"></div>
+<div class="seg" id="labPre" role="group" aria-label="Ön ek"></div>
+<div id="labOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<h2>5. Gerçek bir sahne: bir form, iki fiil</h2>
+<p>Formülü her resmî dairede, her Almanca sınavında karşına çıkacak iki fiilde dene: <span class="de">ausfüllen</span> ve <span class="de">ankreuzen</span>.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 128" aria-hidden="true" style="direction:ltr">
+<rect x="8" y="8" width="190" height="112" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<g style="font-size:12px;fill:var(--muted)">
+<text x="22" y="30" style="text-anchor:start;font-weight:700;fill:var(--ink)">Anmeldung</text>
+<text x="22" y="60" style="text-anchor:start">Name:</text>
+<text x="22" y="98" style="text-anchor:start">Kurs:</text>
+<text x="92" y="98" style="text-anchor:start">A1</text><text x="150" y="98" style="text-anchor:start">A2</text>
+</g>
+<path d="M66 69H184" style="stroke:var(--muted);stroke-width:1"/>
+<text x="70" y="59" style="text-anchor:start;font-size:14px;font-style:italic;font-weight:600;fill:var(--sep)">Sara Berger</text>
+<g style="fill:none;stroke:var(--ink);stroke-width:1.5"><rect x="70" y="89" width="16" height="16" rx="3"/><rect x="128" y="89" width="16" height="16" rx="3"/></g>
+<path d="M131 92L141 102M141 92L131 102" style="stroke:var(--sep);stroke-width:3;stroke-linecap:round"/>
+<path d="M206 60H222M206 98H222" style="stroke:var(--sep);stroke-width:1.5;stroke-dasharray:3 3"/>
+<g style="font-size:14px;font-weight:700;fill:var(--ink)">
+<text x="228" y="60" style="text-anchor:start"><tspan style="fill:var(--sep)">aus</tspan>füllen</text>
+<text x="228" y="98" style="text-anchor:start"><tspan style="fill:var(--sep)">an</tspan>kreuzen</text>
+</g>
+</svg>
+<figcaption>Boşlukları hiç boşluk kalmayana kadar <strong>doldurursun</strong>: <span class="de">ausfüllen</span>. Kutunun <strong>üstüne çarpı koyarsın</strong>: <span class="de">ankreuzen</span>.</figcaption>
+</figure>
+<div class="card">
+<h3><span><span class="de"><b class="ppP">aus</b>füllen</span>: sonuna kadar doldurmak</span></h3>
+<p>Bir şeyi <em>içine</em> yazıyorsan neden <em>dışarı</em>? Çünkü burada <span class="de">aus</span>’un ikinci adımı var: bir işi, öbür uçtan çıkana, yani tamamlanana kadar sürdürmek. <span class="de">austrinken</span> (içip bitirmek) ve <span class="de">ausschlafen</span>’daki (uykusunu almak) <span class="de">aus</span> da budur.</p>
+<p>Yönü değiştir, <span class="de">füllen</span> (doldurmak) başka bir iş yapsın:</p>
+<div class="scroll"><table class="pairs" style="min-width:280px">
+<tbody>
+<tr><td><b class="ppP">aus</b>füllen</td><td class="m">her boşluğu sonuna kadar doldurmak: form, anket</td></tr>
+<tr><td><b class="ppP">ein</b>füllen</td><td class="m">bir kabın içine koymak, dökmek: su, benzin</td></tr>
+<tr><td><b class="ppP">auf</b>füllen</td><td class="m">yeniden ağzına kadar doldurmak: bardak, raf</td></tr>
+</tbody></table></div>
+</div>
+<div class="card">
+<h3><span><span class="de"><b class="ppP">an</b>kreuzen</span>: kutuya bir çarpı</span></h3>
+<p>Bu fiilin içinde bir isim var: <span class="de">das Kreuz</span>, yani haç, çarpı. <span class="de">an</span> = temas: kalem kutuya değer, çarpı orada kalır. Aynı sözcüğü <span class="de">die Kreuzung</span> (kavşak), <span class="de">das Kreuzworträtsel</span> (bulmaca) ve <span class="de">das Rote Kreuz</span>’tan (Kızılhaç) tanıyorsun.</p>
+</div>
+<p><strong>Aklında kalsın:</strong> Bir fiil yeni görünüyorsa ön eki çıkar, kalan kısımda bildiğin bir sözcük ara. <span class="de">ankreuzen</span>’de <span class="de">Kreuz</span>, <span class="de">füllen</span>’de <span class="de">voll</span> (dolu). Sonra yönü geri ekle.</p>
+</section>
+
+<section>
+<h2>6. Ters yön, ters anlam</h2>
+<p>Ön ek bir yön olduğu için ters yön de ters fiili verir. Bunları çift çift öğren: bir resim, iki yön.</p>
+<div class="scroll"><table class="pairs" style="min-width:300px">
+<tbody>
+<tr><td><b class="ppP">an</b>machen</td><td><b class="ppP">aus</b>machen</td><td class="m">(ışığı, cihazı) açmak / kapatmak</td></tr>
+<tr><td><b class="ppP">an</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">giymek / çıkarmak</td></tr>
+<tr><td><b class="ppP">ein</b>steigen</td><td><b class="ppP">aus</b>steigen</td><td class="m">binmek / inmek</td></tr>
+<tr><td><b class="ppP">ein</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">eve taşınmak / evden taşınmak</td></tr>
+<tr><td><b class="ppP">auf</b>machen</td><td><b class="ppP">zu</b>machen</td><td class="m">(kapıyı, pencereyi) açmak / kapatmak</td></tr>
+<tr><td><b class="ppP">an</b>kommen</td><td><b class="ppP">ab</b>fahren</td><td class="m">varmak / (tren) kalkmak</td></tr>
+<tr><td><b class="ppP">zu</b>nehmen</td><td><b class="ppP">ab</b>nehmen</td><td class="m">kilo almak / kilo vermek</td></tr>
+</tbody></table></div>
+<p class="muted"><span class="de">ausziehen</span>’in iki kez geçtiğine dikkat et: kendini giysilerinden de <em>dışarı</em> çekersin, bir evden de. Aynı resim, başka kap.</p>
+</section>
+
+<section>
+<h2>7. Ön ek nereye gider?</h2>
+<p>Normal cümlede fiil 2. sırada durur, ön ek ise en sona atlar. İkisi cümlenin geri kalanını ayraç gibi kuşatır; bu, <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">cümle çerçevesi konusundaki</a> çerçevenin aynısıdır.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 84" aria-hidden="true">
+<rect x="8" y="14" width="40" height="32" rx="8" style="fill:var(--bg)"/><text x="28" y="31" style="fill:var(--ink);font-size:14px">Ich</text>
+<rect x="56" y="14" width="64" height="32" rx="8" style="fill:color-mix(in srgb, var(--kl) 14%, var(--surface))"/><text x="88" y="31" style="fill:var(--kl);font-size:14px;font-weight:700">mache</text>
+<rect x="128" y="14" width="120" height="32" rx="8" style="fill:var(--bg)"/><text x="188" y="31" style="fill:var(--ink);font-size:14px">das Licht</text>
+<rect x="256" y="14" width="52" height="32" rx="8" style="fill:color-mix(in srgb, var(--sep) 16%, var(--surface))"/><text x="282" y="31" style="fill:var(--sep);font-size:14px;font-weight:700">an</text>
+<path d="M88 50V64H282V50" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<text x="185" y="76" style="fill:var(--muted);font-size:10px;font-family:var(--ui)">tek fiil, iki yarım</text>
+</svg>
+</figure>
+<p>Fiilin kendisi sona gittiğinde iki yarım yeniden birleşir. Perfekt’in ve mastarın küçük eklentileri ise <strong>araya</strong> girer:</p>
+<div class="pair">Ich mache das Licht <b class="ppP">an</b>. <span class="muted tr">ana cümle: ayrı</span><br>Wann kommt der Zug <b class="ppP">an</b>? <span class="muted tr">soru: ayrı</span><br>…, weil ich das Licht <b class="ppP">an</b>mache. <span class="muted tr">yan cümle: bitişik</span><br>Ich will das Licht <b class="ppP">an</b>machen. <span class="muted tr">modal fiilden sonra: bitişik</span><br>Ich habe das Licht <b class="ppP">an</b><b class="ppG">ge</b>macht. <span class="muted tr">Perfekt: ge ortada</span><br>Vergiss nicht, das Licht <b class="ppP">an</b><b class="ppG">zu</b>machen. <span class="muted tr">zu ortada</span></div>
+<p class="muted">Listelerde ve sözlüklerde ek yerini işaretli görebilirsin: <span class="de">an|machen, an·machen</span>. Partizip II hakkında daha fazlası <a class="topic-link" href="/app/learn/de/perfekt" target="_top">Perfekt konusunda</a>.</p>
+<p><span class="de">zu</span> gelince ön ek yine önde kalır, <span class="de">zu</span> ortaya girer: <span class="de">an<b>zu</b>machen</span>. İkinci fiilin <span class="de">zu</span>’yu ne zaman istediği ise <a class="topic-link" href="/app/learn/de/infinitive-zu" target="_top">zu + mastar</a> konusunda.</p>
+</section>
+
+<section>
+<h2>8. her ve hin: konuşan nerede?</h2>
+<p>Bu ön eklerin bir bakış açısı var. <b class="ppP">her</b> = <strong>bana doğru</strong>, yani konuşana doğru. <b class="ppP">hin</b> = <strong>benden uzağa</strong>, başka bir yere. Türkçedeki “gel” ile “git” gibi düşün. <span class="de">Woher?</span> ve <span class="de">Wohin?</span> sorularındaki ikili de bu.</p>
+<div class="pair">Komm bitte <b class="ppP">her</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">Buraya gel! (bana doğru)</span>Geh doch <b class="ppP">hin</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">Oraya git işte! (benden uzağa)</span></div>
+<div class="pics" id="picsHer"></div>
+<p>Öbür yönlerle birleşirler. Yazıda bakış açısına göre seçersin. Konuşmada ikisi de r- ile başlayan tek bir kısa biçime iner, düşünmene gerek kalmaz:</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>konuşmada</th><th>yazıda: bana doğru / benden uzağa</th></tr></thead><tbody><tr><td class="de"><b class="ppP">raus</b></td><td class="de">heraus / hinaus</td></tr><tr><td class="de"><b class="ppP">rein</b></td><td class="de">herein / hinein</td></tr><tr><td class="de"><b class="ppP">rauf</b></td><td class="de">herauf / hinauf</td></tr><tr><td class="de"><b class="ppP">runter</b></td><td class="de">herunter / hinunter</td></tr><tr><td class="de"><b class="ppP">rüber</b></td><td class="de">herüber / hinüber</td></tr></tbody></table></div>
+<p class="muted">Kalıplaşmış anlamlarda her- biçimi kalır: <span class="de">herausfinden</span> (öğrenmek, ortaya çıkarmak), <span class="de">herunterladen</span> (indirmek).</p>
+</section>
+
+<section>
+<h2>9. On resim daha</h2>
+<p>Aynı formül, biraz daha seyrek.</p>
+<div class="pics" id="picsMore"></div>
+<p>Artık görür görmez okuyabileceğin, daha seyrek altı tane daha:</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>ön ek</th><th>örnek</th><th>anlam</th></tr></thead><tbody><tr><td class="de"><b class="ppP">auseinander</b></td><td class="de">auseinandernehmen</td><td class="m">parçalarına ayırmak</td></tr><tr><td class="de"><b class="ppP">dazu</b></td><td class="de">dazukommen</td><td class="m">üstüne eklenmek, katılmak</td></tr><tr><td class="de"><b class="ppP">gegenüber</b></td><td class="de">gegenüberstehen</td><td class="m">karşısında durmak</td></tr><tr><td class="de"><b class="ppP">hinzu</b></td><td class="de">hinzufügen</td><td class="m">eklemek</td></tr><tr><td class="de"><b class="ppP">nieder</b></td><td class="de">sich niederlassen</td><td class="m">bir yere yerleşmek</td></tr><tr><td class="de"><b class="ppP">voraus</b></td><td class="de">voraussagen</td><td class="m">önceden söylemek, kestirmek</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>10. İlk parça isim, sıfat ya da fiil olunca</h2>
+<p>İlk yarım tam bir sözcük de olabilir. Dilbilgisi aynı kalır: o sona gider, <span class="de">ge</span> ile <span class="de">zu</span> ortaya girer.</p>
+<div class="card"><h3>İsim + fiil</h3><div class="pair">Ich nehme an dem Kurs <b class="ppP">teil</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">Kursa katılıyorum. (teilnehmen)</span>Das Konzert findet heute <b class="ppP">statt</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">Konser bugün yapılıyor. (stattfinden)</span></div></div>
+<div class="card"><h3>Sıfat + fiil: sonuç</h3><div class="pair">Mach das nicht <b class="ppP">kaputt</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">Onu bozma! (bozuk hâle getirme)</span>Der Arzt schreibt mich <b class="ppP">krank</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">Doktor bana rapor veriyor. (“hasta” diye yazıyor)</span></div></div>
+<div class="card"><h3>Fiil + fiil</h3><div class="pair">Ich lerne sie morgen <b class="ppP">kennen</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">Onunla yarın tanışıyorum. (kennenlernen)</span></div><p>Bunların çoğu iki ayrı sözcük olarak yazılır, ama aynı şekilde davranır: <span class="de">spazieren gehen, einkaufen gehen</span>. <span class="de">Rad fahren</span> ve <span class="de">Auto fahren</span> da öyledir.</p></div>
+<div class="note"><p>Bu grup <strong>açıktır</strong>: Almanca durmadan yenilerini üretir, yani hiçbir liste tam değildir. Kalıbı öğren, ilk parça = sonuç ya da konu; bir sonrakini kendin okursun.</p></div>
+</section>
+
+<section>
+<h2>11. Ayrılır mı, ayrılmaz mı? İki test</h2>
+<div class="card">
+<h3>1. test: Ön ek tek başına bir sözcük olabiliyor mu?</h3>
+<p><span class="de">an, auf, aus, mit, zurück…</span> birer sözcüktür, o yüzden ayrılırlar. <span class="de">be-, ver-, er-, ent-, ge-, zer-, emp-, miss-</span> sözcük değildir, o yüzden hiç ayrılmaz ve hiç <span class="de">ge-</span> almazlar:</p>
+<p class="ok">Ich stehe um sieben <b class="ppP">auf</b>. &nbsp; Ich verstehe dich.</p>
+<p class="no">Ich stehe dich ver.</p>
+</div>
+<div class="card">
+<h3>2. test: Vurguyu dinle</h3>
+<p>Ayrılan ön ek vurguludur: <span class="de"><b>AN</b>-machen, <b>AUF</b>-stehen</span>. Ayrılmayan ise hiç vurgulanmaz: <span class="de">ver-<b>STEH</b>-en, be-<b>ZAHL</b>-en</span>.</p>
+</div>
+<div class="card">
+<h3>Bütün ön eklerin haritası</h3>
+<div class="scroll"><table class="pairs"><thead><tr><th>hep ayrılır</th><th>iki türlü</th><th>hiç ayrılmaz</th></tr></thead><tbody><tr><td class="de">ab, an, auf, aus, bei, da, dar, ein, entgegen, fern, fest, fort, her, hin, raus, rein, rauf, runter, rüber, herum, hoch, los, mit, nach, vor, vorbei, weg, weiter, zu, zurück, zusammen</td><td class="de">durch, über, um, unter, voll, wider, wieder</td><td class="de">be-, emp-, ent-, er-, ge-, hinter-, miss-, ver-, zer-</td></tr></tbody></table></div>
+<p class="muted">İlk parça isim, sıfat ya da fiilse o da ayrılır. <span class="de">hinter-</span> sözcük gibi görünür, ama ölçünlü Almancada hiç ayrılmaz: <span class="de">hinterlassen</span> (geride bırakmak).</p>
+</div>
+</section>
+
+<section>
+<h2>12. Yedi çift taraflı ajan</h2>
+<p><span class="de">über, um, durch, unter, wieder, wider, voll</span> iki türlü de olabilir. Eğilim şöyle: <strong>gerçek hareket ayrılır ve vurgu ön ektedir; mecaz anlam bitişik kalır ve vurgu fiildedir</strong>.</p>
+<div class="scroll"><table class="pairs"><thead><tr><th></th><th>ayrılır</th><th>bitişik kalır</th></tr></thead><tbody><tr><td class="de"><b>über</b></td><td class=""><span class="de">Der Fährmann setzt uns <b class="ppP">über</b>.</span><br><span class="muted">bizi karşıya geçirir</span></td><td class=""><span class="de">Sie übersetzt den Text.</span><br><span class="muted">çevirir</span></td></tr><tr><td class="de"><b>um</b></td><td class=""><span class="de">Er fährt den Baum <b class="ppP">um</b>.</span><br><span class="muted">çarpıp devirir</span></td><td class=""><span class="de">Er umfährt den Stau.</span><br><span class="muted">etrafından dolaşır</span></td></tr><tr><td class="de"><b>durch</b></td><td class=""><span class="de">Der Stock bricht <b class="ppP">durch</b>.</span><br><span class="muted">ikiye kırılır</span></td><td class=""><span class="de">Das Flugzeug durchbricht die Schallmauer.</span><br><span class="muted">ses duvarını aşar</span></td></tr><tr><td class="de"><b>unter</b></td><td class=""><span class="de">Ich stelle das Fahrrad <b class="ppP">unter</b>.</span><br><span class="muted">çatı altına koyarım</span></td><td class=""><span class="de">Sie unterstellt mir eine Lüge.</span><br><span class="muted">beni yalanla suçlar</span></td></tr><tr><td class="de"><b>wieder</b></td><td class=""><span class="de">Ich hole den Ball <b class="ppP">wieder</b>.</span><br><span class="muted">geri getiririm</span></td><td class=""><span class="de">Ich wiederhole den Satz.</span><br><span class="muted">tekrar ederim</span></td></tr><tr><td class="de"><b>wider</b></td><td class=""><span class="de">Der See spiegelt den Himmel <b class="ppP">wider</b>.</span><br><span class="muted">yansıtır</span></td><td class=""><span class="de">Ich widerspreche dir.</span><br><span class="muted">itiraz ederim</span></td></tr><tr><td class="de"><b>voll</b></td><td class=""><span class="de">Ich tanke <b class="ppP">voll</b>.</span><br><span class="muted">depoyu doldururum</span></td><td class=""><span class="de">Er vollendet sein Werk.</span><br><span class="muted">tamamlar</span></td></tr></tbody></table></div>
+<p>Farkı duyarsın, Perfekt’te de görürsün: <span class="de"><b>Ü</b>bersetzen → <b class="ppP">über</b><b class="ppG">ge</b>setzt</span> (karşıya geçirdi), ama <span class="de">über<b>SET</b>zen → übersetzt</span> (çevirdi).</p>
+<ul class="rules">
+<li><p><span class="de">über, unter, wider</span>: çoğunlukla bitişik (<span class="de">überlegen, unterschreiben, widersprechen</span>).</p></li>
+<li><p><span class="de">wieder, voll</span>: çoğunlukla ayrı. Büyük istisna: <span class="de">wiederholen</span> (tekrar etmek).</p></li>
+<li><p><span class="de">um, durch</span>: gerçekten iki türlü, o yüzden her fiili bir cümleyle öğren.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>13. Türkçe konuşanlar için tuzaklar</h2>
+<p>Türkçe bazen yardım eder: <em>geri gelmek</em> = <span class="de">zurückkommen</span>, <em>geri vermek</em> = <span class="de">zurückgeben</span>, <em>birlikte gelmek</em> = <span class="de">mitkommen</span>. Ama çoğu zaman bizde tek bir fiil vardır, Almancada ise yöne göre iki üç ayrı fiil:</p>
+<ul class="rules">
+<li><h3>“Açmak”: an mı, auf mı?</h3><p class="no">Mach das Fenster an.</p><p>Türkçede pencereyi de açarız, ışığı da. Almancada pencere, kapı, kutu <span class="de">aufmachen</span>; ışık, radyo, kalorifer <span class="de">anmachen</span>: <span class="de">Mach das Fenster <b class="ppP">auf</b>. Mach das Licht <b class="ppP">an</b>.</span></p></li>
+<li><h3>“Kapatmak”: zu mu, aus mu?</h3><p>Aynı ikilinin tersi. Kapı, pencere: <span class="de">Mach die Tür <b class="ppP">zu</b>.</span> Işık, televizyon: <span class="de">Mach den Fernseher <b class="ppP">aus</b>.</span></p></li>
+<li><h3>“Seni ararım”: anrufen, suchen değil</h3><p>“Aramak” iki ayrı iştir. Telefonla: <span class="de">Ich rufe <b class="cA">dich</b> <b class="ppP">an</b>.</span> Kaybolan bir şeyi: <span class="de">Ich suche mein Handy.</span> İyi haber: “sen<strong>i</strong>” gibi Almancada da Akkusativ gelir.</p></li>
+<li><h3>“Kalkmak”: tren aufstehen yapmaz</h3><p>Sen yataktan kalkarsın: <span class="de">Ich stehe um sieben <b class="ppP">auf</b>.</span> Tren ise perondan uzaklaşır: <span class="de">Der Zug fährt um neun <b class="ppP">ab</b>.</span></p></li>
+<li><h3>“Seni gardan alırım”: abholen, nehmen değil</h3><p>Birini bulunduğu yerden alıp götürürsün, <em>uzağa</em>: <span class="de">Ich hole dich am Bahnhof <b class="ppP">ab</b>.</span> Yerdeki kâğıdı almak ise <span class="de">aufheben</span>, yukarı.</p></li>
+<li><h3>Fiili bölmeyi unutma</h3><p class="no">Ich anrufe dich morgen.</p><p class="ok">Ich rufe dich morgen <b class="ppP">an</b>.</p><p>Türkçede fiil hiç bölünmez, ekler de sonuna gelir. Almancada çekimli yarı 2. sıraya, ön ek en sona gider.</p></li>
+<li><h3>Ön ek, edat değildir</h3><p>Bazı cümlelerde ikisi birden vardır: <span class="de">Ich passe auf das Kind <b class="ppP">auf</b>.</span> İlk <span class="de">auf</span>, <span class="de">das Kind</span>’a aittir; sondaki ise ön ektir, çerçevenin sonunda durur.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>14. Resmin bittiği yer</h2>
+<div class="note">
+<p>Resimler bir anahtardır, yasa değil. Günlük fiillerin çoğunu açarlar, yenisiyle karşılaşınca da iyi tahmin etmeni sağlarlar. Ama bazı fiiller resimlerinden çok uzaklaşmıştır, bazılarının da ikinci, deyimleşmiş bir anlamı vardır. Bunları <strong>örnek cümlesiyle, kalıp olarak</strong> öğren.</p>
+</div>
+<div class="pair"><span class="lvl">●○○</span> aufhören <span class="muted tr">bırakmak, kesmek (eskiden: durup dinlemek)</span><br><span class="lvl">●○○</span> aufpassen <span class="muted tr">dikkat etmek, göz kulak olmak</span><br><span class="lvl">●○○</span> aussehen <span class="muted tr">görünmek</span><br><span class="lvl">●○○</span> zugeben <span class="muted tr">itiraf etmek</span><br><span class="lvl">●○○</span> umbringen <span class="muted tr">öldürmek (oysa um = “etrafında”, bringen = “getirmek”!)</span></div>
+<p>Bir de bildiğin fiillerin ikinci anlamları:</p>
+<div class="pair">Wir machen einen Termin <b class="ppP">aus</b>. <span class="muted tr">Bir randevu kararlaştırıyoruz.</span><br>Das macht mir nichts <b class="ppP">aus</b>. <span class="muted tr">Benim için sorun değil.</span><br>Er hat sie in der Bar <b class="ppP">an</b>gemacht. <span class="muted tr">Barda ona asıldı.</span><br>Ich gebe das Paket bei der Post <b class="ppP">auf</b>. <span class="muted tr">Paketi postaneden gönderiyorum. (aufgeben ayrıca: pes etmek)</span></div>
+</section>
+
+<section>
+<h2>15. Bütün fiiller, her biri nedeniyle</h2>
+<p class="muted">Ara ya da bir ön ek seç. Neden o anlama geldiğini ve bir örneği görmek için fiile dokun.</p>
+<div class="card" id="verbBox">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="anmachen, açmak…" aria-label="Fiil ara" autocomplete="off">
+<div class="seg" id="vfilter" role="group" aria-label="Ön ek"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+</section>
+
+<section>
+<h2>Hepsi tek sayfada, yazdırmak için</h2>
+<p>Bu konunun tekrar için bir A4 sayfasına sığdırılmış hâli: ön eklerin resimleri, yaygın fiilleri ve ön ekin cümledeki yeri. Renkler yukarıdakilerle aynı.</p>
+<div class="card sheet">
+<a href="/topics/de/separable-verbs-sheet.tr.pdf" target="_blank" rel="noopener"><img src="/topics/de/separable-verbs-sheet.tr.png" width="1000" height="1414" loading="lazy" alt="Tek sayfalık renkli özet: ön eklerin resimleri, yaygın fiilleri ve ön ekin cümledeki yeri"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/separable-verbs-sheet.tr.pdf" target="_blank" rel="noopener">Aç ve yazdır (PDF)</a>
+<a class="pub-btn" href="/topics/de/separable-verbs-sheet.tr.pdf" download="Trennbare-Verben-tr.pdf">İndir</a></div>
+</div>
+</section>
+
+<section>
+<h2>16. Alıştırma: hangi ön ek?</h2>
+<p>Listeye sarılma. Sahneyi gözünde canlandır: ne yöne gidiyor? Yanıyor mu sönüyor mu, içeri mi dışarı mı, açık mı kapalı mı?</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>17. Kendini dene: ön ek nereye gider?</h2>
+<p>Kendine sor: Fiil 2. sırada mı (ayrı), yoksa sonda mı (bitişik)? Bu ön ek ayrılabiliyor mu ki?</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>Haritanın tamamı:</strong> İki yarımın nereye gideceğini <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">cümle çerçevesi</a> söyler, <a class="topic-link" href="/app/learn/de/perfekt" target="_top">Perfekt</a> ortaya ge koyar, ön ek de eylemin ne yöne gittiğini gösterir. Yüzlerce kelime değil, resimler.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  prefixes: {
+    an: { pic: "bir şeye değme", core: "Temas: bir şeye ulaşırsın. Sonra: çalışıyor, başladı." },
+    aus: { pic: "dışarı", core: "Bir kabın dışına. Sonra: sönük, boş, sonuna kadar." },
+    auf: { pic: "yukarı", core: "Yukarı. Sonra: açık; bir de hepsi bitti." },
+    zu: { pic: "kapalı, birine doğru", core: "Kapak iner: kapalı. Bir de: birine dönük." },
+    ein: { pic: "içine", core: "Bir yerin içine. Sonra: bir durumun içine." },
+    ab: { pic: "ayrılıp uzağa", core: "Bir yüzeyden ya da yerden ayrılma. Sonra: iptal, azalma." },
+    mit: { pic: "birlikte", core: "Başkalarıyla beraber." },
+    vor: { pic: "önde, önceden", core: "Birinin önünde ya da vaktinden önce." },
+    nach: { pic: "peşinden, sonra", core: "Birini izlemek: taklit etmek, üstüne gitmek, kontrol etmek." },
+    "zurück": { pic: "geri", core: "Geldiği yere geri." },
+    weg: { pic: "uzağa, yok", core: "Uzağa, artık burada değil." },
+    los: { pic: "yola, serbest", core: "Yola çıkış: hareketin başlangıcı." },
+    um: { pic: "etrafında, başka yöne", core: "Dönmek ya da birinden öbürüne geçmek." },
+    fern: { pic: "uzak", core: "Çok uzakta. Aslında yalnızca fernsehen’de." },
+    "her": {"pic": "buraya, bana doğru", "core": "Konuşana doğru. Sonra: ortaya çıkarma."},
+    "hin": {"pic": "oraya, benden uzağa", "core": "Konuşandan uzağa, bir hedefe. Sonra: yere."},
+    "raus": {"pic": "dışarı", "core": "heraus ve hinaus’un kısası: odadan, evden dışarı."},
+    "rein": {"pic": "içeri", "core": "herein ve hinein’ın kısası: odaya, eve."},
+    "rauf": {"pic": "yukarı", "core": "herauf ve hinauf’un kısası: merdivenden yukarı."},
+    "runter": {"pic": "aşağı", "core": "herunter ve hinunter’in kısası: aşağı."},
+    "rüber": {"pic": "karşıya, öbür tarafa", "core": "herüber ve hinüber’in kısası: öbür tarafa."},
+    "herum": {"pic": "ortalıkta, dolanarak", "core": "Hedefsiz, dolana dolana. Konuşmada: rum."},
+    "zusammen": {"pic": "bir araya", "core": "Birkaç şey tek bir şey olur."},
+    "weiter": {"pic": "devam, daha ileri", "core": "Durmazsın: eylem sürer."},
+    "vorbei": {"pic": "yanından geçip", "core": "Bir yerin yanından. Sonra: bitti; ya da bir uğrama."},
+    "bei": {"pic": "birinin yanına", "core": "Birinin yanına bir şey koyarsın: bir katkı, bir beceri."},
+    "fest": {"pic": "sıkı, sabit", "core": "Artık kıpırdamaz. Sonra: kesin."},
+    "hoch": {"pic": "yükseğe", "core": "Yukarıya. auf’a yakın, ama yalnızca gerçek yukarı."},
+    "fort": {"pic": "uzağa, ileriye", "core": "Uzağa ya da devam ederek. weg ve weiter’den daha resmî."},
+    "da": {"pic": "orada, burada", "core": "Yerinde kalmak."},
+    "dar": {"pic": "gözünün önüne", "core": "Birinin gözünün önüne koymak: göstermek."},
+    "entgegen": {"pic": "karşıdan, karşılayarak", "core": "İki taraf birbirine doğru gelir."}
+  },
+  families: {"herhin": "her / hin / raus …", "more": "zusammen, weiter …", "dual": "über, um, durch …", "word": "teil, kennen, frei …"},
+  bases: {"arbeiten": "çalışmak", "bauen": "inşa etmek", "bieten": "sunmak", "bleiben": "kalmak", "brechen": "kırmak", "brennen": "yanmak", "bringen": "getirmek", "denken": "düşünmek", "drehen": "çevirmek", "drucken": "basmak (yazıcı)", "drücken": "bastırmak", "essen": "yemek", "fahren": "araçla gitmek", "fallen": "düşmek", "fangen": "yakalamak", "fassen": "kavramak", "finden": "bulmak", "fliegen": "uçmak", "fragen": "sormak", "führen": "yönlendirmek", "füllen": "doldurmak", "geben": "vermek", "gehen": "gitmek", "haben": "sahip olmak", "halten": "tutmak", "hängen": "asmak, asılı olmak", "heben": "kaldırmak", "holen": "gidip getirmek", "hören": "duymak", "kaufen": "satın almak", "klappen": "katlamak", "kleben": "yapıştırmak", "klicken": "tıklamak", "kochen": "pişirmek, kaynamak", "kommen": "gelmek", "kreuzen": "çarpı çizmek", "laden": "yüklemek", "lassen": "bırakmak", "laufen": "koşmak, yürümek", "legen": "yatırmak, koymak", "leihen": "ödünç vermek", "lernen": "öğrenmek", "lesen": "okumak", "machen": "yapmak", "melden": "bildirmek", "nehmen": "almak", "ordnen": "düzenlemek", "packen": "paketlemek", "passen": "uymak", "probieren": "denemek", "räumen": "yer açmak, kaldırmak", "rechnen": "hesaplamak", "reisen": "seyahat etmek", "reißen": "yırtmak", "richten": "düzenlemek, yöneltmek", "rufen": "seslenmek", "ruhen": "dinlenmek", "sagen": "söylemek", "schalten": "düğmeyi çevirmek", "schauen": "bakmak", "schicken": "göndermek", "schlafen": "uyumak", "schlagen": "vurmak", "schließen": "kapatmak, kilitlemek", "schneiden": "kesmek", "schreiben": "yazmak", "sehen": "görmek", "setzen": "oturtmak, koymak", "spielen": "oynamak", "sprechen": "konuşmak", "springen": "atlamak", "stecken": "sokmak, takmak", "stehen": "ayakta durmak", "steigen": "adım atmak, çıkmak", "stellen": "koymak (dik)", "suchen": "aramak", "tanken": "benzin almak", "tauschen": "takas etmek", "teilen": "paylaşmak", "tragen": "taşımak", "treffen": "buluşmak", "treten": "adım atmak", "trinken": "içmek", "trocknen": "kurutmak", "tun": "yapmak", "wachen": "uyanık olmak", "warten": "beklemek", "waschen": "yıkamak", "wechseln": "değiştirmek", "weisen": "göstermek", "werfen": "atmak", "zahlen": "ödemek", "ziehen": "çekmek; taşınmak", "gucken": "bakmak", "klären": "açıklığa kavuşturmak", "lehnen": "yaslanmak", "leiten": "yönetmek", "schaffen": "yaratmak", "stimmen": "doğru olmak; oy vermek", "wählen": "seçmek", "zeigen": "göstermek", "bereiten": "hazır etmek", "spiegeln": "aynalamak"},
+  vmean: {
+    ankreuzen: "çarpı koymak, işaretlemek",
+    ausfuellen: "doldurmak (form)",
+    auffuellen: "ağzına kadar doldurmak",
+    einfuellen: "içine doldurmak",
+    anmachen: "ışığı açmak (cihazı da)", ankommen: "varmak", anrufen: "telefonla aramak", anziehen: "giymek", anfangen: "başlamak",
+    ansehen: "bakmak (dikkatle)", annehmen: "kabul etmek",
+    ausmachen: "ışığı kapatmak (cihazı da)", aussteigen: "araçtan inmek", ausgehen: "dışarı çıkmak (eğlenmeye)", ausziehen: "çıkarmak (giysi); evden taşınmak",
+    austrinken: "içip bitirmek", ausschlafen: "uykusunu almak", ausgeben: "para harcamak", aussehen: "görünmek",
+    aufstehen: "kalkmak", aufmachen: "kapıyı açmak (pencereyi de)", aufwachen: "uyanmak", aufraeumen: "toplamak (oda)", aufessen: "yiyip bitirmek",
+    aufschreiben: "not etmek", aufhoeren: "bırakmak, kesmek", aufpassen: "dikkat etmek, göz kulak olmak",
+    zumachen: "kapıyı kapatmak (pencereyi de)", zuhoeren: "dinlemek (birini)", zuschauen: "seyretmek", zunehmen: "kilo almak", zugeben: "itiraf etmek",
+    einsteigen: "araca binmek", einkaufen: "alışveriş yapmak", einladen: "davet etmek", einschlafen: "uykuya dalmak", einpacken: "bavula koymak, paketlemek",
+    einziehen: "eve taşınmak",
+    abfahren: "hareket etmek (araç)", abholen: "gidip almak", abnehmen: "kilo vermek; çıkarmak (şapka)", absagen: "iptal etmek",
+    abschreiben: "kopya çekmek", abwaschen: "bulaşık yıkamak", abgeben: "teslim etmek",
+    mitkommen: "birlikte gelmek", mitbringen: "yanında getirmek", mitnehmen: "yanına almak", mitmachen: "katılmak",
+    vorstellen: "kendini tanıtmak", "vorstellen-bild": "hayal etmek", vorbereiten: "hazırlamak", vorlesen: "sesli okumak (birine)",
+    vorschlagen: "önermek", vorhaben: "niyetli olmak",
+    nachmachen: "taklit etmek", nachdenken: "düşünüp taşınmak", nachsehen: "kontrol etmek", nachfragen: "tekrar sormak",
+    zurueckkommen: "geri gelmek", zurueckgeben: "geri vermek", zurueckrufen: "geri aramak",
+    weggehen: "çekip gitmek", wegwerfen: "çöpe atmak", wegnehmen: "elinden almak",
+    losfahren: "yola çıkmak", losgehen: "başlamak; yola koyulmak",
+    umsteigen: "aktarma yapmak", umziehen: "taşınmak", umdrehen: "arkasını dönmek",
+    fernsehen: "televizyon izlemek",
+    "herkommen": "buraya gelmek",
+    "herstellen": "üretmek",
+    "hingehen": "oraya gitmek",
+    "hinsetzen": "oturmak",
+    "hinfallen": "yere düşmek",
+    "rausgehen": "dışarı çıkmak",
+    "herausfinden": "öğrenmek, ortaya çıkarmak",
+    "reinkommen": "içeri gelmek",
+    "raufgehen": "yukarı çıkmak",
+    "runterfallen": "aşağı düşmek",
+    "herunterladen": "indirmek (internetten)",
+    "rueberkommen": "bu tarafa gelmek",
+    "herumlaufen": "ortalıkta koşuşmak",
+    "zusammenarbeiten": "birlikte çalışmak",
+    "zusammenfassen": "özetlemek",
+    "weitermachen": "devam etmek",
+    "weiterfahren": "yola devam etmek",
+    "vorbeikommen": "uğramak",
+    "vorbeigehen": "geçip gitmek",
+    "beibringen": "öğretmek",
+    "beitragen": "katkıda bulunmak",
+    "festhalten": "sıkı tutunmak",
+    "feststellen": "fark etmek, saptamak",
+    "hochheben": "yukarı kaldırmak",
+    "hochladen": "yüklemek (internete)",
+    "fortsetzen": "sürdürmek",
+    "dableiben": "burada kalmak",
+    "darstellen": "göstermek, betimlemek",
+    "entgegenkommen": "karşıdan gelmek",
+    "durchlesen": "baştan sona okumak",
+    "durchfallen": "sınavda kalmak",
+    "ueberkochen": "taşmak (kaynarken)",
+    "untergehen": "batmak",
+    "unterbringen": "yerleştirmek, barındırmak",
+    "wiedersehen": "yeniden görmek",
+    "widerspiegeln": "yansıtmak",
+    "volltanken": "depoyu doldurmak",
+    "teilnehmen": "katılmak",
+    "stattfinden": "yapılmak, gerçekleşmek",
+    "heimgehen": "eve gitmek",
+    "freihaben": "izinli olmak",
+    "kennenlernen": "tanışmak, tanımak",
+    "leidtun": "üzgün olmak",
+    "fertigmachen": "bitirmek",
+    "kaputtmachen": "bozmak, kırmak",
+    "krankschreiben": "hastalık raporu vermek",
+    "anbieten": "ikram etmek, teklif etmek",
+    "anmelden": "kaydolmak",
+    "anschauen": "bakmak (dikkatle)",
+    "anhoeren": "dinlemek (bir şeyi)",
+    "anhalten": "durmak",
+    "anprobieren": "üstünde denemek (giysi)",
+    "ansprechen": "biriyle konuşmaya başlamak",
+    "anklicken": "tıklamak",
+    "einschalten": "çalıştırmak, açmak (cihaz)",
+    "ausschalten": "kapatmak (cihaz)",
+    "ausprobieren": "denemek",
+    "ausdrucken": "çıktısını almak",
+    "auspacken": "paketini açmak",
+    "aussuchen": "seçmek",
+    "ausruhen": "dinlenmek",
+    "aussprechen": "telaffuz etmek",
+    "ausfallen": "iptal olmak",
+    "ausrechnen": "hesaplamak",
+    "aufgeben": "pes etmek",
+    "aufheben": "yerden almak; saklamak",
+    "aufladen": "şarj etmek",
+    "aufbauen": "kurmak",
+    "aufhaengen": "asmak",
+    "aufnehmen": "kaydetmek (ses)",
+    "auflegen": "telefonu kapatmak",
+    "aufschliessen": "kilidini açmak",
+    "auffallen": "dikkati çekmek, göze çarpmak",
+    "abschliessen": "kilitlemek; tamamlamak",
+    "abfliegen": "havalanmak",
+    "ablehnen": "reddetmek",
+    "abbrechen": "yarıda bırakmak",
+    "abtrocknen": "kurulamak",
+    "abheben": "para çekmek; havalanmak",
+    "abstellen": "bırakmak, park etmek; kapatmak",
+    "abhaengen": "bağlı olmak (-e)",
+    "abreisen": "yolculuğa çıkmak, ayrılmak",
+    "eingeben": "girmek (şifre, veri)",
+    "einzahlen": "para yatırmak",
+    "einstellen": "işe almak; ayarlamak",
+    "einrichten": "döşemek, düzenlemek",
+    "einfallen": "aklına gelmek",
+    "mitteilen": "bildirmek",
+    "mitspielen": "oyuna katılmak",
+    "vorkommen": "olmak, rastlanmak",
+    "vorziehen": "tercih etmek",
+    "nachholen": "telafi etmek, sonradan yapmak",
+    "nachschlagen": "sözlüğe bakmak",
+    "zurueckgehen": "geri gitmek",
+    "zurueckzahlen": "geri ödemek",
+    "weglaufen": "kaçıp gitmek",
+    "wegfahren": "bir yerlere gitmek (araçla)",
+    "loslassen": "bırakmak (elinden)",
+    "umtauschen": "değiştirmek (ürün)",
+    "umsehen": "etrafa bakınmak",
+    "umfallen": "devrilmek",
+    "zusammenpassen": "birbirine uymak",
+    "zulassen": "izin vermek; kapalı bırakmak",
+    "zusagen": "“gelirim” demek, kabul etmek",
+    "weitergehen": "yürümeye devam etmek",
+    "hinlegen": "uzanmak, yatmak",
+    "rausbringen": "dışarı çıkarmak",
+    "festlegen": "belirlemek, kararlaştırmak",
+    "durchfuehren": "gerçekleştirmek, yürütmek"
+  },
+  vwhy: {
+    ankreuzen: "das Kreuz (çarpı) + <b class=\"ppP\">an</b> = temas: kutunun üstüne bir çarpı koyarsın, orada kalır.",
+    ausfuellen: "füllen (doldurmak) + <b class=\"ppP\">aus</b> = sonuna kadar: hiç boşluk kalmayana kadar doldurursun.",
+    auffuellen: "füllen (doldurmak) + <b class=\"ppP\">auf</b> = yukarı: yeniden ağzına kadar doldurursun.",
+    einfuellen: "füllen (doldurmak) + <b class=\"ppP\">ein</b> = içine: kabın içine dökersin.",
+    anmachen: "<b class=\"ppP\">an</b> = temas: düğme temas kurar, ışık yanar.",
+    ankommen: "kommen + <b class=\"ppP\">an</b>: gelirsin ve gittiğin yere değersin.",
+    anrufen: "rufen (seslenmek) + <b class=\"ppP\">an</b>: sesin birine ulaşır. Edat yok, kişi Akkusativ: <span class=\"de\">ich rufe dich an</span>, tıpkı “seni ararım” gibi.",
+    anziehen: "ziehen (çekmek) + <b class=\"ppP\">an</b>: giysiyi üstüne çekersin.",
+    anfangen: "fangen (yakalamak) + <b class=\"ppP\">an</b>: işin ucundan yakalarsın. Temas, başlangıca dönüşür.",
+    ansehen: "sehen + <b class=\"ppP\">an</b>: bakışın bir şeye konar ve orada kalır.",
+    annehmen: "nehmen + <b class=\"ppP\">an</b>: bir şeyi alıp kendine değdirirsin: kabul edersin.",
+    ausmachen: "<b class=\"ppP\">aus</b> = dışarı: ışık gider, söner. anmachen’in tersi.",
+    aussteigen: "steigen (adım atmak) + <b class=\"ppP\">aus</b>: otobüsten, trenden dışarı adım atarsın.",
+    ausgehen: "gehen + <b class=\"ppP\">aus</b>: akşam evden dışarı çıkarsın.",
+    ausziehen: "ziehen (çekmek) + <b class=\"ppP\">aus</b>: kendini giysiden de evden de dışarı çekersin. Bir resim, iki kap.",
+    austrinken: "<b class=\"ppP\">aus</b> = boşalana kadar: bardak boşalana kadar içersin.",
+    ausschlafen: "<b class=\"ppP\">aus</b> = sonuna kadar: uyku kendiliğinden bitene kadar uyursun.",
+    ausgeben: "geben + <b class=\"ppP\">aus</b>: para cebinden dışarı çıkar.",
+    aussehen: "Kelimesi kelimesine “dışarı görünmek”: dışarıdan nasıl göründüğün. Bağ zayıf, kalıp olarak öğren: <span class=\"de\">Du siehst gut aus.</span>",
+    aufstehen: "stehen + <b class=\"ppP\">auf</b> = yukarı: yataktan doğrulup ayağa kalkarsın.",
+    aufmachen: "<b class=\"ppP\">auf</b> = yukarı, açık: kapak kalkar, pencere açılır. zumachen’in tersi.",
+    aufwachen: "wachen (uyanık olmak) + <b class=\"ppP\">auf</b>: uykudan yukarı, yüzeye çıkarsın.",
+    aufraeumen: "räumen (yer açmak) + <b class=\"ppP\">auf</b>: her şeyi kaldırırsın, iş tamamen bitene kadar.",
+    aufessen: "<b class=\"ppP\">auf</b> = hepsi, bitene kadar: hiçbir şey kalmayana kadar yersin.",
+    aufschreiben: "schreiben + <b class=\"ppP\">auf</b>: kâğıdın üstüne geçirirsin ki kalsın.",
+    aufhoeren: "Eskiden “kulak kesilmek” gibi bir şeydi: dinlemek için elindeki işi bırakırsın. Bugün yalnızca bırakmak demek. Kalıp olarak öğren.",
+    aufpassen: "“Ayakta ve tetikte ol” diye düşün. Bu da bir kalıp; kişi ya da şey için: <span class=\"de\">auf + Akk</span>.",
+    zumachen: "<b class=\"ppP\">zu</b> = kapalı: kapak iner, kapı kapanır. aufmachen’in tersi.",
+    zuhoeren: "hören + <b class=\"ppP\">zu</b> = birine doğru: kulağın birine dönüktür.",
+    zuschauen: "schauen + <b class=\"ppP\">zu</b>: gözün birinin yaptığı işe dönüktür.",
+    zunehmen: "nehmen + <b class=\"ppP\">zu</b>: vücuduna ekler, üstüne alırsın. Türkçede de kilo “alınır”. abnehmen’in tersi.",
+    zugeben: "geben (vermek) + <b class=\"ppP\">zu</b>: gerçeği karşındakine verirsin. Bağ zayıf, ezberle.",
+    einsteigen: "steigen (adım atmak) + <b class=\"ppP\">ein</b> = içeri: otobüsün içine adım atarsın. aussteigen’in tersi.",
+    einkaufen: "kaufen + <b class=\"ppP\">ein</b>: aldıklarını içeri, evine, buzdolabına koyarsın.",
+    einladen: "laden (yüklemek) + <b class=\"ppP\">ein</b>: birini içeri, evine ya da sofrana “yüklersin”.",
+    einschlafen: "schlafen + <b class=\"ppP\">ein</b>: uykunun içine girersin. ein seni bir durumun içine sokar.",
+    einpacken: "packen + <b class=\"ppP\">ein</b>: çantanın içine koyarsın.",
+    einziehen: "ziehen (taşınmak) + <b class=\"ppP\">ein</b>: evin içine taşınırsın. ausziehen’in tersi.",
+    abfahren: "fahren + <b class=\"ppP\">ab</b> = ayrılıp uzağa: tren perondan ayrılır. ankommen’in tersi.",
+    abholen: "holen (gidip getirmek) + <b class=\"ppP\">ab</b>: birini bulunduğu yerden alıp götürürsün.",
+    abnehmen: "nehmen + <b class=\"ppP\">ab</b> = üstünden: şapkayı başından, kiloyu üstünden alırsın. zunehmen’in tersi.",
+    absagen: "sagen + <b class=\"ppP\">ab</b> = silip atma: “olmuyor” deyip planı kaldırırsın.",
+    abschreiben: "schreiben + <b class=\"ppP\">ab</b> = -den: başkasının kâğıdından yazarsın.",
+    abwaschen: "waschen + <b class=\"ppP\">ab</b> = üstünden: kiri tabakların üstünden yıkayıp atarsın.",
+    abgeben: "geben + <b class=\"ppP\">ab</b>: kendinden uzaklaştırıp yetkilisine verirsin.",
+    mitkommen: "kommen + <b class=\"ppP\">mit</b> = birlikte: başkalarıyla beraber gelirsin.",
+    mitbringen: "bringen + <b class=\"ppP\">mit</b>: bir şeyi kendinle birlikte getirirsin.",
+    mitnehmen: "nehmen + <b class=\"ppP\">mit</b>: bir şeyi kendinle birlikte götürürsün.",
+    mitmachen: "machen + <b class=\"ppP\">mit</b>: başkalarıyla birlikte yaparsın: katılırsın.",
+    vorstellen: "stellen (koymak) + <b class=\"ppP\">vor</b> = öne: kendini birinin önüne koyarsın.",
+    "vorstellen-bild": "Gözünün önüne bir resim koyarsın. Kişi Dativ’dedir: <span class=\"de\">Stell dir vor!</span>",
+    vorbereiten: "bereiten (hazır etmek) + <b class=\"ppP\">vor</b> = önceden: vaktinden önce hazır edersin.",
+    vorlesen: "lesen + <b class=\"ppP\">vor</b> = önünde: birinin önünde, yüksek sesle okursun.",
+    vorschlagen: "schlagen (vurmak) + <b class=\"ppP\">vor</b> = öne: bir fikri ortaya, öne atarsın.",
+    vorhaben: "haben + <b class=\"ppP\">vor</b> = önünde: önünde, planında bir şey vardır.",
+    nachmachen: "machen + <b class=\"ppP\">nach</b> = peşinden: birinin ardından aynısını yaparsın.",
+    nachdenken: "denken + <b class=\"ppP\">nach</b>: düşüncelerin sorunun peşinden gider.",
+    nachsehen: "sehen + <b class=\"ppP\">nach</b>: işin peşine düşüp bakarsın: kontrol edersin.",
+    nachfragen: "fragen + <b class=\"ppP\">nach</b>: sonradan bir daha sorarsın: ek bir soru.",
+    zurueckkommen: "kommen + <b class=\"ppP\">zurück</b> = geri. 1. katman: ne diyorsa o.",
+    zurueckgeben: "geben + <b class=\"ppP\">zurück</b>: geri verirsin.",
+    zurueckrufen: "rufen + <b class=\"ppP\">zurück</b>: geri ararsın.",
+    weggehen: "gehen + <b class=\"ppP\">weg</b> = uzağa: çekip gidersin.",
+    wegwerfen: "werfen (atmak) + <b class=\"ppP\">weg</b>: atarsın, gider.",
+    wegnehmen: "nehmen + <b class=\"ppP\">weg</b>: birinin elinden alıp uzaklaştırırsın.",
+    losfahren: "fahren + <b class=\"ppP\">los</b> = serbest, yola: tasması çözülmüş köpek gibi yola koyulursun.",
+    losgehen: "gehen + <b class=\"ppP\">los</b>: iş harekete geçer: başlar. <span class=\"de\">Es geht los!</span> = Haydi, başlıyoruz!",
+    umsteigen: "steigen + <b class=\"ppP\">um</b> = birinden öbürüne: bir trenden ötekine adım atarsın.",
+    umziehen: "ziehen (taşınmak) + <b class=\"ppP\">um</b> = değişim: ev değiştirirsin. (<span class=\"de\">sich umziehen</span> = üstünü değiştirmek.)",
+    umdrehen: "drehen (çevirmek) + <b class=\"ppP\">um</b> = öbür yöne: dönersin.",
+    fernsehen: "sehen + <b class=\"ppP\">fern</b> = uzak: “uzağı görmek”. Televizyon sözcüğünün Almancası (Yunanca <em>tele</em> = uzak).",
+    "herkommen": "kommen + <b class=\"ppP\">her</b> = bana doğru: hedef, konuşanın kendisi.",
+    "herstellen": "stellen (koymak) + <b class=\"ppP\">her</b>: daha önce olmayan bir şeyi buraya koyarsın: üretirsin.",
+    "hingehen": "gehen + <b class=\"ppP\">hin</b> = benden uzağa, bir hedefe.",
+    "hinsetzen": "setzen (oturtmak) + <b class=\"ppP\">hin</b>: kendini oturacağın yere götürürsün.",
+    "hinfallen": "fallen + <b class=\"ppP\">hin</b>: düşüp vardığın yere, yere.",
+    "rausgehen": "gehen + <b class=\"ppP\">raus</b> = dışarı.",
+    "herausfinden": "finden (bulmak) + <b class=\"ppP\">heraus</b> = dışarı: gizli olanı bulup dışarı, ortaya çıkarırsın.",
+    "reinkommen": "kommen + <b class=\"ppP\">rein</b> = içeri.",
+    "raufgehen": "gehen + <b class=\"ppP\">rauf</b> = yukarı.",
+    "runterfallen": "fallen + <b class=\"ppP\">runter</b> = aşağı: masadan, raftan, merdivenden.",
+    "herunterladen": "laden (yüklemek) + <b class=\"ppP\">herunter</b> = aşağı: Türkçede de “indiririz”.",
+    "rueberkommen": "kommen + <b class=\"ppP\">rüber</b> = öbür tarafa: senin tarafından bizimkine.",
+    "herumlaufen": "laufen + <b class=\"ppP\">herum</b> = ortalıkta, hedefsiz.",
+    "zusammenarbeiten": "arbeiten + <b class=\"ppP\">zusammen</b> = birlikte.",
+    "zusammenfassen": "fassen (kavramak) + <b class=\"ppP\">zusammen</b>: her şeyi tek avuçta toplarsın: kısa hâli.",
+    "weitermachen": "machen + <b class=\"ppP\">weiter</b> = devam: durmazsın.",
+    "weiterfahren": "fahren + <b class=\"ppP\">weiter</b> = daha ileri.",
+    "vorbeikommen": "kommen + <b class=\"ppP\">vorbei</b> = yanından geçerek: birinin evinin önünden geçer, bir bakarsın.",
+    "vorbeigehen": "gehen + <b class=\"ppP\">vorbei</b> = yanından: yanından geçer ve biter.",
+    "beibringen": "bringen + <b class=\"ppP\">bei</b>: bir beceriyi birinin yanına getirirsin. Bağ zayıf, ezberle: kişi Dativ, şey Akkusativ.",
+    "beitragen": "tragen (taşımak) + <b class=\"ppP\">bei</b>: payını ortak yığına taşırsın. zu ile kullanılır.",
+    "festhalten": "halten (tutmak) + <b class=\"ppP\">fest</b> = sıkı.",
+    "feststellen": "stellen + <b class=\"ppP\">fest</b>: bir gerçeği sabit bir yere koyarsın: artık kesindir.",
+    "hochheben": "heben (kaldırmak) + <b class=\"ppP\">hoch</b> = yukarı.",
+    "hochladen": "laden (yüklemek) + <b class=\"ppP\">hoch</b> = yukarı: dosya buluta çıkar. herunterladen’in tersi.",
+    "fortsetzen": "setzen + <b class=\"ppP\">fort</b> = ileriye: yeniden yola koyarsın. weitermachen’den daha resmî.",
+    "dableiben": "bleiben + <b class=\"ppP\">da</b> = burada, yerinde.",
+    "darstellen": "stellen + <b class=\"ppP\">dar</b>: birinin gözünün önüne koyarsın.",
+    "entgegenkommen": "kommen + <b class=\"ppP\">entgegen</b>: karşı taraftan sana doğru. Kişi Dativ’dedir.",
+    "durchlesen": "lesen + <b class=\"ppP\">durch</b> = içinden geçerek, baştan sona.",
+    "durchfallen": "fallen + <b class=\"ppP\">durch</b>: eleğin deliğinden düşersin.",
+    "ueberkochen": "kochen + <b class=\"ppP\">über</b> = üstünden: tencerenin kenarından taşar. Gerçek hareket, o yüzden ayrılır.",
+    "untergehen": "gehen + <b class=\"ppP\">unter</b> = altına: ufkun ya da suyun altına.",
+    "unterbringen": "bringen + <b class=\"ppP\">unter</b>: birini bir çatının altına getirirsin.",
+    "wiedersehen": "sehen + <b class=\"ppP\">wieder</b> = yeniden. Auf Wiedersehen!’dan tanıyorsun.",
+    "widerspiegeln": "spiegeln (aynalamak) + <b class=\"ppP\">wider</b> = geriye, karşı. wieder değil: e yok.",
+    "volltanken": "tanken (benzin almak) + <b class=\"ppP\">voll</b> = dolu.",
+    "teilnehmen": "<b class=\"ppP\">Teil</b> (pay, parça) + nehmen: “pay almak”, yani katılmak. an + Dativ ile.",
+    "stattfinden": "<b class=\"ppP\">statt</b>, “yer” anlamındaki eski Statt sözcüğünden gelir: etkinlik “yerini bulur”.",
+    "heimgehen": "<b class=\"ppP\">heim</b> (eve, yuvaya) + gehen. Güneyde yaygın; başka yerlerde: nach Hause gehen.",
+    "freihaben": "<b class=\"ppP\">frei</b> (boş, serbest) + haben.",
+    "kennenlernen": "<b class=\"ppP\">kennen</b> (tanımak) + lernen (öğrenmek): birini tanımayı öğrenirsin.",
+    "leidtun": "<b class=\"ppP\">Leid</b> (acı, üzüntü) + tun: bu bana üzüntü verir. Kişi Dativ’dedir.",
+    "fertigmachen": "<b class=\"ppP\">fertig</b> (bitmiş) + machen: bitmiş hâle getirirsin.",
+    "kaputtmachen": "<b class=\"ppP\">kaputt</b> (bozuk) + machen: bozuk hâle getirirsin.",
+    "krankschreiben": "<b class=\"ppP\">krank</b> (hasta) + schreiben: doktor hasta olduğunu yazar.",
+    "anbieten": "bieten (sunmak) + <b class=\"ppP\">an</b> = temas: karşındakine ulaşana kadar uzatırsın.",
+    "anmelden": "melden (bildirmek) + <b class=\"ppP\">an</b> = temas: kendini bildirir, listeye eklenirsin.",
+    "anschauen": "schauen (bakmak) + <b class=\"ppP\">an</b>: bakışın bir şeye konar ve orada kalır.",
+    "anhoeren": "hören (duymak) + <b class=\"ppP\">an</b>: kulağın tek bir şeye konar ve sonuna kadar orada kalır.",
+    "anhalten": "halten (tutmak) + <b class=\"ppP\">an</b> = temas: araç bir noktada tutulur.",
+    "anprobieren": "probieren (denemek) + <b class=\"ppP\">an</b>: giysiyi üstüne geçirip denersin.",
+    "ansprechen": "sprechen (konuşmak) + <b class=\"ppP\">an</b>: sözün birine ulaşır. Kişi Akkusativ’dedir.",
+    "anklicken": "klicken + <b class=\"ppP\">an</b> = temas: fare bağlantıya değer.",
+    "einschalten": "schalten (düğmeyi çevirmek) + <b class=\"ppP\">ein</b> = içine: akımı cihazın içine verirsin. anmachen ile aynı, biraz daha resmî.",
+    "ausschalten": "schalten (düğmeyi çevirmek) + <b class=\"ppP\">aus</b> = dışarı: akım gider. einschalten’in tersi.",
+    "ausprobieren": "probieren (denemek) + <b class=\"ppP\">aus</b> = sonuna kadar: nasıl çalıştığını anlayana kadar denersin.",
+    "ausdrucken": "drucken (basmak) + <b class=\"ppP\">aus</b> = dışarı: kâğıt yazıcıdan dışarı çıkar. Türkçede de “çıktı” deriz.",
+    "auspacken": "packen (paketlemek) + <b class=\"ppP\">aus</b> = dışarı: paketinden çıkarırsın. einpacken’in tersi.",
+    "aussuchen": "suchen (aramak) + <b class=\"ppP\">aus</b> = dışarı: arar, birçoğunun içinden birini çıkarırsın.",
+    "ausruhen": "ruhen (dinlenmek) + <b class=\"ppP\">aus</b> = sonuna kadar: yorgunluk çıkana kadar dinlenirsin.",
+    "aussprechen": "sprechen (konuşmak) + <b class=\"ppP\">aus</b> = dışarı: sözcük ağzından dışarı çıkar.",
+    "ausfallen": "fallen (düşmek) + <b class=\"ppP\">aus</b> = dışarı: ders programdan düşer.",
+    "ausrechnen": "rechnen (hesaplamak) + <b class=\"ppP\">aus</b> = sonuna kadar: sonuç çıkana kadar.",
+    "aufgeben": "geben (vermek) + <b class=\"ppP\">auf</b>: elindekini bırakıp teslim edersin. Bağ zayıf, kalıp olarak öğren.",
+    "aufheben": "heben (kaldırmak) + <b class=\"ppP\">auf</b> = yukarı: yerden yukarı kaldırırsın. Sonra bir de: saklarsın.",
+    "aufladen": "laden (yüklemek) + <b class=\"ppP\">auf</b> = yukarı: dolana kadar yüklersin.",
+    "aufbauen": "bauen (inşa etmek) + <b class=\"ppP\">auf</b> = yukarı: yukarı doğru yükselir.",
+    "aufhaengen": "hängen (asmak) + <b class=\"ppP\">auf</b> = yukarı: yukarıya, askıya.",
+    "aufnehmen": "nehmen (almak) + <b class=\"ppP\">auf</b> = yukarı: cihaz sesi alır ve saklar.",
+    "auflegen": "legen (koymak) + <b class=\"ppP\">auf</b> = üstüne: eskiden ahizeyi telefonun üstüne koyardın.",
+    "aufschliessen": "schließen (kapatmak, kilitlemek) + <b class=\"ppP\">auf</b> = açık: anahtarla “kilitli”yi “açık”a çevirirsin. abschließen’in tersi.",
+    "auffallen": "fallen (düşmek) + <b class=\"ppP\">auf</b>: gözünün üstüne düşer. Türkçede de göze “çarpar”. Fark eden kişi Dativ’dedir.",
+    "abschliessen": "schließen (kapatmak) + <b class=\"ppP\">ab</b> = ayırma: kapı dışarıdan ayrılır, kilitlenir. Bir de: bir eğitimi kapatırsın, yani bitirirsin.",
+    "abfliegen": "fliegen (uçmak) + <b class=\"ppP\">ab</b> = ayrılıp uzağa: uçak yerden ve şehirden ayrılır.",
+    "ablehnen": "lehnen (yaslanmak) + <b class=\"ppP\">ab</b> = uzağa: geri çekilir, ondan uzaklaşırsın. annehmen’in tersi.",
+    "abbrechen": "brechen (kırmak) + <b class=\"ppP\">ab</b> = koparıp: sonu gelmeden kırılıp kopar.",
+    "abtrocknen": "trocknen (kurutmak) + <b class=\"ppP\">ab</b> = üstünden: suyu üstünden silersin.",
+    "abheben": "heben (kaldırmak) + <b class=\"ppP\">ab</b> = üstünden, uzağa: parayı hesabından kaldırırsın; uçak da yerden kalkar.",
+    "abstellen": "stellen (koymak) + <b class=\"ppP\">ab</b> = kendinden uzağa: bir yere koyup bırakırsın.",
+    "abhaengen": "hängen (asılı olmak) + <b class=\"ppP\">ab</b>: başka bir şeye asılıdır, kararı o verir. von + Dativ ile.",
+    "abreisen": "reisen (seyahat etmek) + <b class=\"ppP\">ab</b> = ayrılıp uzağa: yolculuk seni buradan götürür.",
+    "eingeben": "geben (vermek) + <b class=\"ppP\">ein</b> = içine: bilgisayarın içine verirsin.",
+    "einzahlen": "zahlen (ödemek) + <b class=\"ppP\">ein</b> = içine: para hesabın içine girer. abheben’in tersi.",
+    "einstellen": "stellen (koymak) + <b class=\"ppP\">ein</b> = içine: birini şirketin içine ya da bir cihazı doğru ayarın içine koyarsın.",
+    "einrichten": "richten (düzenlemek) + <b class=\"ppP\">ein</b> = içine: evin içinde her şeyi yerine koyarsın.",
+    "einfallen": "fallen (düşmek) + <b class=\"ppP\">ein</b> = içine: fikir kafanın içine düşer. Kişi Dativ’dedir.",
+    "mitteilen": "teilen (paylaşmak) + <b class=\"ppP\">mit</b> = ile: haberi biriyle paylaşırsın.",
+    "mitspielen": "spielen (oynamak) + <b class=\"ppP\">mit</b> = birlikte: ötekilerle birlikte oynarsın.",
+    "vorkommen": "kommen (gelmek) + <b class=\"ppP\">vor</b> = öne: arada bir önüne çıkar.",
+    "vorziehen": "ziehen (çekmek) + <b class=\"ppP\">vor</b> = öne: birini ötekilerin önüne çekersin.",
+    "nachholen": "holen (gidip getirmek) + <b class=\"ppP\">nach</b> = sonradan: kaçırdığını sonradan gidip alırsın.",
+    "nachschlagen": "schlagen (vurmak, sayfa açmak) + <b class=\"ppP\">nach</b> = peşinden: bir kelimenin peşine düşüp kitabı açarsın.",
+    "zurueckgehen": "gehen + <b class=\"ppP\">zurück</b> = geri.",
+    "zurueckzahlen": "zahlen (ödemek) + <b class=\"ppP\">zurück</b> = geri: para sahibine döner.",
+    "weglaufen": "laufen (koşmak) + <b class=\"ppP\">weg</b> = uzağa.",
+    "wegfahren": "fahren (araçla gitmek) + <b class=\"ppP\">weg</b> = uzağa.",
+    "loslassen": "lassen (bırakmak) + <b class=\"ppP\">los</b> = serbest: serbest kalmasına izin verirsin.",
+    "umtauschen": "tauschen (takas etmek) + <b class=\"ppP\">um</b> = değişim: birini verip ötekini alırsın.",
+    "umsehen": "sehen (görmek) + <b class=\"ppP\">um</b> = etrafında: gözlerin odayı dolaşır.",
+    "umfallen": "fallen (düşmek) + <b class=\"ppP\">um</b> = yana, tersine: dik duran şey devrilir.",
+    "zusammenpassen": "passen (uymak) + <b class=\"ppP\">zusammen</b> = birlikte.",
+    "zulassen": "lassen (bırakmak) + <b class=\"ppP\">zu</b> = sana doğru: gelmesine izin verirsin. Ya da zu = kapalı: kapalı bırakırsın.",
+    "zusagen": "sagen (söylemek) + <b class=\"ppP\">zu</b> = birine doğru: birine “evet” dersin. absagen’in tersi.",
+    "weitergehen": "gehen + <b class=\"ppP\">weiter</b> = devam, daha ileri.",
+    "hinlegen": "legen (yatırmak) + <b class=\"ppP\">hin</b>: kendini bir yere yatırırsın.",
+    "rausbringen": "bringen (götürmek) + <b class=\"ppP\">raus</b> = dışarı.",
+    "festlegen": "legen (koymak) + <b class=\"ppP\">fest</b> = sabit: kıpırdamayacak şekilde koyarsın.",
+    "durchfuehren": "führen (yönlendirmek) + <b class=\"ppP\">durch</b> = içinden geçerek: işi baştan sona götürürsün."
+  },
+  vtr: {
+    ankreuzen: "Lütfen doğru cevabı işaretleyin.",
+    ausfuellen: "Lütfen formu doldurun.",
+    auffuellen: "Lütfen bardağımı doldur.",
+    einfuellen: "Suyu şişeye dolduruyorum.",
+    anmachen: "Karanlık. Lütfen ışığı aç.", ankommen: "Tren sekizde varıyor.", anrufen: "Seni yarın ararım.",
+    anziehen: "Üstüne bir ceket giy!", anfangen: "Film sekizde başlıyor.", ansehen: "Şu fotoğrafa bir bak!", annehmen: "Teklifi kabul ediyorum.",
+    ausmachen: "Lütfen televizyonu kapat.", aussteigen: "Garda iniyoruz.", ausgehen: "Bu akşam dışarı çıkalım mı?",
+    ausziehen: "Lütfen ayakkabılarını çıkar.", austrinken: "Çayını bitir, soğuyor.", ausschlafen: "Pazar günü uykumu alırım.",
+    ausgeben: "Giysiye çok fazla para harcıyorum.", aussehen: "Yorgun görünüyorsun.",
+    aufstehen: "Her gün yedide kalkarım.", aufmachen: "Lütfen pencereyi aç.", aufwachen: "Sık sık beşte uyanırım.",
+    aufraeumen: "Bugün odamı topluyorum.", aufessen: "Lütfen tabağını bitir!", aufschreiben: "Numarayı not et.",
+    aufhoeren: "Beni rahatsız etmeyi bırak!", aufpassen: "Dikkat et, araba geliyor!",
+    zumachen: "Kapıyı kapat, soğuk.", zuhoeren: "Lütfen beni dinle.", zuschauen: "Çocukların oynamasını seyrediyorum.",
+    zunehmen: "Kışın hep kilo alırım.", zugeben: "İtiraf et: Pastayı sen yedin!",
+    einsteigen: "Çabuk bin, otobüs kalkmak üzere!", einkaufen: "İşten sonra alışveriş yapıyorum.", einladen: "Seni yemeğe davet ediyorum.",
+    einschlafen: "Sık sık televizyon karşısında uyuyakalırım.", einpacken: "Yanına sıcak tutan bir kazak koy!", einziehen: "Gelecek ay yeni eve taşınıyoruz.",
+    abfahren: "Tren dokuzda kalkıyor.", abholen: "Seni gardan alırım.", abnehmen: "Üç kilo verdim.",
+    absagen: "Maalesef randevuyu iptal etmem lazım.", abschreiben: "Ödevi benden kopya çekti.", abwaschen: "Bugün bulaşığı kim yıkıyor?",
+    abgeben: "Lütfen testleri teslim edin.",
+    mitkommen: "Sinemaya gidiyoruz. Sen de geliyor musun?", mitbringen: "Lütfen gelirken ekmek getir.", mitnehmen: "Yanına şemsiye al, yağmur yağıyor.",
+    mitmachen: "Futbol oynuyoruz. Katılıyor musun?",
+    vorstellen: "Kendimi tanıtabilir miyim? Adım Sara.", "vorstellen-bild": "Düşünsene, Japonya’ya uçuyoruz!", vorbereiten: "Yemeği şimdiden hazırlıyorum.",
+    vorlesen: "Çocuklara bir hikâye okuyorum.", vorschlagen: "Bence yürüyüşe çıkalım.", vorhaben: "Hafta sonu ne yapmayı düşünüyorsun?",
+    nachmachen: "Çocuk her şeyi taklit ediyor.", nachdenken: "Hâlâ üzerinde düşünüyorum.", nachsehen: "Bir takvime bakayım.",
+    nachfragen: "Doktora bir kez daha sorarım.",
+    zurueckkommen: "Ne zaman geri geliyorsun?", zurueckgeben: "Lütfen kitabımı geri ver.", zurueckrufen: "Seni birazdan geri ararım.",
+    weggehen: "Gitme, hemen geliyorum.", wegwerfen: "Onu atma!", wegnehmen: "Bıçağı elinden al!",
+    losfahren: "Ne zaman yola çıkıyoruz?", losgehen: "Film birazdan başlıyor.",
+    umsteigen: "Köln’de aktarma yapmamız gerekiyor.", umziehen: "Berlin’e taşınıyoruz.", umdrehen: "Bir arkanı dön!",
+    fernsehen: "Akşamları sık sık televizyon izleriz.",
+    "herkommen": "Buraya gelir misin!",
+    "herstellen": "Şirket mobilya üretiyor.",
+    "hingehen": "Oraya gitmiyorum.",
+    "hinsetzen": "Otur lütfen!",
+    "hinfallen": "Çocuk yere düştü.",
+    "rausgehen": "Biraz dışarı çıkalım mı?",
+    "herausfinden": "Öğrenirim, merak etme.",
+    "reinkommen": "İçeri gel, kapı açık!",
+    "raufgehen": "Sen yukarı çık, ben hemen geliyorum.",
+    "runterfallen": "Bardak aşağı düştü.",
+    "herunterladen": "Uygulamayı indiriyorum.",
+    "rueberkommen": "Biraz bize gelsene?",
+    "herumlaufen": "Çocuklar bahçede koşuşturuyor.",
+    "zusammenarbeiten": "Birlikte iyi çalışıyoruz.",
+    "zusammenfassen": "Lütfen metni kısaca özetle.",
+    "weitermachen": "Devam et, iyi gidiyor!",
+    "weiterfahren": "Otobüs birazdan yola devam ediyor.",
+    "vorbeikommen": "Bu akşam uğrasana!",
+    "vorbeigehen": "Korkma, geçer.",
+    "beibringen": "Yemek yapmayı bana büyükannem öğretti.",
+    "beitragen": "Herkes bir katkıda bulunabilir.",
+    "festhalten": "Sıkı tutun!",
+    "feststellen": "Bir şeyin eksik olduğunu fark ediyorum.",
+    "hochheben": "Çocuğu yukarı kaldırabilir misin?",
+    "hochladen": "Fotoğrafı yüklüyorum.",
+    "fortsetzen": "Konuşmayı yarın sürdürürüz.",
+    "dableiben": "Biraz daha kal!",
+    "darstellen": "Resim bir şehri gösteriyor.",
+    "entgegenkommen": "Sokakta bana doğru geliyor.",
+    "durchlesen": "Lütfen metni baştan sona oku.",
+    "durchfallen": "Sınavda kaldı.",
+    "ueberkochen": "Çabuk, süt taşıyor!",
+    "untergehen": "Güneş sekizde batıyor.",
+    "unterbringen": "Sizi arkadaşların yanına yerleştiriyoruz.",
+    "wiedersehen": "Ne zaman yeniden görüşeceğiz?",
+    "widerspiegeln": "Göl gökyüzünü yansıtıyor.",
+    "volltanken": "Daha depoyu doldurmam lazım.",
+    "teilnehmen": "Bir kursa katılıyorum.",
+    "stattfinden": "Konser parkta yapılıyor.",
+    "heimgehen": "Ben artık eve gidiyorum.",
+    "freihaben": "Yarın izinliyim.",
+    "kennenlernen": "Viyana’da tanıştık.",
+    "leidtun": "Çok üzgünüm.",
+    "fertigmachen": "Bunu çabucak bitiririm.",
+    "kaputtmachen": "Onu bozma!",
+    "krankschreiben": "Doktor bana rapor verdi.",
+    "anbieten": "Size bir çay ikram edebilir miyim?",
+    "anmelden": "Kursa kaydoluyorum.",
+    "anschauen": "Resme bir bak!",
+    "anhoeren": "Şarkıyı bir dinle!",
+    "anhalten": "Otobüs burada durmuyor.",
+    "anprobieren": "Pantolonu deneyebilir miyim?",
+    "ansprechen": "Sokakta benimle konuşmaya başladı.",
+    "anklicken": "Bağlantıya tıkla!",
+    "einschalten": "Lütfen radyoyu aç.",
+    "ausschalten": "Telefonunu kapat!",
+    "ausprobieren": "Yeni bir tarif deniyorum.",
+    "ausdrucken": "Lütfen biletin çıktısını al.",
+    "auspacken": "Hediyeyi aç!",
+    "aussuchen": "Kendine bir dondurma seç!",
+    "ausruhen": "Biraz dinlenmem lazım.",
+    "aussprechen": "Bu kelime nasıl telaffuz edilir?",
+    "ausfallen": "Bugün ders yok, iptal.",
+    "ausrechnen": "Lütfen fiyatı hesapla.",
+    "aufgeben": "Pes etme!",
+    "aufheben": "Lütfen kâğıdı yerden al.",
+    "aufladen": "Telefonumu şarj etmem lazım.",
+    "aufbauen": "Çadırı kuruyoruz.",
+    "aufhaengen": "Lütfen ceketini as.",
+    "aufnehmen": "Konuşmayı kaydediyorum.",
+    "auflegen": "Telefonu yüzüme kapattı.",
+    "aufschliessen": "Lütfen kapının kilidini aç.",
+    "auffallen": "Hata gözüme çarpmadı.",
+    "abschliessen": "Lütfen kapıyı kilitle!",
+    "abfliegen": "Uçak onda havalanıyor.",
+    "ablehnen": "Teklifi reddediyor.",
+    "abbrechen": "Üniversiteyi yarıda bırakıyor.",
+    "abtrocknen": "Lütfen bulaşıkları kurula.",
+    "abheben": "Yüz euro çekiyorum.",
+    "abstellen": "Bisikleti buraya bırak.",
+    "abhaengen": "Bu, havaya bağlı.",
+    "abreisen": "Yarın ayrılıyoruz.",
+    "eingeben": "Lütfen şifrenizi girin.",
+    "einzahlen": "Hesabıma para yatırıyorum.",
+    "einstellen": "Şirket yeni insanlar işe alıyor.",
+    "einrichten": "Evi döşüyoruz.",
+    "einfallen": "Adı aklıma gelmiyor.",
+    "mitteilen": "Lütfen bana adresinizi bildirin.",
+    "mitspielen": "Ben de oynayabilir miyim?",
+    "vorkommen": "Olur böyle şeyler.",
+    "vorziehen": "Çayı tercih ederim.",
+    "nachholen": "Sınava sonradan, mayısta gireceğim.",
+    "nachschlagen": "Kelimeye sözlükten bakıyorum.",
+    "zurueckgehen": "Lütfen geri git!",
+    "zurueckzahlen": "Parayı sana yarın geri öderim.",
+    "weglaufen": "Köpek kaçtı.",
+    "wegfahren": "Hafta sonu bir yerlere gidiyoruz.",
+    "loslassen": "Bırak beni!",
+    "umtauschen": "Gömleği değiştirmek istiyorum.",
+    "umsehen": "Sadece bakınıyorum.",
+    "umfallen": "Vazo devrildi.",
+    "zusammenpassen": "Renkler birbirine çok uyuyor.",
+    "zulassen": "Buna izin vermem.",
+    "zusagen": "Cumartesi için “gelirim” dedi.",
+    "weitergehen": "Yürümeye devam edelim!",
+    "hinlegen": "Biraz uzan!",
+    "rausbringen": "Lütfen çöpü dışarı çıkar!",
+    "festlegen": "Tarihi bugün belirliyoruz.",
+    "durchfuehren": "Projeyi birlikte yürütüyoruz."
+  },
+  drillWhy: [
+    "Karanlık, yani temas lazım: <b class=\"ppP\">an</b> = yanıyor.",
+    "an’ın tersi: ışık gider → <b class=\"ppP\">aus</b>.",
+    "Pencere ve kapı “yukarı” açılır: <b class=\"ppP\">auf</b>. an deseydin pencereyi lamba gibi yakmış olurdun!",
+    "Cereyan yapıyor: kapat. <b class=\"ppP\">zu</b>, auf’un tersi.",
+    "Otobüsün içine: <b class=\"ppP\">ein</b>.",
+    "Otobüsün dışına: <b class=\"ppP\">aus</b>.",
+    "Giysi üstüne, vücuduna: <b class=\"ppP\">an</b>.",
+    "Tren perondan ayrılıyor: <b class=\"ppP\">ab</b>, uzağa.",
+    "Bizimle birlikte geliyor: <b class=\"ppP\">mit</b>.",
+    "Geri aramak: <b class=\"ppP\">zurück</b>.",
+    "Çöp gider, artık yoktur: <b class=\"ppP\">weg</b>.",
+    "Kardeşini birinin önüne koyuyorsun: <b class=\"ppP\">vor</b>.",
+    "Hepsini ye: <b class=\"ppP\">auf</b> = bitti.",
+    "Pantolon dar, demek ki kiloları üstüne almışsın: <b class=\"ppP\">zu</b>. ab deseydin vermiş olurdun.",
+    "Her boşluk, sonuna kadar: <b class=\"ppP\">aus</b>. ein deseydin formun içine bir şey dökmüş olurdun!",
+    "Çarpı kutunun üstüne konur, temas: <b class=\"ppP\">an</b>.", "Evin içine: <b class=\"ppP\">rein</b>.", "Konuşandan uzağa, sandalyeye: <b class=\"ppP\">hin</b>.", "Masadan yere: <b class=\"ppP\">runter</b>.", "Durma: <b class=\"ppP\">weiter</b> = devam.", "Sıkı, düşmeyesin diye: <b class=\"ppP\">fest</b>.", "Etkinlik “yerini bulur”: <b class=\"ppP\">statt</b>finden."],
+  drillTr: ["Karanlık. Lütfen ışığı aç.", "Yatmaya gidiyorum. Lütfen televizyonu kapat.", "Burası çok sıcak. Lütfen pencereyi aç.",
+    "Cereyan yapıyor! Lütfen kapıyı kapat.", "Otobüs geldi. Çabuk bin!", "Burası benim durağım. Burada iniyorum.",
+    "Hava soğuk. Üstüne bir ceket giy!", "Acele et! Tren kalkmak üzere.", "Sinemaya gidiyoruz. Sen de geliyor musun?",
+    "Şu an meşgulüm. Seni sonra geri ararım.", "Bu eski çöp. At gitsin!", "Bu benim erkek kardeşim. Seni onunla tanıştırayım.",
+    "Tabağın hâlâ dolu. Lütfen bitir!", "Tatilde üç kilo aldım. Pantolon dar geliyor.",
+    "Lütfen formu doldurun.",
+    "Lütfen doğru cevabı işaretleyin.", "İçeri gel! Kapı açık.", "Otur lütfen!", "Bardak masadan düştü.", "Durma! Devam et!", "Sıkı tutun! Otobüs kalkıyor.", "Kurs pazartesi günü yapılıyor."],
+  quizWhy: [
+    "Ana cümlede ön ek en sona gider; çerçevenin ikinci yarısıdır.",
+    "Perfekt’te ge, ön ekle fiilin arasında durur: an-ge-rufen.",
+    "Yan cümlede fiil sona gider, ön ek orada yeniden ona yapışır.",
+    "Modal fiilden sonra mastar tek parça hâlinde sona gider.",
+    "zu da ortaya girer: auf-zu-räumen, hepsi tek kelime.",
+    "Soru sözcüğü, 2. sırada fiil, ön ek yine sonda.",
+    "Emir cümlesinde fiil başa gelir, ön ek yine sona gider.",
+    "ge ortaya girer: ein-ge-kauft.",
+    "ver- tek başına bir sözcük değildir, vurgulu da değildir; o yüzden hiç ayrılmaz.",
+    "übersetzen = çevirmek ayrılmaz (vurgu -setz-’te), o yüzden ge- yok: übersetzt.",
+    "ge ortaya girer: aus-ge-füllt.", "İlk parça isim de olsa ayrılır: <b class=\"ppP\">statt</b> sona gider.", "wiederholen = tekrar etmek ayrılmaz. Ayrılsaydı “geri getirmek” olurdu.", "ge iki parçanın arasına girer: kennen-ge-lernt."],
+  quizTr: ["Seni yarın ararım.", "Seni dün aradım.", "…, çünkü her gün erken kalkıyorum.", "Yarın erken kalkmam lazım.",
+    "Canım toplamak istemiyor.", "Tren ne zaman varıyor?", "Lütfen kapıyı kapat!", "Alışverişi yaptım bile.",
+    "Seni anlamıyorum.", "Metni Almancaya çevirdi.",
+    "Formu doldurdum.", "Kurs pazartesi günü yapılıyor.", "Cümleyi tekrar ediyorum.", "Onunla Viyana’da tanıştım."],
+  ui: {
+    all: "Hepsi", count: "{n} fiil", next: "Sonraki", again: "Baştan başla", drillCount: "{i} / {n} · doğru: {s}",
+    final: "Sonuç: {s} / {n}", pick: "Birini seç.", which: "Hangi cümle doğru?",
+    tryAgain: "Tam değil. Fiil 2. sırada mı, yoksa sonda mı?"
+  }
+};
+</script>
+<script src="/topics/de/separable-verbs.js"></script>
+</body>
+</html>

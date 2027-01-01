@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { uiLanguage } from "../i18n";
+import TopicLanguageSelect from "../components/TopicLanguageSelect";
 import { linkOrigin } from "../lib/site";
-import { asUiLang, findTopic, publicTopicPath, topicUrl, type UiLang } from "../lib/topics";
+import { useTopicLanguage } from "../lib/topicLanguage";
+import { findTopic, publicTopicPath, topicUrl, type UiLang } from "../lib/topics";
 
 /**
  * Reader for one Learn topic. The topic is a static HTML page (see
@@ -12,17 +13,14 @@ import { asUiLang, findTopic, publicTopicPath, topicUrl, type UiLang } from "../
  * height, so the app page scrolls as one piece — no scroll-inside-scroll on a
  * phone, and the mobile browser bar still collapses as you read.
  *
- * It opens in the interface language; the toggle lets someone switch to the
- * other explanation without changing their whole UI.
+ * It opens in the language the reader last picked for topics, else in the
+ * interface language; the menu switches without changing their whole UI.
  */
 export default function Topic() {
   const { language = "", slug = "" } = useParams();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const topic = findTopic(language, slug);
-  // Follows the interface language (which can land a moment after mount, when
-  // the stored user is applied) until the reader picks one with the toggle.
-  const [picked, setPicked] = useState<UiLang | null>(null);
-  const ui = picked ?? asUiLang(i18n.language);
+  const [ui, pick] = useTopicLanguage();
   // The frame's height lives in React state, never set on the element by
   // hand: a hand-set height gets wiped the next time React re-renders the
   // iframe's style, which left the frame at its 150px default in production
@@ -76,7 +74,7 @@ export default function Topic() {
   function switchTo(next: UiLang) {
     if (next === ui) return;
     setHeight(null);
-    setPicked(next);
+    pick(next);
     window.scrollTo({ top: 0 });
   }
 
@@ -100,19 +98,7 @@ export default function Topic() {
             </svg>
             {copied ? t("learn.linkCopied") : t("learn.share")}
           </button>
-          <div className="segmented segmented--sm" role="group" aria-label={t("learn.readIn")}>
-            {(["fa", "en"] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                className={`segmented__btn ${ui === l ? "segmented__btn--on" : ""}`}
-                aria-pressed={ui === l}
-                onClick={() => switchTo(l)}
-              >
-                {uiLanguage(l).name}
-              </button>
-            ))}
-          </div>
+          <TopicLanguageSelect value={ui} onChange={switchTo} />
         </div>
       </div>
 
