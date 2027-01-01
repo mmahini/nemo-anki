@@ -242,7 +242,10 @@ export default function Study() {
         <div className="study__stage">
           {!current.view_only && (
             <div className="cardtools">
-              <button className="cardtools__btn" title={t("review.colourise")} disabled={cardBusy} onClick={colourise}>🎨</button>
+              {/* A grouped card's forms come coloured; its front is only a title. */}
+              {current.table?.kind !== "forms" && (
+                <button className="cardtools__btn" title={t("review.colourise")} disabled={cardBusy} onClick={colourise}>🎨</button>
+              )}
               {CARD_IMAGE_SEARCH_ENABLED && (
                 <button className="cardtools__btn" title={t("review.findImage")} disabled={cardBusy} onClick={findImage}>🖼️</button>
               )}

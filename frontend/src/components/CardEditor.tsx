@@ -20,6 +20,7 @@ import { CARD_TYPES, isWordType } from "../lib/cardTypes";
 import { languageName } from "../lib/languages";
 import { getTranslateLang, setTranslateLang, TRANSLATE_LANGS } from "../lib/translateLang";
 import CaseTable from "./CaseTable";
+import { FormsEditor, isForms } from "./FormsCard";
 import SpeakButton from "./SpeakButton";
 
 const ARTICLES: Article[] = ["none", "der", "die", "das", "plural"];
@@ -131,12 +132,13 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
   const isVerb = value.card_type === "verb";
   const isPerfekt = value.card_type === "perfekt";
   const isConnector = value.card_type === "connector";
+  const forms = isForms(value.table);
   const isWord = isWordType(value.card_type);
   const hasReading = (isWord || isSentence) && !isPerfekt;
   // Only nouns carry an article, and those are the ones typed as plain vocab.
   const showArticle = isGerman && value.card_type === "vocab";
   // Accurate colouring only matters for multi-word German noun/sentence cards.
-  const showColourGenders = isGerman && !isWord && !isPerfekt;
+  const showColourGenders = isGerman && !isWord && !isPerfekt && !forms;
 
   // Editing the front invalidates a previous gender analysis.
   function onFrontChange(v: string) {
@@ -308,7 +310,8 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
                   : t("cardEditor.colourGenders")}
             </button>
           )}
-          <div className="translate-group" title={t("cardEditor.backLangTitle")}>
+          {/* A grouped card's front is a title: there is nothing to translate. */}
+          {!forms && <div className="translate-group" title={t("cardEditor.backLangTitle")}>
             <select
               className="input input--sm translate-group__lang"
               value={backLang}
@@ -330,12 +333,12 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
             >
               {translating ? t("cardEditor.translating") : t("cardEditor.translate")}
             </button>
-          </div>
+          </div>}
         </div>
       </div>
 
       <label className="cardeditor__field">
-        <span>{t(value.card_type === "grammar" ? "cardEditor.promptLabel" : "cardEditor.frontLabel")}</span>
+        <span>{t(forms ? "cardEditor.formsTitleLabel" : value.card_type === "grammar" ? "cardEditor.promptLabel" : "cardEditor.frontLabel")}</span>
         <div className="cardeditor__inline cardeditor__inline--top">
           <textarea
             className="input cardeditor__text"
@@ -359,7 +362,7 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
       )}
 
       <label className="cardeditor__field">
-        <span>{t(value.card_type === "grammar" ? "cardEditor.answerLabel" : "cardEditor.backLabel")}</span>
+        <span>{t(forms ? "cardEditor.notesLabel" : value.card_type === "grammar" ? "cardEditor.answerLabel" : "cardEditor.backLabel")}</span>
         <textarea
           className="input cardeditor__text"
           rows={2}
@@ -370,6 +373,10 @@ export default function CardEditor({ value, onChange, compact, backLanguage }: P
         />
         {isPerfekt && <small className="cardeditor__hint">{t("cardEditor.perfektBackHint")}</small>}
       </label>
+
+      {(forms || (value.card_type === "grammar" && !value.table)) && (
+        <FormsEditor value={value} onChange={onChange} />
+      )}
 
       {isConnector && (
         <div className="cardeditor__field">

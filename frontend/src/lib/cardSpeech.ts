@@ -18,6 +18,8 @@ export function speakablePerfekt(back: string): string {
  * not the target-language term, so we skip auto-reading it. */
 export function promptSpeech(card: Card): { text: string; lang: string } | null {
   if (card.direction === "reverse") return null;
+  // A grouped grammar card's front is a title, in whatever language.
+  if (card.table?.kind === "forms") return null;
   const text = speakableFront(card);
   if (!text) return null;
   return { text, lang: card.language || card.deck_language || "" };
