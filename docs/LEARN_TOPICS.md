@@ -178,15 +178,24 @@ everything else with `esc()`; never put raw data into `innerHTML`.
 | Worked scene | One everyday object drawn in SVG (a form) with each verb pointing at what it does, then a card per verb | `separable-verbs` (ausfüllen, ankreuzen) |
 
 | Form map | `.amap` table with `.z-e` / `.z-en` areas: same words in every box, so only the ending moves | `adjective-endings` |
-| Printable sheet | One A4 page as PDF, shown as a PNG preview with open and download buttons | `adjective-endings` |
+| Printable sheet | One A4 page as PDF, shown as a PNG preview with open and download buttons (`.sheet`) | every topic |
 
-**Printable sheets.** When a topic has tables worth keeping on the wall, add
-`frontend/scripts/sheets/<lang>-<slug>.html` (one file, both languages through
-`?ui=`), build its tables from the topic's own `.js` so the two can't drift
-apart, and run `python3 frontend/scripts/make_topic_sheets.py`. It writes
-`<slug>-sheet.<ui>.pdf` and `.png` next to the topic and fails if the sheet is
-longer than one page. Link the PDF with `target="_blank"`: printing the topic
-page itself doesn't work inside the app's iframe.
+**Printable sheets.** Every topic has one: a single coloured A4 page with what
+a reader needs to *review*, not a shorter version of the text. Keep the central
+idea in one line, the tables and lists, the tests, and the mistakes; leave out
+the explanations. Put it just before the first practice section, under an
+unnumbered heading.
+
+- Source: `frontend/scripts/sheets/<lang>-<slug>.html`, one file for both
+  languages (`L("فارسی", "English")`). The look is in `sheet.css`, the helpers
+  and the colour markup (`[A:den]`, `‹German›`) in `sheet.js`.
+- Take verbs, meanings and pictures from the topic (`S.topic(slug)`), so the
+  two can't drift apart. `.js` data is handed over through `TOPIC_SHEET`.
+- Run `python3 frontend/scripts/make_topic_sheets.py [slug]`. It writes
+  `<slug>-sheet.<ui>.pdf` and `.png` next to the topic and fails if the sheet is
+  longer than one page. Look at both PNGs.
+- Link the PDF with `target="_blank"`: printing the topic page itself doesn't
+  work inside the app's iframe.
 
 Reuse these before inventing new ones. If a topic needs something new, put its
 CSS in a `<style>` block in the page when only that page uses it, or in a
@@ -400,6 +409,8 @@ Technical
 - [ ] German renders LTR on the Persian page, including inside widgets.
 - [ ] No console errors from the topic page.
 - [ ] `npm run build` passes in `frontend/`.
+- [ ] Printable sheet made (fa + en, one page), both PNGs looked at, and
+      embedded before the first practice section.
 - [ ] Share-preview image generated (`public/og/topics/<lang>-<slug>.png`).
 - [ ] Before testing a new build, unregister the service worker and clear
       caches in the browser, or you may be looking at the old files.

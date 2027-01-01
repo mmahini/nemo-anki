@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- One-page A4 sheet for the cases topic. Not served: it is printed
+     to PDF + PNG by scripts/make_topic_sheets.py (?ui=fa or ?ui=en). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../public/topics/topic.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<script src="sheet.js"></script>
+<script>
+(function () {
+  var S = SHEET, L = S.L, h = S.h, blk = S.blk, cols = S.cols, box = S.box, table = S.table, list = S.list, fix = S.fix, t = S.t, x = S.x;
+  var V = S.topic("cases").T.vmean;
+  function verbs(s) { return list(s.split(" ").map(function (v) { return [v, V[v]]; })); }
+  S.render("cases", "Nominativ · Akkusativ · Dativ", L("سه سؤال، حرف تعریف را تعیین می‌کند", "Three questions decide the article"), [
+    cols("1fr 1fr 1fr", [
+      box(L("**[N:نومیناتیو] · چه کسی؟** ‹wer?›\nکننده‌ی کار\n‹[N:Der Hund] schläft.›\nسگ خواب است.", "**[N:Nominative] · who?** ‹wer?›\nwho does it\n‹[N:Der Hund] schläft.›\nThe dog is asleep.")),
+      box(L("**[A:آکوزاتیو] · چه چیزی را؟** ‹wen? was?›\nکار مستقیم رویش انجام می‌شود\n‹Ich sehe [A:den Hund].›\nسگ را می‌بینم.", "**[A:Accusative] · whom?** ‹wen? was?›\nwhat it is done to\n‹Ich sehe [A:den Hund].›\nI see the dog.")),
+      box(L("**[D:داتیو] · به چه کسی؟** ‹wem?›\nچیزی به او می‌رسد\n‹Ich helfe [D:dem Hund].›\nبه سگ کمک می‌کنم.", "**[D:Dative] · to whom?** ‹wem?›\nwho receives it\n‹Ich helfe [D:dem Hund].›\nI help the dog."))
+    ], true),
+    blk(h("A", "Artikel", L("آکوزاتیو فقط مذکر را عوض می‌کند؛ داتیو همه را: m · r · m · n", "the accusative changes only the masculine; the dative everything: m · r · m · n")),
+      table(["", "[m:maskulin]", "[f:feminin]", "[n:neutral]", "[p:Plural]"], [
+        ["[N:Nom]", "der · ein · mein", "die · eine · meine", "das · ein · mein", "die · – · meine"],
+        ["[A:Akk]", "[A:den] · [A:einen] · [A:meinen]", "die · eine · meine", "das · ein · mein", "die · – · meine"],
+        ["[D:Dat]", "[D:dem] · [D:einem] · [D:meinem]", "[D:der] · [D:einer] · [D:meiner]", "[D:dem] · [D:einem] · [D:meinem]", "[D:den] · – · [D:meinen]  + Nomen[D:-n]"]
+      ], ["13mm"]), t(L("مثل ‹mein›: ‹kein, dein, sein, ihr, unser, euer, Ihr›. جمعِ داتیو: ‹mit [D:den] Kinder[D:n]›.", "Like ‹mein›: ‹kein, dein, sein, ihr, unser, euer, Ihr›. Dative plural: ‹mit [D:den] Kinder[D:n]›."))),
+    blk(h("B", "Pronomen", L("همان حرف‌های آخر: den → ihn، dem → ihm، der → ihr", "the same last letters: den → ihn, dem → ihm, der → ihr")),
+      table(["", "~" + L("من", "I"), "~" + L("تو", "you"), "~" + L("او (مذکر)", "he"), "~" + L("آن", "it"), "~" + L("او (مؤنث)", "she"), "~" + L("ما", "we"), "~" + L("شماها", "you (pl.)"), "~" + L("آن‌ها", "they"), "~" + L("شما", "you (formal)")], [
+        ["[N:Nom]", "ich", "du", "er", "es", "sie", "wir", "ihr", "sie", "Sie"],
+        ["[A:Akk]", "[A:mich]", "[A:dich]", "[A:ihn]", "[A:es]", "[A:sie]", "[A:uns]", "[A:euch]", "[A:sie]", "[A:Sie]"],
+        ["[D:Dat]", "[D:mir]", "[D:dir]", "[D:ihm]", "[D:ihm]", "[D:ihr]", "[D:uns]", "[D:euch]", "[D:ihnen]", "[D:Ihnen]"]
+      ], ["13mm"])),
+    blk(h("C", "Präpositionen", L("سه گروه", "three groups")), cols("1fr 1fr 2.1fr", [
+      box(L("**[D:همیشه داتیو]**\n", "**[D:always dative]**\n") + "‹[D:aus · bei · mit · nach]›\n‹[D:seit · von · zu · ab]›\n‹[D:außer · gegenüber]›"),
+      box(L("**[A:همیشه آکوزاتیو]**\n", "**[A:always accusative]**\n") + "‹[A:durch · für · gegen]›\n‹[A:ohne · um · bis]›"),
+      box(L("**دوحالته**\n", "**either**\n") + "‹an · auf · hinter · in · neben · über · unter · vor · zwischen›\n" +
+        L("کجا است؟ ‹Wo?› [D:داتیو] ‹Das Buch liegt auf [D:dem] Tisch.›\nبه کجا؟ ‹Wohin?› [A:آکوزاتیو] ‹Ich lege es auf [A:den] Tisch.›", "where? ‹Wo?› [D:dative] ‹Das Buch liegt auf [D:dem] Tisch.›\nwhere to? ‹Wohin?› [A:accusative] ‹Ich lege es auf [A:den] Tisch.›"))
+    ], true), t("‹in dem → [D:im] · an dem → [D:am] · zu dem → [D:zum] · zu der → [D:zur] · bei dem → [D:beim] · von dem → [D:vom] · in das → [A:ins] · an das → [A:ans]›")),
+    blk(h("D", "Verben mit Dativ", L("بقیه‌ی فعل‌ها معمولاً آکوزاتیو می‌خواهند", "other verbs normally take the accusative")), cols("1fr 1fr 1fr", [
+      blk(t(L("**کاری رو به کسی**", "**an action towards someone**")), verbs("helfen danken antworten gratulieren zuhören folgen glauben vertrauen verzeihen zustimmen raten")),
+      blk(t(L("**چیز فاعل است، آدم حسش می‌کند**", "**thing = subject, person = dative**")), verbs("gefallen schmecken gehören passen fehlen gelingen einfallen leidtun wehtun")),
+      blk(t(L("**دادن و گفتن: [D:به کسی] [A:چیزی را]**", "**giving, telling: [D:person] + [A:thing]**")), verbs("geben schenken bringen zeigen erklären sagen schicken empfehlen erzählen leihen"))
+    ])),
+    blk(h("E", "Achtung", L("نکته‌هایی که زیاد اشتباه می‌شوند", "where mistakes happen")), cols("1fr 1fr 1fr", [
+      box(L("**این‌ها [A:آکوزاتیو]‌اند**\n‹anrufen, fragen, besuchen, treffen, heiraten›\n‹Ich rufe [A:dich] an.› بهت زنگ می‌زنم.", "**These take the [A:accusative]**\n‹anrufen, fragen, besuchen, treffen, heiraten›\n‹Ich rufe [A:dich] an.› I'll call you.")),
+      box(L("**ترتیب دو مفعول**\nدو اسم: ‹[D:dem Kind] [A:den Ball]›\nدو ضمیر: ‹[A:ihn] [D:ihm]› · ضمیر قبل از اسم", "**Order of two objects**\ntwo nouns: ‹[D:dem Kind] [A:den Ball]›\ntwo pronouns: ‹[A:ihn] [D:ihm]› · pronoun before noun")),
+      box(L("**‹sein, werden, bleiben›**\nهر دو طرف [N:نومیناتیو]\n‹Er ist [N:ein guter Lehrer].›\n**‹es gibt›:** همیشه [A:آکوزاتیو]\n‹Es gibt [A:einen] Park.›", "**‹sein, werden, bleiben›**\n[N:nominative] on both sides\n‹Er ist [N:ein guter Lehrer].›\n**‹es gibt›:** always [A:accusative]\n‹Es gibt [A:einen] Park.›"))
+    ], true))
+  ]);
+})();
+</script>
+</body>
+</html>

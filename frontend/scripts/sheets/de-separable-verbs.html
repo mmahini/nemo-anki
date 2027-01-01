@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- One-page A4 sheet for the separable-verbs topic. Not served: it is printed
+     to PDF + PNG by scripts/make_topic_sheets.py (?ui=fa or ?ui=en). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../public/topics/topic.css">
+<link rel="stylesheet" href="sheet.css">
+<style>
+.pf { border: 1.5px solid var(--line); border-radius: 8px; padding: 1mm 2mm 1.3mm; min-width: 0; } .pf .top { display: flex; justify-content: space-between; align-items: center; font-family: var(--de); font-size: 13pt; line-height: 1; } .pf svg { height: 8.5mm; }
+.pf > .t { display: block; font-size: 8.3pt; } .pf .li > div { font-size: 8.3pt; } .pf .li .g { font-size: 7.3pt; }
+.blk > .cols { gap: 2mm 2.5mm; }
+</style>
+</head>
+<body>
+<script src="sheet.js"></script>
+<script>
+(function () {
+  var S = SHEET, L = S.L, h = S.h, blk = S.blk, cols = S.cols, box = S.box, table = S.table, list = S.list, fix = S.fix, t = S.t, x = S.x;
+  var D = S.topic("separable-verbs"), P = D.T.prefixes, M = D.T.vmean, V = {};
+  D.data.verbs.forEach(function (v) { V[v[0]] = v; });
+  // Where the topic's meaning is too long for a card, or loses its point when cut.
+  var SHORT = L({ umsteigen: "قطار عوض کردن", abfahren: "راه افتادن قطار", wegnehmen: "از کسی گرفتن", ausfuellen: "پر کردن فرم", nachdenken: "عمیق فکر کردن", umtauschen: "عوض کردن جنس", herstellen: "تولید کردن" },
+    { umsteigen: "change trains", ausfuellen: "fill in a form", nachdenken: "think it over", vorlesen: "read aloud" });
+  function card(p, ids) {
+    return '<div class="pf"><div class="top"><b class="ppP">' + p + "</b>" + D.data.pic(p) + "</div>" + t("**" + P[p].pic + "**") + list(ids.split(" ").map(function (id) {
+      var v = V[id], w = v[1].replace("sich ", "");
+      return ["[P:" + v[2] + "]" + w.slice(v[2].length), (SHORT[id] || M[id]).split(/[;؛،(]/)[0].trim()];
+    })) + "</div>";
+  }
+  S.render("separable-verbs", "Trennbare Verben", L("پیشوند یعنی جهت: جهت + کار = معنا", "The prefix is a direction: direction + action = meaning"), [
+    blk(h("A", "Die Bilder", L("نقطه حرکت می‌کند، پیکان پیشوند است", "the dot moves, the arrow is the prefix")), cols("repeat(4, 1fr)", [
+      card("an", "anmachen anfangen anziehen anrufen"), card("aus", "ausmachen aussteigen ausfuellen austrinken"), card("auf", "aufmachen aufstehen aufraeumen aufessen"), card("zu", "zumachen zuhoeren zuschauen zunehmen"),
+      card("ein", "einsteigen einkaufen einladen einschlafen"), card("ab", "abfahren abholen absagen abgeben"), card("mit", "mitkommen mitbringen mitnehmen mitmachen"), card("vor", "vorbereiten vorlesen vorschlagen vorhaben"),
+      card("nach", "nachdenken nachmachen nachsehen nachschlagen"), card("zurück", "zurueckkommen zurueckgeben zurueckrufen"), card("weg", "weggehen wegwerfen wegnehmen"), card("um", "umsteigen umziehen umtauschen"),
+      card("los", "losfahren losgehen"), card("fern", "fernsehen"), card("her", "herkommen herstellen"), card("hin", "hingehen hinfallen")
+    ])),
+    blk(h("B", "Wo steht das Präfix?", L("فعل در جایگاه ۲: جدا · فعل در آخر: چسبیده", "verb in position 2: split · verb at the end: together")), cols("1fr 1fr", [
+      table(null, [["~" + L("جمله‌ی اصلی", "main clause"), "Ich [2:mache] das Licht [P:an]."], ["~" + L("سؤال", "question"), "Wann [2:kommt] der Zug [P:an]?"], ["~" + L("جمله‌ی پیرو", "subordinate clause"), "…, weil ich das Licht [P:an][2:mache]."]], ["30mm"]),
+      table(null, [["~" + L("با فعل وجهی", "after a modal"), "Ich will das Licht [P:an][2:machen]."], ["~" + L("پرفکت: ‹ge› وسط", "Perfekt: ‹ge› inside"), "Ich habe das Licht [P:an][g:ge][2:macht]."], ["~" + L("‹zu› وسط", "‹zu› inside"), "Vergiss nicht, es [P:an][0:zu][2:machen]."]], ["30mm"])
+    ])),
+    cols("1.05fr 1fr", [
+      blk(h("C", "Trennbar?", L("دو آزمون", "two tests")),
+        box(L("**۱. پیشوند خودش کلمه است؟** ‹[P:an, auf, aus, mit, zurück …]› جدا می‌شود.\n**۲. تکیه کجاست؟** ‹[P:AN]-machen› جدا · ‹ver-STEH-en› چسبیده", "**1. Is the prefix a word of its own?** ‹[P:an, auf, aus, mit, zurück …]› splits.\n**2. Where is the stress?** ‹[P:AN]-machen› splits · ‹ver-STEH-en› stays together")),
+        table(null, [["~" + L("هیچ‌وقت جدا نمی‌شود", "never splits"), "[i:be- emp- ent- er- ge- miss- ver- zer-]"], ["~" + L("هر دو جور", "either way"), "durch über um unter voll wider wieder"], ["", "Ich [2:hole] den Ball [P:wieder].  " ], ["", "Ich [2:wiederhole] den Satz."]].map(function (r, i) {
+          return i === 2 ? ["~" + L("پس می‌آورم", "fetch it back"), r[1]] : i === 3 ? ["~" + L("تکرار می‌کنم", "repeat"), r[1]] : r;
+        }), ["31mm"]), t(L("گرایش: حرکت واقعی جدا می‌شود، معنای مجازی چسبیده می‌ماند.", "Tendency: real movement splits, a figurative meaning stays together."))),
+      blk(h("D", "Paare", L("جهت مخالف، معنای مخالف", "opposite direction, opposite meaning")),
+        table(null, [
+          ["[P:an]machen", "[P:aus]machen", "~" + L("روشن / خاموش کردن", "switch on / off")],
+          ["[P:auf]machen", "[P:zu]machen", "~" + L("باز کردن / بستن", "open / close")],
+          ["[P:an]ziehen", "[P:aus]ziehen", "~" + L("پوشیدن / درآوردن", "put on / take off")],
+          ["[P:ein]steigen", "[P:aus]steigen", "~" + L("سوار / پیاده شدن", "get on / get off")],
+          ["[P:raus] · [P:rein]", "[P:rauf] · [P:runter]", "~" + L("بیرون · تو · بالا · پایین", "out · in · up · down")]
+        ]),
+        t(L("حفظی: ‹[P:auf]hören› تمام کردن، ‹[P:aus]sehen› به نظر رسیدن، ‹[P:auf]passen› مراقب بودن", "By heart: ‹[P:auf]hören› stop, ‹[P:aus]sehen› look (like), ‹[P:auf]passen› watch out")))
+    ])
+  ]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- One-page A4 sheet for the sentence-frame topic. Not served: it is printed
+     to PDF + PNG by scripts/make_topic_sheets.py (?ui=fa or ?ui=en). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../public/topics/topic.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<script src="sheet.js"></script>
+<script>
+(function () {
+  var S = SHEET, L = S.L, h = S.h, blk = S.blk, cols = S.cols, box = S.box, table = S.table, list = S.list, fix = S.fix, t = S.t, x = S.x;
+  var M = S.topic("sentence-frame").T.mean;
+  // Shorter than the glossary, to stay on one line.
+  M["um … zu"] = L("تا، برای اینکه (+ مصدر)", "in order to (+ infinitive)");
+  M.sondern = L("بلکه (بعد از نفی)", "but rather");
+  function words(k, list) { return "<div class=\"li\">" + list.split(" | ").map(function (w) { return "<div><span>" + x("[" + k + ":" + w + "]") + "</span>" + S.g(M[w]) + "</div>"; }).join("") + "</div>"; }
+  function row(name, k, hinge, adv, sub) { return ["~**" + name + "**", hinge ? words(0, hinge) : "–", adv ? words(1, adv) : "–", sub ? words(2, sub) : "–"]; }
+  S.render("sentence-frame", "Der Satzrahmen", L("یک قاب، یک سؤال: این کلمه در کدام خانه می‌نشیند؟", "One frame, one question: which slot does the word take?"), [
+    cols("1fr 1fr", [
+      box(L("**۱. خانه‌ی فعل، آخر جمله است.**\nدر مصدر می‌بینی: ‹dich [2:anrufen]›. فعل و پیشوندش آن‌جا کنار هم‌اند.", "**1. The verb's home is the end.**\nThe infinitive shows it: ‹dich [2:anrufen]›, all in one piece.")),
+      box(L("**۲. در جمله‌ی اصلی، فعلِ صرف‌شده به خانه‌ی ۲ می‌رود.**\nو جلویش، در ‹Vorfeld›، دقیقاً یک عضو جمله می‌نشیند. پیشوند آخر می‌ماند.", "**2. In a main clause the verb moves to slot 2.**\nExactly one part stands before it. The prefix stays last."))
+    ], true),
+    blk(h("A", "Der Rahmen", L("هر جمله روی همین پنج خانه چیده می‌شود", "every clause is laid out on these five slots")),
+      table(["~", "[0:0 · " + L("بیرون", "outside") + "]", "[1:1 · Vorfeld]", "[2:2 · " + L("قلاب چپ", "left bracket") + "]", "~" + L("میانه", "middle"), "[2:" + L("قلاب راست", "right bracket") + "]"], [
+        ["~**" + L("جمله‌ی ساده", "main clause") + "**\n" + L("امروز بهت زنگ می‌زنم.", "I'll call you today."), "–", "[1:Heute]", "[2:rufe]", "ich dich", "[2:an]."],
+        ["~**" + L("لولا", "hinge") + "** ‹denn›\n" + L("…، چون دارم سوار می‌شوم.", "…, because I'm getting on."), "…, [0:denn]", "[1:ich]", "[2:steige]", "gerade", "[2:ein]."],
+        ["~**" + L("قید", "adverb") + "** ‹deshalb›\n" + L("…، برای همین بعداً زنگ می‌زنم.", "…, that's why I'll call later."), "…,", "[1:deshalb]", "[2:rufe]", "ich später", "[2:an]."],
+        ["~**" + L("پیرو", "subordinator") + "** ‹weil›\n" + L("…، چون دارم سوار می‌شوم.", "…, because I'm getting on."), "…,", "–", "[2:weil]", "ich gerade", "[2:einsteige]."],
+        ["~**" + L("پیرو در اول", "subordinate clause first") + "**\n" + L("فعلِ اصلی بلافاصله بعد از ویرگول", "comma, then the main verb"), "–", "[1:Weil ich gerade einsteige,]", "[2:rufe]", "ich später", "[2:an]."]
+      ], ["44mm"])),
+    blk(h("B", "Konnektoren", L("رنگ یعنی خانه؛ معنا خانه را تعیین نمی‌کند", "the colour is the slot; meaning doesn't decide it")),
+      table(["~", "[0:" + L("لولا · جایگاه ۰", "Hinge · position 0") + "]", "[1:" + L("قید · جایگاه ۱، بعدش فعل", "Adverb · position 1") + "]", "[2:" + L("پیرو · فعل آخر", "Subordinator · verb last") + "]"], [
+        row(L("علت و نتیجه", "reason"), 0, "denn", "deshalb | daher | also", "weil | da"),
+        row(L("تقابل", "contrast"), 0, "aber | sondern | doch", "trotzdem | jedoch | dennoch", "obwohl | während"),
+        row(L("زمان", "time"), 0, "", "dann | danach | vorher", "als | wenn | bevor | nachdem"),
+        row(L("شرط / جایگزین", "condition"), 0, "oder", "sonst", "wenn | falls"),
+        row(L("افزودن", "addition"), 0, "und", "außerdem | auch", ""),
+        row(L("هدف", "purpose"), 0, "", "dafür | dazu", "damit | um … zu"),
+        row(L("محتوا", "content"), 0, "", "", "dass | ob")
+      ], ["23mm", "44mm"])),
+    blk(h("C", "Zwei Tests", L("برای هر رابطی که نمی‌شناسی", "for any connector you don't know")), cols("1fr 1fr 1fr", [
+      box(L("**وسط جمله می‌رود؟**\n← قید، [1:جایگاه ۱]\n‹Ich rufe [1:deshalb] später an.›", "**Can it move to the middle?**\n→ adverb, [1:position 1]\n‹Ich rufe [1:deshalb] später an.›")),
+      box(L("**کل جمله‌اش جلو می‌آید؟**\n← پیرو، [2:فعل آخر]\n‹[2:Weil] ich einsteige, rufe ich später an.›", "**Can its whole clause go first?**\n→ subordinator, [2:verb last]\n‹[2:Weil] ich einsteige, rufe ich später an.›")),
+      box(L("**هیچ‌کدام؟**\n← لولا، [0:جایگاه ۰]\n‹[0:und, aber, oder, denn, sondern]›", "**Neither?**\n→ hinge, [0:position 0]\n‹[0:und, aber, oder, denn, sondern]›"))
+    ], true)),
+    blk(h("D", "Achtung", L("این‌ها را قاطی نکن", "easy to mix up")), cols("1fr 1fr 1fr", [
+      box(L("**‹damit› دو کلمه است**\n‹[1:Damit] mache ich Fotos.› با آن\n‹…, [2:damit] du mich verstehst.› تا", "**‹damit› is two words**\n‹[1:Damit] mache ich Fotos.› with it\n‹…, [2:damit] du mich verstehst.› so that")),
+      fix(L("‹weil› در نوشتار: همیشه فعل آخر", "‹weil› in writing: always verb last"), "…, weil ich bin krank.", "…, [2:weil] ich krank [2:bin]."),
+      box(L("**ویرگول**\nقبل از پیرو و ‹aber, denn, sondern› همیشه؛ قبل از ‹und, oder› اختیاری.", "**Comma**\nAlways before a subordinate clause and ‹aber, denn, sondern›; optional before ‹und, oder›."))
+    ], true))
+  ]);
+})();
+</script>
+</body>
+</html>

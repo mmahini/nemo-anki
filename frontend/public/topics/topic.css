@@ -330,3 +330,8 @@ b.cN, b.cA, b.cD { font-weight: 700; }
 .zkey { display: inline-block; width: 1em; height: 1em; border-radius: 4px; vertical-align: -2px; border: 1px solid var(--line); }
 .zkey.z-e { background: color-mix(in srgb, var(--k0) 15%, var(--surface)); }
 .zkey.z-en { background: color-mix(in srgb, var(--muted) 9%, var(--surface)); }
+
+/* Printable sheet: preview of the A4 page + open and download buttons. */
+.sheet { display: grid; gap: 14px; justify-items: center; }
+.sheet img { width: 100%; max-width: 440px; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+.sheet__row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }

@@ -297,6 +297,8 @@
     ["durchfuehren", "durchführen", "durch", "führen", 2, "Wir führen das Projekt gemeinsam |durch|."]
   ];
 
+  // The printable sheet (scripts/sheets/) only needs the data.
+  if (window.TOPIC_SHEET) { window.TOPIC_SHEET({ verbs: VERBS, pic: pic }); return; }
   // What the verb does, before and after: the light is out -> it is on.
   var SCENES = {
     "anmachen": ["🌑", "💡"],

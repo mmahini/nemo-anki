@@ -103,6 +103,8 @@
     ["einladen-zu", "einladen", "zu", "D", "fixed", "Ich lade [dich] {zur} Party ein."],
     ["bestehen-aus", "bestehen", "aus", "D", "fixed", "Der Tisch besteht aus {Holz}."]
   ];
+  // The printable sheet (scripts/sheets/) only needs the data.
+  if (window.TOPIC_SHEET) { window.TOPIC_SHEET({ verbs: VERBS }); return; }
   // A small sign for each picture, shown next to the reason.
   var SIGN = { auf: "→◎", an: "→▏", "über": "⌒", vor: "●▮", "in": "↘", unter: "▼" };
   function sign(p) { return SIGN[p] || "📌"; }

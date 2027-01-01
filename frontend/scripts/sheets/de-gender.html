@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- One-page A4 sheet for the gender topic. Not served: it is printed
+     to PDF + PNG by scripts/make_topic_sheets.py (?ui=fa or ?ui=en). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../public/topics/topic.css">
+<link rel="stylesheet" href="sheet.css">
+<style>
+body { font-size: 9.3pt; } .tb { font-size: 9.3pt; }
+.g3 { border-radius: 8px; padding: 2.2mm 2.8mm; display: grid; gap: 1.3mm; align-content: start; }
+.g3 .art { font-family: var(--de); font-size: 15pt; line-height: 1.2; display: flex; justify-content: space-between; align-items: baseline; } .g3 .art .t { font-family: var(--ui); font-size: 8.3pt; color: var(--muted); }
+.g3 .sec { margin-top: 1mm; } .g3 .li > div { border-color: rgba(0, 0, 0, .18); } .g3 .lvl { font-size: 6.5pt; }
+.g3 .li > div > span:nth-child(2):not(.g) { font-family: var(--de); white-space: nowrap; }
+.g3 .exc { font-family: var(--de); font-size: 8.5pt; }
+</style>
+</head>
+<body>
+<script src="sheet.js"></script>
+<script>
+(function () {
+  var S = SHEET, L = S.L, h = S.h, blk = S.blk, cols = S.cols, box = S.box, table = S.table, list = S.list, fix = S.fix, t = S.t, x = S.x;
+  function dots(n) { return '<span class="lvl">' + "●●●".slice(0, n) + "○○○".slice(n) + "</span>"; }
+  function ends(k, art, rows) {
+    return '<div class="li">' + rows.map(function (r) { return "<div><span>" + x("[" + k + ":" + r[0] + "]") + "</span><span>" + x(r[1]) + " " + dots(r[2]) + "</span></div>"; }).join("") + "</div>";
+  }
+  function card(k, cls, art, sub, e, groups, exc) {
+    return '<div class="g3 ' + cls + '"><div class="art">' + x("[" + k + ":" + art + "]") + " " + t(sub) + "</div>" + ends(k, art, e) +
+      '<div class="t sec">' + x(L("**گروه‌های معنایی**", "**Meaning groups**")) + "</div>" + list(groups) +
+      '<div class="t sec">' + x(L("**استثناهای معروف**", "**Well-known exceptions**")) + '</div><div class="exc">' + x(exc) + "</div></div>";
+  }
+  S.render("gender", "[m:der] · [f:die] · [n:das]", L("اول پسوند، بعد معنا، بعد کلمه‌ی آخر", "First the ending, then the meaning, then the last word"), [
+    cols("1fr 1fr 1fr", [
+      box(L("**۱. پسوند را ببین.**\nقوی‌ترین سرنخ است: ‹die Wohn[f:ung]›", "**1. Look at the ending.**\nThe strongest clue: ‹die Wohn[f:ung]›")),
+      box(L("**۲. کلمه‌ی مرکب؟ تکه‌ی آخر تصمیم می‌گیرد.**\n‹das Haus + [f:die Tür] = [f:die] Haustür›", "**2. A compound? The last part decides.**\n‹das Haus + [f:die Tür] = [f:die] Haustür›")),
+      box(L("**۳. هیچ سرنخی نیست؟**\n‹[m:der]› بهترین حدس است، مخصوصاً برای کلمه‌های یک‌هجایی.", "**3. No clue at all?**\n‹[m:der]› is the best guess, above all for one-syllable words."))
+    ], true),
+    blk(h("A", "Die Hinweise", L("‹●●●› تقریباً همیشه · ‹●●○› معمولاً · ‹●○○› فقط گرایش", "●●● almost always · ●●○ usually · ●○○ only a tendency")), cols("1fr 1fr 1fr", [
+      card("m", "gm", "der", L("مذکر · حدود ۴۵٪", "masculine · about 45%"), [["-ling", "der Frühling", 3], ["-ismus", "der Tourismus", 3], ["-ist", "der Polizist", 3], ["-ig", "der Honig", 3], ["-or", "der Motor", 2], ["-er", "der Computer", 1], ["-en", "der Garten", 1]],
+        [["der Mann, der Löwe", L("مردها و حیوانات نر", "men, male animals")], ["der Montag, der Mai", L("روز، ماه، فصل", "days, months, seasons")], ["der Regen, der Norden", L("هوا، جهت‌ها", "weather, compass")], ["der Wein, der Gin", L("نوشیدنی الکلی", "alcoholic drinks")], ["der BMW", L("مارک ماشین", "car brands")], ["der Lauf, der Kauf", L("ریشه‌ی فعل", "bare verb stems")]],
+        "[f:die] Nacht, [f:die] Woche, [f:die] Sonne, [n:das] Jahr, [n:das] Wetter, [n:das] Bier, [f:die] Butter, [n:das] Fenster, [n:das] Zimmer"),
+      card("f", "gf", "die", L("مؤنث · حدود ۳۵٪", "feminine · about 35%"), [["-ung -heit -keit -schaft", "die Zeitung", 3], ["-ion -tät -enz", "die Information", 3], ["-ei -ie", "die Bäckerei", 2], ["-ik -ur -anz", "die Musik", 2], ["-in", "die Lehrerin", 2], ["-e", "die Lampe", 2]],
+        [["die Frau, die Kuh", L("زن‌ها و حیوانات ماده", "women, female animals")], ["die Eins, die Zehn", L("عددها", "numbers")], ["die Eiche, die Rose", L("بیشترِ درخت‌ها و گل‌ها", "most trees, flowers")], ["die Titanic, die BMW", L("کشتی، هواپیما، موتور", "ships, planes, motorbikes")], ["die Schweiz, die Türkei", L("چند کشور", "a few countries")]],
+        "[m:der] Name, [m:der] Junge, [m:der] Käse, [m:der] Gedanke, [n:das] Auge, [n:das] Ende, [n:das] Interesse, [n:das] Stadion, [n:das] Knie, [m:der] Termin"),
+      card("n", "gn", "das", L("خنثی · حدود ۲۰٪", "neuter · about 20%"), [["-chen -lein", "das Mädchen", 3], ["-ment", "das Dokument", 2], ["-um", "das Museum", 2], ["-ma", "das Thema", 2], ["-nis -tum", "das Ergebnis", 2], ["-o", "das Auto", 2], ["Ge-", "das Gemüse", 2]],
+        [["das Kind, das Kalb", L("بچه‌ها", "young ones")], ["das Essen, das Leben", L("مصدری که اسم شده", "infinitives as nouns")], ["das Blau, das Deutsch", L("رنگ‌ها و زبان‌ها", "colours, languages")], ["das Gold, das Eisen", L("فلزها", "metals")], ["(das) Deutschland", L("بیشتر کشورها و شهرها", "most countries, cities")], ["das Hilton", L("هتل، سینما", "hotels, cinemas")]],
+        "[m:der] Moment, [m:der] Raum, [m:der] Baum, [f:die] Firma, [f:die] Erlaubnis, [m:der] Reichtum, [m:der] Euro, [f:die] Geschichte, [m:der] Geschmack")
+    ])),
+    blk(h("B", "Ein Wort, zwei Artikel", L("جنس عوض شود، معنا عوض می‌شود", "another gender, another meaning")), table(null, [
+      ["[m:der] See  " , "~" + L("دریاچه", "lake"), "[f:die] See", "~" + L("دریا", "sea"), "[m:der] Leiter", "~" + L("مدیر", "manager"), "[f:die] Leiter", "~" + L("نردبان", "ladder")],
+      ["[f:die] Steuer", "~" + L("مالیات", "tax"), "[n:das] Steuer", "~" + L("فرمان ماشین", "steering wheel"), "[m:der] Teil", "~" + L("بخش", "part"), "[n:das] Teil", "~" + L("قطعه", "component")],
+      ["[m:der] Band", "~" + L("جلد کتاب", "volume (book)"), "[n:das] Band", "~" + L("نوار، روبان", "ribbon, tape"), "~" + L("**جمع**", "**plural**"), "~" + L("همیشه ‹[p:die]›", "always ‹[p:die]›"), "[p:die] Tische", "[p:die] Häuser"]
+    ])),
+    blk(h("C", "Endung -e", L("بیشترشان [f:die]؛ استثناها الگو دارند", "mostly [f:die]; the exceptions have a pattern")), table(null, [
+      ["[f:die] Lampe, [f:die] Straße, [f:die] Tasche", "~" + L("حالت عادی", "the normal case")],
+      ["[m:der] Junge, [m:der] Kollege, [m:der] Löwe, [m:der] Hase", "~" + L("مردها و حیوانات نر", "men and male animals")],
+      ["[m:der] Name, [m:der] Gedanke, [m:der] Buchstabe, [m:der] Käse", "~" + L("یک گروه کوچک مذکر", "a small masculine group")],
+      ["[n:das] Gebäude, [n:das] Gemüse, [n:das] Auge, [n:das] Ende", "~" + L("با ‹Ge-›، و چند تای دیگر", "with ‹Ge-›, plus a few more")]
+    ], ["110mm"])),
+    blk(h("D", "So bleibt es im Kopf", L("چطور در ذهن می‌ماند", "how to make it stick")), cols("1fr 1fr 1fr", [
+      box(L("**با حرف تعریف و جمع یاد بگیر**\nنه ‹Tisch›، بلکه ‹[m:der] Tisch, -e›", "**Learn it with article and plural**\nnot ‹Tisch› but ‹[m:der] Tisch, -e›")),
+      box(L("**سه دنیای تصویری**\n[m:غول یا آتش] · [f:ملکه یا یخ] · [n:نوزاد یا بادکنک]", "**Three picture worlds**\n[m:giant or fire] · [f:queen or ice] · [n:baby or balloon]")),
+      box(L("**بلند، در جمله**\n‹[m:Der] Löffel, [f:die] Gabel, [n:das] Messer liegen hier.›", "**Out loud, in a sentence**\n‹[m:Der] Löffel, [f:die] Gabel, [n:das] Messer liegen hier.›"))
+    ], true))
+  ]);
+})();
+</script>
+</body>
+</html>

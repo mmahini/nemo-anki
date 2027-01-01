@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- One-page A4 sheet for the infinitive-zu topic. Not served: it is printed
+     to PDF + PNG by scripts/make_topic_sheets.py (?ui=fa or ?ui=en). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../public/topics/topic.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<script src="sheet.js"></script>
+<script>
+(function () {
+  var S = SHEET, L = S.L, h = S.h, blk = S.blk, cols = S.cols, box = S.box, table = S.table, list = S.list, fix = S.fix, t = S.t, x = S.x;
+  var I = S.topic("infinitive-zu").T.items;
+  I.bitten = [L("از کسی خواهش کردن", "to ask someone")];
+  function op(rows) { return list(rows.split(" | ").map(function (r) { var a = r.split(">"); return [a[1], I[a[0]][0]]; })); }
+  S.render("infinitive-zu", "Infinitiv mit [0:zu]", L("فعل دوم تریلیِ بی‌راننده است و ‹zu› قلابش", "The second verb is a trailer with no driver; ‹zu› is the hook"), [
+    cols("1fr 1fr 1fr", [
+      box(L("**فعل وجهی؟ بدون ‹zu›**\nفعل دوم را سوار می‌کند.\n‹Ich will Deutsch [2:lernen].›\nمی‌خواهم آلمانی یاد بگیرم.", "**A modal verb? No ‹zu›**\nIt takes the second verb on board.\n‹Ich will Deutsch [2:lernen].›\nI want to learn German.")),
+      box(L("**همان راننده؟ [0:zu]**\nفاعل هر دو کار یکی است.\n‹Ich versuche, mehr [0:zu] [2:lesen].›\nسعی می‌کنم بیشتر بخوانم.", "**The same driver? [0:zu]**\nOne person does both things.\n‹Ich versuche, mehr [0:zu] [2:lesen].›\nI try to read more.")),
+      box(L("**راننده‌ی تازه؟ ‹dass›**\nکار دوم را کس دیگری می‌کند.\n‹Ich hoffe, dass du [2:kommst].›\nامیدوارم که بیایی.", "**A new driver? ‹dass›**\nSomeone else does it.\n‹Ich hoffe, dass du [2:kommst].›\nI hope you come."))
+    ], true),
+    blk(h("A", "Die Stellung", L("‹[0:zu]› + مصدر همیشه آخر است؛ بقیه‌ی چیزها قبلش می‌آیند", "‹[0:zu]› + infinitive comes last; everything else goes before it")), table(["~" + L("نوع فعل", "kind of verb"), "~" + L("جای ‹zu›", "where ‹zu› goes"), "~" + L("مثال", "example")], [
+      ["~**" + L("ساده", "simple") + "**", "[0:zu] [2:üben]", "Es ist wichtig, regelmäßig [0:zu] [2:üben]."],
+      ["~**" + L("جداشدنی: وسط، یک کلمه", "separable: inside, one word") + "**", "[P:an][0:zu][2:rufen]", "Ich habe vergessen, dich [P:an][0:zu][2:rufen]."],
+      ["~**" + L("جدانشدنی: جلو و جدا", "inseparable: in front, separate") + "**", "[0:zu] [2:verstehen]", "Es ist schwer, ihn [0:zu] [2:verstehen]."],
+      ["~**" + L("دوکلمه‌ای: قبل از فعل اصلی", "two words: before the real verb") + "**", "spazieren [0:zu] [2:gehen]", "Ich habe Lust, spazieren [0:zu] [2:gehen]."]
+    ], ["52mm", "42mm"])),
+    blk(h("B", "Mit zu", L("این شروع‌ها یک سؤال باز می‌گذارند: چی؟ چه کاری؟", "these openers leave a question open: what? to do what?")), cols("1fr 1fr 1fr", [
+      blk(t(L("**‹es ist› + صفت**", "**‹es ist› + adjective**")), op("wichtig>es ist wichtig | schwer>es ist schwer | schoen>es ist schön | moeglich>es ist möglich | verboten>es ist verboten | gesund>es ist gesund"), t(L("**اسم، اغلب با ‹haben›**", "**noun, often with ‹haben›**")), op("zeit>Zeit haben | lust>Lust haben | angst>Angst haben | probleme>Probleme haben")),
+      blk(t(L("**فعل**", "**verb**")), op("versuchen>versuchen | anfangen>anfangen | aufhoeren>aufhören | vergessen>vergessen | hoffen>hoffen | planen>planen | vorhaben>vorhaben | versprechen>versprechen | freuen>sich freuen | bitten>jdn. bitten | empfehlen>jdm. empfehlen")),
+      blk(t(L("**بدون ‹zu›: یک گروه کوچک و بسته**", "**no ‹zu›: a small, closed group**")), table(null, [
+        ["können, müssen, wollen, sollen, dürfen, möchten"], ["werden, würde:  Ich werde dich [2:anrufen]."], ["gehen, fahren, kommen:  Ich gehe [2:schwimmen]."], ["sehen, hören:  Ich höre dich [2:singen]."], ["lassen:  Ich lasse mein Auto [2:reparieren]."], ["bleiben:  Bleib [2:sitzen]!"]
+      ]))
+    ])),
+    blk(h("C", "um · ohne · statt", L("برچسب روی قلاب: این دو کار چه ربطی به هم دارند؟", "a label on the hook: how do the two actions belong together?")), table(null, [
+      ["[0:um … zu]", "~" + L("هدف: برای چه؟", "the goal: what for?"), "Ich lerne Deutsch, [0:um] in Berlin [0:zu] [2:arbeiten].", "~" + L("تا در برلین کار کنم", "in order to work in Berlin")],
+      ["[0:ohne … zu]", "~" + L("اتفاق نمی‌افتد", "it doesn't happen"), "Er geht, [0:ohne] etwas [0:zu] [2:sagen].", "~" + L("بدون اینکه چیزی بگوید", "without saying anything")],
+      ["[0:statt … zu]", "~" + L("گزینه‌ی دیگر", "the other option"), "[0:Statt] [0:zu] [2:lernen], schläft er.", "~" + L("به‌جای درس خواندن", "instead of studying")]
+    ], ["25mm", "34mm"])),
+    blk(h("D", "zu, dass oder damit?", L("بپرس راننده کیست", "ask who is driving")), table(["~", "~" + L("**همان فاعل**", "**same subject**"), "~" + L("**فاعل تازه**", "**new subject**")], [
+      ["~" + L("چه کاری؟", "what?"), "Ich hoffe, dich bald [0:zu] [2:sehen].", "Ich hoffe, **dass** du bald [2:kommst]."],
+      ["~" + L("برای چه؟", "what for?"), "Ich spreche langsam, [0:um] keine Fehler [0:zu] [2:machen].", "Ich spreche langsam, **damit** du mich [2:verstehst]."]
+    ], ["24mm"])),
+    blk(h("E", "Achtung", L("اشتباه‌های رایج", "common mistakes")), cols("1fr 1fr 1fr", L([
+      ["«می‌خواهم» و «باید» قلاب ندارند", "Ich will zu gehen.", "Ich will [2:gehen]."], ["فعل دوم را صرف نکن", "Ich habe keine Zeit, ich koche.", "Ich habe keine Zeit [0:zu] [2:kochen]."], ["«برای یاد گرفتن» با ‹für› نمی‌شود", "… für Deutsch lernen.", "…, [0:um] Deutsch [0:zu] [2:lernen]."]
+    ], [
+      ["\"want to\" has no hook", "Ich möchte zu gehen.", "Ich möchte [2:gehen]."], ["German puts it last", "…, zu trinken viel Wasser.", "…, viel Wasser [0:zu] [2:trinken]."], ["\"I want you to …\"", "Ich will dich zu kommen.", "Ich will, **dass** du [2:kommst]."]
+    ]).map(function (r) { return fix(r[0], r[1], r[2]); }), true),
+      t(L("تکه‌های حفظی: ‹Ich habe viel [0:zu] [2:tun].› خیلی کار دارم. · ‹Das ist nicht [0:zu] [2:glauben].› باورکردنی نیست.", "Learn as chunks: ‹Ich habe viel [0:zu] [2:tun].› I have a lot to do. · ‹Das ist nicht [0:zu] [2:glauben].› That's unbelievable.")))
+  ]);
+})();
+</script>
+</body>
+</html>
