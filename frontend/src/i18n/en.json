@@ -1,5 +1,6 @@
 {
   "nav": {
+    "userActivity": "User activity",
     "backHome": "← Home",
     "home": "Home",
     "decks": "Decks",
@@ -692,6 +693,27 @@
     "message": "I'd like a higher daily AI limit. (Used today: {{used}} of {{limit}})",
     "banner": "You've used all of today's AI.",
     "bannerCta": "Need more?"
+  },
+  "userActivity": {
+    "title": "User activity",
+    "subtitle": "Who used the app on each day, most active first. Reviews, AI practice, reels and placement tests count. Days are in UTC.",
+    "range": "{{n}} days",
+    "activeToday": "Active today",
+    "activeInRange": "Active in this period",
+    "ofTotal": "of {{total}} users",
+    "showActive": "Active users",
+    "showAll": "Everyone",
+    "user": "User",
+    "activeDays": "Active days",
+    "streak": "Streak",
+    "cards": "Cards",
+    "lastActive": "Last active",
+    "empty": "Nobody was active in this period.",
+    "dayCards": "{{date}}: {{n}} cards",
+    "dayActive": "{{date}}: active, no cards",
+    "dayOff": "{{date}}: not active",
+    "more": "Show more",
+    "perDay": "Active users per day"
   },
   "stats": {
     "title": "Performance",

@@ -1,6 +1,11 @@
 from rest_framework.permissions import IsAuthenticated
 
 
+class CanViewUserActivity(IsAuthenticated):
+    def has_permission(self, request, view) -> bool:
+        return super().has_permission(request, view) and request.user.can_view_user_activity
+
+
 def RequiresFlag(flag: str):
     """Permission class factory: authenticated AND holds the given feature flag.
 

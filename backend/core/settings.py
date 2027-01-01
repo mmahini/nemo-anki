@@ -207,6 +207,13 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
 CDP_INGEST_URL = os.getenv("CDP_INGEST_URL", "")
 CDP_WRITE_KEY = os.getenv("CDP_WRITE_KEY", "")
 
+# Who may open the user activity dashboard (accounts.user_activity), as
+# comma-separated emails. Being staff or a superuser is not enough. Unset means
+# nobody. Set it in the Render dashboard, not here: this repository is public.
+USER_ACTIVITY_EMAILS = [
+    e.strip().lower() for e in os.getenv("USER_ACTIVITY_EMAILS", "").split(",") if e.strip()
+]
+
 # Watching a reel spends daily AI quota (first view of each reel only; replays
 # are free). At 5, a Basic day (80) buys 16 reels. Env-tunable so pricing can
 # move without a deploy.

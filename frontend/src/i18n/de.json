@@ -1,5 +1,6 @@
 {
   "nav": {
+    "userActivity": "Nutzeraktivität",
     "backHome": "← Start",
     "home": "Start",
     "decks": "Decks",
@@ -704,6 +705,27 @@
     "message": "Ich hätte gern ein höheres KI-Tageslimit. (Heute verbraucht: {{used}} von {{limit}})",
     "banner": "Dein KI-Tageslimit ist für heute aufgebraucht.",
     "bannerCta": "Brauchst du mehr?"
+  },
+  "userActivity": {
+    "title": "Nutzeraktivität",
+    "subtitle": "Wer die App an welchem Tag genutzt hat, die Aktivsten zuerst. Es zählen Wiederholungen, KI-Übungen, Reels und Einstufungstests. Tage in UTC.",
+    "range": "{{n}} Tage",
+    "activeToday": "Heute aktiv",
+    "activeInRange": "Im Zeitraum aktiv",
+    "ofTotal": "von {{total}} Nutzern",
+    "showActive": "Aktive Nutzer",
+    "showAll": "Alle",
+    "user": "Nutzer",
+    "activeDays": "Aktive Tage",
+    "streak": "Serie",
+    "cards": "Karten",
+    "lastActive": "Zuletzt aktiv",
+    "empty": "In diesem Zeitraum war niemand aktiv.",
+    "dayCards": "{{date}}: {{n}} Karten",
+    "dayActive": "{{date}}: aktiv, keine Karten",
+    "dayOff": "{{date}}: nicht aktiv",
+    "more": "Mehr anzeigen",
+    "perDay": "Aktive Nutzer pro Tag"
   },
   "stats": {
     "title": "Statistik",

@@ -2,6 +2,7 @@ import secrets
 import uuid
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 from django.utils import timezone
@@ -137,6 +138,12 @@ class User(AbstractBaseUser, PermissionsMixin):
         if self.is_superuser:
             flags |= ALL_FLAGS
         return sorted(flags)
+
+    @property
+    def can_view_user_activity(self) -> bool:
+        """May open the user activity dashboard: only the accounts named in
+        settings, whatever staff or superuser rights anyone else has."""
+        return self.is_active and self.email.lower() in settings.USER_ACTIVITY_EMAILS
 
     def has_flag(self, flag: str) -> bool:
         return flag in self.effective_flags

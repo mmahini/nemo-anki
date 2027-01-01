@@ -67,13 +67,13 @@ class UserSerializer(serializers.ModelSerializer):
             "id", "email", "display_name", "ui_language", "date_joined",
             "learning_languages", "known_languages",
             "feature_flags", "subscription", "onboarded",
-            "daily_limits_asked", "is_staff", "referral_code",
+            "daily_limits_asked", "is_staff", "can_view_user_activity", "referral_code",
             "study_reminder_time", "study_reminder_timezone", "study_reminder_channel",
             "telegram_connected", "analytics_consent",
         ]
         read_only_fields = [
             "id", "email", "date_joined", "feature_flags", "subscription", "is_staff",
-            "referral_code", "telegram_connected",
+            "can_view_user_activity", "referral_code", "telegram_connected",
         ]
 
     # Unknown codes are dropped rather than rejected: a client sending a stale

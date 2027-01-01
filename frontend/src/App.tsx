@@ -41,6 +41,7 @@ import PodcastFolder from "./pages/PodcastFolder";
 import PodcastSource from "./pages/PodcastSource";
 import Settings from "./pages/Settings";
 import Learn from "./pages/Learn";
+import UserActivity from "./pages/UserActivity";
 import Topic from "./pages/Topic";
 import Privacy from "./pages/Privacy";
 import BackendStatus from "./components/BackendStatus";
@@ -104,6 +105,7 @@ export default function App() {
               <Route path="/app/placement-test" element={<PlacementTest />} />
               <Route path="/app/decks" element={<Decks />} />
               <Route path="/app/stats" element={<Stats />} />
+              <Route path="/app/users" element={<UserActivity />} />
               <Route path="/app/settings" element={<Settings />} />
               <Route path="/app/decks/:deckId" element={<DeckCards />} />
               <Route path="/app/decks/:deckId/add" element={<AddCard />} />

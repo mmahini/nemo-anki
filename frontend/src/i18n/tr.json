@@ -1,5 +1,6 @@
 {
   "nav": {
+    "userActivity": "Kullanıcı etkinliği",
     "backHome": "← Ana sayfa",
     "home": "Ana sayfa",
     "decks": "Desteler",
@@ -692,6 +693,27 @@
     "message": "Günlük yapay zekâ limitimin yükseltilmesini istiyorum. (Bugün kullanılan: {{used}} / {{limit}})",
     "banner": "Bugünkü yapay zekâ hakkının tamamını kullandın.",
     "bannerCta": "Daha fazlası mı lazım?"
+  },
+  "userActivity": {
+    "title": "Kullanıcı etkinliği",
+    "subtitle": "Uygulamayı hangi gün kimler kullandı; en etkin olanlar üstte. Tekrarlar, yapay zekâ alıştırmaları, reels ve seviye testleri sayılır. Günler UTC'ye göredir.",
+    "range": "{{n}} gün",
+    "activeToday": "Bugün etkin",
+    "activeInRange": "Bu dönemde etkin",
+    "ofTotal": "{{total}} kullanıcıdan",
+    "showActive": "Etkin kullanıcılar",
+    "showAll": "Herkes",
+    "user": "Kullanıcı",
+    "activeDays": "Etkin günler",
+    "streak": "Seri",
+    "cards": "Kartlar",
+    "lastActive": "Son etkinlik",
+    "empty": "Bu dönemde kimse etkin değildi.",
+    "dayCards": "{{date}}: {{n}} kart",
+    "dayActive": "{{date}}: etkin, kart yok",
+    "dayOff": "{{date}}: etkin değil",
+    "more": "Daha fazla göster",
+    "perDay": "Günlük etkin kullanıcılar"
   },
   "stats": {
     "title": "Performans",
