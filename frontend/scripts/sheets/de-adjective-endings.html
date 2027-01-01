@@ -7,32 +7,17 @@
 <meta charset="utf-8">
 <title>Adjektivendungen</title>
 <link rel="stylesheet" href="../../public/topics/topic.css">
+<link rel="stylesheet" href="sheet.css">
 <style>
-@font-face { font-family: "IRANSans"; font-weight: 400; src: url("../../public/fonts/iransans/IRANSansWeb.woff2") format("woff2"); }
-@font-face { font-family: "IRANSans"; font-weight: 600 900; src: url("../../public/fonts/iransans/IRANSansWeb_Bold.woff2") format("woff2"); }
-@page { size: A4; margin: 0; }
-:root { --bg: #fff; --ui: "IRANSans", Helvetica, Arial, sans-serif; --de: Helvetica, Arial, sans-serif; }
-* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-html, body { width: 210mm; height: 297mm; margin: 0; }
-body { background: #fff; font-family: var(--ui); font-size: 9pt; line-height: 1.45 !important; }
-.page { width: 210mm; height: 296.5mm; padding: 9mm 11mm 7mm; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; direction: ltr; }
-.t { unicode-bidi: isolate; } .rtl .t { direction: rtl; }
-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--ink); padding-bottom: 2mm; }
-h1 { font-family: var(--de); font-size: 21pt; line-height: 1.1; letter-spacing: -.01em; }
-header .t { font-size: 10pt; font-weight: 700; }
-h2 { font-family: var(--de); font-size: 11pt; display: flex; align-items: baseline; gap: 2.5mm; line-height: 1.3; }
-h2 i { font-style: normal; color: #fff; background: var(--ink); border-radius: 4px; padding: 0 2mm; }
-h2 .t { font-family: var(--ui); font-size: 8.5pt; font-weight: 400; color: var(--muted); }
+body { font-size: 9pt; } h1 { font-size: 21pt; } .page { gap: 0; }
 .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
 .ask > div { border: 1.5px solid var(--line); border-radius: 8px; padding: 2mm 3mm; }
 .rtl .ask { direction: rtl; }
 .ask strong { font-size: 10pt; }
-.blk { display: grid; gap: 1.2mm; }
 .amap { font-size: 9.6pt; } .amap th, .amap td { padding: .85mm 2mm; border-color: #cfd4e2; }
 .amap thead th { font-family: var(--de); font-size: 8.5pt; font-weight: 700; }
 .amap th:first-child { width: 12mm; position: static; }
 .amap td.step-b { border-bottom: 2.5px solid var(--ink); } .amap td.step-r { border-right: 2.5px solid var(--ink); } .amap td.step-l { border-left: 2.5px solid var(--ink); }
-.badge { font-size: 7.5pt; }
 .rest, .sig { white-space: nowrap; }
 .amap .z-e, .zkey.z-e { background: #fde8c8; } .amap .z-en, .zkey.z-en { background: #eef0f5; }
 .same { font-family: var(--de); font-size: 8.8pt; display: flex; gap: 2mm; align-items: baseline; }
@@ -40,7 +25,6 @@ h2 .t { font-family: var(--ui); font-size: 8.5pt; font-weight: 400; color: var(-
 .two { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
 .spec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5mm 4mm; font-family: var(--de); font-size: 9.2pt; }
 .spec b { font-weight: 700; } .spec span.a { color: var(--muted); }
-footer { display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5mm; font-family: var(--de); }
 .key { display: flex; gap: 5mm; flex-wrap: wrap; font-size: 8.5pt; align-items: center; } .rtl .key { direction: rtl; }
 </style>
 </head>

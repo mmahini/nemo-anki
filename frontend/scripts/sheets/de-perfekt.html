@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- One-page A4 sheet for the perfekt topic. Not served: it is printed
+     to PDF + PNG by scripts/make_topic_sheets.py (?ui=fa or ?ui=en). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../public/topics/topic.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<script src="sheet.js"></script>
+<script>
+(function () {
+  var S = SHEET, L = S.L, h = S.h, blk = S.blk, cols = S.cols, box = S.box, table = S.table, list = S.list, fix = S.fix, t = S.t, x = S.x;
+  var M = S.topic("perfekt").T.mean;
+  M.fahren = L("با وسیله رفتن", "drive, go by …");
+  function pv(rows) { return list(rows.split(" | ").map(function (r) { var a = r.split(">"); return [a[0] + " → **" + a[1] + "**", M[a[0]].split(/[،,;(]/)[0].trim()]; })); }
+  S.render("perfekt", "Das Perfekt", L("گذشته‌ای که آلمانی‌ها با آن حرف می‌زنند", "The past tense Germans actually speak"), [
+    blk(h("A", "Der Satz", L("[0:haben / sein] در جایگاه ۲ · [2:اسم مفعول] در آخر", "[0:haben / sein] in position 2 · [2:participle] at the end")), cols("1.25fr 1fr", [
+      table(null, [
+        ["~" + L("جمله‌ی اصلی", "main clause"), "Ich [0:habe] gestern einen Film [2:gesehen]."],
+        ["~" + L("سؤال", "question"), "[0:Hast] du schon [2:gegessen]?"],
+        ["~" + L("جمله‌ی پیرو", "subordinate clause"), "…, weil ich lange [2:gearbeitet] [0:habe]."],
+        ["~" + L("یک قدم عقب‌تر (ماضی بعید)", "one step further back"), "Der Zug [0:war] schon [2:abgefahren]."]
+      ], ["34mm"]),
+      table(["", "ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"], [
+        ["[0:haben]", "habe", "hast", "hat", "haben", "habt", "haben"],
+        ["[0:sein]", "bin", "bist", "ist", "sind", "seid", "sind"]
+      ])
+    ])),
+    blk(h("B", "Das Partizip II", L("[g:ge] نشانه‌ی پرفکت · [e:t / en] پایانه · [P:پیشوند جداشدنی] · [i:پیشوند جدانشدنی]", "[g:ge] Perfekt marker · [e:t / en] ending · [P:separable prefix] · [i:inseparable prefix]")),
+      table(["~" + L("گروه", "family"), "~" + L("فرمول", "pattern"), "~" + L("مثال", "examples")], [
+        ["~**" + L("باقاعده", "regular") + "**", "[g:ge]…[e:t]", "machen → [g:ge]mach[e:t] · kaufen → [g:ge]kauf[e:t] · arbeiten → [g:ge]arbeit[e:et] · warten → [g:ge]wart[e:et]"],
+        ["~**" + L("بی‌قاعده", "irregular") + "**", "[g:ge]…[e:en]", "fahren → [g:ge]fahr[e:en] · lesen → [g:ge]les[e:en] · kommen → [g:ge]komm[e:en] · gehen → [g:ge]gang[e:en]"],
+        ["~**" + L("مخلوط", "mixed") + "**", "[g:ge]…[e:t]", "bringen → [g:ge]brach[e:t] · denken → [g:ge]dach[e:t] · kennen → [g:ge]kann[e:t] · wissen → [g:ge]wuss[e:t]"],
+        ["~**" + L("جداشدنی", "separable") + "**", "[P:auf][g:ge]…", "aufstehen → [P:auf][g:ge]stand[e:en] · einkaufen → [P:ein][g:ge]kauf[e:t] · anrufen → [P:an][g:ge]ruf[e:en]"],
+        ["~**" + L("بدون ‹ge-›: جدانشدنی", "no ‹ge-›: inseparable") + "**", "[i:be] [i:ver] [i:er] …", "bezahlen → [i:be]zahl[e:t] · verstehen → [i:ver]stand[e:en] · vergessen → [i:ver]gess[e:en]"],
+        ["~**" + L("بدون ‹ge-›: ‹-ieren›", "no ‹ge-›: ‹-ieren›") + "**", "…ier[e:t]", "studieren → studier[e:t] · telefonieren → telefonier[e:t] · passieren → passier[e:t]"]
+      ], ["36mm", "24mm"]),
+      t(L("‹ge-› فقط وقتی می‌آید که تکیه روی هجای اول فعل باشد: ‹MA-chen›، ولی ‹stu-DIE-ren› و ‹ver-STEH-en›.", "‹ge-› only appears when the first syllable is stressed: ‹MA-chen›, but ‹stu-DIE-ren› and ‹ver-STEH-en›."))),
+    blk(h("C", "Vokalwechsel", L("الگوی صدا در فعل‌های بی‌قاعده", "the sound patterns of irregular verbs")), table(["ei → ie", "i → u", "e → o", "i / ie → o"], [
+      ["schreiben → geschr[2:ie]ben", "trinken → getr[2:u]nken", "helfen → geh[2:o]lfen", "schwimmen → geschw[2:o]mmen"],
+      ["bleiben → gebl[2:ie]ben", "finden → gef[2:u]nden", "sprechen → gespr[2:o]chen", "fliegen → gefl[2:o]gen"],
+      ["steigen → gest[2:ie]gen", "singen → ges[2:u]ngen", "nehmen → gen[2:o]mmen", "verlieren → verl[2:o]ren"]
+    ])),
+    blk(h("D", "haben oder sein?", L("پیش‌فرض [0:haben] است", "the default is [0:haben]")), cols("1fr 1fr", [
+      box(L("**[0:sein]: چیزی عوض می‌شود و مفعول مستقیم ندارد**\nاز A به B: ‹Ich [0:bin] nach Hause gegangen.›\nتغییر حالت: ‹Ich [0:bin] eingeschlafen.›\nاستثنا: ‹sein, bleiben, begegnen›", "**[0:sein]: something changes, and no direct object**\nfrom A to B: ‹Ich [0:bin] nach Hause gegangen.›\nchange of state: ‹Ich [0:bin] eingeschlafen.›\nexceptions: ‹sein, bleiben, begegnen›")),
+      box(L("**[0:haben]: بقیه، و حتماً در این سه حالت**\nمفعول مستقیم: ‹Ich [0:habe] das Auto in die Garage gefahren.›\nحرکت درجا: ‹Ich [0:habe] getanzt.›\nبا ‹sich›: ‹Ich [0:habe] mich gesetzt.›", "**[0:haben]: everything else, and always with**\na direct object: ‹Ich [0:habe] das Auto in die Garage gefahren.›\nmovement on the spot: ‹Ich [0:habe] getanzt.›\n‹sich›: ‹Ich [0:habe] mich gesetzt.›"))
+    ], true)),
+    blk(h("E", "ist …", L("فعل‌های پرکاربرد با [0:sein]", "the common verbs with [0:sein]")), cols("1fr 1fr 1fr", [
+      pv("gehen>gegangen | kommen>gekommen | fahren>gefahren | fliegen>geflogen | laufen>gelaufen | reisen>gereist | fallen>gefallen | schwimmen>geschwommen"),
+      pv("ankommen>angekommen | abfahren>abgefahren | aufstehen>aufgestanden | einsteigen>eingestiegen | aussteigen>ausgestiegen | umziehen>umgezogen | einschlafen>eingeschlafen | aufwachen>aufgewacht"),
+      pv("werden>geworden | wachsen>gewachsen | sterben>gestorben | passieren>passiert | verschwinden>verschwunden | sein>gewesen | bleiben>geblieben | begegnen>begegnet")
+    ])),
+    box(L("**این‌ها در گفتار هم ‹Präteritum›اند:** ‹war, hatte, konnte, musste, wollte, durfte, sollte, es gab›", "**These stay in the ‹Präteritum› even in speech:** ‹war, hatte, konnte, musste, wollte, durfte, sollte, es gab›"))
+  ]);
+})();
+</script>
+</body>
+</html>
