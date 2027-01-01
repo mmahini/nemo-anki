@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پایانه‌ی صفت: هر گروه اسمی یک پرچم</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+a.topic-link { color: var(--brand); font-weight: 600; }
+.drill .opts { flex-wrap: wrap; gap: 8px; }
+.drill .opts button { min-width: 56px; }
+.drill .fb { min-height: 5.5em; display: grid; gap: 6px; align-content: start; }
+.vlist .why { margin-top: 6px; border-inline-start: 3px solid var(--line); padding-inline-start: 10px; font-size: .94rem; }
+.same { font-family: var(--de); direction: ltr; text-align: left; font-size: .95rem; }
+.sheet { display: grid; gap: 14px; justify-items: center; }
+.sheet img { width: 100%; max-width: 440px; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+.sheet__row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.flags td, .flags th { text-align: center; }
+.steps { margin: 0; padding-inline-start: 1.4em; display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+<main>
+<header class="topic-head">
+<p class="kicker">گرامر آلمانی · صفت‌ها (Adjektivdeklination)</p>
+<h1>پایانه‌ی صفت: هر گروه اسمی یک پرچم</h1>
+<p class="lead">سه جدول بزرگ حفظ می‌کنی، روی هم چهل‌وهشت خانه. یک هفته بعد باز می‌گویی <span class="de">ein gute Kaffee</span> یا <span class="de">der guter Kaffee</span>. جدول‌ها غلط نیستند؛ فقط آن یک سؤالی را که همه‌شان از آن بیرون می‌آیند پنهان می‌کنند: <strong>کلمه‌ی جلوی صفت، جنس و حالت را نشان داده، یا صفت باید نشانش بدهد؟</strong></p>
+</header>
+
+<section>
+<h2>کل ماجرا در یک تصویر</h2>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 206" aria-hidden="true">
+<rect x="6" y="30" width="70" height="32" rx="9" style="fill:color-mix(in srgb, var(--der) 14%, var(--surface));stroke:var(--der);stroke-width:1.6"/><text x="41.0" y="47" style="fill:var(--der);font-size:15px">der</text>
+<rect x="84" y="30" width="96" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="132.0" y="47" style="fill:var(--ink);font-size:15px">gute</text>
+<rect x="188" y="30" width="126" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="251.0" y="47" style="fill:var(--ink);font-size:15px">Kaffee</text>
+<line x1="16" y1="30" x2="16" y2="6" style="stroke:var(--ink);stroke-width:1.8"/><path d="M16 6h24l-5 7 5 7h-24z" style="fill:var(--der)"/><text x="26" y="13.5" style="fill:var(--surface);font-size:11px">r</text>
+<rect x="6" y="96" width="70" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="41.0" y="113" style="fill:var(--ink);font-size:15px">ein</text>
+<rect x="84" y="96" width="96" height="32" rx="9" style="fill:color-mix(in srgb, var(--der) 14%, var(--surface));stroke:var(--der);stroke-width:1.6"/><text x="132.0" y="113" style="fill:var(--der);font-size:15px">guter</text>
+<rect x="188" y="96" width="126" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="251.0" y="113" style="fill:var(--ink);font-size:15px">Kaffee</text>
+<line x1="94" y1="96" x2="94" y2="72" style="stroke:var(--ink);stroke-width:1.8"/><path d="M94 72h24l-5 7 5 7h-24z" style="fill:var(--der)"/><text x="104" y="79.5" style="fill:var(--surface);font-size:11px">r</text>
+<rect x="6" y="162" width="70" height="32" rx="9" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3"/>
+<rect x="84" y="162" width="96" height="32" rx="9" style="fill:color-mix(in srgb, var(--der) 14%, var(--surface));stroke:var(--der);stroke-width:1.6"/><text x="132.0" y="179" style="fill:var(--der);font-size:15px">guter</text>
+<rect x="188" y="162" width="126" height="32" rx="9" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/><text x="251.0" y="179" style="fill:var(--ink);font-size:15px">Kaffee</text>
+<line x1="94" y1="162" x2="94" y2="138" style="stroke:var(--ink);stroke-width:1.8"/><path d="M94 138h24l-5 7 5 7h-24z" style="fill:var(--der)"/><text x="104" y="145.5" style="fill:var(--surface);font-size:11px">r</text>
+</svg>
+<figcaption>هر گروه اسمی <strong>یک پرچم</strong> لازم دارد: پایانه‌ای که جنس و حالت را نشان بدهد. این‌جا پرچم همان <strong>r</strong> در <span class="de">der</span> است. اگر حرف تعریف پرچم را گرفته باشد، صفت استراحت می‌کند. اگر دستِ حرف تعریف خالی باشد (<span class="de">ein</span>) یا اصلاً حرف تعریفی نباشد، صفت پرچم را برمی‌دارد.</figcaption>
+</figure>
+<p>در این صفحه، خانه‌ی پررنگ <span class="de"><span class="sig m">er</span></span> یعنی پرچم، به رنگ جنسِ اسم: <span class="gM">آبی برای der</span>، <span class="gN">سبز برای das</span>، <span class="gF">قرمز برای die</span> و <span class="gP">زرد برای جمع</span>. نقطه‌چینِ <span class="de"><span class="rest">e</span></span> یعنی پایانه‌ی در حال استراحت.</p>
+</section>
+
+<section>
+<h2>۱. اول: صفت اصلاً پایانه می‌خواهد؟</h2>
+<p>فقط وقتی <strong>جلوی اسم خودش</strong> بیاید. بعد از <span class="de">sein, werden, bleiben</span> صفت لخت می‌ماند.</p>
+<div class="pair"><div>Der Kaffee ist gut. <span class="muted tr">قهوه خوب است.</span></div><div>D<span class="sig m">er</span> gut<span class="rest">e</span> Kaffee ist teuer. <span class="muted tr">قهوه‌ی خوب گران است.</span></div></div>
+</section>
+
+<section>
+<h2>۲. پرچم‌ها را از قبل بلدی</h2>
+<p>پرچم‌ها همان پایانه‌های <span class="de">der, die, das</span> هستند. اگر بگویی <span class="de">der, den, dem, des</span>، ستون اول را گفته‌ای.</p>
+<div class="scroll"><table class="amap flags"><thead><tr><th></th><th class="gM">der</th><th class="gN">das</th><th class="gF">die</th><th class="gP">جمع</th></tr></thead><tbody><tr><th><span class="badge N">Nom</span></th><td style="text-align:center"><span class="sig m">er</span></td><td style="text-align:center"><span class="sig n">es</span></td><td style="text-align:center"><span class="sig f">e</span></td><td style="text-align:center"><span class="sig p">e</span></td></tr><tr><th><span class="badge A">Akk</span></th><td style="text-align:center"><span class="sig m">en</span></td><td style="text-align:center"><span class="sig n">es</span></td><td style="text-align:center"><span class="sig f">e</span></td><td style="text-align:center"><span class="sig p">e</span></td></tr><tr><th><span class="badge D">Dat</span></th><td style="text-align:center"><span class="sig m">em</span></td><td style="text-align:center"><span class="sig n">em</span></td><td style="text-align:center"><span class="sig f">er</span></td><td style="text-align:center"><span class="sig p">en</span></td></tr><tr><th><span class="badge G">Gen</span></th><td style="text-align:center"><span class="sig m">es</span></td><td style="text-align:center"><span class="sig n">es</span></td><td style="text-align:center"><span class="sig f">er</span></td><td style="text-align:center"><span class="sig p">er</span></td></tr></tbody></table></div>
+<p class="muted">نمی‌دانی کدام حالت لازم است؟ آن سؤال جداست و جوابش در <a class="topic-link" href="/app/learn/de/cases" target="_top">درس حالت‌ها</a> است. برای جنس اسم هم <a class="topic-link" href="/app/learn/de/gender" target="_top">درس der، die، das</a> را ببین.</p>
+</section>
+
+<section>
+<h2>۳. دو سؤال، همه‌ی پایانه‌ها</h2>
+<div class="card">
+<h3>سؤال اول: پرچم بالا رفته؟</h3>
+<p><strong>نه</strong>، چون حرف تعریف نداریم یا فقط <span class="de">ein, kein, mein</span> لخت داریم. پس صفت پرچم را برمی‌دارد:</p>
+<div class="pair"><div>gut<span class="sig m">er</span> Kaffee <span class="muted tr">قهوه‌ی خوب</span></div><div>ein gut<span class="sig n">es</span> Brot <span class="muted tr">یک نان خوب</span></div><div>mit gut<span class="sig f">er</span> Suppe <span class="muted tr">با سوپ خوب</span></div></div>
+<p><strong>بله</strong>. پس صفت استراحت می‌کند و می‌رویم سراغ سؤال دوم.</p>
+</div>
+<div class="card">
+<h3>سؤال دوم: حرف تعریف همان شکلِ فرهنگ لغت است؟</h3>
+<p>شکل فرهنگ لغت یعنی همانی که با اسم یاد می‌گیری: <span class="de">der, das, die, eine</span>، در حالت مفرد. آن‌وقت پایانه <strong class="de">-e</strong> است:</p>
+<div class="pair"><div>d<span class="sig m">er</span> gut<span class="rest">e</span> Kaffee <span class="muted tr">آن قهوه‌ی خوب</span></div><div>ein<span class="sig f">e</span> gut<span class="rest">e</span> Suppe <span class="muted tr">یک سوپ خوب</span></div></div>
+<p>اگر حرف تعریف <strong>عوض شده</strong> (<span class="de">den, dem, des</span> یا <span class="de">der</span> برای مؤنث)، یا اسم <strong>جمع</strong> است، پایانه <strong class="de">-en</strong> است:</p>
+<div class="pair"><div>für d<span class="sig m">en</span> gut<span class="rest">en</span> Kaffee <span class="muted tr">برای آن قهوه‌ی خوب</span></div><div>mit d<span class="sig f">er</span> gut<span class="rest">en</span> Suppe <span class="muted tr">با آن سوپ خوب</span></div><div>d<span class="sig p">ie</span> gut<span class="rest">en</span> Freunde <span class="muted tr">آن دوست‌های خوب</span></div></div>
+</div>
+<div class="note"><p><strong>در یک خط:</strong> پرچم نیست؟ صفت برش می‌دارد. پرچم هست؟ بعد از شکلِ فرهنگ لغت <strong class="de">-e</strong>، همه‌جای دیگر <strong class="de">-en</strong>.</p></div>
+</section>
+
+<section>
+<h2>۴. آزمایشگاه پایانه</h2>
+<p>کلمه‌ی جلو، اسم و حالت را انتخاب کن. قبل از خواندن دلیل‌ها، خودت به آن دو سؤال جواب بده.</p>
+<div class="card drill">
+<div class="seg" id="labType"></div>
+<div class="seg" id="labNoun"></div>
+<div class="seg" id="labCase"></div>
+<div id="labOut"></div>
+</div>
+</section>
+
+<section>
+<h2>۵. نقشه‌ی کامل: بعد از der، بعد از ein، بدون حرف تعریف</h2>
+<p>این‌ها همان جدول‌های کلاسیک‌اند، ولی صفت همه‌جا یکی است تا فقط پایانه عوض شود. به <strong>شکل‌ها</strong> نگاه کن: <span class="zkey z-e"></span> گوشه‌ی کوچک <span class="de">-e</span> است، <span class="zkey z-en"></span> منطقه‌ی بزرگ <span class="de">-en</span>، و در خانه‌های سفید پرچم دست صفت است.</p>
+<div class="card">
+<h3>الف. بعد از <span class="de">der, die, das</span></h3>
+<p>پرچم همیشه دست حرف تعریف است، پس صفت فقط استراحت می‌کند. پنج خانه <span class="de">-e</span> دارند و بقیه <span class="de">-en</span>.</p>
+<div class="scroll" data-map="def"></div>
+<p class="muted">همین‌طور بعد از:</p><p class="same">dieser, jeder, jener, mancher, welcher? · Plural: diese, jene, welche?, alle, beide, solche</p>
+</div>
+<div class="card">
+<h3>ب. بعد از <span class="de">ein, eine</span></h3>
+<p>تقریباً همان نقشه است. فقط <strong>سه خانه</strong> فرق دارند، درست همان‌جا که <span class="de">ein</span> پایانه ندارد. <span class="de">ein</span> جمع ندارد، برای همین ستون جمع با <span class="de">meine</span> آمده.</p>
+<div class="scroll" data-map="ein"></div>
+<p class="muted">همین‌طور بعد از:</p><p class="same">kein, mein, dein, sein, ihr, unser, euer, irgendein · Plural: keine, meine, deine …</p>
+</div>
+<div class="card">
+<h3>پ. بدون حرف تعریف</h3>
+<p>کس دیگری نیست که پرچم را بگیرد، پس صفت درست مثل <span class="de">der, die, das</span> تمام می‌شود. دو استثنا در گنیتیو است: <span class="de">guten Kaffees, guten Brotes</span>. آن‌جا <strong class="de">-s</strong> خودِ اسم پرچم است.</p>
+<div class="scroll" data-map="none"></div>
+<p class="muted">همین‌طور بعد از (جمع):</p><p class="same">viele, wenige, einige, mehrere, zwei, drei, zehn …</p>
+</div>
+</section>
+
+<section>
+<h2>۶. همه‌چیز در یک صفحه، برای چاپ</h2>
+<p>همه‌ی جدول‌ها، دو سؤال و شکل‌های خاص، رنگی و در یک صفحه‌ی A4. چاپش کن و بزن بالای میزت.</p>
+<div class="card sheet">
+<a href="/topics/de/adjective-endings-sheet.fa.pdf" target="_blank" rel="noopener"><img src="/topics/de/adjective-endings-sheet.fa.png" width="1000" height="1414" loading="lazy" alt="جدول رنگی یک‌صفحه‌ای پایانه‌ی صفت‌های آلمانی: بعد از der، بعد از ein و بدون حرف تعریف، مفرد و جمع"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/adjective-endings-sheet.fa.pdf" target="_blank" rel="noopener">باز کردن و چاپ (PDF)</a>
+<a class="pub-btn" href="/topics/de/adjective-endings-sheet.fa.pdf" download="Adjektivendungen-fa.pdf">دانلود</a></div>
+</div>
+</section>
+
+<section>
+<h2>۷. همان اسم، پرچم در جای دیگر</h2>
+<p>در هر جفت، جنس و حالت یکی است. فقط کلمه‌ی جلو عوض می‌شود و پایانه دنبالش می‌رود.</p>
+<div class="pair"><div>D<span class="sig n">as</span> neu<span class="rest">e</span> Auto ist rot. <span class="muted tr">ماشین جدید قرمز است.</span></div><div>Mein neu<span class="sig n">es</span> Auto ist rot. <span class="muted tr">ماشین جدید من قرمز است.</span></div></div>
+<p><span class="de">das</span> حرف <strong>s</strong> را نشان می‌دهد؛ <span class="de">mein</span> چیزی نشان نمی‌دهد، پس صفت نشان می‌دهد.</p>
+<div class="pair"><div>mit d<span class="sig n">em</span> kalt<span class="rest">en</span> Wasser <span class="muted tr">با آن آب سرد</span></div><div>mit kalt<span class="sig n">em</span> Wasser <span class="muted tr">با آب سرد</span></div></div>
+<p>حرف تعریف را بردار؛ <strong>m</strong> آن می‌پرد روی صفت.</p>
+<div class="pair"><div>All<span class="sig p">e</span> alt<span class="rest">en</span> Freunde kommen. <span class="muted tr">همه‌ی دوست‌های قدیمی می‌آیند.</span></div><div>Viel<span class="sig p">e</span> alt<span class="sig p">e</span> Freunde kommen. <span class="muted tr">خیلی از دوست‌های قدیمی می‌آیند.</span></div></div>
+<p><span class="de">alle</span> مثل حرف تعریف رفتار می‌کند. <span class="de">viele</span> مثل یک صفتِ دیگر است، پس هر دو کلمه یک پایانه می‌گیرند.</p>
+</section>
+
+<section>
+<h2>۸. دو صفت یا بیشتر</h2>
+<p>کنار هم می‌ایستند و همه یک کار می‌کنند. یک پایانه را پیدا کن و تکرارش کن. فارسی هم همین کار را با کسره می‌کند: «قهوه‌یِ خوبِ قوی».</p>
+<div class="pair"><div>ein gut<span class="sig m">er</span>, stark<span class="sig m">er</span> Kaffee <span class="muted tr">یک قهوه‌ی خوب و قوی</span></div><div>d<span class="sig m">er</span> gut<span class="rest">e</span>, stark<span class="rest">e</span> Kaffee <span class="muted tr">آن قهوه‌ی خوب و قوی</span></div></div>
+<p>کلمه‌هایی مثل <span class="de">sehr, ganz, wirklich</span> صفت را توصیف می‌کنند، نه اسم را؛ پس هیچ‌وقت پایانه نمی‌گیرند: <span class="de">ein sehr gut<span class="sig m">er</span> Kaffee</span>.</p>
+</section>
+
+<section>
+<h2>۹. شکل‌های خاص: ریشه عوض می‌شود، پایانه نه</h2>
+<div class="scroll"><table>
+<thead><tr><th>صفت</th><th>جلوی اسم</th><th>چرا</th></tr></thead>
+<tbody>
+<tr><td class="de">dunkel, flexibel</td><td><span class="de">ein dunkl<span class="sig m">er</span> Raum</span><br><span class="muted tr">یک اتاق تاریک</span></td><td>صفت‌های <span class="de">-el</span> حرف e را می‌اندازند، چون گفتن دو e ضعیف پشت هم سخت است.</td></tr>
+<tr><td class="de">teuer, sauer</td><td><span class="de">ein<span class="sig f">e</span> teur<span class="rest">e</span> Uhr</span><br><span class="muted tr">یک ساعت گران</span></td><td>بعد از <span class="de">eu</span> و <span class="de">au</span> هم e در <span class="de">-er</span> می‌افتد. بقیه‌ی صفت‌های <span class="de">-er</span> معمولاً نگهش می‌دارند: <span class="de">ein bitter<span class="sig m">er</span> Tee</span>.</td></tr>
+<tr><td class="de">hoch</td><td><span class="de">ein hoh<span class="sig m">er</span> Berg</span><br><span class="muted tr">یک کوه بلند</span></td><td>حرف <strong>c</strong> می‌افتد و h بین دو مصوت خوانده نمی‌شود.</td></tr>
+<tr><td class="de">rosa, lila</td><td><span class="de">ein rosa Kleid</span><br><span class="muted tr">یک پیراهن صورتی</span></td><td>آخرشان مصوت کامل است و هیچ پایانه‌ای نمی‌گیرند.</td></tr>
+<tr><td class="de">Berliner, Wiener</td><td><span class="de">d<span class="sig f">ie</span> Berliner Mauer</span><br><span class="muted tr">دیوار برلین</span></td><td>اسم شهر با <span class="de">-er</span> ثابت است و با حرف بزرگ می‌ماند.</td></tr>
+<tr><td class="de">deutsch → Deutscher</td><td><span class="de">ein Deutsch<span class="sig m">er</span>, d<span class="sig m">er</span> Deutsch<span class="rest">e</span></span><br><span class="muted tr">یک آلمانی، آن آلمانی (مرد)</span></td><td>صفتی که اسم شده با حرف بزرگ نوشته می‌شود، ولی همان دو سؤال را جواب می‌دهد.</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>۱۰. تله‌های فارسی‌زبان‌ها</h2>
+<div class="card">
+<h3>صفت فارسی هیچ‌وقت عوض نمی‌شود</h3>
+<p>«خوب» همیشه «خوب» است: قهوه‌ی خوب، دوست‌های خوب. برای همین پایانه راحت از یادمان می‌رود، مخصوصاً وقتی حرف تعریف نیست و آلمانی بیشتر از همیشه لازمش دارد.</p>
+<p class="no">Ich trinke gern kalt Wasser.</p><p class="ok">Ich trinke gern kalt<span class="sig n">es</span> Wasser.</p>
+<p class="muted">آب سرد دوست دارم.</p>
+</div>
+<div class="card">
+<h3>جای صفت برعکس است</h3>
+<p>در فارسی اول اسم می‌آید، بعد صفت. در آلمانی صفت بین حرف تعریف و اسم می‌نشیند؛ پس وقتی به صفت می‌رسی، باید جنس اسمی را که هنوز نگفته‌ای بدانی. اسم را همیشه با حرف تعریفش یاد بگیر.</p>
+<p class="no">das Auto neue</p><p class="ok">d<span class="sig n">as</span> neu<span class="rest">e</span> Auto</p>
+<p class="muted">ماشینِ جدید</p>
+</div>
+<div class="card">
+<h3>پایانه بعد از «است»</h3>
+<p>بعد از اینکه پایانه‌ها را یاد گرفتی، وسوسه می‌شوی همه‌جا بگذاری‌شان. در «قهوه خوب است» صفت جلوی اسم نیست، پس پایانه ندارد.</p>
+<p class="no">Der Kaffee ist guter.</p><p class="ok">Der Kaffee ist gut.</p>
+<p class="muted">قهوه خوب است.</p>
+</div>
+<div class="card">
+<h3>دو بار پرچم</h3>
+<p>بعد از <span class="de">der</span> پرچم بالاست؛ دوباره لازم نیست.</p>
+<p class="no">der guter Film</p><p class="ok">d<span class="sig m">er</span> gut<span class="rest">e</span> Film</p>
+<p class="muted">آن فیلم خوب</p>
+</div>
+<div class="card">
+<h3><span class="de">-er</span> در unser و euer پرچم نیست</h3>
+<p>جزو خود کلمه است، مثل «ر» در «مادر». <span class="de">unser</span> دقیقاً مثل <span class="de">mein</span> رفتار می‌کند.</p>
+<p class="no">unser neue Nachbar</p><p class="ok">unser neu<span class="sig m">er</span> Nachbar</p>
+<p class="muted">همسایه‌ی جدید ما</p>
+</div>
+<div class="card">
+<h3>«بهتر» هم پایانه می‌خواهد</h3>
+<p>اول <span class="de">besser</span> را بساز (همان «‌تر» فارسی)، بعد پایانه‌ی معمولی را اضافه کن: <span class="de">ein besser<span class="sig m">er</span> Plan</span>، <span class="de">d<span class="sig m">er</span> besser<span class="rest">e</span> Plan</span>. <span class="muted">یک برنامه‌ی بهتر، آن برنامه‌ی بهتر</span></p>
+</div>
+</section>
+
+<section>
+<h2>۱۱. مدل کجا تمام می‌شود</h2>
+<ul class="ppwhy">
+<li>«یک پرچم» یعنی <strong>دست‌کم یکی</strong>. بعد از <span class="de">viele</span> یا بین چند صفت، تکرارش را می‌بینی.</li>
+<li>گنیتیوِ بدون حرف تعریف (<span class="de">trotz schlechten Wetters</span>) بیشتر نوشتاری است. در حرف زدن به‌ندرت لازمت می‌شود.</li>
+<li><span class="de">manche, solche, beide</span> و <span class="de">irgendwelche</span> در جمع ثابت نیستند: هم <span class="de">manche alten Häuser</span> می‌بینی، هم <span class="de">manche alte Häuser</span>. نگران هیچ‌کدام نباش.</li>
+<li>اینکه چرا استراحت یک‌جا <span class="de">-e</span> است و یک‌جا <span class="de">-en</span>، دلیلش تاریخ زبان است، نه منطق. «شکلِ فرهنگ لغت» یک قلاب حافظه است که در همه‌ی خانه‌ها جواب می‌دهد.</li>
+<li>در حرف زدنِ سریع، <span class="de">-en</span> و <span class="de">-em</span> تقریباً یک‌جور شنیده می‌شوند. حرفت را می‌فهمند؛ تفاوتشان بیشتر در نوشتن مهم است.</li>
+</ul>
+<p>چیزی که بهتر است یک‌جا حفظ کنی: عبارت‌های کوتاه و پرکاربرد، مثل <span class="de">guten Morgen</span> (صبح‌به‌خیر)، <span class="de">mit freundlichen Grüßen</span> (با احترام) و <span class="de">zum ersten Mal</span> (برای اولین بار). الگو را در گوشت نگه می‌دارند.</p>
+</section>
+
+<section>
+<h2>۱۲. کدام کلمه‌ها پرچم را می‌گیرند؟</h2>
+<p>پایانه به کلمه‌ی جلو بستگی دارد. پرکاربردها این‌جا هستند، هرکدام با دلیلش.</p>
+<input class="vsearch" id="vsearch" type="search" placeholder="جست‌وجو: viele، unser، همه …" aria-label="جست‌وجوی کلمه‌ها">
+<div class="seg" id="vfilter"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</section>
+
+<section>
+<h2>۱۳. تمرین: کدام پایانه؟</h2>
+<p>سراغ جدول نرو. بپرس: پرچم بالا رفته؟ اگر بله، حرف تعریف همان شکلِ فرهنگ لغت است؟</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>۱۴. خودت را بسنج</h2>
+<div id="quiz" style="display:grid;gap:10px"></div>
+</section>
+
+<section>
+<div class="note"><p><strong>کل نقشه:</strong> <a class="topic-link" href="/app/learn/de/gender" target="_top">جنس</a> و <a class="topic-link" href="/app/learn/de/cases" target="_top">حالت</a> تعیین می‌کنند پرچم چه شکلی است. این درس می‌گوید پرچم دست کیست: اگر بشود حرف تعریف، وگرنه صفت.</p></div>
+</section>
+</main>
+<script>
+window.TOPIC = {
+ "np": {
+  "def": {
+   "m": "آن قهوه‌ی خوب",
+   "n": "آن نان خوب",
+   "f": "آن سوپ خوب",
+   "p": "آن دوست‌های خوب"
+  },
+  "dies": {
+   "m": "این قهوه‌ی خوب",
+   "n": "این نان خوب",
+   "f": "این سوپ خوب",
+   "p": "این دوست‌های خوب"
+  },
+  "ein": {
+   "m": "یک قهوه‌ی خوب",
+   "n": "یک نان خوب",
+   "f": "یک سوپ خوب",
+   "p": "دوست‌های خوب"
+  },
+  "unser": {
+   "m": "قهوه‌ی خوب ما",
+   "n": "نان خوب ما",
+   "f": "سوپ خوب ما",
+   "p": "دوست‌های خوب ما"
+  },
+  "none": {
+   "m": "قهوه‌ی خوب",
+   "n": "نان خوب",
+   "f": "سوپ خوب",
+   "p": "دوست‌های خوب"
+  }
+ },
+ "frameTr": {
+  "N": "{x} این‌جاست.",
+  "Np": "{x} این‌جا هستند.",
+  "A": "برای {x}",
+  "D": "با {x}",
+  "G": "به‌خاطر {x}"
+ },
+ "step": {
+  "art": "پرچم بالا رفته؟ بله، دست {w} است. صفت استراحت می‌کند.",
+  "naked": "پرچم بالا رفته؟ نه، {w} این‌جا پایانه‌ای از خودش ندارد.",
+  "none": "پرچم بالا رفته؟ نه، اصلاً حرف تعریفی نیست.",
+  "restE": "{w} همان شکلِ فرهنگ لغت و مفرد است، پس پایانه‌ی استراحت <span class=\"de\">-e</span> است.",
+  "restEn": "{w} دیگر شکلِ فرهنگ لغت نیست، پس پایانه‌ی استراحت <span class=\"de\">-en</span> است.",
+  "restPl": "اسم جمع است، پس پایانه‌ی استراحت <span class=\"de\">-en</span> است.",
+  "flag": "پس صفت آن را برمی‌دارد: {e}.",
+  "gen": "حرف تعریف نیست، ولی خود اسم <span class=\"de\">-s</span> گنیتیو را نشان می‌دهد. پرچم همان است، پس صفت با <span class=\"de\">-en</span> استراحت می‌کند.",
+  "einPl": "<span class=\"de\">ein</span> جمع ندارد. در جمع فقط حذفش کن."
+ },
+ "types": {
+  "all": "همه",
+  "der": "مثل der",
+  "ein": "مثل ein",
+  "zero": "مثل بدون حرف تعریف"
+ },
+ "wmean": {
+  "der": "حرف تعریف معین",
+  "dieser": "این",
+  "jeder": "هر",
+  "jener": "آن (رسمی)",
+  "welcher": "کدام؟",
+  "mancher": "بعضی، بسا",
+  "solche": "چنین، این‌جور",
+  "alle": "همه‌ی",
+  "alles": "همه‌چیز",
+  "beide": "هر دو",
+  "im": "در، کنار، به، از + حرف تعریف",
+  "zur": "به (برای مؤنث)",
+  "ein": "یک (مذکر و خنثی)",
+  "eine": "یک (مؤنث)",
+  "kein": "هیچ، نفیِ اسم",
+  "keine-pl": "هیچ (جمع)",
+  "mein": "مالِ من",
+  "meine-pl": "مالِ من (جمع)",
+  "dein": "مالِ تو",
+  "sein": "مالِ او (مذکر)",
+  "ihr": "مالِ او (مؤنث)، آن‌ها، شما",
+  "unser": "مالِ ما",
+  "euer": "مالِ شما (خودمانی)",
+  "irgendein": "یک … ی، هر کدام",
+  "so-ein": "چنین، چه … ی!",
+  "none": "بدون کلمه‌ی جلو",
+  "zwei": "عددها",
+  "viele": "خیلی‌ها، تعداد زیادی",
+  "wenige": "تعداد کمی",
+  "einige": "چند، تعدادی",
+  "mehrere": "چندین",
+  "ein-paar": "چند تا",
+  "viel": "زیاد، کم",
+  "mehr": "بیشتر",
+  "etwas": "چیزی، هیچ‌چیز",
+  "annas": "مالِ آنا، مالِ تام …",
+  "dessen": "که … ـَش"
+ },
+ "wtr": {
+  "der": "آن کافه‌ی کوچک جدید است.",
+  "dieser": "این درخت پیر مریض است.",
+  "jeder": "هر کلمه‌ی جدیدی را می‌نویسم.",
+  "jener": "آن شب سرد در خانه ماند.",
+  "welcher": "کدام ژاکت قرمز مال توست؟",
+  "mancher": "بسا نقشه‌ی خوب که شکست می‌خورد.",
+  "solche": "این‌جور اشتباه‌های کوچک را همه می‌کنند.",
+  "alle": "همه‌ی دانش‌آموزهای جدید یک کتاب می‌گیرند.",
+  "alles": "بهترین‌ها را برایت آرزو می‌کنم.",
+  "beide": "هر دو بچه‌ی کوچک خواب‌اند.",
+  "im": "در آن کافه‌ی کوچک هم را می‌بینیم.",
+  "zur": "می‌روم پیش خانم‌دکتر جدید.",
+  "ein": "دنبال یک اتاق آرام می‌گردیم.",
+  "eine": "یک سؤال کوتاه دارم.",
+  "kein": "این برنامه‌ی خوبی نیست.",
+  "keine-pl": "دیگر جای خالی نداریم.",
+  "mein": "برادر کوچکم آلمانی یاد می‌گیرد.",
+  "meine-pl": "دوست‌های قدیمی‌ام در برلین زندگی می‌کنند.",
+  "dein": "این دوچرخه‌ی جدید توست؟",
+  "sein": "کامپیوتر قدیمی‌اش خراب است.",
+  "ihr": "پیراهن جدیدش آبی است.",
+  "unser": "همسایه‌ی جدیدمان مهربان است.",
+  "euer": "سگ بزرگتان مهربان است.",
+  "irgendein": "کتاب خوبی داری؟",
+  "so-ein": "چه روز قشنگی!",
+  "none": "قهوه‌ی سیاه دوست دارم.",
+  "zwei": "او دو بچه‌ی کوچک دارد.",
+  "viele": "جوان‌های زیادی به برلین می‌روند.",
+  "wenige": "فقط چند خانه‌ی قدیمی هنوز سرپاست.",
+  "einige": "چند ایده‌ی خوب دارم.",
+  "mehrere": "چندین دلیل خوب هست.",
+  "ein-paar": "چند تا همسایه‌ی مهربان داریم.",
+  "viel": "خیلی آب سرد می‌خورم.",
+  "mehr": "هوای تازه‌ی بیشتری لازم داریم.",
+  "etwas": "خبر جدیدی هست؟",
+  "annas": "کار جدید آنا خسته‌کننده است.",
+  "dessen": "این تام است، که ماشین جدیدش قرمز است."
+ },
+ "wwhy": {
+  "der": "<span class=\"de\">das</span> حرف s را نشان می‌دهد، پس صفت استراحت می‌کند. شکلِ فرهنگ لغت: <span class=\"de\">-e</span>.",
+  "dieser": "<span class=\"de\">dieser</span> همان پایانه‌ی <span class=\"de\">der</span> را دارد: پرچم بالاست. شکلِ فرهنگ لغت: <span class=\"de\">-e</span>.",
+  "jeder": "<span class=\"de\">jedes</span> مثل <span class=\"de\">das</span> تمام می‌شود: پرچم بالاست و شکل عوض نشده، پس <span class=\"de\">-e</span>.",
+  "jener": "<span class=\"de\">jenem</span> حرف m از <span class=\"de\">dem</span> را دارد. شکل عوض شده، پس <span class=\"de\">-en</span>.",
+  "welcher": "<span class=\"de\">welche</span> مثل <span class=\"de\">die</span> تمام می‌شود: پرچم بالاست، مؤنث و عوض‌نشده، پس <span class=\"de\">-e</span>.",
+  "mancher": "<span class=\"de\">mancher</span> مثل <span class=\"de\">der</span> تمام می‌شود، پس <span class=\"de\">-e</span>. در جمع کاربردش ثابت نیست.",
+  "solche": "<span class=\"de\">solche</span> معمولاً مثل حرف تعریف رفتار می‌کند. جمع است، پس <span class=\"de\">-en</span>.",
+  "alle": "<span class=\"de\">alle</span> مثل <span class=\"de\">die</span> جمع است: بعدش همیشه <span class=\"de\">-en</span>.",
+  "alles": "<span class=\"de\">alles</span> حرف s را دارد. صفت این‌جا اسم شده، ولی باز با <span class=\"de\">-e</span> استراحت می‌کند.",
+  "beide": "<span class=\"de\">beide</span> مثل <span class=\"de\">die</span> جمع رفتار می‌کند، پس <span class=\"de\">-en</span>.",
+  "im": "<span class=\"de\">im = in dem</span>. حرف تعریف قایم شده، ولی m آن پیداست. شکل عوض شده، پس <span class=\"de\">-en</span>.",
+  "zur": "<span class=\"de\">zur = zu der</span>. حرف r پرچم داتیو است. از <span class=\"de\">die</span> عوض شده، پس <span class=\"de\">-en</span>.",
+  "ein": "<span class=\"de\">ein</span> لخت است. صفت باید s از <span class=\"de\">das</span> را نشان بدهد.",
+  "eine": "<span class=\"de\">eine</span> خودش مثل <span class=\"de\">die</span> تمام می‌شود: پرچم بالاست، شکلِ فرهنگ لغت، پس <span class=\"de\">-e</span>.",
+  "kein": "<span class=\"de\">kein</span> همان <span class=\"de\">ein</span> با یک k است: لخت، پس صفت r را نشان می‌دهد.",
+  "keine-pl": "<span class=\"de\">keine</span> پرچم جمع را دارد. جمع همیشه <span class=\"de\">-en</span> می‌دهد.",
+  "mein": "<span class=\"de\">mein</span> در نومیناتیوِ مذکر لخت است، پس صفت r را نشان می‌دهد.",
+  "meine-pl": "<span class=\"de\">meine</span> پرچم را دارد. جمع است، پس <span class=\"de\">-en</span>.",
+  "dein": "<span class=\"de\">dein</span> لخت است، پس صفت s از <span class=\"de\">das</span> را نشان می‌دهد.",
+  "sein": "<span class=\"de\">sein</span> لخت است، پس صفت r از <span class=\"de\">der</span> را نشان می‌دهد.",
+  "ihr": "<span class=\"de\">ihr</span> با r تمام می‌شود، ولی این r جزو خود کلمه است. لخت حساب می‌شود.",
+  "unser": "<span class=\"de\">-er</span> جزو خود <span class=\"de\">unser</span> است، نه پرچم. مثل <span class=\"de\">mein</span> لخت حساب می‌شود.",
+  "euer": "<span class=\"de\">-er</span> جزو خود <span class=\"de\">euer</span> است، نه پرچم. صفت r را نشان می‌دهد.",
+  "irgendein": "همان <span class=\"de\">ein</span> است با شروع بلندتر: لخت، پس صفت s را نشان می‌دهد.",
+  "so-ein": "فقط <span class=\"de\">ein</span> مهم است و آن هم لخت است. صفت r را نشان می‌دهد.",
+  "none": "جلوی صفت چیزی نیست، پس صفت n از <span class=\"de\">den</span> را می‌گیرد.",
+  "zwei": "عددها پایانه ندارند، پس صفت پرچم جمع را برمی‌دارد.",
+  "viele": "<span class=\"de\">viele</span> خودش مثل صفت رفتار می‌کند. هر دو کلمه یک پایانه می‌گیرند.",
+  "wenige": "مثل <span class=\"de\">viele</span>: صفتِ مقدار است و هر دو یک پایانه می‌گیرند.",
+  "einige": "مثل <span class=\"de\">viele</span>: هر دو کلمه یک پایانه می‌گیرند.",
+  "mehrere": "مثل <span class=\"de\">viele</span>: هر دو کلمه یک پایانه می‌گیرند.",
+  "ein-paar": "<span class=\"de\">ein paar</span> هیچ‌وقت عوض نمی‌شود، پس نمی‌تواند پرچم جمع را بگیرد.",
+  "viel": "<span class=\"de\">viel</span> بدون پایانه چیزی نشان نمی‌دهد. صفت s را می‌گیرد.",
+  "mehr": "<span class=\"de\">mehr</span> هیچ‌وقت عوض نمی‌شود، پس صفت e از <span class=\"de\">die</span> را می‌گیرد.",
+  "etwas": "این‌ها عوض نمی‌شوند. صفت اسمِ خنثی می‌شود و s از <span class=\"de\">das</span> را نشان می‌دهد.",
+  "annas": "اسم آدم چیزی درباره‌ی جنس <span class=\"de\">Job</span> نمی‌گوید، پس صفت r را نشان می‌دهد.",
+  "dessen": "<span class=\"de\">dessen</span> به تام برمی‌گردد، نه به <span class=\"de\">Auto</span>. صفت s را نشان می‌دهد."
+ },
+ "drillTr": [
+  "این فیلم خوبی است.",
+  "همسایه‌ی جدید مهربان است.",
+  "یک موبایل جدید می‌خرم.",
+  "آب سرد دوست دارم.",
+  "دنبال یک دکتر خوب می‌گردم.",
+  "در یک شهر کوچک زندگی می‌کنیم.",
+  "با نان تازه خوشمزه‌تر است.",
+  "آن خانه‌های قدیمی قشنگ‌اند.",
+  "این‌جا خانه‌های قدیمی زیادی هست.",
+  "معلم جدیدمان اهل وین است.",
+  "این خواهر کوچکم است.",
+  "با وجود هوای بد بیرون می‌رویم.",
+  "منظورت کدام پیراهن قرمز است؟",
+  "امروز ایده‌ی خوبی ندارم."
+ ],
+ "drillWhy": [
+  "<span class=\"de\">ein</span> لخت است، پس صفت r از <span class=\"de\">der Film</span> را برمی‌دارد.",
+  "پرچم دست <span class=\"de\">der</span> است و شکلِ فرهنگ لغت است: <span class=\"de\">-e</span>.",
+  "<span class=\"de\">ein</span> لخت است، پس صفت s از <span class=\"de\">das Handy</span> را نشان می‌دهد.",
+  "حرف تعریف نیست. صفت s از <span class=\"de\">das Wasser</span> را می‌گیرد.",
+  "<span class=\"de\">einen</span> حرف n را دارد. شکل عوض شده، پس <span class=\"de\">-en</span>.",
+  "<span class=\"de\">einer</span> حرف r داتیو را دارد. از <span class=\"de\">eine</span> عوض شده، پس <span class=\"de\">-en</span>.",
+  "<span class=\"de\">mit</span> داتیو می‌خواهد و حرف تعریف نیست، پس صفت m از <span class=\"de\">dem</span> را می‌گیرد.",
+  "پرچم دست <span class=\"de\">die</span> است، ولی اسم جمع است: <span class=\"de\">-en</span>.",
+  "<span class=\"de\">viele</span> مثل صفت است، پس صفت بعدی هم همان پایانه را می‌گیرد.",
+  "<span class=\"de\">-er</span> در <span class=\"de\">unser</span> جزو کلمه است، نه پرچم. صفت r را نشان می‌دهد.",
+  "<span class=\"de\">meine</span> حرف e را دارد. مؤنث و عوض‌نشده، پس <span class=\"de\">-e</span>.",
+  "گنیتیو بدون حرف تعریف: <span class=\"de\">-s</span> در <span class=\"de\">Wetters</span> پرچم است، پس صفت با <span class=\"de\">-en</span> استراحت می‌کند.",
+  "<span class=\"de\">welches</span> مثل <span class=\"de\">das</span> حرف s را دارد. شکل عوض نشده، پس <span class=\"de\">-e</span>.",
+  "پرچم دست <span class=\"de\">keine</span> است و اسم جمع است: <span class=\"de\">-en</span>."
+ ],
+ "quizTr": [
+  "این همان قطار سریع است.",
+  "امروز روز قشنگی است.",
+  "ماشین جدیدم آبی است.",
+  "با آخرین اتوبوس می‌روم.",
+  "چای پررنگ دوست دارم.",
+  "او موهای بلندی دارد.",
+  "همه‌ی بچه‌های کوچک بیرون بازی می‌کنند.",
+  "خانه قدیمی است.",
+  "این اتاق تاریکی است.",
+  "دو اتاق خالی داریم."
+ ],
+ "quizWhy": [
+  "<span class=\"de\">der</span> حرف r را نشان داده، پس صفت با <span class=\"de\">-e</span> استراحت می‌کند.",
+  "<span class=\"de\">ein</span> لخت است، پس صفت r را نشان می‌دهد.",
+  "<span class=\"de\">mein</span> لخت است و می‌گوییم <span class=\"de\">das Auto</span>: پس s.",
+  "<span class=\"de\">dem</span> حرف m را نشان داده. شکل عوض شده، پس <span class=\"de\">-en</span>، نه یک m دیگر.",
+  "<span class=\"de\">mögen</span> آکوزاتیو می‌خواهد: <span class=\"de\">den Tee</span>. حرف تعریف نیست، پس n می‌پرد روی صفت.",
+  "جمع و بدون حرف تعریف: e از <span class=\"de\">die</span> روی صفت می‌نشیند.",
+  "<span class=\"de\">alle</span> مثل <span class=\"de\">die</span> است و اسم جمع است: <span class=\"de\">-en</span>.",
+  "بعد از <span class=\"de\">sein</span> صفت لخت می‌ماند.",
+  "<span class=\"de\">dunkel</span> حرف e خودش را می‌اندازد و <span class=\"de\">ein</span> لخت است، پس s روی صفت می‌آید.",
+  "عددها چیزی نشان نمی‌دهند، پس صفت e جمع را برمی‌دارد."
+ ],
+ "ui": {
+  "cols": {
+   "m": "der (مذکر)",
+   "n": "das (خنثی)",
+   "f": "die (مؤنث)",
+   "p": "جمع"
+  },
+  "count": "{n} کلمه",
+  "next": "بعدی",
+  "again": "از اول",
+  "drillCount": "{i} از {n} · درست: {s}",
+  "pick": "یکی را انتخاب کن.",
+  "tryAgain": "نه؛ دوباره بپرس: پرچم بالا رفته؟"
+ }
+};
+</script>
+<script src="/topics/de/adjective-endings.js"></script>
+</body>
+</html>

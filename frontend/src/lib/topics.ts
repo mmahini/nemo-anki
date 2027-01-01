@@ -78,6 +78,19 @@ export const TOPICS: Topic[] = [
     },
   },
   {
+    slug: "adjective-endings",
+    language: "de",
+    level: "A2–B1",
+    title: {
+      en: "Adjective endings: one flag per phrase",
+      fa: "پایانه‌ی صفت: هر گروه اسمی یک پرچم",
+    },
+    summary: {
+      en: "der gute Kaffee but ein guter Kaffee: two questions give you every adjective ending, instead of three tables. With an ending lab, drills and a one-page colour chart to print.",
+      fa: "چرا der gute Kaffee ولی ein guter Kaffee؟ دو سؤال، به‌جای سه جدول، همه‌ی پایانه‌های صفت را می‌دهند. با آزمایشگاه پایانه، تمرین و یک برگه‌ی رنگی یک‌صفحه‌ای برای چاپ.",
+    },
+  },
+  {
     slug: "perfekt",
     language: "de",
     level: "A1–B1",
