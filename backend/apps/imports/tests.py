@@ -1387,3 +1387,138 @@ class SeparableVerbTests(APITestCase):
         self.assertIn("روشن", verb.grammar_hints[1]["explanation"])
         self.assertEqual(verb.updated_at, before)
         self.assertEqual((plain.grammar_hints, other.grammar_hints), ([], []))
+
+
+class GrammarPhraseTests(TestCase):
+    """"die Tür der Klasse (Genitiv für Nomen)" is a phrase to learn whole,
+    not the noun "Tür"."""
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_offline_keeps_the_phrase_and_its_hint(self):
+        from .gemini import parse_text
+
+        for language in ("de", ""):
+            [card] = parse_text("die Tür der Klasse (Genitiv für Nomen)", language)["cards"]
+            self.assertEqual((card["card_type"], card["front"]), ("sentence", "die Tür der Klasse"))
+            self.assertEqual(card["article"], "none")
+            self.assertEqual(card["grammar_hints"][0]["pattern"], "Genitiv für Nomen")
+
+    def test_gemini_answer_that_treats_it_as_a_noun_is_repaired(self):
+        from .gemini import _normalise
+
+        card = _normalise(
+            {"card_type": "vocab", "front": "Tür des Hauses", "article": "die", "plural": "die Türen",
+             "back": "door of the house", "grammar_hints": [{"pattern": "Genitiv", "explanation": "x"}]},
+            "de",
+        )
+        self.assertEqual((card["card_type"], card["front"]), ("sentence", "die Tür des Hauses"))
+        self.assertEqual((card["article"], card["plural"]), ("none", ""))
+
+    def test_a_sentence_keeps_its_first_article_and_a_noun_does_not(self):
+        from .gemini import _normalise
+
+        sentence = _normalise({"card_type": "sentence", "front": "Die Tür ist offen."}, "de")
+        self.assertEqual((sentence["front"], sentence["article"]), ("Die Tür ist offen.", "none"))
+        noun = _normalise({"card_type": "vocab", "front": "die Tür (Nomen)"}, "de")
+        self.assertEqual((noun["front"], noun["article"]), ("Tür", "die"))
+
+
+class FormGroupTests(APITestCase):
+    """"-- title" … "--" in the import text is one card with several forms."""
+
+    TEXT = (
+        "-- Genitiv für Nomen\n"
+        "die Tür der Klasse \n"
+        "die Tür des Hauses — door of the house\n"
+        "--\n"
+    )
+
+    def test_extract_groups(self):
+        from .form_groups import extract_groups
+
+        groups, rest = extract_groups("Haus\n" + self.TEXT + "Baum\n-- B\nx\n-- C\ny")
+        self.assertEqual([g["title"] for g in groups], ["Genitiv für Nomen", "B", "C"])
+        self.assertEqual(rest, "Haus\nBaum")
+        # Phones autocorrect "--" to a long dash.
+        self.assertEqual(extract_groups("— Genitiv\na\n—")[0], [{"title": "Genitiv", "lines": ["a"]}])
+        # A dash bullet list is not a group, and a title alone isn't either.
+        self.assertEqual(extract_groups("– Haus\n– Baum"), ([], "– Haus\n– Baum"))
+        self.assertEqual(extract_groups("-- alone\n--"), ([], "-- alone"))
+
+    def test_long_group_is_split_not_cut(self):
+        from .form_groups import extract_groups
+
+        groups, _ = extract_groups("-- T\n" + "\n".join(f"f{i}" for i in range(25)) + "\n--")
+        self.assertEqual([len(g["lines"]) for g in groups], [20, 5])
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_offline(self):
+        from .gemini import parse_text
+
+        result = parse_text("der Tisch — table\n" + self.TEXT, "de")
+        word, card = result["cards"]
+        self.assertEqual(word["front"], "Tisch")
+        self.assertEqual((card["card_type"], card["front"]), ("grammar", "Genitiv für Nomen"))
+        self.assertEqual(
+            card["table"]["rows"],
+            [["die Tür der Klasse", "", ""], ["die Tür des Hauses", "door of the house", ""]],
+        )
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post")
+    def test_gemini_fills_in_around_the_forms(self, mock_post):
+        from .gemini import parse_text
+
+        mock_post.return_value = _gemini_response(
+            '[{"language": "de", "rule": "the owner takes the Genitiv", "items": ['
+            '{"meaning": "door of the class", "note": "feminine", "genders": [{"noun": "Tür", "gender": "die"}]},'
+            '{"meaning": "ignored", "note": "neuter", "genders": []}]}]'
+        )
+        result = parse_text(self.TEXT, "", "English")
+        mock_post.assert_called_once()
+        [card] = result["cards"]
+        self.assertEqual(result["source"], "gemini")
+        self.assertEqual((card["language"], card["back"]), ("de", "the owner takes the Genitiv"))
+        self.assertEqual(
+            card["table"]["rows"],
+            [["die Tür der Klasse", "door of the class", "feminine"],
+             ["die Tür des Hauses", "door of the house", "neuter"]],
+        )
+        self.assertEqual(card["table"]["genders"][0][0]["gender"], "die")
+
+    @override_settings(GEMINI_API_KEY="k")
+    @patch("requests.post", side_effect=requests.ConnectionError)
+    def test_ai_failure_keeps_every_form(self, _post):
+        from .gemini import parse_text
+
+        result = parse_text(self.TEXT, "de")
+        self.assertTrue(result["source"].startswith("fallback"))
+        self.assertEqual(len(result["cards"][0]["table"]["rows"]), 2)
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_saved_once_per_set_of_forms(self):
+        from apps.cards.models import Card
+        from apps.decks.models import Deck, DeckConfig
+
+        from .gemini import parse_text
+
+        user = User.objects.create_user(email="forms@example.com")
+        config = DeckConfig.objects.create(user=user, name="Default")
+        deck = Deck.objects.create(user=user, name="D", language="de", config=config)
+        self.client.force_authenticate(user)
+
+        def add(text):
+            cards = parse_text(text, "de")["cards"]
+            res = self.client.post("/api/cards/bulk/", {"deck": deck.id, "cards": cards}, format="json")
+            self.assertEqual(res.status_code, 201, res.content)
+            return res.data["created"], res.data["repeated"]
+
+        self.assertEqual(add(self.TEXT), (1, 0))
+        self.assertEqual(add(self.TEXT), (0, 1))
+        # Same title, other forms: another card.
+        self.assertEqual(add("-- Genitiv für Nomen\ndas Auto des Mannes\n--"), (1, 0))
+        self.assertEqual(Card.objects.filter(deck=deck).count(), 2)
+        # "Colourise German" leaves the title alone.
+        from apps.decks.views import DeckColourizeView
+
+        self.assertEqual(DeckColourizeView()._eligible(deck).count(), 0)

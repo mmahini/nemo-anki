@@ -12,6 +12,7 @@ import json
 import logging
 import random
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from django.conf import settings
@@ -19,6 +20,7 @@ from django.conf import settings
 from apps.cards.word_order import clean as clean_word_order
 from apps.cards.word_order import parse_annotation as parse_connector_annotation
 
+from .form_groups import extract_groups, group_card
 from .separable_verbs import add_separable_hint
 from .zu_infinitive import add_zu_hint
 
@@ -156,8 +158,11 @@ articles to learn here).
 - "plural": "" (leave empty).
 - "genders": [] (always empty)."""
 
-_FRONT_RULE_DE = """For German nouns, WITHOUT the article and without \
-dictionary plural notation like ",-en" (that goes in "plural")."""
+_FRONT_RULE_DE = """For a single German noun, WITHOUT the article and without \
+dictionary plural notation like ",-en" (that goes in "plural"). A phrase that \
+shows a grammar point, like "die Tür der Klasse (Genitiv für Nomen)", is a \
+"sentence" card, not a noun: keep every word of it, the first article too, \
+with "article" "none"."""
 
 _SYNONYM_RULE_DE = """German noun synonyms keep their OWN article (it may \
 differ from the front's gender) and drop plural notation: "die Besprechung,-en \
@@ -1347,6 +1352,19 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
         return {"cards": [], "source": "empty"}
     back_language = (back_language or "English").strip()[:40]
 
+    groups, text = extract_groups(text)
+    if groups:
+        # Side by side: each is a Gemini call of its own.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pending = pool.submit(_parse_groups, groups, language, back_language)
+            result = parse_text(text, language, back_language)
+            cards, source = pending.result()
+        if result["source"] != "empty" and not source.startswith("fallback"):
+            source = result["source"]
+        return {"cards": [*result["cards"], *cards], "source": source}
+    if not text:
+        return {"cards": [], "source": "empty"}
+
     annotations = _connector_annotations(text) if language in ("de", "") else {}
 
     def finish(cards: list[dict]) -> list[dict]:
@@ -1361,6 +1379,75 @@ def parse_text(text: str, language: str = "", back_language: str = "English") ->
             cards = finish(_parse_fallback(text, language))
             return {"cards": cards, "source": f"fallback:{exc.__class__.__name__}"}
     return {"cards": finish(_parse_fallback(text, language)), "source": "fallback"}
+
+
+_GROUPS_PROMPT = """Each group below is one {language_name} grammar flashcard: a \
+title naming the rule, and several forms that show it. Return ONLY a JSON \
+array with one object per group, in the same order:
+- "language": "de" if the forms are German, "en" if English, else "".
+- "rule": ONE short, beginner-friendly line in {back_language} stating the rule \
+the forms show.
+- "items": one object per form, in the same order, with "meaning" (its \
+translation into {back_language}), "note" (a few words in {back_language} on \
+what is special about THIS form compared with the others, e.g. "feminine: die \
+-> der", "masculine: der -> des, noun + s"; "" if nothing) and "genders": for \
+German forms one object per noun, in order, with "noun" (exactly as written) \
+and "gender" (its TRUE dictionary gender, "der", "die" or "das", or "plural" \
+when it is plural here — not the article as inflected by the case); else [].
+
+GROUPS: {groups}
+"""
+
+
+def _parse_groups(groups: list[dict], language: str, back_language: str) -> tuple[list[dict], str]:
+    """(one grammar card per group, source). Without the AI the cards still
+    hold every form, with only the meanings written in the text."""
+    parsed = []
+    for g in groups:
+        rows = []
+        for line in g["lines"]:
+            form, meaning = _split_line(line)
+            form, hints = split_grammar_hints(form)
+            if form:
+                rows.append({"form": form, "meaning": meaning, "note": ", ".join(hints), "genders": []})
+        if rows:
+            parsed.append({"title": g["title"], "rows": rows})
+    answers: list = []
+    source = "fallback"
+    if settings.GEMINI_API_KEY and parsed:
+        try:
+            raw = _gemini_text(
+                _GROUPS_PROMPT.format(
+                    language_name=_LANG_NAMES.get(language, "foreign-language"),
+                    back_language=back_language,
+                    groups=json.dumps(
+                        [{"title": g["title"], "forms": [r["form"] for r in g["rows"]]} for g in parsed],
+                        ensure_ascii=False,
+                    ),
+                ),
+                timeout=45, temperature=0.2,
+            )
+            answers, source = _extract_json_array(raw), "gemini"
+        except Exception as exc:  # noqa: BLE001 — keep the forms without it
+            _log_gemini_failure("parse-groups", exc)
+            source = f"fallback:{exc.__class__.__name__}"
+    cards = []
+    for i, g in enumerate(parsed):
+        answer = answers[i] if i < len(answers) and isinstance(answers[i], dict) else {}
+        card_language = language
+        if language not in ("de", "en"):
+            card_language = answer.get("language") if answer.get("language") in ("de", "en") else ""
+        items = answer.get("items") if isinstance(answer.get("items"), list) else []
+        # A different number of items can't be matched to the forms.
+        for row, item in zip(g["rows"], items if len(items) == len(g["rows"]) else []):
+            if not isinstance(item, dict):
+                continue
+            row["meaning"] = row["meaning"] or str(item.get("meaning") or "").strip()
+            row["note"] = row["note"] or str(item.get("note") or "").strip()
+            if card_language == "de":
+                row["genders"] = _clean_nouns(item.get("genders"))
+        cards.append(group_card(g["title"], g["rows"], card_language, str(answer.get("rule") or "").strip()))
+    return cards, source
 
 
 def _apply_structure_hints(cards: list[dict], back_language: str) -> list[dict]:
@@ -1557,6 +1644,16 @@ def split_grammar_hints(front: str) -> tuple[str, list[str]]:
     return _HINT_RE.sub("", " " + front).strip(), patterns
 
 
+# A second article inside the phrase: "die Tür des Hauses".
+_INNER_ARTICLE = re.compile(r"\s(der|die|das|des|dem|den|ein|eine|eines|einer|einem|einen)\s", re.IGNORECASE)
+
+
+def _is_grammar_phrase(front: str, hints: list) -> bool:
+    """"die Tür des Hauses (Genitiv für Nomen)" teaches a structure, so it is
+    studied whole instead of as the noun "Tür" with its article."""
+    return bool(hints) and bool(_INNER_ARTICLE.search(front))
+
+
 def _clean_grammar_hints(raw, extra_patterns: list[str]) -> list[dict]:
     """The model's hints, plus any pattern still left in the front (with an
     empty explanation), deduplicated by pattern."""
@@ -1594,7 +1691,15 @@ def _normalise(item: dict, language: str) -> dict:
     front_parts = split_synonyms(raw_front)
     front = front_parts[0] if front_parts else ""
     plural = str(item.get("plural", "")).strip() if german else ""
-    if german:
+    hints = _clean_grammar_hints(item.get("grammar_hints"), left_patterns)
+    if german and card_type == "vocab" and _is_grammar_phrase(front, hints):
+        card_type = "sentence"
+        # The model may already have moved the first article out of the front.
+        if article != "none" and not _ARTICLE_PREFIX.match(front):
+            front = f"{'die' if article == 'plural' else article} {front}"
+    if card_type in ("sentence", "grammar", "connector"):
+        article, plural = "none", ""  # "Die Tür ist offen." keeps its "Die"
+    elif german:
         m = _ARTICLE_PREFIX.match(front)
         if m and article == "none":
             article = m.group(1).lower()
@@ -1641,7 +1746,7 @@ def _normalise(item: dict, language: str) -> dict:
         ),
         "conjugations": _clean_conjugations(item.get("conjugations"), language),
         "tags": [str(t).strip() for t in tags if str(t).strip()],
-        "grammar_hints": _clean_grammar_hints(item.get("grammar_hints"), left_patterns),
+        "grammar_hints": hints,
         "word_order": word_order,
     }
 
@@ -1651,21 +1756,25 @@ def _normalise(item: dict, language: str) -> dict:
 _SEPARATORS = [" — ", " – ", " - ", "\t", ":", ";"]
 
 
+def _split_line(line: str) -> tuple[str, str]:
+    """"front — back" -> (front, back); back is "" when there is none."""
+    # Find the separator outside parentheses — "(Dativ: zu + Person)"
+    # must not split at its ":".
+    masked = re.sub(r"\([^()]*\)", lambda m: "(" + "_" * (len(m.group()) - 2) + ")", line)
+    for sep in _SEPARATORS:
+        idx = masked.find(sep)
+        if idx >= 0:
+            return line[:idx].strip(), line[idx + len(sep):].strip()
+    return line.strip(), ""
+
+
 def _parse_fallback(text: str, language: str = "") -> list[dict]:
     cards: list[dict] = []
     for line in text.splitlines():
         line = line.strip()
         if not line:
             continue
-        front, back = line, ""
-        # Find the separator outside parentheses — "(Dativ: zu + Person)"
-        # must not split at its ":".
-        masked = re.sub(r"\([^()]*\)", lambda m: "(" + "_" * (len(m.group()) - 2) + ")", line)
-        for sep in _SEPARATORS:
-            idx = masked.find(sep)
-            if idx >= 0:
-                front, back = line[:idx].strip(), line[idx + len(sep):].strip()
-                break
+        front, back = _split_line(line)
         front, patterns = split_grammar_hints(front)
         hints = _clean_grammar_hints([], patterns)
         front_parts = split_synonyms(front)
@@ -1678,6 +1787,8 @@ def _parse_fallback(text: str, language: str = "") -> list[dict]:
             continue
         n_words = len(front.split())
         card_type = "sentence" if n_words > 4 or (n_words >= 2 and front[-1:] in ".!?") else "vocab"
+        if language in ("de", "") and _is_grammar_phrase(front, hints):
+            card_type = "sentence"
         article, plural = "none", ""
         m = _ARTICLE_PREFIX.match(front) if language == "de" and card_type == "vocab" else None
         if m:

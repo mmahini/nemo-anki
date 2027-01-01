@@ -737,6 +737,18 @@ kbd {
 .face__grammarrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .face__grammarpattern { font-weight: 700; font-size: 0.9rem; color: #0d9488; background: color-mix(in srgb, #14b8a6 12%, transparent); padding: 1px 8px; border-radius: 6px; }
 .face__grammarwhy { font-size: 0.86rem; color: var(--ink-soft); flex: 1 1 14rem; }
+/* Grouped grammar cards: several forms of one rule on a single card. */
+.forms__prompts { margin: 4px 0 0; padding-inline-start: 1.6em; text-align: start; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.8; }
+.forms { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 30rem; border: 1px solid var(--line); border-radius: 10px; }
+.forms__row { padding: 9px 12px; text-align: center; }
+.forms__row + .forms__row { border-top: 1px solid var(--line); }
+.forms__main { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.forms__form { font-size: 1.2rem; font-weight: 650; }
+.forms__meaning { color: var(--ink-soft); font-size: 0.95rem; }
+.forms__note { color: var(--ink-soft); font-size: 0.82rem; }
+.formseditor__row { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 6px; margin-bottom: 6px; }
+@media (max-width: 560px) { .formseditor__row { grid-template-columns: 1fr auto; } .formseditor__row .input { grid-column: 1; } .formseditor__row .conjeditor__del { grid-column: 2; grid-row: 1; } }
+.import__example { margin: 0; padding: 8px 12px; width: fit-content; border: 1px solid var(--line); border-radius: 8px; font-size: 0.82rem; color: var(--ink-soft); }
 /* Separable verbs: prefix picture + plain verb = the scene before and after.
  * The purple arrow and the purple prefix are the same thing. */
 .sepverb { --sep: #8a63d2; --muted: var(--ink-soft); flex: 1 0 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0; }

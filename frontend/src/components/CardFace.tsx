@@ -9,6 +9,7 @@ import { speakableFront, speakablePerfekt } from "../lib/cardSpeech";
 import { isWordOrder, leadingConnector, type Slot, wordOrderView } from "../lib/wordOrder";
 import CaseTable from "./CaseTable";
 import ConjTable from "./ConjTable";
+import { FormsBack, FormsFront, isForms } from "./FormsCard";
 import GermanText from "./GermanText";
 import GrammarTable from "./GrammarTable";
 import PronunciationCheck from "./PronunciationCheck";
@@ -277,6 +278,8 @@ export function CardFront({ card }: { card: AnyCard }) {
     return <ConnectorFront card={card} wo={card.word_order} />;
   }
 
+  if (isForms(card.table)) return <FormsFront title={card.front} table={card.table} />;
+
   if (card.card_type === "perfekt") {
     return (
       <div className="face face--front">
@@ -323,6 +326,7 @@ export function CardBack({ card }: { card: AnyCard }) {
   const emoji = wordEmoji(card, lang);
   return (
     <div className="face face--back">
+      {!isReverse && isForms(card.table) && <FormsBack table={card.table} lang={lang} />}
       {emoji && <div className="face__emoji" aria-hidden="true">{emoji}</div>}
       {isReverse ? (
         <TermReveal card={card} />
@@ -338,7 +342,11 @@ export function CardBack({ card }: { card: AnyCard }) {
           </div>
         )
       ) : (
-        card.back && <div className={`face__answer ${answerSize(card.back)}`} dir="auto">{card.back}</div>
+        card.back && (
+          <div className={isForms(card.table) ? "face__notes" : `face__answer ${answerSize(card.back)}`} dir="auto">
+            {card.back}
+          </div>
+        )
       )}
       {card.reading && (
         <div className="face__readingrow">
@@ -361,7 +369,7 @@ export function CardBack({ card }: { card: AnyCard }) {
       )}
       {(card.grammar_hints?.length ?? 0) > 0 && <GrammarHints hints={card.grammar_hints!} />}
       {card.notes && <div className="face__notes">{card.notes}</div>}
-      {card.table && <GrammarTable table={card.table} />}
+      {card.table && !isForms(card.table) && <GrammarTable table={card.table} />}
       {/* Not gated on card_type: conjugations that survive a type change should
         * stay visible rather than silently disappearing from the card. */}
       {card.conjugations?.length > 0 && (

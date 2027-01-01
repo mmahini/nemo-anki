@@ -344,7 +344,7 @@ class DeckColourizeView(AiQuotaMixin, APIView):
             Q(card_type="vocab", article="none")
             | Q(card_type__in=["sentence", "grammar"], genders=[])
             | Q(card_type__in=["sentence", "grammar"], genders__isnull=True)
-        )
+        ).exclude(table__kind="forms")  # its front is a title; each form has its own genders
 
     def post(self, request, pk):
         from apps.cards.models import sync_card_group

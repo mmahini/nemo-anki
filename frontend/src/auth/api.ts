@@ -288,7 +288,14 @@ export type GrammarTable = {
   headers: string[];
   rows: string[][];
   highlight?: [number, number];
+  /** "forms": a grouped grammar card, see FormsTable. */
+  kind?: "forms";
+  genders?: NounGender[][];
 };
+
+/** Several forms of one rule on a single card. Each row is
+ * [form, meaning, note]; `genders` holds the nouns of each row. */
+export type FormsTable = GrammarTable & { kind: "forms" };
 
 /**
  * A noun's analysis for a German sentence: its true gender (for colouring)

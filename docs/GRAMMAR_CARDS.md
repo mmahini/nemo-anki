@@ -49,6 +49,30 @@ Grammar cards reuse `Card` with `card_type = "grammar"` and these fields:
 The Gemini importer, when told a section is grammar, is prompted to emit cards in
 exactly this shape (cloze front, rule in `notes`, a small table when relevant).
 
+## Grouped cards: several forms of one rule
+
+Forms that only make sense side by side go on one card. In the import text a
+group opens with `-- <title>` and ends with a bare `--`:
+
+```
+-- Genitiv für Nomen
+die Tür der Klasse
+die Tür des Hauses — the door of the house
+--
+```
+
+- **Front:** the title and the meanings; the learner says every form.
+- **Back:** each form with audio, gender colours, its meaning and what sets it
+  apart, then the rule in one line.
+- A meaning after a dash and a `(note)` in parentheses are kept; the AI fills in
+  only what is missing and never changes the forms.
+
+It is a `grammar` card: `front` is the title, `back` the rule, and `table` is
+`{kind: "forms", headers: [], rows: [[form, meaning, note]], genders: [[…]]}`.
+The card is scheduled as one: if one form was wrong, answer "Again". Keep a
+group to about 3–6 forms; over 20 are split into several cards. See
+`backend/apps/imports/form_groups.py` and `frontend/src/components/FormsCard.tsx`.
+
 ## Why this works
 
 - **Cloze = production**, the skill that actually matters.

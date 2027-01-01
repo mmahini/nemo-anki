@@ -405,6 +405,8 @@ export default function ImportPage() {
             <p className="import__hint">{t("import.perfektHint")}</p>
             <p className="import__hint">{t("import.grammarHint")}</p>
             <p className="import__hint">{t("import.connectorHint")}</p>
+            <p className="import__hint">{t("import.formsHint")}</p>
+            <pre className="import__example" dir="ltr">{"-- Genitiv für Nomen\ndie Tür der Klasse\ndie Tür des Hauses\n--"}</pre>
             <button className="btn btn--primary btn--lg" disabled={busy} onClick={onParse}>
               {busy ? t("import.generating") : t("import.generateBtn")}
             </button>

@@ -10,6 +10,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from apps.imports.form_groups import form_rows
+
 from .models import WORD_TYPES, Article, CardType
 
 _ARTICLE = re.compile(r"^(der|die|das)\s+(?=\S)", re.IGNORECASE)
@@ -42,7 +44,8 @@ def _key(card) -> tuple[str, str]:
 def _same(a, b) -> bool:
     """For two cards with equal keys: really the same, not a look-alike."""
     if not _is_word(a):
-        return True
+        # Grouped grammar cards: one title can cover different sets of forms.
+        return form_rows(a.table) == form_rows(b.table)
     (art_a, text_a), (art_b, text_b) = _split(a), _split(b)
     if art_a and art_b:
         return art_a == art_b
