@@ -205,6 +205,12 @@ export default function UserMenu() {
               {t("nav.support")}
             </Link>
 
+            {user?.can_view_user_activity && (
+              <Link to="/app/users" className="usermenu__item" role="menuitem" replace>
+                {t("nav.userActivity")}
+              </Link>
+            )}
+
             {user?.is_staff && pushSupported() && (
               <button
                 className="usermenu__item"

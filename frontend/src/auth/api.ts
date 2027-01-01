@@ -214,6 +214,8 @@ export type AuthUser = {
   daily_limits_asked: boolean;
   /** Django admin access — gates the "enable support alerts" push opt-in. */
   is_staff: boolean;
+  /** May open the user activity page; only the accounts named on the server. */
+  can_view_user_activity: boolean;
   /** This user's own invite code — the `?ref=` value in links they share. */
   referral_code: string;
   /** Daily "time to study" reminder, "HH:MM:SS" — null means off. */
@@ -903,6 +905,38 @@ export type ReviewActivity = {
 
 export function fetchActivity(): Promise<ReviewActivity> {
   return jsonRequest<ReviewActivity>("/api/stats/activity/", { method: "GET" });
+}
+
+/** Ranges the user activity page offers; mirrors accounts/user_activity.py. */
+export type UserActivityRange = 7 | 10 | 14 | 30;
+
+export type UserActivityRow = {
+  id: number;
+  email: string;
+  display_name: string;
+  date_joined: string;
+  /** Lines up with UserActivityReport.days. `active` can be true with no
+   * reviews: AI practice, reels and placement tests count too. */
+  days: { active: boolean; reviews: number }[];
+  active_days: number;
+  reviews: number;
+  streak: number;
+  /** Null when there was nothing in the last four months. */
+  last_active: string | null;
+};
+
+export type UserActivityReport = {
+  /** Oldest first; the last one is today (UTC). */
+  days: { date: string; active_users: number }[];
+  total_users: number;
+  active_users: number;
+  /** Most active first. */
+  users: UserActivityRow[];
+};
+
+/** Refused unless `can_view_user_activity`. */
+export function fetchUserActivity(days: UserActivityRange): Promise<UserActivityReport> {
+  return jsonRequest<UserActivityReport>(`/api/user-activity/?days=${days}`, { method: "GET" });
 }
 
 /** Ranges the performance page offers; the backend rejects anything else. */

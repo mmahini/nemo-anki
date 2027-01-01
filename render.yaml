@@ -56,6 +56,9 @@ services:
         sync: false
       - key: OTP_FROM_EMAIL
         value: Nemo Anki <noreply@nemoapps.xyz>
+      # The only accounts that may open the user activity dashboard.
+      - key: USER_ACTIVITY_EMAILS
+        sync: false
       # Cloudflare R2 (media: book + per-lesson PDFs). When all are set,
       # settings.py serves uploads from R2 and file .url is the public R2 URL —
       # required in prod so lesson PDFs load from the Vercel frontend.

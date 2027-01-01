@@ -2318,6 +2318,43 @@ kbd {
   .streakbar__days { grid-template-columns: repeat(14, minmax(0, 1fr)); }
 }
 
+/* Owner's page: every user's last days, one row each (pages/UserActivity.tsx). */
+.useract__totals { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 18px; margin-bottom: 18px; }
+.useract__filters { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 20px; }
+.useract__filters .stats__filters { margin: 0; }
+.useract--refreshing .useract__table { opacity: 0.55; }
+.useract__table { overflow-x: auto; }
+.useract__table .datatable td { vertical-align: middle; }
+.useract__user { display: block; max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
+.useract__email { font-size: 0.76rem; font-weight: 500; color: var(--ink-faint); }
+.useract__days { display: grid; grid-auto-flow: column; grid-auto-columns: 22px; gap: 4px; width: max-content; }
+.useract__days .streakbar__cell { width: 22px; }
+.useract__day { display: grid; gap: 2px; justify-items: center; line-height: 1.1; letter-spacing: 0; }
+.useract__day--today { color: var(--ink); }
+.useract__perday { font-size: 0.76rem; font-weight: 700; color: var(--ink-soft); text-align: center; }
+.useract--dense .useract__days { grid-auto-columns: 12px; gap: 3px; }
+.useract--dense .useract__days .streakbar__cell { width: 12px; border-radius: 3px; }
+.useract--dense .useract__perday { font-size: 0.6rem; }
+.useract__more { display: block; margin: 14px auto 0; }
+@media (max-width: 640px) {
+  /* The days go under the name, so the strip is visible without scrolling. */
+  .useract__table .datatable, .useract__table thead, .useract__table tbody { display: block; }
+  .useract__table th:not(:nth-child(2)) { display: none; }
+  .useract__table .datatable th { flex: 0 0 100%; min-width: 0; padding: 0; border: none; }
+  .useract__table tr { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+  .useract__table tr:last-child { border-bottom: none; }
+  .useract__table .datatable td { padding: 0; border: none; }
+  .useract__table .datatable td:first-child, .useract__table td.useract__strip { flex: 0 0 100%; min-width: 0; }
+  .useract__user { max-width: 100%; }
+  .useract__days { width: 100%; grid-auto-columns: minmax(0, 22px); gap: 3px; }
+  [dir="rtl"] .useract__days { justify-content: end; }
+  .useract--dense .useract__days { grid-auto-columns: minmax(0, 12px); gap: 2px; }
+  .useract__days .streakbar__cell, .useract--dense .useract__days .streakbar__cell { width: 100%; }
+  /* Thirty two-digit numbers don't fit a phone. */
+  .useract--dense .useract__table .useract__perdayrow { display: none; }
+  .useract__table td[data-label]::before { content: attr(data-label) ": "; font-size: 0.76rem; color: var(--ink-faint); }
+}
+
 /* Continue — the recently studied decks, one tap from a session. */
 .continue { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .continue__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
