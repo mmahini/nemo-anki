@@ -24,6 +24,16 @@ function norm(s: string): string {
   return s.replace(/[.,!?;:„""'»«()[\]]/g, "").toLowerCase();
 }
 
+const fold = (s: string) =>
+  norm(s).replace(/[äöü]/g, (c) => ({ ä: "a", ö: "o", ü: "u" })[c]!);
+
+/** The AI sometimes names a noun in its dictionary form ("Haus") although the
+ * text has it inflected ("des Hauses", "den Häusern"). */
+function isFormOf(token: string, noun: string): boolean {
+  const [tok, base] = [fold(token), fold(noun)];
+  return base.length > 1 && tok.startsWith(base) && /^(|s|es|ses|n|en|ens|nen|e|se|sen|er|ern)$/.test(tok.slice(base.length));
+}
+
 export default function GermanText({
   text,
   lang,
@@ -56,7 +66,12 @@ export default function GermanText({
   tokens.forEach((tok, i) => {
     if (!/[A-Za-zÄÖÜäöüß]/.test(tok)) return;
     wordIdx.push(i);
-    if (queue.length && isNoun(tok) && norm(tok) === norm(queue[0].noun)) {
+    const noun = queue[0]?.noun ?? "";
+    // An inflected match only counts when the exact word isn't still to come.
+    const matches =
+      norm(tok) === norm(noun) ||
+      (isFormOf(tok, noun) && !tokens.slice(i + 1).some((later) => norm(later) === norm(noun)));
+    if (queue.length && isNoun(tok) && matches) {
       const g = queue.shift()!.gender;
       cls[i] = `art-${g}`;
       // colour the governing article (nearest preceding article word, within 2)
