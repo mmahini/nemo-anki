@@ -15,8 +15,18 @@ function IconPodcasts() {
   );
 }
 
+function IconSettings() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+      <path d="M4 7h8M18 7h2M4 17h2M12 17h8" />
+      <circle cx="15" cy="7" r="3" />
+      <circle cx="9" cy="17" r="3" />
+    </svg>
+  );
+}
+
 function Tile({ kind, to, icon, title, body, badge }: {
-  kind: "learn" | "reels" | "podcasts";
+  kind: "learn" | "reels" | "podcasts" | "settings";
   to: string;
   icon: ReactNode;
   title: string;
@@ -35,8 +45,8 @@ function Tile({ kind, to, icon, title, body, badge }: {
   );
 }
 
-/** Home's doors to Learn, Reels and Podcasts: one row of equal tiles at every
- * width, always all three. */
+/** Home's doors to Learn, Reels, Podcasts and Settings: equal tiles, two by two
+ * at every width. */
 export default function ExploreTiles({ newReels }: { newReels: number }) {
   const { t } = useTranslation();
   return (
@@ -65,6 +75,13 @@ export default function ExploreTiles({ newReels }: { newReels: number }) {
           icon={<IconPodcasts />}
           title={t("home.podcastsTitle")}
           body={t("home.podcastsBody")}
+        />
+        <Tile
+          kind="settings"
+          to="/app/settings"
+          icon={<IconSettings />}
+          title={t("nav.settings")}
+          body={t("home.settingsBody")}
         />
       </ul>
     </nav>

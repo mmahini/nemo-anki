@@ -5,7 +5,7 @@ from django.utils import timezone
 from rest_framework import serializers
 
 from .languages import UI_LANGUAGES, clean_codes
-from .models import OTP_LENGTH, User
+from .models import OTP_LENGTH, User, mark_daily_limits_asked
 
 
 class RequestOTPSerializer(serializers.Serializer):
@@ -54,6 +54,9 @@ class UserSerializer(serializers.ModelSerializer):
     # server stamps the time. Exposed as a boolean because the timestamp is an
     # implementation detail the UI has no use for.
     onboarded = serializers.BooleanField(required=False)
+    # Has the user been asked how much they want to study a day? Works like
+    # `onboarded`: the client PATCHes true when they answer "not now".
+    daily_limits_asked = serializers.BooleanField(required=False)
     # Has this user completed the Telegram "Connect" handshake (a linked
     # chat_id)? Read-only — set only by apps.notifications.poll_telegram_updates.
     telegram_connected = serializers.SerializerMethodField()
@@ -63,8 +66,8 @@ class UserSerializer(serializers.ModelSerializer):
         fields = [
             "id", "email", "display_name", "ui_language", "date_joined",
             "learning_languages", "known_languages",
-            "feature_flags", "subscription", "onboarded", "is_staff",
-            "referral_code",
+            "feature_flags", "subscription", "onboarded",
+            "daily_limits_asked", "is_staff", "referral_code",
             "study_reminder_time", "study_reminder_timezone", "study_reminder_channel",
             "telegram_connected", "analytics_consent",
         ]
@@ -97,6 +100,7 @@ class UserSerializer(serializers.ModelSerializer):
     def to_representation(self, obj) -> dict:
         data = super().to_representation(obj)
         data["onboarded"] = obj.onboarded_at is not None
+        data["daily_limits_asked"] = obj.daily_limits_asked_at is not None
         return data
 
     @transaction.atomic
@@ -110,6 +114,8 @@ class UserSerializer(serializers.ModelSerializer):
             elif not onboarded:
                 instance.onboarded_at = None
             instance.save(update_fields=["onboarded_at"])
+        if validated_data.pop("daily_limits_asked", False):
+            mark_daily_limits_asked(instance)
         instance = super().update(instance, validated_data)
         # Imported lazily to keep accounts decoupled from the decks app. Last,
         # so the decks are named in the interface language saved just above.

@@ -31,15 +31,6 @@ class DeckConfig(models.Model):
     minimum_interval = models.PositiveIntegerField(default=1)      # days
     maximum_interval = models.PositiveIntegerField(default=36500)  # days
 
-    # Daily limits. `reviews_per_day` is the size of the whole daily round —
-    # new cards count against it too (as in Anki's v3 scheduler), so due
-    # reviews normally crowd new cards out. `new_min_per_day` reserves that
-    # many of the round's slots for new cards anyway; `new_per_day` is the
-    # most new cards introduced in a day. See apps.cards.queue.daily_allowance.
-    new_per_day = models.PositiveIntegerField(default=20)
-    new_min_per_day = models.PositiveIntegerField(default=0)
-    reviews_per_day = models.PositiveIntegerField(default=200)
-
     leech_threshold = models.PositiveIntegerField(default=8)
     leech_suspend = models.BooleanField(default=True)
 
@@ -141,10 +132,15 @@ class Deck(models.Model):
 
 class LanguageLimit(models.Model):
     """A user's daily limits for every card whose front is in one language
-    (the card's `language`, else its deck's), shared across all their decks.
-    Same three numbers and meaning as on DeckConfig; the deck's own limits
-    still apply inside it, so whichever is stricter wins. No row = no
-    language-level limit. See apps.cards.queue.combined_allowance."""
+    (the card's `language`, else its deck's, else apps.cards.queue.NO_LANGUAGE),
+    shared across all their decks. These are the only daily limits: decks have
+    none. No row = the defaults below.
+
+    `reviews_per_day` is the size of the whole daily round — new cards count
+    against it too (as in Anki's v3 scheduler), so due reviews normally crowd
+    new cards out. `new_min_per_day` reserves that many of the round's slots for
+    new cards anyway; `new_per_day` is the most new cards introduced in a day.
+    See apps.cards.queue.daily_allowance."""
 
     user = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="language_limits")
     language = models.CharField(max_length=4)
@@ -161,6 +157,13 @@ class LanguageLimit(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user_id}:{self.language}"
+
+    def as_dict(self) -> dict:
+        return {
+            "reviews_per_day": self.reviews_per_day,
+            "new_min_per_day": self.new_min_per_day,
+            "new_per_day": self.new_per_day,
+        }
 
 
 class DeckShare(models.Model):

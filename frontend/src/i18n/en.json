@@ -31,10 +31,21 @@
     "channelTelegram": "Telegram",
     "connectTelegram": "Connect Telegram",
     "waitingForTelegram": "Waiting for you to press Start in Telegram…",
-    "telegramConnected": "Telegram connected",
     "disconnectingTelegram": "Disconnecting…",
     "confirmDisconnectTelegram": "Disconnect Telegram? You'll stop getting reminders there until you reconnect.",
     "telegramUnavailable": "Telegram reminders aren't set up yet."
+  },
+  "telegram": {
+    "lede": "Make cards and get reminders without opening the app.",
+    "featCards": "Send a word or sentence and it becomes a card.",
+    "featVoice": "Voice messages and photos work too.",
+    "featReminder": "Get your daily study reminder there.",
+    "connected": "Connected",
+    "open": "Open Telegram",
+    "disconnect": "Disconnect",
+    "timeout": "We didn't hear from Telegram. Connect again and press Start in the bot.",
+    "disconnectFailed": "Couldn't disconnect — try again.",
+    "connectFirst": "To get the reminder in Telegram, connect it first."
   },
   "home": {
     "greeting": "Hi, {{name}} 👋",
@@ -57,14 +68,15 @@
     "addBtn": "Add cards",
     "addManual": "Or write one by hand in {{deck}}",
     "addManualNoDeck": "Or make a deck yourself",
-    "exploreTitle": "Learn, watch, listen",
+    "exploreTitle": "More in the app",
     "reelsTitle": "Reels",
     "reelsNew": "{{count}} new",
     "reelsBody": "Short videos from language-teaching creators, picked for your languages.",
     "podcastsTitle": "Podcasts",
     "podcastsBody": "Listen to German podcasts, sorted into collections.",
     "learnTopics_one": "{{count}} topic",
-    "learnTopics_other": "{{count}} topics"
+    "learnTopics_other": "{{count}} topics",
+    "settingsBody": "Daily study limits, reminders and Telegram."
   },
   "studyBuddy": {
     "title": "Study Buddy",
@@ -468,7 +480,9 @@
     "mnemonicCardTitle": "Generate an AI memory aid for this card",
     "mnemonicShowTitle": "Show the memory aid",
     "customReview": "Custom review",
-    "customReviewHint": "Go over chosen cards of this deck without changing their schedule"
+    "customReviewHint": "Go over chosen cards of this deck without changing their schedule",
+    "newLimit": "{{language}}: up to {{max}} new cards a day, from all your decks together.",
+    "changeLimit": "Change the daily limit"
   },
   "activity": {
     "dayStreak": "day streak",
@@ -938,14 +952,11 @@
   },
   "settings": {
     "title": "Settings",
-    "dailyLimitsTitle": "Daily study limits per deck",
     "help": {
       "reviews": "Daily reviews: how many cards one day's study round holds. New cards count toward it too.",
       "newMax": "New cards — max: at most this many new cards are introduced per day.",
       "newMin": "New cards — min: this many slots are kept for new cards first, so they always make it into the day's round even when lots of reviews are due.",
-      "subdecks": "When you study a deck, its limits cover its sub-decks too.",
-      "language": "These limits are one shared budget for all your decks whose cards are in that language (the language on the front of the card).",
-      "languageStricter": "Each deck's own limits still apply inside it, so whichever is stricter wins. The minimum new cards for a language are always kept a place in the day's round."
+      "language": "Each language has one daily budget, shared by all your decks with cards in it (the language on the front of the card). Decks have no limits of their own."
     },
     "reviewsPerDay": "Daily reviews",
     "newMin": "New cards (min)",
@@ -953,17 +964,26 @@
     "saving": "Saving…",
     "saved": "Saved.",
     "saveFailed": "Couldn't save — try again.",
-    "noDecks": "You don't have any decks yet.",
     "error": {
       "minOverMax": "The minimum can't be more than the maximum.",
       "minOverReviews": "The minimum can't be more than the daily reviews.",
       "range": "Enter whole numbers from 0 to {{max}}."
     },
     "languageLimitsTitle": "Daily limits per language",
-    "noLimit": "No limit",
-    "languageLimited": "Limited",
     "cardCount_one": "{{count}} card",
-    "cardCount_other": "{{count}} cards"
+    "cardCount_other": "{{count}} cards",
+    "noLanguage": "Cards without a language",
+    "noLanguages": "Once you have cards or pick a language to learn, its daily limits show up here."
+  },
+  "dailyLimits": {
+    "title": "How much a day?",
+    "lede": "Choose how much you want to study each day. The numbers count for a whole language, all its decks together, and you can change them in Settings at any time.",
+    "newLabel": "New words a day",
+    "newHint": "Cards you see for the first time.",
+    "totalLabel": "Cards a day in all",
+    "totalHint": "New words plus reviews of earlier ones. Every new word comes back a few times, so make this a lot higher than the number above.",
+    "recommended": "suggested",
+    "notNow": "Not now"
   },
   "learn": {
     "title": "Learn",

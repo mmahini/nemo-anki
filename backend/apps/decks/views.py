@@ -1,7 +1,6 @@
 import re
 
 from django.contrib.auth import get_user_model
-from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework import status
@@ -9,6 +8,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.models import mark_daily_limits_asked
 from apps.subscriptions.quota import AiQuotaMixin
 from core import cdp
 from core.share_links import find_link, link_state
@@ -18,13 +18,14 @@ from .bookmarks import set_bookmarked
 from .defaults import default_config
 from .mirrors import join, own_deck, refresh_all
 from .models import Deck, DeckConfig, DeckShare, DeckShareLink, LanguageLimit
-from .serializers import DeckConfigSerializer, DeckLimitsSerializer, DeckSerializer
+from .serializers import DeckConfigSerializer, DeckSerializer, LanguageLimitSerializer
 
 
 def _with_counts(deck, now):
     from apps.cards.queue import deck_counts
 
     deck._counts = deck_counts(deck, now)
+    deck._limits = deck._counts.pop("limits")
     return deck
 
 
@@ -65,6 +66,7 @@ class DeckListView(APIView):
         for d in decks:
             c = counts[d.id]
             d._card_count = c.pop("card_count")
+            d._limits = c.pop("limits")
             d._counts = c
             parts, node = [], d
             while node is not None:
@@ -444,57 +446,12 @@ class DeckAutotypeView(APIView):
         return Response({"changed": changed, "total": cards.count(), "counts": counts})
 
 
-class DeckLimitsView(APIView):
-    """PUT/PATCH /api/decks/<id>/limits/ — the Settings page's per-deck daily
-    limits. Every deck starts on the user's shared "Default" config, so when
-    the deck's config is used by any other deck it is first copied and the
-    copy given to this deck alone: changing one deck never moves another."""
-
-    permission_classes = [IsAuthenticated]
-
-    def put(self, request, pk):
-        deck = Deck.objects.filter(id=pk, user=request.user).select_related("config").first()
-        if not deck:
-            return Response(status=status.HTTP_404_NOT_FOUND)
-        cfg = deck.config
-        current = {
-            "reviews_per_day": cfg.reviews_per_day,
-            "new_min_per_day": cfg.new_min_per_day,
-            "new_per_day": cfg.new_per_day,
-        }
-        serializer = DeckLimitsSerializer(data={**current, **request.data})
-        serializer.is_valid(raise_exception=True)
-        with transaction.atomic():
-            if Deck.objects.filter(config=cfg).exclude(id=deck.id).exists():
-                cfg.pk = None
-                cfg._state.adding = True
-                # Never "Default": that name is looked up with get_or_create.
-                cfg.name = f"{deck.name[:60]} #{deck.id}"
-                cfg.save()
-                deck.config = cfg
-                deck.save(update_fields=["config"])
-            for field, value in serializer.validated_data.items():
-                setattr(cfg, field, value)
-            cfg.save()
-        _with_counts(deck, timezone.now())
-        return Response(DeckSerializer(deck, context={"request": request}).data)
-
-    patch = put
-
-
-def _limits_dict(obj) -> dict:
-    return {
-        "reviews_per_day": obj.reviews_per_day,
-        "new_min_per_day": obj.new_min_per_day,
-        "new_per_day": obj.new_per_day,
-    }
-
-
 class LanguageLimitListView(APIView):
-    """GET /api/language-limits/ — one row per front language the user has
-    cards in (card `language`, else the deck's), plus any language that still
-    has a stored limit: {language, card_count, limits | null}. `limits` null
-    means no language-level limit."""
+    """GET /api/language-limits/ — one row per language the user studies: the
+    ones they said they're learning, and any front language they have cards or
+    stored limits in. {language, card_count, limits, today}, where `today` is
+    what is left to study now in all their decks together (adding up the decks'
+    own counts would count the shared budget once per deck)."""
 
     permission_classes = [IsAuthenticated]
 
@@ -502,32 +459,39 @@ class LanguageLimitListView(APIView):
         from django.db.models import Count
 
         from apps.cards.models import Card, CardDirection
-        from apps.cards.queue import card_language
+        from apps.cards.queue import LanguageBudgets, available_by_language, card_language
 
+        now = timezone.now()
+        cards = Card.objects.filter(deck__user=request.user)
         counts = {
             row["lang"]: row["n"]
-            for row in Card.objects.filter(deck__user=request.user, direction=CardDirection.FORWARD)
+            for row in cards.filter(direction=CardDirection.FORWARD)
             .annotate(lang=card_language())
             .values("lang")
             .annotate(n=Count("id"))
-            if row["lang"]
         }
-        stored = {ll.language: ll for ll in LanguageLimit.objects.filter(user=request.user)}
-        rows = [
-            {
-                "language": lang,
-                "card_count": counts.get(lang, 0),
-                "limits": _limits_dict(stored[lang]) if lang in stored else None,
-            }
-            for lang in sorted(set(counts) | set(stored), key=lambda k: (-counts.get(k, 0), k))
-        ]
+        stored = LanguageLimit.objects.filter(user=request.user).values_list("language", flat=True)
+        budgets = LanguageBudgets(request.user.id, now)
+        today = budgets.allowances(available_by_language(cards, now))
+        languages = {*counts, *stored, *request.user.learning_languages}
+        rows = []
+        for lang in sorted(languages, key=lambda k: (-counts.get(k, 0), k)):
+            new, due = today.get(lang, (0, 0))
+            rows.append(
+                {
+                    "language": lang,
+                    "card_count": counts.get(lang, 0),
+                    "limits": budgets.limit(lang).as_dict(),
+                    "today": {"new": new, "due": due},
+                }
+            )
         return Response(rows)
 
 
 class LanguageLimitDetailView(APIView):
-    """PUT /api/language-limits/<lang>/ sets that language's daily limits
-    (same three numbers and validation as a deck's); DELETE removes them
-    ("no limit")."""
+    """PUT /api/language-limits/<lang>/ sets that language's daily limits, for
+    all the user's decks together. Limits left out stay as they are, except that
+    the minimum comes down with the other two."""
 
     permission_classes = [IsAuthenticated]
 
@@ -535,18 +499,23 @@ class LanguageLimitDetailView(APIView):
         lang = lang.lower()
         if not re.fullmatch(r"[a-z]{2,4}", lang):
             return Response({"detail": "Unknown language."}, status=status.HTTP_400_BAD_REQUEST)
-        existing = LanguageLimit.objects.filter(user=request.user, language=lang).first()
-        base = _limits_dict(existing) if existing else _limits_dict(LanguageLimit())
-        serializer = DeckLimitsSerializer(data={**base, **request.data})
-        serializer.is_valid(raise_exception=True)
-        obj, _ = LanguageLimit.objects.update_or_create(
-            user=request.user, language=lang, defaults=serializer.validated_data
+        current = (
+            LanguageLimit.objects.filter(user=request.user, language=lang).first() or LanguageLimit()
+        ).as_dict()
+        serializer = LanguageLimitSerializer(
+            data={**current, "new_min_per_day": 0, **request.data}
         )
-        return Response({"language": lang, "limits": _limits_dict(obj)})
-
-    def delete(self, request, lang):
-        LanguageLimit.objects.filter(user=request.user, language=lang.lower()).delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        serializer.is_valid(raise_exception=True)
+        limits = serializer.validated_data
+        if "new_min_per_day" not in request.data:
+            limits["new_min_per_day"] = min(
+                current["new_min_per_day"], limits["new_per_day"], limits["reviews_per_day"]
+            )
+        obj, _ = LanguageLimit.objects.update_or_create(
+            user=request.user, language=lang, defaults=limits
+        )
+        mark_daily_limits_asked(request.user)
+        return Response({"language": lang, "limits": obj.as_dict()})
 
 
 class DeckConfigDetailView(APIView):

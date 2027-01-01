@@ -209,6 +209,9 @@ export type AuthUser = {
   subscription: SubscriptionSummary;
   /** Has the welcome flow been completed? False routes into /welcome. */
   onboarded: boolean;
+  /** Asked how much they want to study a day? False asks once — see
+   * components/DailyLimitsPrompt.tsx. */
+  daily_limits_asked: boolean;
   /** Django admin access — gates the "enable support alerts" push opt-in. */
   is_staff: boolean;
   /** This user's own invite code — the `?ref=` value in links they share. */
@@ -317,12 +320,16 @@ export type DeckCounts = {
   unseen: number;
 };
 
-/** A deck's daily study limits (Settings page). `reviews_per_day` is the whole
- * daily round, new cards included; `new_min_per_day` of its slots are kept for
- * new cards; `new_per_day` caps new cards per day. */
-export type DeckLimits = { reviews_per_day: number; new_min_per_day: number; new_per_day: number };
+/** The daily study limits of one language, for all the user's decks together.
+ * `reviews_per_day` is the whole daily round, new cards included;
+ * `new_min_per_day` of its slots are kept for new cards; `new_per_day` caps new
+ * cards per day. */
+export type StudyLimits = { reviews_per_day: number; new_min_per_day: number; new_per_day: number };
 
-export const REVIEWS_PER_DAY_CHOICES = [25, 50, 75, 100, 150, 200, 350, 500] as const;
+/** The two of them we ask about; Settings has all three. */
+export type DailyLimits = Pick<StudyLimits, "new_per_day" | "reviews_per_day">;
+
+export const REVIEWS_PER_DAY_CHOICES = [25, 50, 75, 100, 150, 200, 250, 350, 500] as const;
 export const MAX_NEW_PER_DAY = 500;
 
 export type Deck = {
@@ -347,7 +354,8 @@ export type Deck = {
   shared_with: string[];
   /** Total (forward) cards in this deck + its subtree. */
   card_count: number;
-  limits: DeckLimits;
+  /** The daily limits of the language this deck's new cards are in. */
+  limits: StudyLimits & { language: string };
   /** When a study session was last opened on this deck itself (not on a
    * parent or child of it); null if never. Home's "continue" list. */
   last_studied_at: string | null;
@@ -466,6 +474,7 @@ export function updateMe(
       | "ui_language"
       | "learning_languages"
       | "known_languages"
+      | "daily_limits_asked"
       | "onboarded"
       | "study_reminder_time"
       | "study_reminder_timezone"
@@ -523,32 +532,32 @@ export function updateDeck(
   return jsonRequest<Deck>(`/api/decks/${id}/`, { method: "PATCH", body: JSON.stringify(payload) });
 }
 
-/** Save a deck's daily limits. The backend gives the deck its own options
- * preset first if it shares one, so other decks never change with it. */
-export function updateDeckLimits(id: number, limits: DeckLimits): Promise<Deck> {
-  return jsonRequest<Deck>(`/api/decks/${id}/limits/`, { method: "PUT", body: JSON.stringify(limits) });
-}
-
-/** One front language the user has cards in; `limits` null = no limit. */
-export type LanguageLimitRow = { language: string; card_count: number; limits: DeckLimits | null };
+/** One language the user studies ("none": cards without a language). `today` is
+ * what is left to study now in all their decks together. */
+export type LanguageLimitRow = {
+  language: string;
+  card_count: number;
+  limits: StudyLimits;
+  today: { new: number; due: number };
+};
 
 export function fetchLanguageLimits(): Promise<LanguageLimitRow[]> {
-  return jsonRequest<LanguageLimitRow[]>("/api/language-limits/", { method: "GET" });
+  // While a release goes out, the backend can be a few minutes behind and leave
+  // these out; such rows would break the pages that show them.
+  return jsonRequest<LanguageLimitRow[]>("/api/language-limits/", { method: "GET" }).then((rows) =>
+    rows.filter((r) => r.limits && r.today),
+  );
 }
 
-/** Daily limits shared by every deck's cards in this front language. */
+/** Limits left out stay as they are. */
 export function updateLanguageLimits(
   language: string,
-  limits: DeckLimits,
-): Promise<{ language: string; limits: DeckLimits }> {
+  limits: Partial<StudyLimits>,
+): Promise<{ language: string; limits: StudyLimits }> {
   return jsonRequest(`/api/language-limits/${encodeURIComponent(language)}/`, {
     method: "PUT",
     body: JSON.stringify(limits),
   });
-}
-
-export function clearLanguageLimits(language: string): Promise<void> {
-  return jsonRequest<void>(`/api/language-limits/${encodeURIComponent(language)}/`, { method: "DELETE" });
 }
 
 export function deleteDeck(id: number): Promise<void> {

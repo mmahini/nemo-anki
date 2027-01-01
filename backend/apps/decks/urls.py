@@ -6,7 +6,6 @@ from .views import (
     DeckConfigDetailView,
     DeckDetailView,
     DeckImportView,
-    DeckLimitsView,
     DeckLinkView,
     DeckListView,
     DeckProfileView,
@@ -33,7 +32,6 @@ urlpatterns = [
     path("shared-decks/<str:token>/", SharedDeckView.as_view(), name="shared-deck"),
     path("shared-decks/<str:token>/join/", SharedDeckJoinView.as_view(), name="shared-deck-join"),
     path("decks/<int:pk>/profile/", DeckProfileView.as_view(), name="deck-profile"),
-    path("decks/<int:pk>/limits/", DeckLimitsView.as_view(), name="deck-limits"),
     path("decks/<int:pk>/import/", DeckImportView.as_view(), name="deck-import"),
     path("language-limits/", LanguageLimitListView.as_view(), name="language-limit-list"),
     path(

@@ -31,10 +31,21 @@
     "channelTelegram": "Telegram",
     "connectTelegram": "Telegram’ı bağla",
     "waitingForTelegram": "Telegram’da Başlat’a basman bekleniyor…",
-    "telegramConnected": "Telegram bağlandı",
     "disconnectingTelegram": "Bağlantı kesiliyor…",
     "confirmDisconnectTelegram": "Telegram bağlantısı kesilsin mi? Yeniden bağlayana kadar oradan hatırlatma almazsın.",
     "telegramUnavailable": "Telegram hatırlatmaları henüz kurulmadı."
+  },
+  "telegram": {
+    "lede": "Uygulamayı açmadan kart oluştur ve hatırlatma al.",
+    "featCards": "Bir kelime ya da cümle gönder, karta dönüşsün.",
+    "featVoice": "Sesli mesaj ve fotoğraf da gönderebilirsin.",
+    "featReminder": "Günlük hatırlatmanı oradan al.",
+    "connected": "Bağlı",
+    "open": "Telegram’ı aç",
+    "disconnect": "Bağlantıyı kes",
+    "timeout": "Telegram’dan yanıt gelmedi. Yeniden bağla ve botta Başlat’a bas.",
+    "disconnectFailed": "Bağlantı kesilemedi. Tekrar dene.",
+    "connectFirst": "Hatırlatmayı Telegram’dan almak için önce onu bağla."
   },
   "home": {
     "greeting": "Merhaba {{name}} 👋",
@@ -57,14 +68,15 @@
     "addBtn": "Kart ekle",
     "addManual": "Ya da {{deck}} destesine elle kart yaz",
     "addManualNoDeck": "Ya da kendin bir deste oluştur",
-    "exploreTitle": "Öğren, izle, dinle",
+    "exploreTitle": "Uygulamada daha fazlası",
     "reelsTitle": "Reels",
     "reelsNew": "{{count}} yeni",
     "reelsBody": "Dil öğreten içerik üreticilerinden, senin dillerine göre seçilmiş kısa videolar.",
     "podcastsTitle": "Podcastler",
     "podcastsBody": "Koleksiyonlara ayrılmış Almanca podcastler dinle.",
     "learnTopics_one": "{{count}} konu",
-    "learnTopics_other": "{{count}} konu"
+    "learnTopics_other": "{{count}} konu",
+    "settingsBody": "Günlük limitler, hatırlatmalar ve Telegram."
   },
   "studyBuddy": {
     "title": "Çalışma arkadaşı",
@@ -468,7 +480,9 @@
     "mnemonicCardTitle": "Bu kart için yapay zekâyla hafıza ipucu oluştur",
     "mnemonicShowTitle": "Hafıza ipucunu göster",
     "customReview": "Özel tekrar",
-    "customReviewHint": "Bu desteden seçtiğin kartların üzerinden, tekrar zamanlarını değiştirmeden geç"
+    "customReviewHint": "Bu desteden seçtiğin kartların üzerinden, tekrar zamanlarını değiştirmeden geç",
+    "newLimit": "{{language}}: tüm destelerinden toplam günde en fazla {{max}} yeni kart.",
+    "changeLimit": "Günlük limiti değiştir"
   },
   "activity": {
     "dayStreak": "günlük seri",
@@ -938,14 +952,11 @@
   },
   "settings": {
     "title": "Ayarlar",
-    "dailyLimitsTitle": "Deste başına günlük çalışma limitleri",
     "help": {
       "reviews": "Günlük tekrar: Bir günlük çalışma turunda kaç kart olacağı. Yeni kartlar da buna dahildir.",
       "newMax": "Yeni kart (en çok): Günde en fazla bu kadar yeni kart gösterilir.",
       "newMin": "Yeni kart (en az): Önce yeni kartlara bu kadar yer ayrılır; böylece bekleyen tekrar çok olsa bile günün turuna mutlaka girerler.",
-      "subdecks": "Bir desteyi çalışırken limitleri alt desteleri için de geçerlidir.",
-      "language": "Bu limitler, kartları o dilde olan (kartın ön yüzündeki dil) tüm destelerin için tek bir ortak bütçedir.",
-      "languageStricter": "Her destenin kendi limitleri yine geçerlidir; hangisi daha düşükse o uygulanır. Bir dil için belirlenen en az yeni kart sayısına günün turunda her zaman yer ayrılır."
+      "language": "Her dilin, kartları o dilde olan (kartın ön yüzündeki dil) tüm destelerin için ortak bir günlük limiti vardır. Destelerin kendi limiti yoktur."
     },
     "reviewsPerDay": "Günlük tekrar",
     "newMin": "Yeni kart (en az)",
@@ -953,17 +964,26 @@
     "saving": "Kaydediliyor…",
     "saved": "Kaydedildi.",
     "saveFailed": "Kaydedilemedi. Tekrar dene.",
-    "noDecks": "Henüz desten yok.",
     "error": {
       "minOverMax": "En az değeri, en çok değerinden büyük olamaz.",
       "minOverReviews": "En az değeri, günlük tekrar sayısından büyük olamaz.",
       "range": "0 ile {{max}} arasında bir tam sayı gir."
     },
     "languageLimitsTitle": "Dil başına günlük limitler",
-    "noLimit": "Limit yok",
-    "languageLimited": "Limitli",
     "cardCount_one": "{{count}} kart",
-    "cardCount_other": "{{count}} kart"
+    "cardCount_other": "{{count}} kart",
+    "noLanguage": "Dili belirtilmemiş kartlar",
+    "noLanguages": "Kartların olduğunda ya da öğreneceğin bir dil seçtiğinde günlük limitleri burada görünür."
+  },
+  "dailyLimits": {
+    "title": "Günde ne kadar?",
+    "lede": "Her gün ne kadar çalışmak istediğini seç. Sayılar bir dilin tamamı, yani o dildeki tüm destelerin toplamı için geçerlidir; istediğin zaman Ayarlar'dan değiştirebilirsin.",
+    "newLabel": "Günlük yeni kelime",
+    "newHint": "İlk kez gördüğün kartlar.",
+    "totalLabel": "Günlük toplam kart",
+    "totalHint": "Yeni kelimeler ve öncekilerin tekrarları. Her yeni kelime birkaç kez geri gelir, bu yüzden bu sayıyı yukarıdakinden çok daha yüksek seç.",
+    "recommended": "önerilen",
+    "notNow": "Şimdi değil"
   },
   "learn": {
     "title": "Öğren",

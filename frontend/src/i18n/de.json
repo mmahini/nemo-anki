@@ -31,10 +31,21 @@
     "channelTelegram": "Telegram",
     "connectTelegram": "Telegram verbinden",
     "waitingForTelegram": "Drück in Telegram auf „Start“, wir warten so lange…",
-    "telegramConnected": "Telegram verbunden",
     "disconnectingTelegram": "Wird getrennt…",
     "confirmDisconnectTelegram": "Telegram trennen? Du bekommst dort dann keine Erinnerungen mehr, bis du es wieder verbindest.",
     "telegramUnavailable": "Erinnerungen über Telegram sind noch nicht eingerichtet."
+  },
+  "telegram": {
+    "lede": "Erstell Karten und lass dich erinnern, ohne die App zu öffnen.",
+    "featCards": "Schick ein Wort oder einen Satz, daraus wird eine Karte.",
+    "featVoice": "Sprachnachrichten und Fotos gehen auch.",
+    "featReminder": "Bekomm deine tägliche Erinnerung dort.",
+    "connected": "Verbunden",
+    "open": "Telegram öffnen",
+    "disconnect": "Trennen",
+    "timeout": "Von Telegram kam keine Antwort. Verbinde es noch einmal und drück im Bot auf „Start“.",
+    "disconnectFailed": "Das Trennen hat nicht geklappt. Versuch es noch einmal.",
+    "connectFirst": "Verbinde zuerst Telegram, um die Erinnerung dort zu bekommen."
   },
   "home": {
     "greeting": "Hallo, {{name}} 👋",
@@ -58,14 +69,15 @@
     "addBtn": "Karten hinzufügen",
     "addManual": "Oder schreib selbst eine Karte in {{deck}}",
     "addManualNoDeck": "Oder erstell selbst ein Deck",
-    "exploreTitle": "Lernen, schauen, hören",
+    "exploreTitle": "Mehr in der App",
     "reelsTitle": "Reels",
     "reelsNew": "{{count}} neu",
     "reelsBody": "Kurze Videos von Leuten, die Sprachen unterrichten, passend zu deinen Sprachen.",
     "podcastsTitle": "Podcasts",
     "podcastsBody": "Hör deutsche Podcasts, nach Sammlungen sortiert.",
     "learnTopics_one": "{{count}} Thema",
-    "learnTopics_other": "{{count}} Themen"
+    "learnTopics_other": "{{count}} Themen",
+    "settingsBody": "Tageslimits, Erinnerungen und Telegram."
   },
   "studyBuddy": {
     "title": "Lernpartner",
@@ -479,7 +491,9 @@
     "mnemonicCardTitle": "Von der KI eine Merkhilfe für diese Karte erstellen lassen",
     "mnemonicShowTitle": "Merkhilfe zeigen",
     "customReview": "Eigene Wiederholung",
-    "customReviewHint": "Ausgewählte Karten dieses Decks durchgehen, ohne ihre Termine zu ändern"
+    "customReviewHint": "Ausgewählte Karten dieses Decks durchgehen, ohne ihre Termine zu ändern",
+    "newLimit": "{{language}}: höchstens {{max}} neue Karten pro Tag, aus allen deinen Decks zusammen.",
+    "changeLimit": "Tageslimit ändern"
   },
   "activity": {
     "dayStreak": "Tage in Folge",
@@ -954,14 +968,11 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "dailyLimitsTitle": "Tägliche Lernlimits pro Deck",
     "help": {
       "reviews": "Wiederholungen pro Tag: So viele Karten umfasst deine Lernrunde an einem Tag. Neue Karten zählen mit.",
       "newMax": "Neue Karten (max.): Höchstens so viele neue Karten kommen pro Tag dazu.",
       "newMin": "Neue Karten (min.): So viele Plätze sind zuerst für neue Karten reserviert. Sie kommen also immer dran, auch wenn viele Wiederholungen fällig sind.",
-      "subdecks": "Wenn du ein Deck lernst, gelten seine Limits auch für seine Unterdecks.",
-      "language": "Diese Limits gelten gemeinsam für alle deine Decks, deren Karten in dieser Sprache sind (die Sprache auf der Vorderseite der Karte).",
-      "languageStricter": "Die Limits der einzelnen Decks gelten weiterhin, es zählt also immer das strengere. Für die Mindestzahl neuer Karten einer Sprache ist in der Tagesrunde immer Platz."
+      "language": "Jede Sprache hat ein gemeinsames Tageslimit für alle deine Decks mit Karten in dieser Sprache (die Sprache auf der Vorderseite der Karte). Einzelne Decks haben keine eigenen Limits."
     },
     "reviewsPerDay": "Wiederholungen pro Tag",
     "newMin": "Neue Karten (min.)",
@@ -969,17 +980,26 @@
     "saving": "Wird gespeichert…",
     "saved": "Gespeichert.",
     "saveFailed": "Das Speichern hat nicht geklappt. Versuch es noch einmal.",
-    "noDecks": "Du hast noch keine Decks.",
     "error": {
       "minOverMax": "Das Minimum darf nicht größer als das Maximum sein.",
       "minOverReviews": "Das Minimum darf nicht größer als die Zahl der Wiederholungen pro Tag sein.",
       "range": "Gib ganze Zahlen von 0 bis {{max}} ein."
     },
     "languageLimitsTitle": "Tägliche Limits pro Sprache",
-    "noLimit": "Kein Limit",
-    "languageLimited": "Mit Limit",
     "cardCount_one": "{{count}} Karte",
-    "cardCount_other": "{{count}} Karten"
+    "cardCount_other": "{{count}} Karten",
+    "noLanguage": "Karten ohne Sprache",
+    "noLanguages": "Sobald du Karten hast oder eine Lernsprache auswählst, stehen ihre Tageslimits hier."
+  },
+  "dailyLimits": {
+    "title": "Wie viel pro Tag?",
+    "lede": "Wähl aus, wie viel du jeden Tag lernen möchtest. Die Zahlen gelten für eine ganze Sprache, also für alle ihre Decks zusammen, und du kannst sie jederzeit in den Einstellungen ändern.",
+    "newLabel": "Neue Wörter pro Tag",
+    "newHint": "Karten, die du zum ersten Mal siehst.",
+    "totalLabel": "Karten pro Tag insgesamt",
+    "totalHint": "Neue Wörter plus Wiederholungen von früheren. Jedes neue Wort kommt ein paar Mal wieder. Nimm hier also eine viel höhere Zahl als oben.",
+    "recommended": "empfohlen",
+    "notNow": "Jetzt nicht"
   },
   "learn": {
     "title": "Lernen",

@@ -1052,6 +1052,8 @@ kbd {
 .deckhero__leave { padding: 4px 0; background: none; border: none; font: inherit; font-weight: 600; color: var(--again); cursor: pointer; }
 .deckhero__leave:hover { text-decoration: underline; }
 .deckhero__joined { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(31, 157, 87, 0.1); color: #177a43; font-size: 0.9rem; font-weight: 600; }
+.deckhero__limit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 0; font-size: 0.86rem; line-height: 1.55; color: var(--ink-soft); }
+.deckhero__limit a { font-weight: 700; color: var(--brand-dark); }
 .viewonly { padding: 2px 8px; border-radius: 999px; background: rgba(28, 34, 48, 0.07); color: var(--ink-soft); font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
 .deckempty { text-align: center; }
 [dir="rtl"] .deckempty :is(h2, p) { text-align: center; }
@@ -1063,7 +1065,7 @@ kbd {
 .decklink__copy { justify-content: center; min-width: 112px; }
 .decklink__copy.is-done { background: var(--good); }
 .decklink__status { min-height: 1.5em; margin: 0; font-size: 0.88rem; }
-.decklink__ok { font-weight: 600; color: #177a43; }
+.decklink__ok { font-size: 0.95rem; font-weight: 700; color: #177a43; }
 .decklink__text { padding: 6px 0; background: none; border: none; font: inherit; font-weight: 600; color: var(--brand-dark); cursor: pointer; }
 .decklink__text--off { color: var(--again); }
 .decklink__copyby { padding-top: 12px; border-top: 1px solid var(--line-soft); }
@@ -1674,13 +1676,6 @@ kbd {
 .usermenu__item--stacked { flex-direction: column; align-items: flex-start; gap: 6px; }
 .usermenu__itemlabel { font-weight: 600; }
 .usermenu__badge { display: inline-block; max-width: 100%; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--line-soft); color: var(--ink-soft); }
-.usermenu__reminderchannels { display: flex; gap: 6px; }
-.usermenu__chip {
-  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
-  background: none; color: var(--ink-soft); font-size: 0.78rem; font-weight: 700; cursor: pointer;
-}
-.usermenu__chip--active { background: var(--brand); border-color: var(--brand); color: #fff; }
-.usermenu__chip:disabled { opacity: 0.6; cursor: default; }
 
 /* Account group (AI-usage chip + avatar) pinned to the right of the bar — so
    the avatar stays top-right even when the chip is absent. */
@@ -2328,7 +2323,7 @@ kbd {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
   padding: 12px 16px; text-decoration: none; color: inherit;
 }
-/* The bookmark button brings its own space on that side. */
+/* The buttons bring their own space on that side. */
 .contdeck__main:not(:last-child) { padding-inline-end: 6px; }
 .contdeck__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .contdeck__path { font-size: 0.74rem; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -2336,7 +2331,10 @@ kbd {
 .contdeck__counts { font-size: 0.82rem; color: var(--ink-soft); }
 /* How much of the deck is still untouched — a quiet aside, not a call to action. */
 .contdeck__unseen { font-size: 0.74rem; color: var(--ink-faint); }
-.contdeck__cta { flex: none; }
+.contdeck__cta { flex: none; align-self: center; margin-inline-start: 8px; }
+.contdeck__cta:hover { text-decoration: none; }
+.contdeck__cta:last-child { margin-inline-end: 16px; }
+.contdeck__cta:not(:last-child) { margin-inline-end: 6px; }
 /* Bookmark toggle — filled because the deck is bookmarked; pressing it takes
    the deck off Home. */
 .contdeck__unmark {
@@ -2397,10 +2395,10 @@ kbd {
   .addcta--hero .addcta__actions { width: 100%; }
 }
 
-/* Explore — Learn / Reels / Podcasts, always one row of equal tiles. Tints come
+/* Explore — Learn / Reels / Podcasts / Settings, equal tiles two by two. Tints come
    from the deck accents, not the article colours, which mean gender. */
 .explore { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.explore__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.explore__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .exptile {
   --tint: #7048e8;
   height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 8px 12px;
@@ -2411,6 +2409,7 @@ kbd {
 }
 .exptile--reels { --tint: #0b7285; }
 .exptile--podcasts { --tint: #c2410c; }
+.exptile--settings { --tint: #475569; }
 .exptile:hover { border-color: var(--tint); box-shadow: var(--shadow-md); text-decoration: none; }
 .exptile__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: #fff; background: var(--tint); }
 .exptile__icon svg { width: 24px; height: 24px; }
@@ -2419,9 +2418,9 @@ kbd {
 .exptile__body { grid-column: 1 / -1; font-size: 0.82rem; line-height: 1.6; color: var(--ink-soft); }
 @media (max-width: 640px) {
   .explore__grid { gap: 8px; }
-  .exptile { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 7px; padding: 14px 6px 12px; }
+  .exptile { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 7px; padding: 14px 10px 12px; }
   .exptile__title { font-size: 0.9rem; }
-  .exptile__body { display: none; }
+  .exptile__body { grid-column: auto; font-size: 0.78rem; line-height: 1.5; text-align: center; }
 }
 
 /* Study Buddy — one collapsed line on Home; opens to the pairing controls
@@ -2658,11 +2657,12 @@ kbd {
 /* Chips rather than a multi-select: the list is short, and tapping is easier
    than a native multi-select on mobile — especially with RTL endonyms mixed
    into an LTR list. */
-.langpick { display: grid; gap: 20px; width: 100%; max-width: 460px; margin: 8px auto 0; }
+.langpick { display: grid; gap: 20px; width: 100%; max-width: 460px; margin: 8px auto 0; text-align: start; }
 .langpick__group { border: 0; margin: 0; padding: 0; }
 .langpick__legend { font-weight: 700; font-size: 1rem; padding: 0; }
 .langpick__hint { margin: 2px 0 10px; font-size: 0.85rem; opacity: 0.7; }
 .langpick__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.langpick__legend + .langpick__chips { margin-top: 8px; }
 
 .langchip {
   padding: 8px 14px;
@@ -2670,6 +2670,7 @@ kbd {
   border: 1.5px solid var(--border, #d5d8e0);
   background: var(--surface, #fff);
   color: inherit;
+  font-family: inherit;
   font-size: 0.95rem;
   cursor: pointer;
   /* Endonyms are written in their own script; keep each chip's direction
@@ -2683,6 +2684,14 @@ kbd {
   color: #fff;
   font-weight: 600;
 }
+
+/* Daily amount: the same chips, with our suggestion marked. */
+.dailypick__tag { margin-inline-start: 6px; font-size: 0.74rem; font-weight: 600; opacity: 0.8; }
+.dailypick__lede { margin: 0; font-size: 0.9rem; line-height: 1.7; color: var(--ink-soft); }
+.langlimits { display: grid; gap: 22px; width: 100%; max-width: 460px; margin: 0 auto; text-align: start; }
+.langlimits__item + .langlimits__item { padding-top: 20px; border-top: 1px solid var(--line); }
+.langlimits__name { margin: 0; font-size: 1.1rem; color: var(--brand-dark); }
+[dir="rtl"] .langlimits__name { text-align: right; }
 
 /* --- Reels feed ----------------------------------------------------------
    Instagram-style immersive feed: the shell (via .shell--reels) pins its
@@ -3220,7 +3229,38 @@ body.reels-immersive .reels-feed__pill {
   .ipreview__nav kbd { display: none; }
 }
 
-/* ---------- Settings: per-deck daily limits ---------- */
+/* ---------- Settings: Telegram and the daily reminder ---------- */
+.settings__lede { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.7; color: var(--ink-soft); }
+.settings__section.tgcard {
+  --tg: #229ed9;
+  display: grid; justify-items: start; gap: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tg) 12%, transparent), transparent 65%), var(--surface);
+  border-color: color-mix(in srgb, var(--tg) 28%, var(--line));
+}
+.tgcard p { margin: 0; }
+.tgcard__head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px; width: 100%; }
+.tgcard__icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #37bbfe, #007dbb); }
+.tgcard__icon svg { width: 28px; height: 28px; margin-inline-end: 2px; }
+.tgcard__titles { flex: 1 1 200px; min-width: 0; }
+.tgcard__titles h2 { margin: 0; }
+.tgcard__titles p { font-size: 0.88rem; line-height: 1.6; color: var(--ink-soft); }
+.tgcard__status { padding: 4px 12px; border-radius: 999px; background: rgba(31, 157, 87, 0.12); color: #177a43; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.tgcard__features { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.92rem; line-height: 1.6; }
+/* Telegram's blue, a step darker so white text on it stays readable. */
+.tgcard__btn { justify-content: center; min-width: 200px; background: #0b76b0; border-color: #0b76b0; color: #fff; }
+.tgcard__btn:hover { background: #09639a; color: #fff; text-decoration: none; }
+.tgcard__wait { display: grid; gap: 12px; font-size: 0.9rem; font-weight: 600; }
+.tgcard__pulse { display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; border-radius: 50%; background: var(--tg); animation: tg-pulse 1.2s ease-in-out infinite; }
+.tgcard__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tgcard__disconnect { color: var(--again); }
+@keyframes tg-pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .tgcard__pulse { animation: none; } }
+.reminder { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.reminder .input { width: auto; min-width: 130px; }
+.reminder__channels { display: flex; flex-wrap: wrap; gap: 8px; }
+.reminder .langchip:disabled { opacity: 0.5; cursor: default; }
+
+/* ---------- Settings: daily limits per language ---------- */
 .settings { display: grid; gap: 16px; max-width: 860px; }
 .settings__section {
   background: var(--surface);
@@ -3242,14 +3282,12 @@ body.reels-immersive .reels-feed__pill {
   display: grid;
   gap: 8px;
   padding: 12px 0;
-  /* Sub-decks step in under their parent (logical: right in RTL). */
-  padding-inline-start: calc(var(--depth, 0) * 16px);
   border-top: 1px solid var(--line-soft);
 }
 .limits__row:first-child { border-top: 0; }
-.limits__deck { display: flex; flex-direction: column; min-width: 0; }
+/* The language someone came here for. */
+.limits__row--target { margin-inline: -10px; padding-inline: 10px; border-radius: var(--radius-sm); background: rgba(76, 110, 245, 0.08); }
 .limits__name { font-weight: 600; overflow-wrap: anywhere; }
-.limits__path { font-size: 0.75rem; color: var(--ink-faint); overflow-wrap: anywhere; }
 .limits__fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
@@ -3265,19 +3303,13 @@ body.reels-immersive .reels-feed__pill {
 
 @media (max-width: 560px) {
   .settings__section { padding: 16px 14px; }
-  .limits__row { padding-inline-start: calc(var(--depth, 0) * 10px); }
   .limits__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .limits__save { grid-column: 1 / -1; justify-content: center; }
   /* A disabled full-width button under every deck is just noise on a phone. */
   .limits__save--idle { display: none; }
 }
 
-/* Per-language limits: name + card count on one side, the on/off toggle on the other. */
-.limits__deck--lang { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .limits__count { margin-inline-start: 8px; font-size: 0.78rem; font-weight: 400; color: var(--ink-faint); }
-.limits__toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--ink-soft); cursor: pointer; }
-.limits__toggle input { width: 16px; height: 16px; accent-color: var(--brand); margin: 0; }
-.limits__fields--off { grid-template-columns: auto; justify-content: end; }
 
 /* ============================================================
    Learn (/app/learn) — the topic shelf, and the topic reader

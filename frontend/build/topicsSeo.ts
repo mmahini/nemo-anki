@@ -25,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 
+import { CANONICAL_ORIGIN, LEGACY_HOST } from "../src/lib/site";
 import { TOPICS, type Topic, type UiLang } from "../src/lib/topics";
 
 export const SITE_URL = (process.env.VITE_SITE_URL || "https://anki.nemowise.com").replace(/\/$/, "");
@@ -78,6 +79,7 @@ function headBlock(opts: {
   const { ui, title, description, url, alternates, image } = opts;
   return [
     "<!-- SEO + public chrome: generated from src/lib/topics.ts by build/topicsSeo.ts -->",
+    LEAVE_LEGACY,
     `<meta name="description" content="${esc(description)}">`,
     `<link rel="canonical" href="${url}">`,
     `<link rel="alternate" hreflang="fa" href="${alternates.fa}">`,
@@ -105,6 +107,11 @@ function headBlock(opts: {
     `<script src="/topics/chrome.js" defer></script>`,
   ].join("\n");
 }
+
+/** On the old domain, /learn pages send visitors to the same page on the main
+ * one, like the app does (src/lib/site.ts). Only /learn: the app shows the
+ * /topics copies of these pages in a frame. */
+const LEAVE_LEGACY = `<script>if(location.hostname===${JSON.stringify(LEGACY_HOST)}&&location.pathname.startsWith("/learn"))location.replace(${JSON.stringify(CANONICAL_ORIGIN)}+location.pathname+location.search+location.hash);</script>`;
 
 const PUBLISHER = { "@type": "Organization", name: "Nemo Anki", url: SITE_URL + "/" };
 
@@ -252,6 +259,7 @@ export function notFoundPage(): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+${LEAVE_LEGACY}
 <title>این صفحه پیدا نشد · Page not found · Nemo Anki</title>
 <link rel="stylesheet" href="/topics/topic.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
