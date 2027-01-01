@@ -124,7 +124,12 @@ export default function InstallPrompt() {
       return;
     }
     // Let the page land first; a popup racing the first paint feels hostile.
-    const id = window.setTimeout(() => {
+    let id = window.setTimeout(function show() {
+      // Another popup is open: wait for it instead of covering it.
+      if (document.querySelector('[aria-modal="true"]')) {
+        id = window.setTimeout(show, 2500);
+        return;
+      }
       setOpen(true);
       cdpTrack("pwa_install_prompt", { action: "shown", os });
     }, 2500);

@@ -23,6 +23,7 @@ import {
 } from "../auth/api";
 import CardEditor from "../components/CardEditor";
 import DeckPicker from "../components/DeckPicker";
+import ImportGuide, { importGuideSeen, markImportGuideSeen } from "../components/ImportGuide";
 import ImportPreview from "../components/ImportPreview";
 import { SynonymList } from "../components/SynonymWord";
 import { articleClass } from "../lib/article";
@@ -79,6 +80,27 @@ export default function ImportPage() {
   const [ankiParent, setAnkiParent] = useState<number | "">("");
   const [ankiBusy, setAnkiBusy] = useState(false);
   const [ankiResult, setAnkiResult] = useState<AnkiImportResult | null>(null);
+
+  // The features guide opens by itself the first time; later from its button.
+  const [guideOpen, setGuideOpen] = useState(false);
+  useEffect(() => {
+    if (importGuideSeen(userId)) return;
+    const id = window.setTimeout(() => {
+      // Never on top of another popup: it then waits for the next visit.
+      if (!document.querySelector('[aria-modal="true"]')) setGuideOpen(true);
+    }, 1200);
+    return () => window.clearTimeout(id);
+  }, [userId]);
+
+  function closeGuide() {
+    setGuideOpen(false);
+    markImportGuideSeen(userId);
+  }
+  function trySample(sample: string) {
+    closeGuide();
+    setText((old) => (old.trim() ? `${old.trimEnd()}\n${sample}` : sample));
+    window.setTimeout(() => pointTo(textControl.current), 0);
+  }
 
   function loadDecks() {
     setDecksFailed(false);
@@ -385,7 +407,12 @@ export default function ImportPage() {
                 </div>
               )}
             </div>
-            <label className="deckpick__heading" htmlFor="import-text">{stepLabel(2, t("import.textLabel"))}</label>
+            <div className="import__textbar">
+              <label className="deckpick__heading" htmlFor="import-text">{stepLabel(2, t("import.textLabel"))}</label>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => setGuideOpen(true)}>
+                💡 {t("importGuide.title")}
+              </button>
+            </div>
             <textarea
               id="import-text"
               ref={textControl}
@@ -401,12 +428,7 @@ export default function ImportPage() {
             {textMissing && (
               <p className="deckpick__error" id="import-text-error" role="alert">{t("import.textMissing")}</p>
             )}
-            <p className="import__hint">{t("import.synonymHint")}</p>
-            <p className="import__hint">{t("import.perfektHint")}</p>
-            <p className="import__hint">{t("import.grammarHint")}</p>
-            <p className="import__hint">{t("import.connectorHint")}</p>
-            <p className="import__hint">{t("import.formsHint")}</p>
-            <pre className="import__example" dir="ltr">{"-- Genitiv für Nomen\ndie Tür der Klasse\ndie Tür des Hauses\n--"}</pre>
+            {guideOpen && <ImportGuide onClose={closeGuide} onTry={trySample} />}
             <button className="btn btn--primary btn--lg" disabled={busy} onClick={onParse}>
               {busy ? t("import.generating") : t("import.generateBtn")}
             </button>

@@ -274,6 +274,46 @@
     "adding": "Wird hinzugefügt…",
     "addedBtn": "Hinzugefügt ✓"
   },
+  "importGuide": {
+    "title": "Import-Funktionen",
+    "youWrite": "Du schreibst",
+    "youGet": "Du bekommst",
+    "try": "Ausprobieren",
+    "done": "Verstanden",
+    "words": {
+      "title": "Wörter und Sätze",
+      "text": "Schreib pro Zeile ein Wort oder einen Satz. Bedeutung, Artikel, Plural und ein Beispiel kommen automatisch dazu. Eine eigene Bedeutung schreibst du hinter einen Gedankenstrich.",
+      "meaning": "Möbelstück mit Platte und Beinen"
+    },
+    "synonyms": {
+      "title": "Synonyme auf einer Karte",
+      "text": "Schreib = zwischen Wörter mit gleicher Bedeutung. Sie kommen zusammen auf eine Karte.",
+      "meaning": "den ersten Schritt machen"
+    },
+    "hints": {
+      "title": "Grammatikhinweis auf der Rückseite",
+      "text": "Schreib den Grammatikpunkt in Klammern hinter den Satz. Er kommt mit einer kurzen Erklärung auf die Rückseite.",
+      "meaning": "Ich besuche dich.",
+      "rule": "Zu einer Person geht man mit zu, immer mit Dativ."
+    },
+    "forms": {
+      "title": "Mehrere Formen auf einer Karte",
+      "text": "Beginne mit -- und dem Namen der Regel, schreib pro Zeile eine Form und ende mit --. Die Karte fragt alle Formen zusammen ab.",
+      "meaning": "die Klassentür",
+      "meaning2": "die Haustür",
+      "rule": "Der Besitzer steht im Genitiv: die → der, das → des."
+    },
+    "perfekt": {
+      "title": "Das Perfekt eines Verbs",
+      "text": "Schreib das Verb, einen Gedankenstrich und die Perfekt-Form. Die Karte zeigt das Verb und fragt nach dem Perfekt.",
+      "meaning": "etwas für Geld bekommen"
+    },
+    "connector": {
+      "title": "Konnektoren und Wortstellung",
+      "text": "Schreib in Klammern, wo Konnektor und Verb stehen. Auf der Karte verbindest du die beiden Sätze und siehst die Position jedes Wortes.",
+      "meaning": "Weil ich müde bin, gehe ich früh ins Bett."
+    }
+  },
   "import": {
     "title": "Import",
     "tabs": {
@@ -318,7 +358,6 @@
     "deckCount_one": "{{count}} Karte",
     "deckCount_other": "{{count}} Karten",
     "chooseDeckFirst": "Wähl zuerst ein Deck aus, in das deine Karten kommen sollen.",
-    "synonymHint": "Tipp: Schreib = zwischen Synonyme. Daraus wird eine Karte, auf der die übrigen Wörter als Synonyme stehen.",
     "into": "→ {{deck}}",
     "viewCards": "Karten durchsehen",
     "viewList": "Als Liste bearbeiten",
@@ -337,14 +376,10 @@
     "confirmBtn_one": "✓ {{count}} Karte zu {{deck}} hinzufügen",
     "confirmBtn_other": "✓ {{count}} Karten zu {{deck}} hinzufügen",
     "aiFallback": "⚠️ Die KI-Übersetzung ist gerade nicht verfügbar, deshalb wurden die Karten ohne sie erstellt. Nur Zeilen, in denen du eine Bedeutung geschrieben hast, haben eine Rückseite (Karten mit leerer Rückseite: {{missing}}). Du kannst sie mit „Übersetzen“ auf jeder Karte ergänzen oder es später noch einmal versuchen.",
-    "perfektHint": "Perfekt-Karten: Schreib das Verb und seine Perfekt-Form, also kaufen — habe…gekauft. Die Karte fragt nach dem Perfekt und bekommt einen Beispielsatz.",
-    "grammarHint": "Grammatikhinweise: Schreib sie in Klammern, z. B. Ich komme zu dir. (zu + Person). Sie kommen mit einer kurzen Erklärung auf die Rückseite.",
     "addedNotice_one": "✓ {{count}} Karte zu {{deck}} hinzugefügt. Füge unten die nächsten Wörter ein.",
     "addedNotice_other": "✓ {{count}} Karten zu {{deck}} hinzugefügt. Füge unten die nächsten Wörter ein.",
     "repeatedNotice": "Schon in „{{deck}}“, die Wiederholung beginnt dort von vorn: {{n}}.",
     "openDeck": "Deck öffnen →",
-    "connectorHint": "Konnektor-Karten: Schreib die Wortstellung in Klammern dazu, z. B. Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) oder (weil = Nebensatz, Verb bin am Ende). Auf der Karte verbindest du die beiden Sätze und siehst, wo das Verb steht.",
-    "formsHint": "Mehrere Formen auf einer Karte: Schreib sie zwischen eine Zeile mit -- und dem Namen der Regel und ein abschließendes --. Die KI ergänzt die Bedeutung jeder Form und die Regel.",
     "createDeckFirst": "Erstell zuerst ein Deck, in das deine Karten kommen sollen.",
     "textLabel": "Füge deine Wörter oder deinen Text ein",
     "textMissing": "Füge zuerst Wörter oder einen Text ein.",

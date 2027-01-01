@@ -271,6 +271,46 @@
     "adding": "Ekleniyor…",
     "addedBtn": "Eklendi ✓"
   },
+  "importGuide": {
+    "title": "İçe aktarma özellikleri",
+    "youWrite": "Sen yazarsın",
+    "youGet": "Bu kart oluşur",
+    "try": "Dene",
+    "done": "Anladım",
+    "words": {
+      "title": "Kelimeler ve cümleler",
+      "text": "Her satıra bir kelime veya cümle yaz. Anlam, artikel, çoğul ve örnek otomatik eklenir. Kendi anlamını istiyorsan bir tireden sonra yaz.",
+      "meaning": "masa"
+    },
+    "synonyms": {
+      "title": "Eş anlamlılar tek kartta",
+      "text": "Aynı anlama gelen kelimelerin arasına = koy. Ayrı ayrı kartlar yerine tek kartta toplanırlar.",
+      "meaning": "başlamak"
+    },
+    "hints": {
+      "title": "Arka yüzde dilbilgisi ipucu",
+      "text": "Dilbilgisi konusunu cümleden sonra parantez içinde yaz. Kısa bir açıklamayla kartın arka yüzüne geçer.",
+      "meaning": "Sana geliyorum.",
+      "rule": "Bir kişiye giderken zu kullanılır, her zaman Dativ ile."
+    },
+    "forms": {
+      "title": "Tek kartta birkaç biçim",
+      "text": "-- ve kuralın adıyla başla, her satıra bir biçim yaz ve -- ile bitir. Kart bütün biçimleri birlikte sorar.",
+      "meaning": "sınıfın kapısı",
+      "meaning2": "evin kapısı",
+      "rule": "Sahip olan Genitiv alır: die → der, das → des."
+    },
+    "perfekt": {
+      "title": "Fiilin Perfekt hâli",
+      "text": "Fiili, bir tire ve Perfekt hâlini yaz. Kart fiili gösterir ve Perfekt hâlini sorar.",
+      "meaning": "satın almak"
+    },
+    "connector": {
+      "title": "Bağlaçlar ve söz dizimi",
+      "text": "Bağlacın ve fiilin yerini parantez içinde yaz. Kart iki cümleyi bağlamanı ister ve her kelimenin yerini gösterir.",
+      "meaning": "Yorgunum, bu yüzden erken yatıyorum."
+    }
+  },
   "import": {
     "title": "İçe aktar",
     "tabs": {
@@ -312,7 +352,6 @@
     "deckSamples": "Bu destedeki kartlar şöyle:",
     "deckCount": "{{count}} kart",
     "chooseDeckFirst": "Önce bir deste seç ki kartların nereye ekleneceği belli olsun.",
-    "synonymHint": "İpucu: Eş anlamlıların arasına = koy. Tek kart oluşur, diğerleri eş anlamlı olarak gösterilir.",
     "into": "→ {{deck}}",
     "viewCards": "Kartlara göz at",
     "viewList": "Liste olarak düzenle",
@@ -330,13 +369,9 @@
     "previewEmpty": "Kart kalmadı.",
     "confirmBtn": "✓ Onayla: {{count}} kartı {{deck}} destesine ekle",
     "aiFallback": "⚠️ Yapay zekâ çevirmeni şu anda kullanılamıyor, bu yüzden kartlar onsuz oluşturuldu: yalnızca anlamını yazdığın satırların arka yüzü dolu (arka yüzü boş kart sayısı: {{missing}}). Boşları her karttaki Çevir düğmesiyle doldurabilir ya da daha sonra tekrar deneyebilirsin.",
-    "perfektHint": "Perfekt kartları: Fiili ve Perfekt hâlini yaz — kaufen — habe…gekauft. Kart, Perfekt hâlini sorar ve bir örnek cümle ekler.",
-    "grammarHint": "Dilbilgisi ipuçları: Parantez içine yaz — Ich komme zu dir. (zu + Person). İpuçları tek satırlık bir açıklamayla kartın arka yüzüne taşınır.",
     "addedNotice": "✓ {{count}} kart {{deck}} destesine eklendi. Sıradakileri aşağıya yapıştır.",
     "repeatedNotice": "“{{deck}}” destesinde zaten vardı, tekrarları baştan başlıyor: {{n}}.",
     "openDeck": "Desteyi aç →",
-    "connectorHint": "Bağlaç kartları: Söz dizimini parantez içinde ekle — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) veya (weil = Nebensatz, Verb bin am Ende). Kart, iki cümleyi bağlamanı ister ve fiilin nereye geldiğini gösterir.",
-    "formsHint": "Tek kartta birkaç biçim: Bunları, -- ve kuralın adıyla başlayan bir satır ile kapanıştaki -- arasına yaz. Yapay zekâ her biçimin anlamını ve kuralı ekler.",
     "createDeckFirst": "Önce bir deste oluştur ki kartlarının bir yeri olsun.",
     "textLabel": "Kelimelerini veya metnini yapıştır",
     "textMissing": "Önce birkaç kelime veya bir metin yapıştır.",
