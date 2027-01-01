@@ -1,0 +1,16 @@
+{
+ "One flag per phrase": "Öbek başına bir bayrak",
+ "<strong>1. Is the flag already up?</strong><br>No (no article, or a bare ‹ein / mein›): the adjective carries it: ‹ein gut[er|m] Kaffee›": "<strong>1. Bayrak zaten çekilmiş mi?</strong><br>Hayır (artikel yok ya da eksiz ‹ein / mein›): sıfat taşır: ‹ein gut[er|m] Kaffee›",
+ "<strong>2. If so: is the article in its dictionary form?</strong><br>Yes, singular (‹der, das, die, eine›): ‹{-e}›<br>Changed, or plural: ‹{-en}›": "<strong>2. Çekilmişse: artikel sözlük biçiminde mi?</strong><br>Evet, tekil (‹der, das, die, eine›): ‹{-e}›<br>Değişmiş ya da çoğul: ‹{-en}›",
+ "the flag (gender + case)": "bayrak (cinsiyet + hâl)",
+ "adjective rests: ‹-e›": "sıfat dinlenir: ‹-e›",
+ "adjective rests: ‹-en›": "sıfat dinlenir: ‹-en›",
+ "white: the adjective carries the flag": "beyaz: bayrağı sıfat taşır",
+ "after the definite article": "belirli artikelden sonra",
+ "after the indefinite article": "belirsiz artikelden sonra",
+ "no article: same endings as der / das / die": "artikel yok: der / das / die ile aynı ekler",
+ "The same after:": "Bunlarda da aynı:",
+ "* two exceptions: the noun's own ‹-s› is the flag": "* iki istisna: bayrak, ismin kendi ‹-s›’si",
+ "in the plural": "çoğulda",
+ "special forms": "özel biçimler"
+}

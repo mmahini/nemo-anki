@@ -18,7 +18,7 @@ it in full before you start, then:
 3. **Check the German** example by example: natural, correct case and gender,
    coloured with the right classes.
 4. **Build** `<slug>.js` (German data + widgets, reusing the parts in the doc),
-   then `<slug>.en.html`, then `<slug>.fa.html`, written natively, with the
+   then `<slug>.en.html`, then the other interface languages, written natively, with the
    same `window.TOPIC` keys.
 5. **Register** the topic in `frontend/src/lib/topics.ts` and add bridge links
    to and from related topics.

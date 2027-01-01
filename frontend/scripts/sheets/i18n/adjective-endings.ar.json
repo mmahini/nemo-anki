@@ -1,0 +1,16 @@
+{
+ "One flag per phrase": "راية واحدة لكل مجموعة اسمية",
+ "<strong>1. Is the flag already up?</strong><br>No (no article, or a bare ‹ein / mein›): the adjective carries it: ‹ein gut[er|m] Kaffee›": "<strong>1. هل رُفعت الراية؟</strong><br>لا (بلا أداة، أو ‹ein / mein› عارية): تحملها الصفة: ‹ein gut[er|m] Kaffee›",
+ "<strong>2. If so: is the article in its dictionary form?</strong><br>Yes, singular (‹der, das, die, eine›): ‹{-e}›<br>Changed, or plural: ‹{-en}›": "<strong>2. وإن رُفعت: هل الأداة في شكل القاموس؟</strong><br>نعم، مفرد (‹der, das, die, eine›): ‹{-e}›<br>تغيّرت، أو جمع: ‹{-en}›",
+ "the flag (gender + case)": "الراية (الجنس + الحالة)",
+ "adjective rests: ‹-e›": "الصفة ترتاح: ‹-e›",
+ "adjective rests: ‹-en›": "الصفة ترتاح: ‹-en›",
+ "white: the adjective carries the flag": "أبيض: الصفة تحمل الراية",
+ "after the definite article": "بعد أداة التعريف",
+ "after the indefinite article": "بعد أداة النكرة",
+ "no article: same endings as der / das / die": "بلا أداة: نهايات ‹der / das / die› نفسها",
+ "The same after:": "وكذلك بعد:",
+ "* two exceptions: the noun's own ‹-s› is the flag": "* استثناءان: ‹-s› في الاسم نفسه هي الراية",
+ "in the plural": "في الجمع",
+ "special forms": "أشكال خاصة"
+}

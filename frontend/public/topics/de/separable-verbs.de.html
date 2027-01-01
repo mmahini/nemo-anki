@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trennbare Verben: Die Vorsilbe ist eine Richtung</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; max-width: 150px; height: auto; display: block; direction: ltr; margin: 0 auto; }
+.scene { font-size: 1.5rem; line-height: 1.3; white-space: nowrap; }
+.scene i { font-style: normal; font-size: 1rem; color: var(--sep); }
+.vlist .eq { margin-bottom: 8px; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--sep) 7%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.fig svg text { font-family: var(--de); text-anchor: middle; dominant-baseline: middle; }
+#labBox, #verbBox { display: flex; flex-direction: column; gap: 12px; }
+#labOut { display: flex; flex-direction: column; gap: 10px; }
+#labPre button { font-family: var(--de); }
+.eq { display: flex; align-items: stretch; justify-content: center; gap: 4px; direction: ltr; flex-wrap: wrap; }
+.eqbox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--bg); border-radius: 12px; padding: 6px 8px; min-width: 0; text-align: center; }
+.eqbox svg { width: 46px; height: auto; }
+.eqbox small { font-family: var(--ui); color: var(--muted); font-size: .76rem; }
+.eqbase b { font-size: 1.05rem; }
+.eqres { background: color-mix(in srgb, var(--sep) 10%, var(--surface)); }
+.eqres .de { font-size: 1.15rem; font-weight: 700; }
+.eqop { align-self: center; font-weight: 700; color: var(--muted); font-size: 1.2rem; }
+#labOut .ex, .vlist .ex { font-family: var(--de); direction: ltr; text-align: left; }
+.qopts { flex-direction: column; align-items: stretch; direction: ltr; }
+.qopts button { font-family: var(--de); text-align: left; }
+.pairs td { font-family: var(--de); }
+.pairs td .muted { font-family: var(--ui); }
+.pairs td.de { direction: ltr; text-align: left; }
+.pairs td.m { font-family: var(--ui); }
+:root[dir="rtl"] .pairs td.m { direction: rtl; text-align: right; }
+:root[dir="rtl"] #labBase, :root[dir="rtl"] #labPre, :root[dir="rtl"] #vfilter { direction: ltr; }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">Deutsche Grammatik · Trennbare Verben</p>
+<h1>anmachen, aufmachen, ausmachen: Die Vorsilbe ist eine Richtung</h1>
+<p class="lead"><span class="de">anmachen, aufmachen, ausmachen, zumachen, mitmachen…</span> Alle sehen aus wie <span class="de">machen</span>. Deshalb lernen viele sie wie fünf fremde Wörter auswendig. Eine Woche später sagen sie <span class="de">Mach bitte das Fenster an</span>, als hätte das Fenster einen Lichtschalter. Aber der erste Teil ist kein Zufall. <strong>Jede Vorsilbe ist ein kleines Bild von einer Richtung</strong>: hin zu etwas, heraus, nach oben, geschlossen, hinein, weg. Lerne vierzehn Bilder, und Hunderte von Verben erklären sich fast von selbst. Danach kommen alle anderen ersten Teile, die du im Alltag hörst, von <span class="de">raus</span> bis <span class="de">kennenlernen</span>.</p>
+</header>
+
+<section>
+<h2>Das ganze Bild</h2>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<g style="stroke:var(--line);stroke-width:2">
+<path d="M160 100L66 34M160 100L254 34M160 100L54 100M160 100L266 100M160 100L66 166M160 100L254 166"/>
+</g>
+<rect x="118" y="80" width="84" height="40" rx="12" style="fill:var(--ink)"/>
+<text x="160" y="100" style="fill:var(--surface);font-weight:700;font-size:16px">machen</text>
+<g style="font-size:15px;font-weight:700;fill:var(--sep)">
+<text x="66" y="24">an</text><text x="254" y="24">aus</text><text x="44" y="92">auf</text><text x="276" y="92">zu</text><text x="66" y="156">mit</text><text x="254" y="156">nach</text>
+</g>
+<g style="font-size:11px;fill:var(--muted);font-family:var(--ui)">
+<text x="66" y="42">einschalten</text><text x="254" y="42">ausschalten</text><text x="44" y="110">öffnen</text><text x="276" y="110">schließen</text><text x="66" y="174">auch dabei sein</text><text x="254" y="174">kopieren</text>
+</g>
+</svg>
+<figcaption>Ein Verb, sechs Richtungen. <span class="de">machen</span> ist die Handlung, und die lila Vorsilbe sagt, <strong>in welche Richtung</strong> es geht: <span class="de">an</span> = Kontakt, <span class="de">aus</span> = heraus, vorbei, <span class="de">auf</span> = nach oben, offen, <span class="de">zu</span> = geschlossen, <span class="de">mit</span> = zusammen mit anderen, <span class="de">nach</span> = hinter jemandem her.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>1. Die Formel</h2>
+<div class="note">
+<p><strong><span class="ppP">Vorsilbe</span> (in welche Richtung?) + Verb (was tust du?) = Bedeutung</strong></p>
+</div>
+<div class="pair"><b class="ppP">aus</b> + steigen = <b>aussteigen</b> <span class="muted tr">aus dem Bus heraus</span><br><b class="ppP">ein</b> + steigen = <b>einsteigen</b> <span class="muted tr">in den Bus hinein</span><br><b class="ppP">um</b> + steigen = <b>umsteigen</b> <span class="muted tr">aus einem Zug in einen anderen</span></div>
+<p>Die Vorsilben sind keine fremden Silben. Fast alle sind <strong>kleine Wörter, die du schon kennst</strong>: Präpositionen (<span class="de">an, auf, aus, mit, nach, vor, zu</span>) oder Adverbien (<span class="de">zurück, weg, los</span>). Deshalb können sie sich vom Verb lösen: Sie sind selbst richtige Wörter.</p>
+<p>Im Wörterbuch stehen beide Teile zusammen: <span class="de">anmachen</span>. Im Satz gehen sie auseinander: <span class="de">Mach das Licht <b class="ppP">an</b>.</span> Darum musst du immer bis zum Ende zuhören. Erst das letzte Wort sagt dir, ob das Licht an- oder ausgeht.</p>
+</section>
+
+<section>
+<h2>2. Vierzehn Bilder</h2>
+<p>In jedem Bild ist der dunkle Punkt das, was sich bewegt. Der <b class="ppP">lila Pfeil</b> ist die Vorsilbe, und Grau ist der Ort. Lies zuerst das Bild und dann die Verben darunter.</p>
+<div class="pics" id="pics"></div>
+</section>
+
+<section>
+<h2>3. Drei Stufen: Wie viel kannst du erraten?</h2>
+<p>Nicht jedes Verb ist gleich leicht zu verstehen. Es gibt drei Stufen. Die Punkte stehen in diesem Thema bei jedem Verb.</p>
+<ul class="rules">
+<li><h3><span class="lvl">●●●</span> Stufe 1: die echte Richtung</h3>
+<p>Die Vorsilbe bedeutet genau das, was du im Bild siehst: <span class="de">aussteigen, zurückgeben, mitnehmen</span>. Solche Verben verstehst du sofort.</p></li>
+<li><h3><span class="lvl">●●○</span> Stufe 2: Das Bild geht weiter</h3>
+<p>Aus der Richtung wird ein Zustand. Wenn du diesen Schritt einmal gesehen hast, ist es klar:</p>
+<div class="pair"><b class="ppP">an</b> Kontakt → eingeschaltet, begonnen: <span class="de">anmachen, anfangen</span><br><b class="ppP">aus</b> heraus → nicht mehr an, leer, bis zum Ende: <span class="de">ausmachen, austrinken, ausfüllen</span><br><b class="ppP">auf</b> nach oben → offen; nichts mehr übrig: <span class="de">aufmachen, aufessen</span><br><b class="ppP">zu</b> geschlossen, und zu jemandem hin: <span class="de">zumachen, zuhören</span><br><b class="ppP">ein</b> in einen Ort → in einen Zustand: <span class="de">einschlafen</span><br><b class="ppP">ab</b> weg von etwas → findet nicht statt, wird weniger: <span class="de">absagen, abnehmen</span><br><b class="ppP">vor</b> davor, vorher: <span class="de">vorstellen, vorbereiten</span><br><b class="ppP">nach</b> hinterher → kopieren, weiterverfolgen: <span class="de">nachmachen, nachdenken</span></div></li>
+<li><h3><span class="lvl">●○○</span> Stufe 3: feste Ausdrücke</h3>
+<p>Früher gab es ein Bild, aber heute kannst du die Bedeutung nicht mehr erraten: <span class="de">aufhören</span> (nicht weitermachen), <span class="de">aussehen</span> (wie man auf andere wirkt). Lerne sie als Ganzes mit einem Beispiel (Abschnitt 14).</p></li>
+</ul>
+<p>Die gute Nachricht: Die meisten trennbaren Verben im Alltag gehören zu Stufe 1 oder 2.</p>
+</section>
+
+<section>
+<h2>4. Das Labor: Bau ein Verb</h2>
+<p>Wähle ein einfaches Verb und dann eine Vorsilbe. Du siehst die Rechnung, den Grund für die Bedeutung und einen Beispielsatz.</p>
+<div class="card" id="labBox">
+<div class="seg" id="labBase" role="group" aria-label="Verb"></div>
+<div class="seg" id="labPre" role="group" aria-label="Vorsilbe"></div>
+<div id="labOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<h2>5. Eine echte Szene: ein Formular, zwei Verben</h2>
+<p>Probier die Formel an zwei Verben aus, die du in jedem Amt und in jeder Deutschprüfung triffst: <span class="de">ausfüllen</span> und <span class="de">ankreuzen</span>.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 128" aria-hidden="true" style="direction:ltr">
+<rect x="8" y="8" width="190" height="112" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<g style="font-size:12px;fill:var(--muted)">
+<text x="22" y="30" style="text-anchor:start;font-weight:700;fill:var(--ink)">Anmeldung</text>
+<text x="22" y="60" style="text-anchor:start">Name:</text>
+<text x="22" y="98" style="text-anchor:start">Kurs:</text>
+<text x="92" y="98" style="text-anchor:start">A1</text><text x="150" y="98" style="text-anchor:start">A2</text>
+</g>
+<path d="M66 69H184" style="stroke:var(--muted);stroke-width:1"/>
+<text x="70" y="59" style="text-anchor:start;font-size:14px;font-style:italic;font-weight:600;fill:var(--sep)">Sara Berger</text>
+<g style="fill:none;stroke:var(--ink);stroke-width:1.5"><rect x="70" y="89" width="16" height="16" rx="3"/><rect x="128" y="89" width="16" height="16" rx="3"/></g>
+<path d="M131 92L141 102M141 92L131 102" style="stroke:var(--sep);stroke-width:3;stroke-linecap:round"/>
+<path d="M206 60H222M206 98H222" style="stroke:var(--sep);stroke-width:1.5;stroke-dasharray:3 3"/>
+<g style="font-size:14px;font-weight:700;fill:var(--ink)">
+<text x="228" y="60" style="text-anchor:start"><tspan style="fill:var(--sep)">aus</tspan>füllen</text>
+<text x="228" y="98" style="text-anchor:start"><tspan style="fill:var(--sep)">an</tspan>kreuzen</text>
+</g>
+</svg>
+<figcaption>Du schreibst in die Lücken, <strong>bis keine mehr leer ist</strong>: <span class="de">ausfüllen</span>. Du machst <strong>ein Kreuz an</strong> das Kästchen: <span class="de">ankreuzen</span>.</figcaption>
+</figure>
+<div class="card">
+<h3><span><span class="de"><b class="ppP">aus</b>füllen</span>: füllen bis zum Ende</span></h3>
+<p>Warum <em>aus</em>, wenn du doch etwas <em>hinein</em>schreibst? Das ist der zweite Schritt von <span class="de">aus</span>: Du machst weiter, bis du am Ende wieder herauskommst und alles fertig ist. Es ist dasselbe <span class="de">aus</span> wie in <span class="de">austrinken</span> und <span class="de">ausschlafen</span>.</p>
+<p>Mit einer anderen Richtung macht <span class="de">füllen</span> (voll machen) etwas anderes:</p>
+<div class="scroll"><table class="pairs" style="min-width:280px">
+<tbody>
+<tr><td><b class="ppP">aus</b>füllen</td><td class="m">in jede Lücke etwas schreiben, bis zum Ende: ein Formular, einen Fragebogen</td></tr>
+<tr><td><b class="ppP">ein</b>füllen</td><td class="m">in einen Behälter gießen: Wasser, Benzin</td></tr>
+<tr><td><b class="ppP">auf</b>füllen</td><td class="m">wieder bis oben voll machen: ein Glas, ein Regal</td></tr>
+</tbody></table></div>
+</div>
+<div class="card">
+<h3><span><span class="de"><b class="ppP">an</b>kreuzen</span>: ein Kreuz am Kästchen</span></h3>
+<p>In diesem Verb steckt ein Nomen: <span class="de">das Kreuz</span> (von lateinisch <em>crux</em>). <span class="de">an</span> = Kontakt: Der Stift berührt das Kästchen, und das Kreuz bleibt dort. Du kennst das Wort auch aus <span class="de">die Kreuzung</span> (zwei Straßen treffen sich), <span class="de">das Kreuzworträtsel</span> (ein Spiel mit Wörtern) und <span class="de">das Rote Kreuz</span> (es hilft Menschen in Not).</p>
+</div>
+<p><strong>Ein Trick für immer:</strong> Wenn ein Verb neu aussieht, nimm die Vorsilbe weg und such im Rest ein Wort, das du kennst: <span class="de">Kreuz</span> in <span class="de">ankreuzen</span>, <span class="de">voll</span> in <span class="de">füllen</span>. Dann setz die Richtung wieder davor.</p>
+</section>
+
+<section>
+<h2>6. Andere Richtung, andere Bedeutung</h2>
+<p>Die Vorsilbe ist eine Richtung. Deshalb gibt die Gegenrichtung auch das Gegenteil. Lerne solche Verben im Paar: ein Bild, zwei Wege.</p>
+<div class="scroll"><table class="pairs" style="min-width:300px">
+<tbody>
+<tr><td><b class="ppP">an</b>machen</td><td><b class="ppP">aus</b>machen</td><td class="m">es wird hell / es wird dunkel</td></tr>
+<tr><td><b class="ppP">an</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">Kleidung auf den Körper / vom Körper weg</td></tr>
+<tr><td><b class="ppP">ein</b>steigen</td><td><b class="ppP">aus</b>steigen</td><td class="m">in den Bus / aus dem Bus</td></tr>
+<tr><td><b class="ppP">ein</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">in die Wohnung / aus der Wohnung</td></tr>
+<tr><td><b class="ppP">auf</b>machen</td><td><b class="ppP">zu</b>machen</td><td class="m">öffnen / schließen</td></tr>
+<tr><td><b class="ppP">an</b>kommen</td><td><b class="ppP">ab</b>fahren</td><td class="m">am Ziel sein / den Ort verlassen</td></tr>
+<tr><td><b class="ppP">zu</b>nehmen</td><td><b class="ppP">ab</b>nehmen</td><td class="m">mehr Kilo / weniger Kilo</td></tr>
+</tbody></table></div>
+<p class="muted"><span class="de">ausziehen</span> steht hier zweimal: Du kommst <em>heraus</em> aus deiner Kleidung oder <em>heraus</em> aus einer Wohnung. Das Bild ist gleich, nur der Behälter ist anders.</p>
+</section>
+
+<section>
+<h2>7. Wo die Vorsilbe steht</h2>
+<p>Im normalen Satz steht das Verb auf Position 2, und die Vorsilbe springt ganz ans Ende. Zusammen bilden sie eine Klammer um den Rest. Das ist derselbe Rahmen wie im <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">Thema „Satzrahmen“</a>.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 84" aria-hidden="true">
+<rect x="8" y="14" width="40" height="32" rx="8" style="fill:var(--bg)"/><text x="28" y="31" style="fill:var(--ink);font-size:14px">Ich</text>
+<rect x="56" y="14" width="64" height="32" rx="8" style="fill:color-mix(in srgb, var(--kl) 14%, var(--surface))"/><text x="88" y="31" style="fill:var(--kl);font-size:14px;font-weight:700">mache</text>
+<rect x="128" y="14" width="120" height="32" rx="8" style="fill:var(--bg)"/><text x="188" y="31" style="fill:var(--ink);font-size:14px">das Licht</text>
+<rect x="256" y="14" width="52" height="32" rx="8" style="fill:color-mix(in srgb, var(--sep) 16%, var(--surface))"/><text x="282" y="31" style="fill:var(--sep);font-size:14px;font-weight:700">an</text>
+<path d="M88 50V64H282V50" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<text x="185" y="76" style="fill:var(--muted);font-size:10px;font-family:var(--ui)">ein Verb, zwei Hälften</text>
+</svg>
+</figure>
+<p>Wenn das Verb selbst ans Ende geht, kommen die zwei Hälften wieder zusammen. Und die kleinen Zusätze von Perfekt und Infinitiv stehen <strong>dazwischen</strong>:</p>
+<div class="pair">Ich mache das Licht <b class="ppP">an</b>. <span class="muted tr">Hauptsatz: getrennt</span><br>Wann kommt der Zug <b class="ppP">an</b>? <span class="muted tr">Frage: getrennt</span><br>…, weil ich das Licht <b class="ppP">an</b>mache. <span class="muted tr">Nebensatz: zusammen</span><br>Ich will das Licht <b class="ppP">an</b>machen. <span class="muted tr">nach einem Modalverb: zusammen</span><br>Ich habe das Licht <b class="ppP">an</b><b class="ppG">ge</b>macht. <span class="muted tr">Perfekt: ge in der Mitte</span><br>Vergiss nicht, das Licht <b class="ppP">an</b><b class="ppG">zu</b>machen. <span class="muted tr">zu in der Mitte</span></div>
+<p class="muted">In Listen und Wörterbüchern ist die Grenze manchmal markiert: <span class="de">an|machen, an·machen</span>. Mehr über das Partizip steht im <a class="topic-link" href="/app/learn/de/perfekt" target="_top">Thema „Perfekt“</a>.</p>
+<p>Auch bei <span class="de">zu</span> bleibt die Vorsilbe vorn, und <span class="de">zu</span> steht in der Mitte: <span class="de">an<b>zu</b>machen</span>. Wann ein zweites Verb überhaupt <span class="de">zu</span> braucht, liest du bei <a class="topic-link" href="/app/learn/de/infinitive-zu" target="_top">zu + Infinitiv</a>.</p>
+</section>
+
+<section>
+<h2>8. her und hin: Wo steht der Sprecher?</h2>
+<p>Diese Vorsilben haben einen Blickpunkt. <b class="ppP">her</b> = <strong>zu mir</strong>, zum Sprecher. <b class="ppP">hin</b> = <strong>weg von mir</strong>, an einen anderen Ort. Es ist dasselbe Paar wie in <span class="de">Woher?</span> und <span class="de">Wohin?</span>.</p>
+<div class="pair">Komm bitte <b class="ppP">her</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">Ich bin hier, du kommst zu mir.</span>Geh doch <b class="ppP">hin</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">Das Ziel ist dort, nicht bei mir.</span></div>
+<div class="pics" id="picsHer"></div>
+<p>Man verbindet sie mit anderen Richtungen. Beim Schreiben wählst du nach dem Blickpunkt. Beim Sprechen werden beide zu einer kurzen Form mit r-, und du musst nicht darüber nachdenken:</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>gesprochen</th><th>geschrieben: zu mir / weg von mir</th></tr></thead><tbody><tr><td class="de"><b class="ppP">raus</b></td><td class="de">heraus / hinaus</td></tr><tr><td class="de"><b class="ppP">rein</b></td><td class="de">herein / hinein</td></tr><tr><td class="de"><b class="ppP">rauf</b></td><td class="de">herauf / hinauf</td></tr><tr><td class="de"><b class="ppP">runter</b></td><td class="de">herunter / hinunter</td></tr><tr><td class="de"><b class="ppP">rüber</b></td><td class="de">herüber / hinüber</td></tr></tbody></table></div>
+<p class="muted">Verben mit fester Bedeutung behalten die Form mit her-: <span class="de">herausfinden</span> (die Antwort entdecken), <span class="de">herunterladen</span> (aus dem Internet holen).</p>
+</section>
+
+<section>
+<h2>9. Zehn weitere Bilder</h2>
+<p>Dieselbe Formel, nur etwas seltener.</p>
+<div class="pics" id="picsMore"></div>
+<p>Und sechs seltenere, die du jetzt sofort verstehst:</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>Vorsilbe</th><th>Beispiel</th><th>Bedeutung</th></tr></thead><tbody><tr><td class="de"><b class="ppP">auseinander</b></td><td class="de">auseinandernehmen</td><td class="m">in Teile zerlegen</td></tr><tr><td class="de"><b class="ppP">dazu</b></td><td class="de">dazukommen</td><td class="m">als Nächster oder zusätzlich kommen</td></tr><tr><td class="de"><b class="ppP">gegenüber</b></td><td class="de">gegenüberstehen</td><td class="m">auf der anderen Seite stehen, Gesicht zu Gesicht</td></tr><tr><td class="de"><b class="ppP">hinzu</b></td><td class="de">hinzufügen</td><td class="m">noch etwas dazugeben</td></tr><tr><td class="de"><b class="ppP">nieder</b></td><td class="de">sich niederlassen</td><td class="m">an einen Ort ziehen und dort bleiben</td></tr><tr><td class="de"><b class="ppP">voraus</b></td><td class="de">voraussagen</td><td class="m">vorher sagen, was passieren wird</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>10. Wenn der erste Teil ein Nomen, Adjektiv oder Verb ist</h2>
+<p>Die erste Hälfte kann auch ein ganzes Wort sein. Die Grammatik bleibt gleich: Der erste Teil geht ans Ende, und <span class="de">ge</span> und <span class="de">zu</span> stehen in der Mitte.</p>
+<div class="card"><h3>Nomen + Verb</h3><div class="pair">Ich nehme an dem Kurs <b class="ppP">teil</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">teilnehmen = dabei sein, mitmachen</span>Das Konzert findet heute <b class="ppP">statt</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">stattfinden = passieren, weil es geplant ist</span></div></div>
+<div class="card"><h3>Adjektiv + Verb: das Ergebnis</h3><div class="pair">Mach das nicht <b class="ppP">kaputt</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">Am Ende wäre es kaputt. Bitte vorsichtig!</span>Der Arzt schreibt mich <b class="ppP">krank</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">Er schreibt für die Arbeit: Diese Person ist krank.</span></div></div>
+<div class="card"><h3>Verb + Verb</h3><div class="pair">Ich lerne sie morgen <b class="ppP">kennen</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">kennenlernen = zum ersten Mal treffen</span></div><p>Die meisten davon schreibt man in zwei Wörtern, aber sie verhalten sich genauso: <span class="de">spazieren gehen, einkaufen gehen</span>. Das gilt auch für <span class="de">Rad fahren</span> und <span class="de">Auto fahren</span>.</p></div>
+<div class="note"><p>Diese Gruppe ist <strong>offen</strong>: Im Deutschen entstehen immer neue Verben, deshalb ist keine Liste komplett. Lerne das Muster (erster Teil = Ergebnis oder Thema), dann verstehst du das nächste selbst.</p></div>
+</section>
+
+<section>
+<h2>11. Trennbar oder nicht? Zwei Tests</h2>
+<div class="card">
+<h3>Test 1: Kann die Vorsilbe allein ein Wort sein?</h3>
+<p><span class="de">an, auf, aus, mit, zurück…</span> sind Wörter, also trennen sie sich. <span class="de">be-, ver-, er-, ent-, ge-, zer-, emp-, miss-</span> sind keine Wörter. Sie trennen sich nie und haben nie ein <span class="de">ge-</span>:</p>
+<p class="ok">Ich stehe um sieben <b class="ppP">auf</b>. &nbsp; Ich verstehe dich.</p>
+<p class="no">Ich stehe dich ver.</p>
+</div>
+<div class="card">
+<h3>Test 2: Achte auf die Betonung</h3>
+<p>Eine trennbare Vorsilbe ist betont: <span class="de"><b>AN</b>-machen, <b>AUF</b>-stehen</span>. Eine untrennbare ist nie betont: <span class="de">ver-<b>STEH</b>-en, be-<b>ZAHL</b>-en</span>.</p>
+</div>
+<div class="card">
+<h3>Die Karte aller Vorsilben</h3>
+<div class="scroll"><table class="pairs"><thead><tr><th>immer getrennt</th><th>beides</th><th>nie getrennt</th></tr></thead><tbody><tr><td class="de">ab, an, auf, aus, bei, da, dar, ein, entgegen, fern, fest, fort, her, hin, raus, rein, rauf, runter, rüber, herum, hoch, los, mit, nach, vor, vorbei, weg, weiter, zu, zurück, zusammen</td><td class="de">durch, über, um, unter, voll, wider, wieder</td><td class="de">be-, emp-, ent-, er-, ge-, hinter-, miss-, ver-, zer-</td></tr></tbody></table></div>
+<p class="muted">Nomen, Adjektive und Verben als erster Teil trennen sich auch. <span class="de">hinter-</span> sieht aus wie ein Wort, trennt sich im Standarddeutschen aber nie: <span class="de">hinterlassen</span> (etwas bleibt da, wenn man geht).</p>
+</div>
+</section>
+
+<section>
+<h2>12. Die sieben Doppelagenten</h2>
+<p><span class="de">über, um, durch, unter, wieder, wider, voll</span> können beides. Die Tendenz: <strong>Eine echte Bewegung trennt sich, und die Vorsilbe ist betont. Eine übertragene Bedeutung bleibt zusammen, und das Verb ist betont</strong>.</p>
+<div class="scroll"><table class="pairs"><thead><tr><th></th><th>getrennt</th><th>zusammen</th></tr></thead><tbody><tr><td class="de"><b>über</b></td><td class=""><span class="de">Der Fährmann setzt uns <b class="ppP">über</b>.</span><br><span class="muted">mit dem Boot ans andere Ufer</span></td><td class=""><span class="de">Sie übersetzt den Text.</span><br><span class="muted">in eine andere Sprache</span></td></tr><tr><td class="de"><b>um</b></td><td class=""><span class="de">Er fährt den Baum <b class="ppP">um</b>.</span><br><span class="muted">Der Baum liegt am Boden.</span></td><td class=""><span class="de">Er umfährt den Stau.</span><br><span class="muted">Er nimmt einen anderen Weg.</span></td></tr><tr><td class="de"><b>durch</b></td><td class=""><span class="de">Der Stock bricht <b class="ppP">durch</b>.</span><br><span class="muted">Jetzt sind es zwei Teile.</span></td><td class=""><span class="de">Das Flugzeug durchbricht die Schallmauer.</span><br><span class="muted">Es ist schneller als der Schall.</span></td></tr><tr><td class="de"><b>unter</b></td><td class=""><span class="de">Ich stelle das Fahrrad <b class="ppP">unter</b>.</span><br><span class="muted">unter ein Dach</span></td><td class=""><span class="de">Sie unterstellt mir eine Lüge.</span><br><span class="muted">Sie behauptet, dass ich lüge.</span></td></tr><tr><td class="de"><b>wieder</b></td><td class=""><span class="de">Ich hole den Ball <b class="ppP">wieder</b>.</span><br><span class="muted">Ich bringe ihn zurück.</span></td><td class=""><span class="de">Ich wiederhole den Satz.</span><br><span class="muted">Ich sage ihn noch einmal.</span></td></tr><tr><td class="de"><b>wider</b></td><td class=""><span class="de">Der See spiegelt den Himmel <b class="ppP">wider</b>.</span><br><span class="muted">Man sieht ihn im Wasser.</span></td><td class=""><span class="de">Ich widerspreche dir.</span><br><span class="muted">Ich sage das Gegenteil.</span></td></tr><tr><td class="de"><b>voll</b></td><td class=""><span class="de">Ich tanke <b class="ppP">voll</b>.</span><br><span class="muted">bis der Tank voll ist</span></td><td class=""><span class="de">Er vollendet sein Werk.</span><br><span class="muted">Er macht es ganz fertig.</span></td></tr></tbody></table></div>
+<p>Du kannst den Unterschied hören, und im Perfekt siehst du ihn: <span class="de"><b>Ü</b>bersetzen → <b class="ppP">über</b><b class="ppG">ge</b>setzt</span> (mit dem Boot), aber <span class="de">über<b>SET</b>zen → übersetzt</span> (in eine andere Sprache).</p>
+<ul class="rules">
+<li><p><span class="de">über, unter, wider</span>: meistens zusammen (<span class="de">überlegen, unterschreiben, widersprechen</span>).</p></li>
+<li><p><span class="de">wieder, voll</span>: meistens getrennt. Die große Ausnahme ist <span class="de">wiederholen</span> (noch einmal sagen oder machen).</p></li>
+<li><p><span class="de">um, durch</span>: wirklich beides. Lerne jedes Verb mit einem Satz.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>13. Typische Fehler</h2>
+<p>In vielen Sprachen ist so ein Verb ein einziges Wort: eins für „öffnen“, ein anderes für „einschalten“. Dann achtet man leicht nur auf <span class="de">machen</span> und vergisst den kleinen Teil am Ende. Diese Fehler hört man besonders oft:</p>
+<ul class="rules">
+<li><h3>Ein Fenster macht man auf, nicht an</h3><p><span class="de">Mach das Fenster <b class="ppP">auf</b>.</span> <span class="de">anmachen</span> passt zu Dingen mit einem Schalter: Licht, Radio, Heizung.</p></li>
+<li><h3>Die Vorsilbe fehlt</h3><p>Nur <span class="de">Ich mache das Licht</span> sagt niemandem, was du tust. Der Satz ist erst mit dem letzten Wort fertig: <span class="de">Ich mache das Licht <b class="ppP">an</b>.</span></p></li>
+<li><h3>Das Verb bleibt zusammen</h3><p>Falsch ist <span class="de">Ich aufstehe um sieben</span>. Auf Position 2 steht nur das Verb, die Vorsilbe geht ans Ende: <span class="de">Ich stehe um sieben <b class="ppP">auf</b>.</span></p></li>
+<li><h3>ge steht ganz vorn</h3><p>Falsch ist <span class="de">geaufmacht</span>. Die Vorsilbe steht immer zuerst, dann kommt <span class="de">ge</span>: <span class="de"><b class="ppP">auf</b><b class="ppG">ge</b>macht</span>.</p></li>
+<li><h3>Ein Formular füllt man aus, nicht ein</h3><p><span class="de">Füllen Sie das Formular <b class="ppP">aus</b>.</span> <span class="de">einfüllen</span> heißt: etwas in einen Behälter gießen.</p></li>
+<li><h3>jemanden anrufen: ohne Präposition</h3><p><span class="de">Ich rufe <b class="cA">dich</b> <b class="ppP">an</b>.</span> Nicht „dir“, nicht „mit dir“, nicht „zu dir“. Das <span class="de">an</span> ist die Vorsilbe, und die Person steht einfach im Akkusativ.</p></li>
+<li><h3>Eine Vorsilbe ist keine Präposition</h3><p>Manche Sätze haben beides: <span class="de">Ich passe auf das Kind <b class="ppP">auf</b>.</span> Das erste <span class="de">auf</span> gehört zu <span class="de">das Kind</span>. Das letzte ist die Vorsilbe, am Ende des Rahmens.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>14. Wo das Bild aufhört</h2>
+<div class="note">
+<p>Die Bilder sind ein Schlüssel, kein Gesetz. Sie öffnen die meisten Verben im Alltag und helfen dir beim Raten, wenn ein neues kommt. Aber manche Verben haben sich weit von ihrem Bild entfernt, und manche haben noch eine zweite, feste Bedeutung. Lerne sie <strong>als Ganzes, mit einem Beispielsatz</strong>.</p>
+</div>
+<div class="pair"><span class="lvl">●○○</span> aufhören <span class="muted tr">nicht weitermachen (früher: still sein und horchen)</span><br><span class="lvl">●○○</span> aufpassen <span class="muted tr">vorsichtig sein; auf jemanden achten</span><br><span class="lvl">●○○</span> aussehen <span class="muted tr">wie man auf andere wirkt</span><br><span class="lvl">●○○</span> zugeben <span class="muted tr">sagen: Ja, das war ich</span><br><span class="lvl">●○○</span> umbringen <span class="muted tr">töten (und nicht „herumbringen“!)</span></div>
+<p>Und zweite Bedeutungen von Verben, die du schon kennst:</p>
+<div class="pair">Wir machen einen Termin <b class="ppP">aus</b>. <span class="muted tr">Wir finden zusammen einen Tag und eine Uhrzeit.</span><br>Das macht mir nichts <b class="ppP">aus</b>. <span class="muted tr">Das stört mich nicht.</span><br>Er hat sie in der Bar <b class="ppP">an</b>gemacht. <span class="muted tr">Er hat mit ihr geflirtet, ziemlich direkt.</span><br>Ich gebe das Paket bei der Post <b class="ppP">auf</b>. <span class="muted tr">Ich schicke es ab. (Sonst heißt aufgeben: nicht weiterkämpfen.)</span></div>
+</section>
+
+<section>
+<h2>15. Alle Verben, jedes mit seinem Warum</h2>
+<p class="muted">Suche ein Verb oder wähle eine Vorsilbe. Tippe auf ein Verb, dann siehst du, warum es das bedeutet, und ein Beispiel.</p>
+<div class="card" id="verbBox">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="anmachen, öffnen…" aria-label="Verben suchen" autocomplete="off">
+<div class="seg" id="vfilter" role="group" aria-label="Vorsilbe"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+</section>
+
+<section>
+<h2>Alles auf einer Seite, zum Ausdrucken</h2>
+<p>Das ganze Thema auf einem A4-Blatt zum Wiederholen: die Bilder der Vorsilben mit ihren häufigsten Verben und der Platz der Vorsilbe im Satz. Die Farben sind dieselben wie oben.</p>
+<div class="card sheet">
+<a href="/topics/de/separable-verbs-sheet.de.pdf" target="_blank" rel="noopener"><img src="/topics/de/separable-verbs-sheet.de.png" width="1000" height="1414" loading="lazy" alt="Farbiges Blatt auf einer Seite: die Bilder der Vorsilben mit häufigen Verben und der Platz der Vorsilbe im Satz"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/separable-verbs-sheet.de.pdf" target="_blank" rel="noopener">Öffnen und drucken (PDF)</a>
+<a class="pub-btn" href="/topics/de/separable-verbs-sheet.de.pdf" download="Trennbare-Verben-de.pdf">Herunterladen</a></div>
+</div>
+</section>
+
+<section>
+<h2>16. Übung: Welche Vorsilbe?</h2>
+<p>Denk nicht an eine Liste. Stell dir die Szene vor: In welche Richtung geht es? An oder aus, hinein oder heraus, offen oder geschlossen?</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>17. Teste dich: Wohin gehört die Vorsilbe?</h2>
+<p>Frag dich: Steht das Verb auf Position 2 (getrennt) oder am Ende (zusammen)? Und kann sich diese Vorsilbe überhaupt trennen?</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>Die ganze Landkarte:</strong> Der <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">Satzrahmen</a> sagt dir, wo die zwei Hälften stehen. <a class="topic-link" href="/app/learn/de/perfekt" target="_top">Das Perfekt</a> setzt ge in die Mitte. Und die Vorsilbe sagt dir, in welche Richtung die Handlung geht. Lerne Bilder, nicht Hunderte von Wörtern.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  prefixes: {
+    an: { pic: "Kontakt, bis ans Ziel", core: "Du erreichst etwas und berührst es. Dann auch: eingeschaltet, begonnen." },
+    aus: { pic: "heraus", core: "Aus einem Behälter heraus. Dann auch: nicht mehr an, leer, bis zum Ende." },
+    auf: { pic: "nach oben", core: "Nach oben. Dann auch: offen, und: nichts mehr übrig." },
+    zu: { pic: "geschlossen; zu jemandem", core: "Der Deckel geht runter: geschlossen. Auch: zu jemandem hin gerichtet." },
+    ein: { pic: "hinein", core: "In einen Ort hinein. Dann auch: in einen Zustand." },
+    ab: { pic: "weg von etwas", core: "Weg von einer Fläche oder einem Ort. Dann auch: nicht mehr geplant, weniger." },
+    mit: { pic: "zusammen mit", core: "Gemeinsam mit anderen." },
+    vor: { pic: "davor, vorher", core: "Vor jemandem oder früher als etwas." },
+    nach: { pic: "hinterher", core: "Hinter jemandem her: kopieren, weiterverfolgen, prüfen." },
+    "zurück": { pic: "wieder zum Anfang", core: "Dorthin, wo es hergekommen ist." },
+    weg: { pic: "fort, nicht mehr da", core: "Es geht und ist nicht mehr da." },
+    los: { pic: "Start; frei", core: "Der Moment, in dem die Bewegung beginnt." },
+    um: { pic: "herum; anders", core: "Sich drehen oder von einer Sache zur anderen wechseln." },
+    fern: { pic: "weit weg", core: "In großer Entfernung. Eigentlich nur in fernsehen." },
+    "her": { "pic": "hierher, zu mir", "core": "Zum Sprecher. Dann auch: Etwas entsteht." },
+    "hin": { "pic": "dorthin, weg von mir", "core": "Weg vom Sprecher, zu einem Ziel. Dann auch: nach unten." },
+    "raus": { "pic": "nach draußen", "core": "Kurz für heraus und hinaus: aus einem Zimmer oder Haus." },
+    "rein": { "pic": "nach drinnen", "core": "Kurz für herein und hinein: in ein Zimmer oder Haus." },
+    "rauf": { "pic": "nach oben", "core": "Kurz für herauf und hinauf: die Treppe hoch." },
+    "runter": { "pic": "nach unten", "core": "Kurz für herunter und hinunter: in die Tiefe." },
+    "rüber": { "pic": "auf die andere Seite", "core": "Kurz für herüber und hinüber: über eine Grenze oder Straße." },
+    "herum": { "pic": "im Kreis, hier und da", "core": "Ohne festes Ziel. Gesprochen: rum." },
+    "zusammen": { "pic": "gemeinsam, zu einem Ganzen", "core": "Aus mehreren Dingen wird eins." },
+    "weiter": { "pic": "ohne Stopp, noch mehr", "core": "Du hörst nicht auf: Die Handlung läuft." },
+    "vorbei": { "pic": "an etwas entlang und weg", "core": "An einem Ort entlang. Dann auch: zu Ende, oder ein kurzer Besuch." },
+    "bei": { "pic": "an die Seite von jemandem", "core": "Du gibst jemandem etwas dazu: einen Teil oder ein Können." },
+    "fest": { "pic": "ohne Bewegung", "core": "Es kann sich nicht mehr bewegen. Dann auch: sicher, klar." },
+    "hoch": { "pic": "weit nach oben", "core": "Nach oben. Ähnlich wie auf, aber nur als echte Richtung." },
+    "fort": { "pic": "weg; immer weiter", "core": "Weg oder weiter. Klingt formeller als weg und weiter." },
+    "da": { "pic": "an diesem Ort", "core": "Man verlässt den Ort nicht." },
+    "dar": { "pic": "vor die Augen", "core": "Man stellt es vor die Augen von anderen: Man zeigt es." },
+    "entgegen": { "pic": "aufeinander zu", "core": "Zwei Seiten bewegen sich zueinander." }
+  },
+  families: { "herhin": "her / hin / raus …", "more": "zusammen, weiter …", "dual": "über, um, durch …", "word": "teil, kennen, frei …" },
+  bases: { "arbeiten": "einen Job tun", "bauen": "z. B. ein Haus", "bieten": "geben wollen", "bleiben": "nicht gehen", "brechen": "kaputtgehen", "brennen": "in Flammen sein", "bringen": "zu jemandem tragen", "denken": "mit dem Kopf", "drehen": "im Kreis bewegen", "drucken": "auf Papier", "drücken": "mit dem Finger", "essen": "mit dem Mund", "fahren": "mit Auto, Bus, Rad", "fallen": "nach unten", "fangen": "z. B. einen Ball", "fassen": "greifen", "finden": "nicht mehr suchen", "fliegen": "in der Luft", "fragen": "etwas wissen wollen", "führen": "den Weg zeigen", "füllen": "voll machen", "geben": "in die Hand", "gehen": "zu Fuß", "haben": "besitzen", "halten": "in der Hand", "hängen": "z. B. an der Wand", "heben": "nach oben bewegen", "holen": "gehen und bringen", "hören": "mit den Ohren", "kaufen": "für Geld bekommen", "klappen": "auf- und zuklappen", "kleben": "mit Klebstoff", "klicken": "mit der Maus", "kochen": "heiß machen", "kommen": "hierher", "kreuzen": "ein Kreuz machen", "laden": "etwas daraufpacken", "lassen": "nichts ändern", "laufen": "schnell zu Fuß", "legen": "flach hintun", "leihen": "für kurze Zeit geben", "lernen": "Wissen sammeln", "lesen": "einen Text", "machen": "tun", "melden": "offiziell sagen", "nehmen": "mit der Hand", "ordnen": "in Ordnung bringen", "packen": "z. B. einen Koffer", "passen": "die richtige Größe haben", "probieren": "testen", "räumen": "Platz machen", "rechnen": "mit Zahlen", "reisen": "unterwegs sein", "reißen": "mit Kraft ziehen", "richten": "gerade stellen", "rufen": "laut sagen", "ruhen": "sich nicht bewegen", "sagen": "mit Worten", "schalten": "am Schalter", "schauen": "sehen", "schicken": "z. B. einen Brief", "schlafen": "nicht wach sein", "schlagen": "mit der Hand, hart", "schließen": "zu, mit Schlüssel", "schneiden": "mit dem Messer", "schreiben": "mit dem Stift", "sehen": "mit den Augen", "setzen": "auf einen Stuhl", "spielen": "zum Spaß", "sprechen": "reden", "springen": "mit den Füßen hoch", "stecken": "in ein Loch tun", "stehen": "auf den Füßen", "steigen": "mit den Füßen höher", "stellen": "aufrecht hintun", "suchen": "finden wollen", "tanken": "Benzin holen", "tauschen": "geben und nehmen", "teilen": "jedem ein Stück", "tragen": "in den Armen", "treffen": "Leute sehen", "treten": "mit dem Fuß", "trinken": "z. B. Wasser", "trocknen": "ohne Wasser", "tun": "machen", "wachen": "nicht schlafen", "warten": "Zeit vergeht", "waschen": "mit Wasser", "wechseln": "etwas anderes nehmen", "weisen": "zeigen", "werfen": "durch die Luft", "zahlen": "Geld geben", "ziehen": "zu sich bewegen; Wohnung wechseln", "gucken": "schauen", "klären": "klar machen", "lehnen": "schräg stellen", "leiten": "führen", "schaffen": "Erfolg haben", "stimmen": "richtig sein", "wählen": "sich entscheiden", "zeigen": "sehen lassen", "bereiten": "fertig machen", "spiegeln": "wie ein Spiegel" },
+  vmean: {
+    ankreuzen: "ein Kreuz machen",
+    ausfuellen: "alle Lücken füllen (im Formular)",
+    auffuellen: "wieder voll machen",
+    einfuellen: "hineingießen",
+    anmachen: "einschalten", ankommen: "das Ziel erreichen", anrufen: "telefonieren (mit jemandem)", anziehen: "Kleidung anlegen", anfangen: "beginnen",
+    ansehen: "den Blick auf etwas richten", annehmen: "Ja sagen und nehmen",
+    ausmachen: "ausschalten", aussteigen: "den Bus verlassen", ausgehen: "abends in eine Bar, ins Kino …", ausziehen: "Kleidung ablegen; eine Wohnung verlassen",
+    austrinken: "leer trinken", ausschlafen: "so lange schlafen, wie man will", ausgeben: "mit Geld bezahlen", aussehen: "auf andere wirken, z. B. müde",
+    aufstehen: "aus dem Bett; vom Stuhl", aufmachen: "öffnen", aufwachen: "nicht mehr schlafen", aufraeumen: "Ordnung machen", aufessen: "alles essen",
+    aufschreiben: "notieren", aufhoeren: "nicht weitermachen", aufpassen: "vorsichtig sein; auf jemanden achten",
+    zumachen: "schließen", zuhoeren: "genau hören", zuschauen: "dabei zusehen", zunehmen: "dicker werden", zugeben: "die Wahrheit sagen: Ich war es",
+    einsteigen: "in den Bus (hinein)", einkaufen: "Essen kaufen; im Supermarkt sein", einladen: "zu sich bitten", einschlafen: "den Schlaf finden", einpacken: "in die Tasche tun",
+    einziehen: "in eine neue Wohnung gehen",
+    abfahren: "losfahren (Zug, Bus)", abholen: "holen kommen", abnehmen: "dünner werden; herunternehmen", absagen: "Nein sagen (zu einem Termin)",
+    abschreiben: "Text von jemandem kopieren", abwaschen: "das Geschirr sauber machen", abgeben: "dem Lehrer geben; überhaupt: der richtigen Person geben",
+    mitkommen: "auch kommen", mitbringen: "bei sich haben (wenn man kommt)", mitnehmen: "nicht dalassen", mitmachen: "auch machen",
+    vorstellen: "sagen, wer man ist", "vorstellen-bild": "ein Bild im Kopf haben", vorbereiten: "vorher machen", vorlesen: "laut für andere lesen",
+    vorschlagen: "eine Idee sagen", vorhaben: "planen",
+    nachmachen: "kopieren", nachdenken: "in Ruhe überlegen", nachsehen: "prüfen", nachfragen: "noch einmal fragen",
+    zurueckkommen: "wieder da sein", zurueckgeben: "wieder hergeben", zurueckrufen: "später anrufen",
+    weggehen: "nicht bleiben", wegwerfen: "in den Müll tun", wegnehmen: "nicht dalassen; jemandem etwas aus der Hand nehmen",
+    losfahren: "die Fahrt starten", losgehen: "beginnen; auch: den Weg starten",
+    umsteigen: "Zug oder Bus wechseln", umziehen: "Wohnung wechseln", umdrehen: "nach hinten schauen",
+    fernsehen: "TV schauen",
+    "herkommen": "zu mir kommen",
+    "herstellen": "produzieren",
+    "hingehen": "dorthin gehen",
+    "hinsetzen": "auf einem Stuhl Platz nehmen",
+    "hinfallen": "stürzen",
+    "rausgehen": "nach draußen gehen",
+    "herausfinden": "die Antwort entdecken",
+    "reinkommen": "ins Zimmer oder Haus kommen",
+    "raufgehen": "nach oben gehen",
+    "runterfallen": "auf den Boden stürzen",
+    "herunterladen": "aus dem Internet holen",
+    "rueberkommen": "von nebenan zu uns kommen",
+    "herumlaufen": "mal hierhin, mal dorthin laufen",
+    "zusammenarbeiten": "gemeinsam arbeiten",
+    "zusammenfassen": "das Wichtigste kurz sagen",
+    "weitermachen": "nicht aufhören",
+    "weiterfahren": "nach einer Pause wieder fahren",
+    "vorbeikommen": "kurz besuchen",
+    "vorbeigehen": "zu Ende gehen; an etwas entlanggehen",
+    "beibringen": "jemandem etwas zeigen, bis er es kann",
+    "beitragen": "einen Teil dazugeben",
+    "festhalten": "nicht loslassen",
+    "feststellen": "bemerken",
+    "hochheben": "nach oben nehmen",
+    "hochladen": "ins Internet stellen",
+    "fortsetzen": "nach einer Pause weitermachen",
+    "dableiben": "nicht weggehen",
+    "darstellen": "zeigen, z. B. in einem Bild",
+    "entgegenkommen": "aus der anderen Richtung kommen",
+    "durchlesen": "ganz lesen, bis zum Ende",
+    "durchfallen": "eine Prüfung nicht bestehen",
+    "ueberkochen": "aus dem Topf laufen",
+    "untergehen": "nach unten verschwinden",
+    "unterbringen": "jemandem einen Schlafplatz geben",
+    "wiedersehen": "noch einmal treffen",
+    "widerspiegeln": "wie ein Spiegel zeigen",
+    "volltanken": "den Tank ganz füllen",
+    "teilnehmen": "dabei sein",
+    "stattfinden": "passieren (geplant)",
+    "heimgehen": "nach Hause gehen",
+    "freihaben": "nicht arbeiten müssen",
+    "kennenlernen": "zum ersten Mal treffen",
+    "leidtun": "man bedauert etwas",
+    "fertigmachen": "zu Ende bringen",
+    "kaputtmachen": "zerstören",
+    "krankschreiben": "für die Arbeit schreiben: Diese Person ist krank",
+    "anbieten": "fragen: Möchten Sie …?",
+    "anmelden": "seinen Namen auf die Liste setzen",
+    "anschauen": "ansehen",
+    "anhoeren": "bis zum Ende hören, z. B. ein Lied",
+    "anhalten": "stoppen",
+    "anprobieren": "Kleidung testen",
+    "ansprechen": "zu jemandem etwas sagen, um ein Gespräch zu beginnen",
+    "anklicken": "mit der Maus auswählen",
+    "einschalten": "anmachen",
+    "ausschalten": "ausmachen",
+    "ausprobieren": "testen, wie etwas ist",
+    "ausdrucken": "auf Papier bringen",
+    "auspacken": "aus der Verpackung nehmen",
+    "aussuchen": "wählen",
+    "ausruhen": "Pause machen, neue Kraft sammeln",
+    "aussprechen": "mit der Stimme sagen",
+    "ausfallen": "nicht stattfinden",
+    "ausrechnen": "mit Zahlen das Ergebnis finden",
+    "aufgeben": "nicht weiterkämpfen",
+    "aufheben": "vom Boden nehmen; nicht wegwerfen",
+    "aufladen": "neuen Strom geben",
+    "aufbauen": "aus Teilen etwas Großes machen",
+    "aufhaengen": "an einen Haken tun",
+    "aufnehmen": "Ton oder Bild speichern",
+    "auflegen": "ein Telefongespräch beenden",
+    "aufschliessen": "mit dem Schlüssel öffnen",
+    "auffallen": "bemerkt werden",
+    "abschliessen": "mit dem Schlüssel schließen; zu Ende bringen",
+    "abfliegen": "mit dem Flugzeug starten",
+    "ablehnen": "Nein sagen (zu einem Angebot)",
+    "abbrechen": "vor dem Ende aufhören",
+    "abtrocknen": "das Wasser wegmachen",
+    "abheben": "Geld vom Konto holen; in die Luft steigen",
+    "abstellen": "hinstellen und dalassen; ausmachen",
+    "abhaengen": "es kommt darauf an (mit von)",
+    "abreisen": "eine Reise beginnen; das Hotel verlassen",
+    "eingeben": "in den Computer tippen",
+    "einzahlen": "Geld auf ein Konto bringen",
+    "einstellen": "jemandem einen Job geben; ein Gerät anpassen",
+    "einrichten": "Möbel in eine Wohnung stellen",
+    "einfallen": "plötzlich in den Kopf kommen",
+    "mitteilen": "informieren",
+    "mitspielen": "auch spielen",
+    "vorkommen": "manchmal passieren",
+    "vorziehen": "lieber mögen",
+    "nachholen": "später machen",
+    "nachschlagen": "im Buch suchen",
+    "zurueckgehen": "den Weg noch einmal gehen, nach hinten",
+    "zurueckzahlen": "geliehenes Geld wiedergeben",
+    "weglaufen": "schnell verschwinden",
+    "wegfahren": "den Ort mit Auto oder Zug verlassen",
+    "loslassen": "nicht mehr festhalten",
+    "umtauschen": "Ware tauschen",
+    "umsehen": "in alle Richtungen schauen",
+    "umfallen": "zur Seite kippen",
+    "zusammenpassen": "gut miteinander sein",
+    "zulassen": "erlauben; geschlossen lassen",
+    "zusagen": "Ja sagen (zu einer Einladung)",
+    "weitergehen": "nicht stehen bleiben",
+    "hinlegen": "ins Bett oder aufs Sofa gehen",
+    "rausbringen": "nach draußen tragen",
+    "festlegen": "endgültig bestimmen",
+    "durchfuehren": "einen Plan Wirklichkeit werden lassen"
+  },
+  vwhy: {
+    ankreuzen: "das Kreuz + <b class=\"ppP\">an</b> = Kontakt: Du setzt ein Kreuz an das Kästchen, und dort bleibt es.",
+    ausfuellen: "füllen (voll machen) + <b class=\"ppP\">aus</b> = bis zum Ende: Du füllst die Lücken, bis keine mehr leer ist.",
+    auffuellen: "füllen (voll machen) + <b class=\"ppP\">auf</b> = nach oben: Du machst es wieder bis oben voll.",
+    einfuellen: "füllen (voll machen) + <b class=\"ppP\">ein</b> = hinein: Du gießt es in den Behälter.",
+    anmachen: "<b class=\"ppP\">an</b> = Kontakt: Der Schalter hat Kontakt, also brennt das Licht.",
+    ankommen: "kommen + <b class=\"ppP\">an</b>: Du kommst und berührst den Ort, zu dem du wolltest.",
+    anrufen: "rufen + <b class=\"ppP\">an</b>: Dein Ruf erreicht jemanden. Ohne Präposition: Die Person steht im Akkusativ, <span class=\"de\">ich rufe dich an</span>.",
+    anziehen: "ziehen + <b class=\"ppP\">an</b>: Du ziehst die Kleidung an deinen Körper.",
+    anfangen: "fangen (greifen) + <b class=\"ppP\">an</b>: Du bekommst den Anfang zu fassen. Aus dem Kontakt wird „Start“.",
+    ansehen: "sehen + <b class=\"ppP\">an</b>: Dein Blick trifft etwas und bleibt dort.",
+    annehmen: "nehmen + <b class=\"ppP\">an</b>: Du nimmst etwas, und es kommt an dich heran. Du sagst Ja dazu.",
+    ausmachen: "<b class=\"ppP\">aus</b> = vorbei: Das Licht geht aus, es brennt nicht mehr. Das Gegenteil von anmachen.",
+    aussteigen: "steigen + <b class=\"ppP\">aus</b>: Du steigst aus dem Bus oder Zug heraus.",
+    ausgehen: "gehen + <b class=\"ppP\">aus</b>: Du gehst für den Abend aus dem Haus.",
+    ausziehen: "ziehen + <b class=\"ppP\">aus</b>: Du kommst aus deiner Kleidung heraus, oder du gehst für immer aus einer Wohnung. Ein Bild, zwei Behälter.",
+    austrinken: "<b class=\"ppP\">aus</b> = bis es leer ist: Du trinkst, bis nichts mehr im Glas ist.",
+    ausschlafen: "<b class=\"ppP\">aus</b> = bis zum Ende: Du schläfst, bis der Schlaf von selbst aufhört.",
+    ausgeben: "geben + <b class=\"ppP\">aus</b>: Das Geld geht aus deiner Tasche heraus.",
+    aussehen: "Wörtlich „nach außen sehen“: das Bild, das andere von außen von dir haben. Die Verbindung ist schwach, also lerne es als Ganzes: <span class=\"de\">Du siehst gut aus.</span>",
+    aufstehen: "stehen + <b class=\"ppP\">auf</b> = nach oben: Du liegst nicht mehr, du stehst.",
+    aufmachen: "<b class=\"ppP\">auf</b> = nach oben, offen: Der Deckel geht hoch, das Fenster ist offen. Das Gegenteil von zumachen.",
+    aufwachen: "wachen (nicht schlafen) + <b class=\"ppP\">auf</b>: Du kommst aus dem Schlaf nach oben.",
+    aufraeumen: "räumen (Platz machen) + <b class=\"ppP\">auf</b>: Du räumst alles weg, bis es fertig ist.",
+    aufessen: "<b class=\"ppP\">auf</b> = nichts mehr übrig: Du isst, bis der Teller leer ist.",
+    aufschreiben: "schreiben + <b class=\"ppP\">auf</b>: Du bringst es auf Papier, damit es bleibt.",
+    aufhoeren: "Früher hieß es „still sein und horchen“: Man stoppt die Arbeit, um zu hören. Heute heißt es nur noch „nicht weitermachen“. Lerne es als Ganzes.",
+    aufpassen: "Das Bild hilft hier kaum. Denk an „Augen auf!“. Lerne es als Ganzes. Für eine Person oder Sache: <span class=\"de\">auf + Akk</span>.",
+    zumachen: "<b class=\"ppP\">zu</b> = geschlossen: Der Deckel geht runter, die Tür ist zu. Das Gegenteil von aufmachen.",
+    zuhoeren: "hören + <b class=\"ppP\">zu</b> = zu jemandem hin: Deine Ohren sind auf jemanden gerichtet.",
+    zuschauen: "schauen + <b class=\"ppP\">zu</b>: Deine Augen sind auf das gerichtet, was jemand macht.",
+    zunehmen: "nehmen + <b class=\"ppP\">zu</b> = dazu: Es kommen Kilos zum Körper dazu. Das Gegenteil von abnehmen.",
+    zugeben: "Wörtlich „jemandem etwas geben“: Du gibst die Wahrheit her. Die Verbindung ist schwach, also lerne es.",
+    einsteigen: "steigen + <b class=\"ppP\">ein</b> = hinein: Du steigst in den Bus. Das Gegenteil von aussteigen.",
+    einkaufen: "kaufen + <b class=\"ppP\">ein</b>: Du holst Dinge in dein Haus und in den Kühlschrank.",
+    einladen: "laden + <b class=\"ppP\">ein</b>: Du holst jemanden zu dir herein, in dein Haus oder an deinen Tisch.",
+    einschlafen: "schlafen + <b class=\"ppP\">ein</b>: Du gehst in den Schlaf hinein. ein bringt dich in einen Zustand.",
+    einpacken: "packen + <b class=\"ppP\">ein</b>: Du tust es in die Tasche hinein.",
+    einziehen: "ziehen (die Wohnung wechseln) + <b class=\"ppP\">ein</b>: Du ziehst in eine Wohnung hinein. Das Gegenteil von ausziehen.",
+    abfahren: "fahren + <b class=\"ppP\">ab</b> = weg von: Der Zug verlässt den Bahnsteig. Das Gegenteil von ankommen.",
+    abholen: "holen + <b class=\"ppP\">ab</b>: Du holst jemanden von einem Ort weg.",
+    abnehmen: "nehmen + <b class=\"ppP\">ab</b> = weg, herunter: den Hut vom Kopf oder Kilos vom Körper. Das Gegenteil von zunehmen.",
+    absagen: "sagen + <b class=\"ppP\">ab</b> = weg: Du sagst, dass der Plan vom Tisch ist.",
+    abschreiben: "schreiben + <b class=\"ppP\">ab</b> = weg von: Du nimmst den Text vom Blatt eines anderen.",
+    abwaschen: "waschen + <b class=\"ppP\">ab</b> = weg: Du wäschst den Schmutz vom Geschirr.",
+    abgeben: "geben + <b class=\"ppP\">ab</b> = weg von dir: Du gibst es der Person, die dafür zuständig ist.",
+    mitkommen: "kommen + <b class=\"ppP\">mit</b>: Du kommst zusammen mit anderen.",
+    mitbringen: "bringen + <b class=\"ppP\">mit</b>: Du kommst, und die Sache kommt mit dir.",
+    mitnehmen: "nehmen + <b class=\"ppP\">mit</b>: Du gehst, und die Sache geht mit dir.",
+    mitmachen: "machen + <b class=\"ppP\">mit</b>: Du machst es zusammen mit den anderen.",
+    vorstellen: "stellen + <b class=\"ppP\">vor</b> = davor: Du stellst dich vor jemanden hin und sagst, wer du bist.",
+    "vorstellen-bild": "Du stellst ein Bild vor dein inneres Auge. Mit Dativ: <span class=\"de\">Stell dir vor!</span>",
+    vorbereiten: "bereiten (fertig machen) + <b class=\"ppP\">vor</b> = vorher: Du machst es fertig, bevor du es brauchst.",
+    vorlesen: "lesen + <b class=\"ppP\">vor</b> = vor anderen: Du liest vor jemandem, mit lauter Stimme.",
+    vorschlagen: "schlagen + <b class=\"ppP\">vor</b> = nach vorn: Du bringst eine Idee nach vorn.",
+    vorhaben: "haben + <b class=\"ppP\">vor</b> = voraus: Du hast etwas vor dir, in deinen Plänen.",
+    nachmachen: "machen + <b class=\"ppP\">nach</b> = danach: Du machst es nach jemandem, genau wie er.",
+    nachdenken: "denken + <b class=\"ppP\">nach</b>: Deine Gedanken gehen hinter der Frage her.",
+    nachsehen: "sehen + <b class=\"ppP\">nach</b>: Du gehst der Sache nach und schaust: Du prüfst.",
+    nachfragen: "fragen + <b class=\"ppP\">nach</b>: Du fragst danach noch einmal.",
+    zurueckkommen: "kommen + <b class=\"ppP\">zurück</b>. Stufe 1: genau das, was da steht.",
+    zurueckgeben: "geben + <b class=\"ppP\">zurück</b>: Die Sache geht wieder zu ihrem Besitzer.",
+    zurueckrufen: "rufen + <b class=\"ppP\">zurück</b>: Jemand hat dich angerufen, jetzt geht der Anruf in die andere Richtung.",
+    weggehen: "gehen + <b class=\"ppP\">weg</b>: Du gehst, und dann bist du nicht mehr da.",
+    wegwerfen: "werfen + <b class=\"ppP\">weg</b>: Du wirfst es, und dann ist es fort.",
+    wegnehmen: "nehmen + <b class=\"ppP\">weg</b>: Du nimmst es, und der andere hat es nicht mehr.",
+    losfahren: "fahren + <b class=\"ppP\">los</b> = frei, Start: wie ein Hund, den man von der Leine lässt.",
+    losgehen: "gehen + <b class=\"ppP\">los</b>: Die Sache setzt sich in Bewegung, sie beginnt. <span class=\"de\">Es geht los!</span> = Jetzt beginnt es!",
+    umsteigen: "steigen + <b class=\"ppP\">um</b> = Wechsel: Du steigst aus einem Zug in einen anderen.",
+    umziehen: "ziehen (die Wohnung wechseln) + <b class=\"ppP\">um</b> = Wechsel: Dein Zuhause ist jetzt woanders. (<span class=\"de\">sich umziehen</span> = andere Kleidung anziehen.)",
+    umdrehen: "drehen + <b class=\"ppP\">um</b> = herum: Du drehst dich auf die andere Seite.",
+    fernsehen: "sehen + <b class=\"ppP\">fern</b> = weit weg: Du siehst etwas, das weit weg passiert. Genauso ist „Television“ gebaut (griechisch <em>tele</em> = fern).",
+    "herkommen": "kommen + <b class=\"ppP\">her</b> = zu mir: Der Sprecher ist das Ziel.",
+    "herstellen": "stellen + <b class=\"ppP\">her</b>: Du stellst etwas hierher, das es vorher nicht gab. Du machst es neu.",
+    "hingehen": "gehen + <b class=\"ppP\">hin</b> = weg von mir, zu einem Ziel.",
+    "hinsetzen": "setzen + <b class=\"ppP\">hin</b>: Du bewegst dich zu dem Platz, auf dem du dann sitzt.",
+    "hinfallen": "fallen + <b class=\"ppP\">hin</b>: Du fällst dorthin, wo du dann liegst: auf den Boden.",
+    "rausgehen": "gehen + <b class=\"ppP\">raus</b> = nach draußen.",
+    "herausfinden": "finden + <b class=\"ppP\">heraus</b>: Die Antwort war versteckt, und du holst sie ans Licht.",
+    "reinkommen": "kommen + <b class=\"ppP\">rein</b> = nach drinnen.",
+    "raufgehen": "gehen + <b class=\"ppP\">rauf</b> = nach oben.",
+    "runterfallen": "fallen + <b class=\"ppP\">runter</b> = nach unten: vom Tisch, vom Regal, von der Treppe.",
+    "herunterladen": "laden + <b class=\"ppP\">herunter</b> = nach unten: Die Datei kommt aus dem Netz „oben“ auf dein Gerät „unten“.",
+    "rueberkommen": "kommen + <b class=\"ppP\">rüber</b> = auf die andere Seite: von deiner Seite auf unsere.",
+    "herumlaufen": "laufen + <b class=\"ppP\">herum</b> = hier und da, ohne Ziel.",
+    "zusammenarbeiten": "arbeiten + <b class=\"ppP\">zusammen</b> = gemeinsam.",
+    "zusammenfassen": "fassen (greifen) + <b class=\"ppP\">zusammen</b>: Du nimmst alles in eine Hand. Das ist dann die kurze Version.",
+    "weitermachen": "machen + <b class=\"ppP\">weiter</b> = ohne Stopp: Du hörst nicht auf.",
+    "weiterfahren": "fahren + <b class=\"ppP\">weiter</b>: Die Fahrt ist noch nicht zu Ende.",
+    "vorbeikommen": "kommen + <b class=\"ppP\">vorbei</b>: Dein Weg führt an der Wohnung von jemandem entlang, und du schaust kurz hinein.",
+    "vorbeigehen": "gehen + <b class=\"ppP\">vorbei</b>: Es geht an dir entlang und ist dann weg.",
+    "beibringen": "bringen + <b class=\"ppP\">bei</b>: Du bringst ein Können zu jemandem. Die Verbindung ist schwach, also lerne es: Person im Dativ, Sache im Akkusativ.",
+    "beitragen": "tragen + <b class=\"ppP\">bei</b>: Du trägst deinen Teil zum Ganzen. Mit zu.",
+    "festhalten": "halten + <b class=\"ppP\">fest</b>: Du hältst so stark, dass sich nichts bewegt.",
+    "feststellen": "stellen + <b class=\"ppP\">fest</b>: Du stellst eine Tatsache an einen festen Platz. Jetzt ist sie sicher.",
+    "hochheben": "heben + <b class=\"ppP\">hoch</b> = nach oben.",
+    "hochladen": "laden + <b class=\"ppP\">hoch</b> = nach oben: Die Datei geht von deinem Gerät ins Netz. Das Gegenteil von herunterladen.",
+    "fortsetzen": "setzen + <b class=\"ppP\">fort</b> = weiter: Du setzt die Sache wieder in Bewegung. Klingt formeller als weitermachen.",
+    "dableiben": "bleiben + <b class=\"ppP\">da</b> = an diesem Ort.",
+    "darstellen": "stellen + <b class=\"ppP\">dar</b>: Du stellst es anderen vor die Augen.",
+    "entgegenkommen": "kommen + <b class=\"ppP\">entgegen</b>: von der anderen Seite, auf dich zu. Die Person steht im Dativ.",
+    "durchlesen": "lesen + <b class=\"ppP\">durch</b> = vom Anfang bis zum Ende.",
+    "durchfallen": "fallen + <b class=\"ppP\">durch</b>: Du fällst durch das Sieb.",
+    "ueberkochen": "kochen + <b class=\"ppP\">über</b>: über den Rand vom Topf. Eine echte Bewegung, also trennbar.",
+    "untergehen": "gehen + <b class=\"ppP\">unter</b> = nach unten: unter den Horizont oder unter das Wasser.",
+    "unterbringen": "bringen + <b class=\"ppP\">unter</b>: Du bringst jemanden unter ein Dach.",
+    "wiedersehen": "sehen + <b class=\"ppP\">wieder</b> = noch einmal. Du kennst es aus „Auf Wiedersehen!“.",
+    "widerspiegeln": "spiegeln + <b class=\"ppP\">wider</b> = zurück, gegen. Nicht wieder: Man schreibt es ohne e.",
+    "volltanken": "tanken (Benzin holen) + <b class=\"ppP\">voll</b>: Am Ende ist der Tank voll.",
+    "teilnehmen": "<b class=\"ppP\">Teil</b> (ein Stück) + nehmen: Du nimmst dir einen Teil von der Sache, du bist dabei. Mit an + Dativ.",
+    "stattfinden": "<b class=\"ppP\">statt</b> kommt von Statt, einem alten Wort für „Ort“ (wie in Werkstatt): Die Veranstaltung „findet ihren Ort“.",
+    "heimgehen": "<b class=\"ppP\">heim</b> (nach Hause) + gehen. Man hört es vor allem im Süden, sonst sagt man: nach Hause gehen.",
+    "freihaben": "<b class=\"ppP\">frei</b> (ohne Arbeit) + haben: Du hast freie Zeit.",
+    "kennenlernen": "<b class=\"ppP\">kennen</b> + lernen: Erst ist die Person fremd, dann kennst du sie.",
+    "leidtun": "<b class=\"ppP\">Leid</b> (Schmerz, Trauer) + tun: Die Sache macht mich traurig. Die Person steht im Dativ.",
+    "fertigmachen": "<b class=\"ppP\">fertig</b> + machen: Das Ergebnis ist fertig.",
+    "kaputtmachen": "<b class=\"ppP\">kaputt</b> + machen: Das Ergebnis ist kaputt.",
+    "krankschreiben": "<b class=\"ppP\">krank</b> + schreiben: Der Arzt schreibt auf, dass du krank bist.",
+    "anbieten": "bieten (geben wollen) + <b class=\"ppP\">an</b> = Kontakt: Du hältst es der anderen Person hin, bis sie es nehmen kann.",
+    "anmelden": "melden (offiziell sagen) + <b class=\"ppP\">an</b> = Kontakt: Du sagst deinen Namen und kommst an die Liste.",
+    "anschauen": "schauen + <b class=\"ppP\">an</b>: Dein Blick trifft etwas und bleibt dort.",
+    "anhoeren": "hören + <b class=\"ppP\">an</b>: Deine Ohren bleiben bei einer Sache, bis sie zu Ende ist.",
+    "anhalten": "halten (stoppen) + <b class=\"ppP\">an</b> = Kontakt: Das Fahrzeug bleibt an einem Punkt stehen.",
+    "anprobieren": "probieren (testen) + <b class=\"ppP\">an</b>: Du testest es am Körper.",
+    "ansprechen": "sprechen + <b class=\"ppP\">an</b>: Deine Worte erreichen jemanden. Die Person steht im Akkusativ.",
+    "anklicken": "klicken + <b class=\"ppP\">an</b> = Kontakt: Die Maus berührt den Link.",
+    "einschalten": "schalten (den Schalter bewegen) + <b class=\"ppP\">ein</b> = hinein: Der Strom kommt in das Gerät. Wie anmachen, nur etwas formeller.",
+    "ausschalten": "schalten (den Schalter bewegen) + <b class=\"ppP\">aus</b> = heraus: Der Strom ist weg. Das Gegenteil von einschalten.",
+    "ausprobieren": "probieren (testen) + <b class=\"ppP\">aus</b> = bis zum Ende: Du testest, bis du weißt, wie es ist.",
+    "ausdrucken": "drucken + <b class=\"ppP\">aus</b> = heraus: Das Papier kommt aus dem Drucker.",
+    "auspacken": "packen + <b class=\"ppP\">aus</b> = heraus: Du nimmst es aus der Verpackung. Das Gegenteil von einpacken.",
+    "aussuchen": "suchen + <b class=\"ppP\">aus</b> = heraus: Du schaust dir viele an und nimmst eins heraus.",
+    "ausruhen": "ruhen (sich nicht bewegen) + <b class=\"ppP\">aus</b> = bis zum Ende: Du ruhst, bis die Müdigkeit weg ist.",
+    "aussprechen": "sprechen + <b class=\"ppP\">aus</b> = heraus: Das Wort kommt aus deinem Mund.",
+    "ausfallen": "fallen + <b class=\"ppP\">aus</b> = heraus: Die Stunde fällt aus dem Plan.",
+    "ausrechnen": "rechnen + <b class=\"ppP\">aus</b> = bis zum Ende: bis das Ergebnis herauskommt.",
+    "aufgeben": "geben + <b class=\"ppP\">auf</b>: Denk an jemanden, der die Hände hochnimmt und alles hergibt. Das Bild ist nur eine Merkhilfe, also lerne es als Ganzes.",
+    "aufheben": "heben + <b class=\"ppP\">auf</b> = nach oben: Du nimmst es vom Boden hoch. Dann auch: Du wirfst es nicht weg.",
+    "aufladen": "laden + <b class=\"ppP\">auf</b> = nach oben: Du lädst, bis es oben voll ist.",
+    "aufbauen": "bauen + <b class=\"ppP\">auf</b> = nach oben: Es wächst in die Höhe.",
+    "aufhaengen": "hängen + <b class=\"ppP\">auf</b> = nach oben: hoch an den Haken.",
+    "aufnehmen": "nehmen + <b class=\"ppP\">auf</b>: Das Gerät nimmt den Ton in sich auf und behält ihn.",
+    "auflegen": "legen + <b class=\"ppP\">auf</b> = obendrauf: Früher legte man den Hörer wieder auf das Telefon.",
+    "aufschliessen": "schließen + <b class=\"ppP\">auf</b> = offen: Der Schlüssel macht aus „zu“ „offen“. Das Gegenteil von abschließen.",
+    "auffallen": "fallen + <b class=\"ppP\">auf</b>: Es fällt dir ins Auge. Wer es bemerkt, steht im Dativ.",
+    "abschliessen": "schließen + <b class=\"ppP\">ab</b> = getrennt: Die Tür ist zu, niemand kommt von außen hinein. Auch: Du schließt eine Ausbildung, sie ist fertig.",
+    "abfliegen": "fliegen + <b class=\"ppP\">ab</b> = weg von: Das Flugzeug verlässt den Boden und den Ort.",
+    "ablehnen": "lehnen (schräg stellen) + <b class=\"ppP\">ab</b> = weg von: Du lehnst dich davon weg. Das Gegenteil von annehmen.",
+    "abbrechen": "brechen + <b class=\"ppP\">ab</b> = weg: Ein Stück bricht weg, bevor das Ende kommt.",
+    "abtrocknen": "trocknen + <b class=\"ppP\">ab</b> = weg: Du wischst das Wasser weg.",
+    "abheben": "heben + <b class=\"ppP\">ab</b> = weg von: Du nimmst Geld vom Konto. Ein Flugzeug hebt vom Boden ab.",
+    "abstellen": "stellen + <b class=\"ppP\">ab</b> = weg von dir: Du stellst es hin und lässt es dort.",
+    "abhaengen": "hängen + <b class=\"ppP\">ab</b>: Es hängt an etwas anderem, und das entscheidet. Mit von + Dativ.",
+    "abreisen": "reisen + <b class=\"ppP\">ab</b> = weg von: Deine Reise führt dich von hier weg.",
+    "eingeben": "geben + <b class=\"ppP\">ein</b> = hinein: Du gibst es in den Computer.",
+    "einzahlen": "zahlen + <b class=\"ppP\">ein</b> = hinein: Das Geld geht auf das Konto. Das Gegenteil von abheben.",
+    "einstellen": "stellen + <b class=\"ppP\">ein</b> = hinein: Du holst eine Person in die Firma oder bringst ein Gerät in die richtige Position.",
+    "einrichten": "richten (in Ordnung bringen) + <b class=\"ppP\">ein</b> = drinnen: Du gibst in der Wohnung allem seinen Platz.",
+    "einfallen": "fallen + <b class=\"ppP\">ein</b> = hinein: Die Idee fällt in deinen Kopf. Die Person steht im Dativ.",
+    "mitteilen": "teilen + <b class=\"ppP\">mit</b>: Du teilst eine Information mit jemandem.",
+    "mitspielen": "spielen + <b class=\"ppP\">mit</b>: Du spielst zusammen mit den anderen.",
+    "vorkommen": "kommen + <b class=\"ppP\">vor</b> = nach vorn: Ab und zu taucht es vor dir auf.",
+    "vorziehen": "ziehen + <b class=\"ppP\">vor</b> = nach vorn: Du ziehst eine Sache vor die anderen.",
+    "nachholen": "holen + <b class=\"ppP\">nach</b> = danach: Du holst dir später, was du verpasst hast.",
+    "nachschlagen": "schlagen + <b class=\"ppP\">nach</b>: Du gehst einem Wort nach und schlägst dafür das Buch auf.",
+    "zurueckgehen": "gehen + <b class=\"ppP\">zurück</b>: dorthin, wo du vorher warst.",
+    "zurueckzahlen": "zahlen + <b class=\"ppP\">zurück</b>: Das Geld geht wieder zu der Person, der es gehört.",
+    "weglaufen": "laufen + <b class=\"ppP\">weg</b>: Er läuft, und dann ist er fort.",
+    "wegfahren": "fahren + <b class=\"ppP\">weg</b>: Du fährst und bist dann nicht mehr hier.",
+    "loslassen": "lassen + <b class=\"ppP\">los</b> = frei: Du lässt es frei.",
+    "umtauschen": "tauschen + <b class=\"ppP\">um</b> = Wechsel: eine Sache gegen eine andere.",
+    "umsehen": "sehen + <b class=\"ppP\">um</b> = herum: Deine Augen wandern durch den Raum.",
+    "umfallen": "fallen + <b class=\"ppP\">um</b>: Was aufrecht stand, liegt jetzt.",
+    "zusammenpassen": "passen + <b class=\"ppP\">zusammen</b>: Zwei Dinge ergeben ein gutes Ganzes.",
+    "zulassen": "lassen + <b class=\"ppP\">zu</b> = zu dir hin: Du lässt es an dich heran. Oder mit zu = geschlossen: Du öffnest es nicht.",
+    "zusagen": "sagen + <b class=\"ppP\">zu</b> = zu jemandem hin: Du gibst jemandem dein Ja. Das Gegenteil von absagen.",
+    "weitergehen": "gehen + <b class=\"ppP\">weiter</b>: Der Weg ist noch nicht zu Ende.",
+    "hinlegen": "legen + <b class=\"ppP\">hin</b>: Du bewegst dich zu dem Platz, auf dem du dann liegst.",
+    "rausbringen": "bringen + <b class=\"ppP\">raus</b> = nach draußen.",
+    "festlegen": "legen + <b class=\"ppP\">fest</b>: Du legst es so hin, dass es sich nicht mehr bewegt.",
+    "durchfuehren": "führen + <b class=\"ppP\">durch</b>: Du führst die Sache vom Anfang bis zum Ende."
+  },
+  vtr: {
+    ankreuzen: "Das steht oft in einem Test.",
+    ausfuellen: "Das sagt man dir im Amt: Name, Adresse, Datum …",
+    auffuellen: "Es ist nur noch halb voll, und ich habe Durst.",
+    einfuellen: "Dann kann ich es gut mitnehmen.",
+    anmachen: "Man sieht hier ja gar nichts.", ankommen: "Um acht ist er im Bahnhof.", anrufen: "Dann können wir am Telefon sprechen.",
+    anziehen: "Draußen ist es kalt.", anfangen: "Sei bitte pünktlich im Kino.", ansehen: "Darauf sind wir alle als Kinder.", annehmen: "Ich bin einverstanden.",
+    ausmachen: "Ich möchte jetzt schlafen.", aussteigen: "Dort endet unsere Fahrt.", ausgehen: "Ein Vorschlag: etwas trinken oder tanzen.",
+    ausziehen: "Bei uns geht man zu Hause in Socken.", austrinken: "Heiß schmeckt er am besten.", ausschlafen: "Da klingelt kein Wecker.",
+    ausgeben: "Mein Schrank ist voll, aber mein Konto ist leer.", aussehen: "Hast du schlecht geschlafen?",
+    aufstehen: "Dann klingelt mein Wecker.", aufmachen: "Wir brauchen frische Luft.", aufwachen: "Dann liege ich lange im Bett und kann nicht mehr schlafen.",
+    aufraeumen: "Alles liegt auf dem Boden.", aufessen: "Lass nichts übrig!", aufschreiben: "Sonst vergisst du sie.",
+    aufhoeren: "Ich will in Ruhe arbeiten!", aufpassen: "Bleib stehen, das ist gefährlich!",
+    zumachen: "Die kalte Luft kommt herein.", zuhoeren: "Ich möchte dir etwas Wichtiges sagen.", zuschauen: "Ich sitze auf der Bank, und sie haben Spaß.",
+    zunehmen: "Ich esse viel Schokolade und bewege mich wenig.", zugeben: "Ich sehe die Krümel an deinem Mund!",
+    einsteigen: "Sonst musst du auf den nächsten warten.", einkaufen: "Im Büro habe ich bis fünf zu tun, danach gehe ich in den Supermarkt.", einladen: "Ich koche, oder ich bezahle im Restaurant.",
+    einschlafen: "Das Ende der Filme kenne ich fast nie.", einpacken: "In den Bergen ist es kalt.", einziehen: "Die Möbel sind schon bestellt.",
+    abfahren: "Um neun verlässt er den Bahnhof.", abholen: "Ich warte dort auf dich, und wir gehen zusammen nach Hause.", abnehmen: "Meine Hose ist mir jetzt zu weit.",
+    absagen: "Ich bin krank und kann nicht kommen.", abschreiben: "Er hat dieselben Fehler wie ich!", abwaschen: "Der Berg aus Tellern wartet schon.",
+    abgeben: "Die Zeit ist um, sagt die Lehrerin.",
+    mitkommen: "Wir haben noch eine Karte für dich.", mitbringen: "Wir haben keins mehr zu Hause.", mitnehmen: "Sonst wirst du nass.",
+    mitmachen: "Uns fehlt noch ein Spieler.",
+    vorstellen: "Das sagt man beim ersten Treffen.", "vorstellen-bild": "Wäre das nicht toll?", vorbereiten: "Die Gäste kommen erst in zwei Stunden.",
+    vorlesen: "Danach schlafen sie ein.", vorschlagen: "Was hältst du von meiner Idee?", vorhaben: "Hast du schon Pläne?",
+    nachmachen: "Es geht wie Papa und spricht wie Mama.", nachdenken: "Ich kann mich noch nicht entscheiden.", nachsehen: "Ich weiß nicht, ob ich da Zeit habe.",
+    nachfragen: "Ich habe nicht alles verstanden.",
+    zurueckkommen: "Ich warte hier auf dich.", zurueckgeben: "Ich habe es dir vor Monaten geliehen.", zurueckrufen: "Im Moment kann ich nicht sprechen.",
+    weggehen: "Warte bitte kurz hier.", wegwerfen: "Das kann man noch gebrauchen.", wegnehmen: "Er ist noch klein, das ist gefährlich.",
+    losfahren: "Der Koffer ist schon im Auto.", losgehen: "Setz dich und sei leise!",
+    umsteigen: "Es gibt keinen direkten Zug.", umziehen: "Wir haben dort eine Wohnung gefunden.", umdrehen: "Hinter dir steht jemand.",
+    fernsehen: "Dann sitzen wir zusammen auf dem Sofa.",
+    "herkommen": "Ich möchte dir etwas zeigen.",
+    "herstellen": "Sie baut Tische, Stühle und Schränke.",
+    "hingehen": "Der Ort gefällt mir nicht.",
+    "hinsetzen": "Hier ist ein Stuhl für dich.",
+    "hinfallen": "Es ist zu schnell gerannt und weint jetzt.",
+    "rausgehen": "Hier drin ist die Luft so schlecht.",
+    "herausfinden": "Noch weiß ich es nicht, aber bald.",
+    "reinkommen": "Du musst nicht klingeln.",
+    "raufgehen": "Die Wohnung ist im dritten Stock.",
+    "runterfallen": "Jetzt liegen überall Scherben.",
+    "herunterladen": "In einer Minute ist sie auf meinem Handy.",
+    "rueberkommen": "Das fragt man zum Beispiel die Nachbarn.",
+    "herumlaufen": "Sie spielen, rennen und lachen.",
+    "zusammenarbeiten": "Wir sind ein gutes Team.",
+    "zusammenfassen": "Drei Sätze sind genug.",
+    "weitermachen": "Hör jetzt nicht auf!",
+    "weiterfahren": "Er macht nur eine kurze Pause.",
+    "vorbeikommen": "Ich bin zu Hause und habe Kuchen.",
+    "vorbeigehen": "Bald geht es dir wieder besser.",
+    "beibringen": "Von ihr kenne ich alle Rezepte.",
+    "beitragen": "Der eine hat Zeit, der andere hat Geld oder Ideen.",
+    "festhalten": "Der Bus bremst gleich!",
+    "feststellen": "Beim Zählen sehe ich: Es sind nur neun statt zehn.",
+    "hochheben": "Es kann so nichts sehen.",
+    "hochladen": "Dann können es alle im Internet sehen.",
+    "fortsetzen": "Heute haben wir keine Zeit mehr.",
+    "dableiben": "Es ist noch nicht spät!",
+    "darstellen": "Man sieht Häuser, Straßen und einen Fluss.",
+    "entgegenkommen": "Wir gehen in verschiedene Richtungen, gleich treffen wir uns.",
+    "durchlesen": "Achte auf jedes Wort.",
+    "durchfallen": "Er muss sie noch einmal machen.",
+    "ueberkochen": "Nimm den Topf vom Herd!",
+    "untergehen": "Danach wird es dunkel.",
+    "unterbringen": "Ihr braucht kein Hotel.",
+    "wiedersehen": "Ich vermisse dich jetzt schon.",
+    "widerspiegeln": "Auf dem Wasser sieht man Wolken.",
+    "volltanken": "Die Fahrt ist lang, und das Benzin ist fast leer.",
+    "teilnehmen": "Jeden Dienstag sitze ich im Unterricht.",
+    "stattfinden": "Man sitzt dort auf der Wiese und hört Musik.",
+    "heimgehen": "Es ist spät, und ich bin müde.",
+    "freihaben": "Ich muss nicht ins Büro.",
+    "kennenlernen": "Dort haben wir zum ersten Mal miteinander gesprochen.",
+    "leidtun": "So entschuldigt man sich.",
+    "fertigmachen": "Warte noch fünf Minuten, dann habe ich Zeit.",
+    "kaputtmachen": "Es ist neu und war teuer!",
+    "krankschreiben": "Ich muss eine Woche nicht arbeiten.",
+    "anbieten": "So fragt man höflich einen Gast.",
+    "anmelden": "Jetzt habe ich einen Platz.",
+    "anschauen": "Ist es nicht schön?",
+    "anhoeren": "Es wird dir bestimmt gefallen!",
+    "anhalten": "Wir müssen bis zur nächsten Haltestelle laufen.",
+    "anprobieren": "Das fragt man im Kleidergeschäft.",
+    "ansprechen": "Ich kannte ihn nicht, aber er wollte mich etwas fragen.",
+    "anklicken": "Dann öffnet sich die Seite.",
+    "einschalten": "Gleich kommen die Nachrichten.",
+    "ausschalten": "Im Kino soll es nicht klingeln.",
+    "ausprobieren": "Mal sehen, ob es schmeckt.",
+    "ausdrucken": "Wir brauchen es auf Papier.",
+    "auspacken": "Bist du gar nicht neugierig?",
+    "aussuchen": "Schokolade, Erdbeere oder Vanille?",
+    "ausruhen": "Ich bin den ganzen Tag gelaufen.",
+    "aussprechen": "Ich habe es bisher nur gelesen.",
+    "ausfallen": "Die Lehrerin ist krank, wir haben frei.",
+    "ausrechnen": "Drei Stück für je vier Euro: Was macht das?",
+    "aufgeben": "Du schaffst das!",
+    "aufheben": "Es liegt auf dem Boden.",
+    "aufladen": "Der Akku ist fast leer.",
+    "aufbauen": "Heute Nacht schlafen wir darin.",
+    "aufhaengen": "Neben der Tür ist ein Haken.",
+    "aufnehmen": "Später kann ich es noch einmal hören.",
+    "auflegen": "Ich war noch nicht fertig mit Reden!",
+    "aufschliessen": "Du hast doch den Schlüssel.",
+    "auffallen": "Erst du hast ihn gesehen.",
+    "abschliessen": "Dann kann niemand herein.",
+    "abfliegen": "Um acht müssen wir am Flughafen sein.",
+    "ablehnen": "Er sagt: „Nein, danke.“",
+    "abbrechen": "Sie geht nicht mehr zur Uni und sucht einen Job.",
+    "abtrocknen": "Ich wasche, und du nimmst das Tuch.",
+    "abheben": "Der Geldautomat ist gleich um die Ecke.",
+    "abstellen": "Hier stört es niemanden.",
+    "abhaengen": "Bei Sonne ja, bei Regen nein.",
+    "abreisen": "Heute ist unsere letzte Nacht im Hotel.",
+    "eingeben": "Das steht auf dem Bildschirm.",
+    "einzahlen": "Ich will für ein Auto sparen.",
+    "einstellen": "Vielleicht bekommst du dort einen Job.",
+    "einrichten": "Hierhin kommt das Sofa, dorthin der Tisch.",
+    "einfallen": "Ich kenne ihn doch! Wie heißt er nur?",
+    "mitteilen": "Wir möchten Ihnen einen Brief schicken.",
+    "mitspielen": "Das fragt ein Kind auf dem Spielplatz.",
+    "vorkommen": "Das ist nicht schlimm und nicht selten.",
+    "vorziehen": "Kaffee trinke ich nicht so gern.",
+    "nachholen": "Beim ersten Termin war ich krank.",
+    "nachschlagen": "Ich weiß nicht, was es bedeutet.",
+    "zurueckgehen": "Du bist zu weit gelaufen.",
+    "zurueckzahlen": "Danke, dass du mir geholfen hast.",
+    "weglaufen": "Wir suchen ihn überall.",
+    "wegfahren": "Dann ist niemand zu Hause.",
+    "loslassen": "Du tust mir weh!",
+    "umtauschen": "Es ist mir zu klein, ich habe den Kassenzettel dabei.",
+    "umsehen": "Das sagt man im Geschäft, wenn man keine Hilfe braucht.",
+    "umfallen": "Die Katze war auf dem Tisch.",
+    "zusammenpassen": "Das Hemd und die Hose sehen schön aus.",
+    "zulassen": "Ich bin dagegen und sage Nein.",
+    "zusagen": "Am Wochenende ist sie also dabei.",
+    "weitergehen": "Die Pause ist vorbei.",
+    "hinlegen": "Du siehst müde aus.",
+    "rausbringen": "Der Eimer in der Küche ist voll.",
+    "festlegen": "Danach ändern wir ihn nicht mehr.",
+    "durchfuehren": "Jeder im Team hat eine Aufgabe."
+  },
+  drillWhy: [
+    "Es ist dunkel, also willst du Kontakt am Schalter: <b class=\"ppP\">an</b>.",
+    "Das Gegenteil von an: Der Fernseher soll nicht mehr laufen → <b class=\"ppP\">aus</b>.",
+    "Fenster und Türen werden offen: <b class=\"ppP\">auf</b>. Mit an hätte das Fenster einen Schalter!",
+    "Kalte Luft kommt herein, die Tür soll geschlossen sein. <b class=\"ppP\">zu</b> ist das Gegenteil von auf.",
+    "In den Bus hinein: <b class=\"ppP\">ein</b>.",
+    "Aus dem Bus heraus: <b class=\"ppP\">aus</b>.",
+    "Die Jacke kommt an den Körper: <b class=\"ppP\">an</b>.",
+    "Der Zug verlässt den Bahnsteig: <b class=\"ppP\">ab</b> = weg von.",
+    "Zusammen mit uns: <b class=\"ppP\">mit</b>.",
+    "Der Anruf geht wieder in die andere Richtung: <b class=\"ppP\">zurück</b>.",
+    "Der Müll geht fort und ist nicht mehr da: <b class=\"ppP\">weg</b>.",
+    "Du stellst deinen Bruder vor jemanden: <b class=\"ppP\">vor</b>.",
+    "Es soll nichts übrig bleiben: <b class=\"ppP\">auf</b>.",
+    "Die Hose ist zu eng, also sind Kilos dazugekommen: <b class=\"ppP\">zu</b>. Mit ab wären es weniger.",
+    "Jede Lücke, bis zum Ende: <b class=\"ppP\">aus</b>. Mit ein würdest du etwas in das Formular gießen!",
+    "Das Kreuz kommt an das Kästchen, Kontakt: <b class=\"ppP\">an</b>.", "Ins Haus hinein: <b class=\"ppP\">rein</b>.", "Weg vom Sprecher, zum Stuhl: <b class=\"ppP\">hin</b>.", "Vom Tisch auf den Boden: <b class=\"ppP\">runter</b>.", "Nicht stoppen: <b class=\"ppP\">weiter</b>.", "Ohne Bewegung, damit du nicht fällst: <b class=\"ppP\">fest</b>.", "Eine Veranstaltung „findet ihren Ort“: <b class=\"ppP\">statt</b>finden."],
+  drillTr: ["Ich kann so nicht lesen.", "Gute Nacht!", "Wir brauchen frische Luft.",
+    "Mir ist kalt.", "Er wartet nicht lange.", "Bis morgen!",
+    "Sonst wirst du krank.", "Er wartet nicht auf dich.", "Zusammen macht es mehr Spaß.",
+    "Im Moment habe ich keine Zeit zum Sprechen.", "Den braucht niemand mehr.", "Ihr kennt euch ja noch nicht.",
+    "Lass nichts übrig.", "Das Essen im Hotel war zu gut.",
+    "Ohne Ihre Daten geht es nicht weiter.",
+    "Nur eine ist richtig.", "Du musst nicht klingeln.", "Hier ist noch ein Platz frei.", "Jetzt ist es kaputt.", "Du bist fast am Ziel!", "Im Bus stehst du sonst nicht sicher.", "Am Montag um neun ist die erste Stunde."],
+  quizWhy: [
+    "Im Hauptsatz geht die Vorsilbe ganz ans Ende. Sie ist die zweite Hälfte der Klammer.",
+    "Im Perfekt steht ge zwischen Vorsilbe und Verb: an-ge-rufen.",
+    "Im Nebensatz geht das Verb ans Ende, und dort kommt die Vorsilbe wieder dazu.",
+    "Nach einem Modalverb steht der Infinitiv als ein Wort am Ende.",
+    "Auch zu steht in der Mitte: auf-zu-räumen, alles in einem Wort.",
+    "Zuerst das Fragewort, dann das Verb auf Position 2, und die Vorsilbe steht auch hier am Ende.",
+    "Im Imperativ steht das Verb zuerst, und die Vorsilbe geht trotzdem ans Ende.",
+    "ge steht in der Mitte: ein-ge-kauft.",
+    "ver- ist kein eigenes Wort und nicht betont. Deshalb trennt es sich nie.",
+    "übersetzen (in eine andere Sprache) ist untrennbar, die Betonung liegt auf -setz-. Also kein ge-: übersetzt.",
+    "ge steht in der Mitte: aus-ge-füllt.", "Auch ein Nomen als erster Teil trennt sich: <b class=\"ppP\">statt</b> geht ans Ende.", "wiederholen (noch einmal sagen) ist untrennbar. Getrennt würde es „zurückholen“ bedeuten.", "ge steht zwischen den zwei Teilen: kennen-ge-lernt."],
+  quizTr: ["Dann reden wir am Telefon.", "Du bist aber nicht ans Telefon gegangen.", "Das ist ein Grund, zum Beispiel für: „Ich gehe um zehn ins Bett, …“", "Mein Flug geht um sieben.",
+    "Die Sachen können liegen bleiben.", "Ich stehe schon auf dem Bahnsteig.", "Es ist laut draußen.", "Der Kühlschrank ist voll.",
+    "Kannst du das noch einmal erklären?", "Vorher gab es ihn nur auf Englisch.",
+    "Jetzt fehlt nur noch die Unterschrift.", "Am Montag geht es los.", "Ich sage ihn noch einmal.", "Dort haben wir uns zum ersten Mal getroffen."],
+  ui: {
+    all: "Alle", count: "{n} Verben", next: "Weiter", again: "Noch einmal", drillCount: "{i} von {n} · richtig: {s}",
+    final: "Ergebnis: {s} von {n}", pick: "Wähle einen Satz.", which: "Welcher Satz ist richtig?",
+    tryAgain: "Noch nicht. Steht das Verb auf Position 2 oder am Ende?"
+  }
+};
+</script>
+<script src="/topics/de/separable-verbs.js"></script>
+</body>
+</html>

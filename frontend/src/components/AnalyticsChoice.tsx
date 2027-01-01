@@ -4,11 +4,11 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth/AuthContext";
 import { cdpConfigured } from "../lib/cdp-pixel";
 import { useAnalyticsConsent } from "../lib/consent";
-import type { UiLang } from "../lib/topics";
+import type { PolicyLang } from "../lib/privacyPolicy";
 
 /** The switch for changing the usage-analytics answer (Settings and /privacy).
  * `lang` overrides the interface language, for the policy's own language link. */
-export default function AnalyticsChoice({ lang }: { lang?: UiLang }) {
+export default function AnalyticsChoice({ lang }: { lang?: PolicyLang }) {
   const { t: tUi, i18n } = useTranslation();
   const t = lang ? i18n.getFixedT(lang) : tUi;
   const { answerAnalytics } = useAuth();

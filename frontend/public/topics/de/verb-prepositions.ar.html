@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأفعال مع حروف الجر: تعلّم الصورة، لا القائمة</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; height: auto; display: block; direction: ltr; }
+.pic svg text { font-family: var(--de); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+#verbBox { display: flex; flex-direction: column; gap: 10px; }
+.vlist summary .badge { font-size: .66rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--brand) 6%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.why .sign { font-family: var(--de); direction: ltr; unicode-bidi: isolate; color: var(--muted); font-weight: 700; }
+.pcard .say .badge { font-size: .8rem; vertical-align: middle; }
+.pcard .pmean, .pcard .pask { text-align: center; }
+.pcard .pask { font-weight: 600; }
+.pcard .opts { flex-wrap: wrap; }
+.pcard .pout { display: flex; flex-direction: column; gap: 8px; }
+.pcard .pout:empty { display: none; }
+.pcard .ex { font-family: var(--de); direction: ltr; text-align: center; }
+.pcard .tr { text-align: center; }
+#vlistwrap[hidden], #vprac[hidden] { display: none !important; }
+#vmode button { font-family: var(--ui); }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">قواعد اللغة الألمانية · الأفعال مع حروف الجر (Verben mit Präpositionen)</p>
+<h1>الأفعال مع حروف الجر: تعلّم الصورة، لا القائمة</h1>
+<p class="lead"><span class="de">warten auf</span>، <span class="de">denken an</span>، <span class="de">Angst haben vor</span>… كل القوائم تقول «احفظها فقط». فتحفظها، وبعد أسبوع تقول <span class="de">ich warte für dich</span>. لكنها ليست عشوائية. <strong>كل حرف جر يحمل صورة.</strong> وما إن ترى الصورة حتى يصبح الفعل منطقيًا، وحالته الإعرابية أيضًا.</p>
+</header>
+
+<section>
+<h2>الفكرة في سطر واحد</h2>
+<div class="note">
+<p><strong>حرف الجر يعطيك المعنى، والحركة تعطيك الحالة.</strong></p>
+<p class="muted">هل يذهب ذهنك إلى هناك؟ <b class="cA">أكوزاتيف</b>. هل هو هناك بالفعل؟ <b class="cD">داتيف</b>. إنها قاعدة النقطة والسهم نفسها التي رأيتها مع <a class="topic-link" href="/app/learn/de/cases" target="_top">حروف الجر ذات الحالتين في درس الحالات الإعرابية</a>، لكنها هنا للأفكار والمشاعر بدل الكتب والطاولات.</p>
+</div>
+</section>
+
+<section>
+<h2>1. أربع صور</h2>
+<p>معظم هذه الأفعال يستعمل واحدًا من أربعة حروف جر. وكل حرف منها مشهد صغير:</p>
+<div class="pics">
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--akk)" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle cx="22" cy="34" r="9" style="fill:var(--ink)"/>
+<path d="M36 34H112" style="stroke:var(--akk);stroke-width:2.5;stroke-dasharray:6 4" marker-end="url(#ah)"/>
+<circle cx="134" cy="34" r="15" style="fill:none;stroke:var(--akk);stroke-width:2"/>
+<circle cx="134" cy="34" r="7" style="fill:var(--akk)"/>
+<text x="80" y="66" style="fill:var(--akk)">auf</text>
+</svg>
+<p><strong>سهم مصوَّب نحو هدف أمامك.</strong> الانتظار والأمل والتطلّع: ذهنك مصوَّب نحو شيء قادم.</p>
+<p class="de">warten auf · hoffen auf · sich freuen auf</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<rect x="112" y="8" width="10" height="52" rx="2" style="fill:var(--ink)"/>
+<circle cx="96" cy="34" r="15" style="fill:color-mix(in srgb, var(--brand) 14%, var(--surface));stroke:var(--brand);stroke-width:2"/>
+<path d="M30 34H70" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:3 4"/>
+<text x="80" y="70" style="fill:var(--ink)">an</text>
+</svg>
+<p><strong>ملامسة.</strong> عندما تفكر في شخص، تلمسه أفكارك.</p>
+<p class="de">denken an · sich erinnern an</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--akk)" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect x="52" y="40" width="56" height="18" rx="4" style="fill:color-mix(in srgb, var(--akk) 10%, var(--surface));stroke:var(--muted);stroke-width:1.5"/>
+<path d="M34 46Q80 -4 126 46" style="fill:none;stroke:var(--akk);stroke-width:2.5;stroke-dasharray:6 4" marker-end="url(#ah2)"/>
+<text x="80" y="72" style="fill:var(--akk)">über</text>
+</svg>
+<p><strong>تحليق فوق الشيء.</strong> عندما تتحدث عن موضوع، تنظر إليه كله من فوق.</p>
+<p class="de">sprechen über · nachdenken über</p>
+</div>
+
+<div class="pic">
+<svg viewBox="0 0 160 80" aria-hidden="true">
+<circle cx="40" cy="38" r="9" style="fill:var(--ink)"/>
+<rect x="74" y="8" width="44" height="56" rx="6" style="fill:color-mix(in srgb, var(--dat) 14%, var(--surface));stroke:var(--dat);stroke-width:2"/>
+<circle cx="96" cy="36" r="3" style="fill:var(--dat)"/>
+<text x="140" y="38" style="fill:var(--dat)">vor</text>
+</svg>
+<p><strong>شيء واقف أمامك.</strong> هذا هو الخوف: الشيء هناك، يسدّ طريقك، فتتوقف.</p>
+<p class="de">Angst haben vor · warnen vor</p>
+</div>
+
+</div>
+<p class="muted">اللون يكشف الحالة من الآن: في الصور <b class="cA">البرتقالية</b> حركة (أكوزاتيف)، وفي <b class="cD">الفيروزية</b> لا حركة (داتيف). و<span class="de">an</span> هو الوحيد من الأربعة الذي يقبل الحالتين، وسنعود إليه بعد قليل.</p>
+</section>
+
+<section>
+<h2>2. الحالة تتبع الحركة</h2>
+<p>وهذا هو الجزء المفاجئ: لا تحتاج إلى قائمة منفصلة للحالات أيضًا. اسأل السؤال نفسه الذي تسأله مع <span class="de">liegen / legen</span>: <strong>هل الذهن مسافر إلى هناك، أم أنه هناك بالفعل؟</strong></p>
+<div class="pair">Ich denke an <b class="cA">den</b> Urlaub. <span class="muted tr">أفكر في الإجازة. (أفكاري تسافر إلى هناك ← أكوزاتيف)</span><br>Ich arbeite an <b class="cD">dem</b> Projekt. <span class="muted tr">أعمل على المشروع. (أنا عنده بالفعل ← داتيف)</span></div>
+<div class="scroll">
+<table>
+<thead><tr><th>حرف الجر</th><th>مع الأفعال</th><th>السبب</th></tr></thead>
+<tbody>
+<tr><td class="de">auf</td><td><b class="cA">أكوزاتيف دائمًا تقريبًا</b></td><td>السهم يطير نحو الهدف. والأفعال القليلة التي تأخذ الداتيف لا حركة فيها، بل شيء <em>يستند إلى</em> شيء: <span class="de">bestehen auf <b class="cD">dem</b> Recht</span> (يتمسّك بحقه)، <span class="de">basieren auf <b class="cD">einer</b> Geschichte</span> (يستند إلى قصة).</td></tr>
+<tr><td class="de">über</td><td><b class="cA">أكوزاتيف دائمًا</b></td><td>ذهنك يمرّ فوق الموضوع كله.</td></tr>
+<tr><td class="de">an</td><td><b class="cA">أكوزاتيف</b> أو <b class="cD">داتيف</b></td><td>أكوزاتيف عندما تخرج الأفكار وتلمس شيئًا (<span class="de">denken, sich erinnern, glauben, sich gewöhnen</span>). وداتيف عندما تكون هناك بالفعل، ملامسًا للشيء (<span class="de">arbeiten, teilnehmen, leiden, zweifeln</span>).</td></tr>
+<tr><td class="de">vor</td><td><b class="cD">داتيف دائمًا</b></td><td>الشيء واقف أمامك فقط، ولا أحد يتحرك نحوه. وهذا هو معنى الخوف.</td></tr>
+<tr><td class="de">in</td><td><b class="cA">أكوزاتيف</b></td><td>تدخل فيه أو تقع فيه: <span class="de">sich verlieben in <b class="cA">ihn</b></span> (تقع في حبه)، <span class="de">sich einmischen in <b class="cA">das</b> Gespräch</span> (تتدخل في الحديث).</td></tr>
+<tr><td class="de">unter</td><td><b class="cD">داتيف</b></td><td>ثقل يضغط عليك، وأنت باقٍ تحته: <span class="de">leiden unter <b class="cD">dem</b> Stress</span>.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">وكلمة السؤال تُظهر الحالة أيضًا: <span class="de">Auf <b class="cA">wen</b> wartest du?</span> (أكوزاتيف)، لكن <span class="de">Vor <b class="cD">wem</b> hast du Angst?</span> (داتيف).</p>
+</section>
+
+<section>
+<h2>3. فعل واحد، وأكثر من صورة</h2>
+<p>أفضل دليل على أن الصور حقيقية: الفعل نفسه يتغيّر معناه إذا غيّرت حرف الجر، والمعنى يطابق الصورة كل مرة.</p>
+<div class="card">
+<h3><span class="de">sich freuen</span></h3>
+<div class="pair">Ich freue mich auf <b class="cA">das</b> Wochenende. <span class="muted tr">أتطلّع إلى عطلة نهاية الأسبوع. (لم تأتِ بعد ← <span class="de">auf</span>)</span><br>Ich freue mich über <b class="cA">das</b> Geschenk. <span class="muted tr">أنا فرحان بالهدية. (هي هنا، وأتأملها ← <span class="de">über</span>)</span></div>
+</div>
+<div class="card">
+<h3><span class="de">denken · nachdenken · halten</span></h3>
+<div class="pair">Ich denke an <b class="cA">dich</b>. <span class="muted tr">أفكر فيك. (أفكاري تلمسك)</span><br>Ich denke über <b class="cA">die</b> Frage nach. <span class="muted tr">أتأمل السؤال. (أنظر إليه من فوق)</span><br>Was hältst du von <b class="cD">dem</b> Plan? <span class="muted tr">ما رأيك في الخطة؟</span></div>
+</div>
+<div class="card">
+<h3><span class="de">schreiben an</span>: حالتان ومعنيان</h3>
+<div class="pair">Ich schreibe an <b class="cA">meine</b> Oma. <span class="muted tr">أكتب إلى جدتي. (الرسالة تسافر إليها ← أكوزاتيف)</span><br>Sie schreibt an <b class="cD">ihrem</b> Roman. <span class="muted tr">هي تعمل على كتابة روايتها. (جالسة عندها ← داتيف)</span></div>
+</div>
+<div class="card">
+<h3><span class="de">leiden an · leiden unter</span></h3>
+<div class="pair">Er leidet an <b class="cD">einer</b> Allergie. <span class="muted tr">يعاني من حساسية. (مرض ملتصق به)</span><br>Viele leiden unter <b class="cD">dem</b> Stress. <span class="muted tr">كثيرون يعانون من الضغط النفسي. (ثقل يضغط من فوق)</span></div>
+</div>
+</section>
+
+<section>
+<h2>4. الحروف التي لا تتغيّر أبدًا</h2>
+<p><span class="de">mit, von, nach, zu, aus</span> مع الداتيف دائمًا، و<span class="de">für, um</span> مع الأكوزاتيف دائمًا. أنت تعرفها من <a class="topic-link" href="/app/learn/de/cases" target="_top">درس الحالات الإعرابية</a>، وهي تتصرف مع الأفعال بالطريقة نفسها. ومعناها أيضًا هو المعنى المعتاد في الغالب:</p>
+<div class="card">
+<p><span class="de">sprechen mit <b class="cD">meiner</b> Mutter</span>: مع شخص</p>
+<p><span class="de">träumen von <b class="cD">einem</b> Haus</span>، <span class="de">erzählen von <b class="cD">der</b> Reise</span>: بـ / عن</p>
+<p><span class="de">fragen nach <b class="cD">dem</b> Weg</span>، <span class="de">suchen nach <b class="cD">einer</b> Lösung</span>: <span class="de">nach</span> = تمدّ يدك وراء شيء ليس عندك بعد</p>
+<p><span class="de">sich interessieren für <b class="cA">Musik</b></span>، <span class="de">sich bedanken für <b class="cA">die</b> Hilfe</span>: بـ / على (حرفيًا «لأجل»)</p>
+<p><span class="de">bitten um <b class="cA">Hilfe</b></span>، <span class="de">sich kümmern um <b class="cA">die</b> Kinder</span>، <span class="de">es geht um <b class="cA">die</b> Zukunft</span>: <span class="de">um</span> = حول، أي تدور حول الشيء الذي تريده أو يهمك</p>
+</div>
+</section>
+
+<section>
+<h2>5. السؤال والإشارة: <span class="de">worauf? darauf.</span></h2>
+<p>حرف الجر يبقى في السؤال وعندما تشير إلى الشيء بضمير. مع الأشياء ألصقه بـ<span class="de">wo-</span> أو <span class="de">da-</span> (مع <span class="de">r</span> إضافية قبل حرف العلة). ومع الأشخاص أبقِ حرف الجر وحده واستعمل ضميرًا.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>شيء: السؤال</th><th>شيء: الجواب</th><th>شخص</th></tr></thead>
+<tbody>
+<tr><td class="de">Worauf wartest du?</td><td class="de">Ich warte darauf.</td><td class="de">Auf wen? – Auf dich.</td></tr>
+<tr><td class="de">Woran denkst du?</td><td class="de">Ich denke daran.</td><td class="de">An wen? – An meine Mutter.</td></tr>
+<tr><td class="de">Worüber sprecht ihr?</td><td class="de">Wir sprechen darüber.</td><td class="de">Über wen? – Über ihn.</td></tr>
+<tr><td class="de">Wovor hast du Angst?</td><td class="de">Ich habe Angst davor.</td><td class="de">Vor wem? – Vor ihm.</td></tr>
+<tr><td class="de">Wofür interessierst du dich?</td><td class="de">Ich interessiere mich dafür.</td><td class="de">Für wen? – Für sie.</td></tr>
+</tbody>
+</table>
+</div>
+<p>ويمكن لـ<span class="de">da-</span> أن تشير أيضًا إلى جملة كاملة تأتي بعدها:</p>
+<div class="pair">Ich freue mich <b>darauf</b>, dich zu sehen. <span class="muted tr">أتطلّع إلى رؤيتك.</span><br>Ich warte <b>darauf</b>, dass du anrufst. <span class="muted tr">أنتظر أن تتصل.</span></div>
+</section>
+
+<section>
+<h2>6. فخاخ للناطقين بالعربية</h2>
+<p>معظم الأخطاء تأتي من ترجمة حرف الجر العربي حرفيًا، أو من نسيان حرف الجر لأن الفعل العربي لا يحتاج إليه. والصورة الألمانية هي الحكم:</p>
+<div class="scroll">
+<table>
+<thead><tr><th>العربية</th><th>الألمانية</th><th>الصورة</th></tr></thead>
+<tbody>
+<tr><td>انتظر شخصًا <em>(بلا حرف)</em></td><td class="de">warten auf + Akk</td><td>مصوَّب نحو من سيأتي</td></tr>
+<tr><td>طلب شيئًا <em>(بلا حرف)</em></td><td class="de">bitten um</td><td>تدور حول ما تريده</td></tr>
+<tr><td>خاف <em>من</em></td><td class="de">Angst haben vor</td><td>الشيء واقف أمامك</td></tr>
+<tr><td>فكّر <em>في</em></td><td class="de">denken an</td><td>أفكارك تلمسه</td></tr>
+<tr><td>شارك <em>في</em></td><td class="de">teilnehmen an + Dat</td><td>أنت هناك بالفعل</td></tr>
+<tr><td>بحث <em>عن</em></td><td class="de">suchen nach</td><td>تمدّ يدك وراءه</td></tr>
+<tr><td>اهتمّ <em>بـ</em></td><td class="de">sich interessieren für</td><td>تركيب ثابت: <span class="de">für</span></td></tr>
+<tr><td>ضحك <em>على</em></td><td class="de">lachen über</td><td>ضحكتك تمرّ فوقه</td></tr>
+<tr><td>تعوّد <em>على</em></td><td class="de">sich gewöhnen an + Akk</td><td>تقترب حتى تلمسه</td></tr>
+<tr><td>توقّف <em>على</em></td><td class="de">abhängen von</td><td>يتدلّى منه ويأتي منه</td></tr>
+</tbody>
+</table>
+</div>
+<p class="no">Ich warte dich.</p>
+<p class="ok">Ich warte auf dich.</p>
+<p>لكن العربية تساعدك أيضًا. كثيرًا ما يقابل «على» حرف <span class="de">auf</span>: ركّز على (<span class="de">sich konzentrieren auf</span>)، اعتمد على (<span class="de">sich verlassen auf</span>)، أصرّ على (<span class="de">bestehen auf</span>)، ردّ على (<span class="de">antworten auf</span>، <span class="de">reagieren auf</span>). و«وقع في الحب» فيه صورة <span class="de">sich verlieben in</span> نفسها.</p>
+</section>
+
+<section>
+<h2>7. أين تتوقف الصورة؟</h2>
+<div class="note">
+<p>الصور علّاقة للذاكرة، وليست قانونًا فيزيائيًا. هي تفسر معظم الأفعال الشائعة، وتساعدك على تخمين جيد عندما تقابل فعلًا جديدًا. لكن بعض التراكيب عليك أن تحفظها كما هي، مثل <span class="de">sich interessieren für</span> أو <span class="de">es geht um</span>.</p>
+<p>لذلك تعلّم كل فعل كما تتعلم الاسم مع أداته: <strong>الفعل + حرف الجر + الحالة قطعة واحدة</strong> (<span class="de">warten auf + Akk</span>)، واجعل الصورة هي السبب الذي يثبّتها.</p>
+</div>
+</section>
+
+<section>
+<h2>8. كل الأفعال: لماذا هذا الحرف، ولماذا هذه الحالة؟</h2>
+<p class="muted">مع كل فعل تجد <strong>سبب</strong> حرف الجر وسبب الحالة. اقرأ الأفعال على شكل <strong>قائمة</strong>، أو انتقل إلى <strong>بطاقات التدريب</strong>: ترى الفعل، فتختار حرف الجر، ثم <span class="de">Akk</span> أو <span class="de">Dat</span>، وتعرض لك البطاقة الصورة التي وراءهما. <b class="cA">البرتقالي</b> أكوزاتيف، و<b class="cD">الفيروزي</b> داتيف.</p>
+<div class="card" id="verbBox">
+<div class="seg" id="vmode" role="group"></div>
+<div class="seg" id="vfilter" role="group" aria-label="حرف الجر"></div>
+<div id="vlistwrap" style="display:flex;flex-direction:column;gap:10px">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="warten، انتظر…" aria-label="ابحث عن فعل" autocomplete="off">
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+<div id="vprac" hidden></div>
+</div>
+</section>
+
+<section>
+<h2>الدرس كله في صفحة واحدة للطباعة</h2>
+<p>خلاصة الدرس على ورقة A4 واحدة للمراجعة: الصور الأربع، وكل الأفعال مع حروف الجر والحالات، و<span class="de">worauf / darauf</span>. والألوان هي الألوان المستعملة في الدرس نفسه.</p>
+<div class="card sheet">
+<a href="/topics/de/verb-prepositions-sheet.ar.pdf" target="_blank" rel="noopener"><img src="/topics/de/verb-prepositions-sheet.ar.png" width="1000" height="1414" loading="lazy" alt="ورقة ملوّنة من صفحة واحدة: الصور الأربع، وكل الأفعال مع حروف الجر والحالات، وworauf / darauf"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/verb-prepositions-sheet.ar.pdf" target="_blank" rel="noopener">فتح وطباعة (PDF)</a>
+<a class="pub-btn" href="/topics/de/verb-prepositions-sheet.ar.pdf" download="Verben-mit-Praepositionen-ar.pdf">تنزيل</a></div>
+</div>
+</section>
+
+<section>
+<h2>9. تمرين: أي حرف جر؟</h2>
+<p>لا تبحث في القائمة. تخيّل المشهد أولًا: هل الشيء قادم، أم تلمسه، أم تحلّق فوقه، أم هو واقف أمامك؟</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>10. اختبر نفسك: أي حالة؟</h2>
+<p>أمام كل فراغ اسأل: هل الذهن ذاهب إلى هناك، أم أنه هناك بالفعل؟ وهل حرف الجر واحد من الحروف الثابتة؟</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>الخريطة كلها:</strong> الحالة تخبرك بدور كل اسم، وحروف الجر ذات الحالتين تخبرك بمكان الأشياء، والأفعال تنقل الصور نفسها إلى الأفكار والمشاعر. لا تحفظ القائمة، بل تعلّم الصورة.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  groups: { all: "الكل", auf: "auf", an: "an", ueber: "über", vor: "vor", inunter: "in · unter", fixed: "حالة ثابتة" },
+  vmean: {
+    "warten-auf": "انتظر", "hoffen-auf": "أمِل في", "freuen-auf": "تطلّع إلى", "achten-auf": "انتبه إلى",
+    "aufpassen-auf": "اعتنى بـ، راقب", "konzentrieren-auf": "ركّز على", "verlassen-auf": "اعتمد على",
+    "vorbereiten-auf": "استعدّ لـ", "reagieren-auf": "تفاعل مع", "antworten-auf": "أجاب عن (شيء)",
+    "verzichten-auf": "استغنى عن", "bestehen-auf": "أصرّ على", "basieren-auf": "استند إلى",
+    "denken-an": "فكّر في", "erinnern-an": "تذكّر", "glauben-an": "آمن بـ", "gewoehnen-an": "تعوّد على",
+    "schreiben-an-A": "كتب إلى (شخص)", "wenden-an": "توجّه إلى", "arbeiten-an": "عمل على",
+    "schreiben-an-D": "كان يؤلّف (كتابًا)", "teilnehmen-an": "شارك في", "leiden-an": "عانى من (مرض)",
+    "zweifeln-an": "شكّ في", "erkennen-an": "عرفه من",
+    "sprechen-ueber": "تحدّث عن", "nachdenken-ueber": "تأمّل في", "freuen-ueber": "فرح بـ",
+    "aergern-ueber": "انزعج من", "lachen-ueber": "ضحك على", "beschweren-ueber": "اشتكى من",
+    "diskutieren-ueber": "ناقش", "informieren-ueber": "استعلم عن", "wundern-ueber": "تعجّب من",
+    "angst-vor": "خاف من", "fuerchten-vor": "ارتعب من", "warnen-vor": "حذّر من", "schuetzen-vor": "حمى من",
+    "fliehen-vor": "هرب من", "ekeln-vor": "اشمأزّ من", "respekt-vor": "احترم",
+    "verlieben-in": "وقع في حب", "einmischen-in": "تدخّل في", "leiden-unter": "عانى من (ضغط، ضجيج…)",
+    "sprechen-mit": "تحدّث مع", "aufhoeren-mit": "توقّف عن", "anfangen-mit": "بدأ بـ", "traeumen-von": "حلم بـ",
+    "erzaehlen-von": "حكى عن", "abhaengen-von": "توقّف على", "halten-von": "كان رأيه في", "fragen-nach": "سأل عن",
+    "suchen-nach": "بحث عن", "riechen-nach": "فاحت منه رائحة", "interessieren-fuer": "اهتمّ بـ", "bedanken-fuer": "شكر على",
+    "entscheiden-fuer": "قرّر اختيار", "bitten-um": "طلب", "kuemmern-um": "اعتنى بـ", "gehen-um": "يتعلق الأمر بـ",
+    "gratulieren-zu": "هنّأ بـ", "einladen-zu": "دعا إلى", "bestehen-aus": "تكوّن من"
+  },
+  vtr: {
+    "warten-auf": "أنتظر الحافلة.", "hoffen-auf": "نأمل أن يكون الطقس جميلًا.", "freuen-auf": "أتطلّع إلى الإجازة.",
+    "achten-auf": "انتبه إلى حركة المرور!", "aufpassen-auf": "هل يمكنك الانتباه إلى الرضيع؟", "konzentrieren-auf": "أركّز على الامتحان.",
+    "verlassen-auf": "يمكنك الاعتماد عليّ.", "vorbereiten-auf": "أستعدّ للمقابلة.", "reagieren-auf": "كيف كان رد فعلها على الخبر؟",
+    "antworten-auf": "أجب عن سؤالي من فضلك.", "verzichten-auf": "اليوم أستغني عن الحلوى.", "bestehen-auf": "يصرّ على حقه.",
+    "basieren-auf": "الفيلم مبني على قصة حقيقية.",
+    "denken-an": "أفكر فيك كثيرًا.", "erinnern-an": "أتذكّر اليوم الأول.", "glauben-an": "أنا مؤمن بك.",
+    "gewoehnen-an": "تعوّدت على الطقس.", "schreiben-an-A": "أكتب إلى جدتي.", "wenden-an": "توجّه إلى الاستقبال من فضلك.",
+    "arbeiten-an": "أعمل على المشروع.", "schreiben-an-D": "هي تعمل على كتابة روايتها.", "teilnehmen-an": "أشارك في الدورة.",
+    "leiden-an": "يعاني من حساسية.", "zweifeln-an": "أشكّ في قصته.", "erkennen-an": "أعرفك من صوتك.",
+    "sprechen-ueber": "نتحدّث عن الفيلم.", "nachdenken-ueber": "أفكر مليًّا في سؤالك.", "freuen-ueber": "أنا فرحان بالهدية.",
+    "aergern-ueber": "أنا منزعج من الضجيج.", "lachen-ueber": "الجميع يضحكون على النكتة.", "beschweren-ueber": "يشتكي من الطعام.",
+    "diskutieren-ueber": "نناقش المستقبل.", "informieren-ueber": "أستعلم عن الدورة.", "wundern-ueber": "أتعجّب من جوابه.",
+    "angst-vor": "هي تخاف من الكلب.", "fuerchten-vor": "الطفل يخاف من الظلام.", "warnen-vor": "أحذّرك من العاصفة.",
+    "schuetzen-vor": "الكريم يحمي من الشمس.", "fliehen-vor": "هربوا من الحرب.", "ekeln-vor": "أشمئزّ من العناكب.",
+    "respekt-vor": "أحترم معلمتي.",
+    "verlieben-in": "وقعت في حبه.", "einmischen-in": "لا تتدخّل في شؤوني!", "leiden-unter": "كثيرون يعانون من الضغط النفسي.",
+    "sprechen-mit": "أتحدّث مع أمي.", "aufhoeren-mit": "هو يقلع عن التدخين.", "anfangen-mit": "نبدأ العمل.",
+    "traeumen-von": "أحلم ببيت على البحر.", "erzaehlen-von": "احكِ لي عن الرحلة!", "abhaengen-von": "هذا يتوقّف على الطقس.",
+    "halten-von": "ما رأيك في الخطة؟", "fragen-nach": "يسأل عن الطريق.", "suchen-nach": "نبحث عن حل.",
+    "riechen-nach": "تفوح هنا رائحة القهوة.", "interessieren-fuer": "أنا مهتم بالموسيقى.", "bedanken-fuer": "أشكركم على المساعدة.",
+    "entscheiden-fuer": "قررت أن آخذ الفستان الأحمر.", "bitten-um": "أطلب منك معروفًا.", "kuemmern-um": "هي تعتني بالأطفال.",
+    "gehen-um": "الأمر يتعلق بالمستقبل.", "gratulieren-zu": "أهنّئك بعيد ميلادك.", "einladen-zu": "أدعوك إلى الحفلة.",
+    "bestehen-aus": "الطاولة مصنوعة من الخشب."
+  },
+  vwhy: {
+    "warten-auf": "<b class=\"de\">auf</b>: ذهنك مصوَّب نحو الحافلة القادمة. لم تصل بعد، وأفكارك تتحرك نحوها، إذن <b class=\"cA\">أكوزاتيف</b>. في العربية «انتظر الحافلة» بلا حرف جر، فلا تنسَ <span class=\"de\">auf</span>.",
+    "hoffen-auf": "<b class=\"de\">auf</b>: الأمل مصوَّب نحو شيء ما زال أمامك. تصويب وحركة نحوه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "freuen-auf": "<b class=\"de\">auf</b>: الإجازة ما زالت أمامك، وفرحك يطير نحوها، إذن <b class=\"cA\">أكوزاتيف</b>. ولو كانت قد جاءت لقلت <span class=\"de\">über</span>.",
+    "achten-auf": "<b class=\"de\">auf</b>: انتباهك سهم مصوَّب نحو حركة المرور. يخرج منك ويتجه إليها، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "aufpassen-auf": "<b class=\"de\">auf</b>: عيناك مصوَّبتان نحو الرضيع، تراقبان ما سيفعله. الانتباه يتحرك نحوه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "konzentrieren-auf": "<b class=\"de\">auf</b>: تركيزك كله مصوَّب نحو هدف واحد. حركة نحوه، إذن <b class=\"cA\">أكوزاتيف</b>. والعربية تساعدك: «ركّز <strong>على</strong>».",
+    "verlassen-auf": "<b class=\"de\">auf</b>: تلقي بثقلك نحو شخص وأنت واثق أنه سيحمله. حركة نحوه، إذن <b class=\"cA\">أكوزاتيف</b>. والعربية تساعدك: «اعتمد <strong>على</strong>».",
+    "vorbereiten-auf": "<b class=\"de\">auf</b>: الاستعداد مصوَّب نحو حدث قادم. هو أمامك وأنت تتحرك نحوه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "reagieren-auf": "<b class=\"de\">auf</b>: رد فعلك ينطلق عائدًا نحو الخبر ومصوَّب نحوه. حركة نحوه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "antworten-auf": "<b class=\"de\">auf</b>: جوابك مصوَّب نحو السؤال ويطير إليه، إذن <b class=\"cA\">أكوزاتيف</b>. (أما الشخص فيأخذ الداتيف بلا حرف جر: <span class=\"de\">antworte mir</span>.)",
+    "verzichten-auf": "<b class=\"de\">auf</b>: رغبتك مصوَّبة نحو الحلوى، لكنك تقرر ألا تذهب إليها. ما زالت مصوَّبة نحو هدف، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "bestehen-auf": "<b class=\"de\">auf</b> = على: تقف ثابتًا على حقك ولا تتزحزح. لا حركة، إذن <b class=\"cD\">داتيف</b>. هذا من الأفعال القليلة التي يأتي فيها <span class=\"de\">auf</span> مع الداتيف، والصورة تخبرك بالسبب.",
+    "basieren-auf": "<b class=\"de\">auf</b> = على: الفيلم مبني على قصة كما يقوم البيت على أساسه. لا شيء يتحرك، إذن <b class=\"cD\">داتيف</b>.",
+    "denken-an": "<b class=\"de\">an</b>: أفكارك تسافر وتلمس الشخص. هي تتحرك إلى هناك، إذن <b class=\"cA\">أكوزاتيف</b>. «فكّر <strong>في</strong>» فخ: لا تقل <span class=\"de\">in</span>.",
+    "erinnern-an": "<b class=\"de\">an</b>: ذاكرتك تمتد إلى الوراء وتلمس ذلك اليوم. حركة إلى هناك، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "glauben-an": "<b class=\"de\">an</b>: ثقتك تمتد إلى شخص وتتمسك به. حركة نحوه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "gewoehnen-an": "<b class=\"de\">an</b>: تقترب من الشيء أكثر فأكثر حتى تلامسه ويصبح عاديًا. حركة نحوه، إذن <b class=\"cA\">أكوزاتيف</b>. «تعوّد <strong>على</strong>» فخ: لا تقل <span class=\"de\">auf</span>.",
+    "schreiben-an-A": "<b class=\"de\">an</b>: الرسالة تسافر إلى الجدة وتصل إليها. حركة إليها، إذن <b class=\"cA\">أكوزاتيف</b>. (قارن: <span class=\"de\">an ihrem Roman</span> مع الداتيف.)",
+    "wenden-an": "<b class=\"de\">an</b>: تلتفت إلى شخص وتذهب إليه طلبًا للمساعدة. حركة نحوه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "arbeiten-an": "<b class=\"de\">an</b>: يداك على المشروع بالفعل. أنت هناك وتلامسه، إذن <b class=\"cD\">داتيف</b>.",
+    "schreiben-an-D": "<b class=\"de\">an</b>: هي جالسة عند روايتها وتلامسها بالفعل. هي هناك، إذن <b class=\"cD\">داتيف</b>. (قارن: <span class=\"de\">an meine Oma</span> مع الأكوزاتيف.)",
+    "teilnehmen-an": "<b class=\"de\">an</b>: أنت جزء من الدورة بالفعل، موجود فيها. لا حركة، إذن <b class=\"cD\">داتيف</b>. «شارك <strong>في</strong>» فخ: لا تقل <span class=\"de\">in</span>.",
+    "leiden-an": "<b class=\"de\">an</b>: المرض ملتصق بك ويبقى هناك. هو موجود بالفعل، إذن <b class=\"cD\">داتيف</b>.",
+    "zweifeln-an": "<b class=\"de\">an</b>: شكّك عالق بالقصة ويبقى عليها. هو موجود هناك بالفعل، إذن <b class=\"cD\">داتيف</b>.",
+    "erkennen-an": "<b class=\"de\">an</b>: الصوت علامة موجودة في الشخص، وبها تعرفه. لا شيء يتحرك، إذن <b class=\"cD\">داتيف</b>.",
+    "sprechen-ueber": "<b class=\"de\">über</b>: تحلّق فوق الفيلم وتراه كله من فوق. ذهنك يمرّ فوق الموضوع، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "nachdenken-ueber": "<b class=\"de\">über</b>: ذهنك يمشي فوق السؤال من طرف إلى طرف. حركة فوقه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "freuen-ueber": "<b class=\"de\">über</b>: الهدية هنا بالفعل، وأنت تمرّ بنظرك فوقها فرحًا. و<span class=\"de\">über</span> مع الأفعال دائمًا <b class=\"cA\">أكوزاتيف</b>: الذهن يمرّ فوق الشيء.",
+    "aergern-ueber": "<b class=\"de\">über</b>: غضبك ينتشر فوق الضجيج. حركة فوقه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "lachen-ueber": "<b class=\"de\">über</b>: ضحكتك تمرّ فوق النكتة وتنظر إليها من فوق. حركة فوقها، إذن <b class=\"cA\">أكوزاتيف</b>. «ضحك <strong>على</strong>» فخ: لا تقل <span class=\"de\">auf</span>.",
+    "beschweren-ueber": "<b class=\"de\">über</b>: تمرّ بنظرك فوق الطعام وتجد ما فيه من عيوب. ذهنك يتحرك فوقه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "diskutieren-ueber": "<b class=\"de\">über</b>: الجميع ينظرون إلى الموضوع من كل جانب. حركة فوقه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "informieren-ueber": "<b class=\"de\">über</b>: تأخذ نظرة عامة على الدورة من فوق. حركة فوقها، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "wundern-ueber": "<b class=\"de\">über</b>: تمرّ بذهنك فوق جوابه فيفاجئك. حركة فوقه، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "angst-vor": "<b class=\"de\">vor</b>: الكلب واقف أمامها، فتتوقف. لا أحد يتحرك نحوه، إذن <b class=\"cD\">داتيف</b>. «خاف <strong>من</strong>» فخ: لا تقل <span class=\"de\">von</span>.",
+    "fuerchten-vor": "<b class=\"de\">vor</b>: الظلام واقف أمام الطفل كالجدار. هو واقف فقط، إذن <b class=\"cD\">داتيف</b>.",
+    "warnen-vor": "<b class=\"de\">vor</b>: العاصفة أمامك تسدّ طريقك، وأنا أشير إليها. هي باقية هناك، إذن <b class=\"cD\">داتيف</b>.",
+    "schuetzen-vor": "<b class=\"de\">vor</b>: الشمس أمامك، والكريم يقف بينكما كالدرع. لا شيء يتحرك، إذن <b class=\"cD\">داتيف</b>.",
+    "fliehen-vor": "<b class=\"de\">vor</b>: كانت الحرب واقفة أمامهم فهربوا منها. الخطر واقف هناك فقط، إذن <b class=\"cD\">داتيف</b>.",
+    "ekeln-vor": "<b class=\"de\">vor</b>: العنكبوت أمامك مباشرة وأنت تتراجع. هو باقٍ هناك، إذن <b class=\"cD\">داتيف</b>.",
+    "respekt-vor": "<b class=\"de\">vor</b>: معلمتك واقفة أمامك، وأنت تقف ساكنًا احترامًا لها. لا حركة، إذن <b class=\"cD\">داتيف</b>.",
+    "verlieben-in": "<b class=\"de\">in</b>: «تقع <strong>في</strong>» حب الشخص، والعربية فيها الصورة نفسها. حركة إلى داخل شيء، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "einmischen-in": "<b class=\"de\">in</b>: تقحم نفسك في شؤون غيرك. حركة إلى الداخل، إذن <b class=\"cA\">أكوزاتيف</b>.",
+    "leiden-unter": "<b class=\"de\">unter</b>: الضغط النفسي فوقك كالثقل، وأنت باقٍ تحته. لا أحد يتحرك، إذن <b class=\"cD\">داتيف</b>.",
+    "sprechen-mit": "<b class=\"de\">mit</b> = مع: تتحدّث مع شخص. حرف جر ثابت: <span class=\"de\">mit</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "aufhoeren-mit": "<b class=\"de\">mit</b> = مع: تتوقف عن شيء كنت منشغلًا به. <span class=\"de\">mit</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "anfangen-mit": "<b class=\"de\">mit</b> = بـ: تبدأ بالعمل، كما في العربية. <span class=\"de\">mit</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "traeumen-von": "<b class=\"de\">von</b> = من، عن: حلمك عن بيت. <span class=\"de\">von</span> دائمًا <b class=\"cD\">داتيف</b>. «حلم <strong>بـ</strong>» فخ: لا تقل <span class=\"de\">mit</span>.",
+    "erzaehlen-von": "<b class=\"de\">von</b> = من، عن: الحكاية تأتي من الرحلة. <span class=\"de\">von</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "abhaengen-von": "<b class=\"de\">von</b> = من: الجواب يتدلّى من الطقس ويأتي منه. <span class=\"de\">von</span> دائمًا <b class=\"cD\">داتيف</b>. «توقّف <strong>على</strong>» فخ: لا تقل <span class=\"de\">auf</span>.",
+    "halten-von": "<b class=\"de\">von</b> = من، عن: رأيك عن الخطة. <span class=\"de\">von</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "fragen-nach": "<b class=\"de\">nach</b> = وراء: تمدّ يدك وراء شيء ليس عندك بعد (الطريق). <span class=\"de\">nach</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "suchen-nach": "<b class=\"de\">nach</b> = وراء: تسعى وراء حل ليس عندك بعد. <span class=\"de\">nach</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "riechen-nach": "<b class=\"de\">nach</b> = وراء، نحو: الرائحة تقودك إلى القهوة. <span class=\"de\">nach</span> دائمًا <b class=\"cD\">داتيف</b>.",
+    "interessieren-fuer": "<b class=\"de\">für</b> = لأجل: تركيب ثابت لا صورة وراءه، فاحفظه قطعة واحدة. <span class=\"de\">für</span> دائمًا <b class=\"cA\">أكوزاتيف</b>. «اهتمّ <strong>بـ</strong>» فخ: لا تقل <span class=\"de\">mit</span>.",
+    "bedanken-fuer": "<b class=\"de\">für</b> = لأجل: شكر لأجل المساعدة. <span class=\"de\">für</span> دائمًا <b class=\"cA\">أكوزاتيف</b>. «شكر <strong>على</strong>» فخ: لا تقل <span class=\"de\">auf</span>.",
+    "entscheiden-fuer": "<b class=\"de\">für</b> = لصالح: قرارك لصالح الفستان الأحمر. <span class=\"de\">für</span> دائمًا <b class=\"cA\">أكوزاتيف</b>.",
+    "bitten-um": "<b class=\"de\">um</b> = حول: طلبك يدور حول ما تريده. <span class=\"de\">um</span> دائمًا <b class=\"cA\">أكوزاتيف</b>. في العربية «طلب شيئًا» بلا حرف جر، فلا تنسَ <span class=\"de\">um</span>.",
+    "kuemmern-um": "<b class=\"de\">um</b> = حول: عنايتك تحيط بالأطفال. <span class=\"de\">um</span> دائمًا <b class=\"cA\">أكوزاتيف</b>.",
+    "gehen-um": "<b class=\"de\">um</b> = حول: الحديث يدور حول المستقبل. <span class=\"de\">um</span> دائمًا <b class=\"cA\">أكوزاتيف</b>.",
+    "gratulieren-zu": "<b class=\"de\">zu</b> = إلى: التهنئة متجهة إلى المناسبة. <span class=\"de\">zu</span> دائمًا <b class=\"cD\">داتيف</b> (<span class=\"de\">zu dem → zum</span>).",
+    "einladen-zu": "<b class=\"de\">zu</b> = إلى: تدعو شخصًا إلى الحفلة، كما في العربية. <span class=\"de\">zu</span> دائمًا <b class=\"cD\">داتيف</b> (<span class=\"de\">zu der → zur</span>).",
+    "bestehen-aus": "<b class=\"de\">aus</b> = من: الطاولة مصنوعة من الخشب، كما في العربية. <span class=\"de\">aus</span> دائمًا <b class=\"cD\">داتيف</b>."
+  },
+  drillTr: ["أنا أنتظرك.", "أفكر كثيرًا في جدتي.", "نتحدّث عن الفيلم.", "هي تخاف من الكلب.",
+    "اقترب يوم الجمعة! أتطلّع إلى عطلة نهاية الأسبوع.", "شكرًا! أنا فرحان جدًا بهديتك.", "يعمل على كتاب جديد.",
+    "أنا مهتم بالموسيقى.", "هل يمكنك الانتباه إلى الأطفال؟", "هل تتذكّر يومنا الأول؟", "كثيرون يعانون من الضغط النفسي.",
+    "وقعت في حبه.", "أطلب منك المساعدة.", "أحذّرك من العاصفة."],
+  drillWhy: [
+    '<span class="de">auf</span>: الانتظار مصوَّب نحو شخص قادم. في العربية «أنتظرك» بلا حرف جر، أما هنا فلا بد من <span class="de">auf</span>.',
+    '<span class="de">an</span>: أفكارك تلمسها. «فكّر في» فخ.',
+    '<span class="de">über</span>: تمرّ بنظرك فوق الفيلم كله.',
+    '<span class="de">vor</span>: الكلب واقف أمامها. «خاف من» (<span class="de">von</span>) فخ.',
+    '<span class="de">auf</span>: عطلة نهاية الأسبوع ما زالت أمامك.',
+    '<span class="de">über</span>: الهدية هنا بالفعل. الفعل نفسه، والصورة مختلفة.',
+    '<span class="de">an</span> مع الداتيف: هو عنده بالفعل ويعمل.',
+    '<span class="de">für</span>: من التراكيب الثابتة، فاحفظه قطعة واحدة.',
+    '<span class="de">auf</span>: انتباهك مصوَّب نحو الأطفال.',
+    '<span class="de">an</span>: ذاكرتك تمتد إلى الوراء وتلمس ذلك اليوم.',
+    '<span class="de">unter</span>: الضغط النفسي يثقل عليك من فوق.',
+    '<span class="de">in</span>: تقع في الحب، كما في العربية.',
+    '<span class="de">um</span>: الطلب يدور حول ما تريده. والعربية تقول «طلب المساعدة» بلا حرف جر.',
+    '<span class="de">vor</span>: العاصفة أمامك كالجدار. «حذّر من» (<span class="de">von</span>) فخ.'
+  ],
+  quizTr: ["أفكر في الإجازة.", "أعمل على المشروع.", "ننتظر القطار.", "هي تخاف من الامتحان.",
+    "نتحدّث عن المشكلة.", "الفيلم مبني على قصة حقيقية.", "أشارك في الدورة.", "تعوّدت على الطقس.",
+    "أتحدّث مع المدير.", "أنا مهتم بالسياسة."],
+  quizWhy: [
+    'أفكارك تسافر إلى الإجازة ← أكوزاتيف: <span class="de">den</span>.',
+    'أنت عند المشروع بالفعل ← داتيف: <span class="de">dem</span>.',
+    'الانتظار مصوَّب إلى الأمام ← أكوزاتيف: <span class="de">den</span>.',
+    '<span class="de">vor</span> مع الأفعال دائمًا داتيف، وداتيف المؤنث هو <span class="de">der</span>.',
+    '<span class="de">über</span> مع الأفعال دائمًا أكوزاتيف: <span class="de">das</span>.',
+    'لا حركة، بل شيء يستند إلى شيء ← داتيف: <span class="de">einer</span>.',
+    'أنت في الدورة بالفعل ← داتيف: <span class="de">dem</span>.',
+    'اقتربت من الطقس حتى صار عاديًا ← أكوزاتيف: <span class="de">das</span>.',
+    '<span class="de">mit</span> دائمًا داتيف: <span class="de">dem</span>.',
+    '<span class="de">für</span> دائمًا أكوزاتيف، والمؤنث يبقى <span class="de">die</span>.'
+  ],
+  ui: {
+    count: "عدد الأفعال: {n}", next: "التالي", again: "من البداية",
+    modeList: "قائمة", modeCards: "بطاقات التدريب", askPrep: "أي حرف جر؟", askCase: "وما الحالة؟",
+    bothRight: "الاثنان صحيحان. وهذه هي الصورة التي وراءهما:", notQuite: "ليس تمامًا. هذه هي الصورة التي وراء الفعل:",
+    drillCount: "{i} من {n} · الصحيحة: {s}", pick: "اختر واحدًا.", tryAgain: "ليس تمامًا. هل الذهن ذاهب إلى هناك، أم أنه هناك بالفعل؟"
+  }
+};
+</script>
+<script src="/topics/de/verb-prepositions.js"></script>
+</body>
+</html>

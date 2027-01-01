@@ -1,0 +1,16 @@
+{
+ "One flag per phrase": "Eine Fahne pro Gruppe",
+ "<strong>1. Is the flag already up?</strong><br>No (no article, or a bare ‹ein / mein›): the adjective carries it: ‹ein gut[er|m] Kaffee›": "<strong>1. Ist die Fahne schon oben?</strong><br>Nein (kein Artikel oder leeres ‹ein / mein›): Das Adjektiv trägt sie: ‹ein gut[er|m] Kaffee›",
+ "<strong>2. If so: is the article in its dictionary form?</strong><br>Yes, singular (‹der, das, die, eine›): ‹{-e}›<br>Changed, or plural: ‹{-en}›": "<strong>2. Wenn ja: Hat der Artikel seine Grundform?</strong><br>Ja, Singular (‹der, das, die, eine›): ‹{-e}›<br>Verändert oder Plural: ‹{-en}›",
+ "the flag (gender + case)": "die Fahne (Genus + Kasus)",
+ "adjective rests: ‹-e›": "Adjektiv ruht: ‹-e›",
+ "adjective rests: ‹-en›": "Adjektiv ruht: ‹-en›",
+ "white: the adjective carries the flag": "weiß: Adjektiv trägt die Fahne",
+ "after the definite article": "nach dem bestimmten Artikel",
+ "after the indefinite article": "nach dem unbestimmten Artikel",
+ "no article: same endings as der / das / die": "gleiche Endungen wie der / das / die",
+ "The same after:": "Genauso nach:",
+ "* two exceptions: the noun's own ‹-s› is the flag": "* zwei Ausnahmen: Das ‹-s› am Nomen ist die Fahne",
+ "in the plural": "für alle drei Genera gleich",
+ "special forms": "kleine Ausnahmen"
+}

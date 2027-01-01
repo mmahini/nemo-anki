@@ -376,7 +376,7 @@ export default function LandingPage() {
           <h2>German grammar, explained properly</h2>
           <p>
             One clear model instead of a list to memorise — with pictures, drills and a
-            self-check. Open to everyone, in English and Persian, no sign-up needed.
+            self-check. Open to everyone, in English, Persian, German, Arabic and Turkish, no sign-up needed.
           </p>
         </header>
         <ol className="grammar__list">

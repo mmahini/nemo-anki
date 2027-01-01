@@ -22,6 +22,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -34,11 +35,14 @@ def wanted():
     src = (ROOT / "src/lib/topics.ts").read_text()
     topics = [(re.search(r'language:\s*"([^"]+)"', b).group(1), re.search(r'slug:\s*"([^"]+)"', b).group(1))
               for b in re.findall(r'\{\s*slug:\s*".*?summary:', src, re.S)]
-    paths = []
-    for lang in dict.fromkeys(l for l, _ in topics):
-        paths += [f"/learn/{lang}", f"/learn/{lang}/en"]
-    for lang, slug in topics:
-        paths += [f"/learn/{lang}/{slug}", f"/learn/{lang}/{slug}/en"]
+    # Page languages: every interface language. Persian has no suffix.
+    uis = re.findall(r'\{ code: "([a-z]{2})"', (ROOT / "src/i18n/languages.ts").read_text())
+    if "fa" not in uis or "en" not in uis:
+        sys.exit("Can't read the languages from src/i18n/languages.ts. Nothing changed.")
+    suffixes = [""] + ["/" + ui for ui in uis if ui != "fa"]
+    pages = [f"/learn/{lang}" for lang in dict.fromkeys(l for l, _ in topics)]
+    pages += [f"/learn/{lang}/{slug}" for lang, slug in topics]
+    paths = [p + s for p in pages for s in suffixes]
     rules = [("redirect", "/learn", "/learn/de")]
     rules += [("rewrite", p, p + "/index.html") for p in paths]
     rules.append(("rewrite", "/learn/*", "/learn/404.html"))
@@ -56,9 +60,12 @@ def call(method, url, body=None):
 def list_routes():
     """Every route, in order. Render returns 20 per page unless told otherwise,
     and the last ones (/learn/*, /*) are the ones this script depends on."""
-    rows = call("GET", API + "?limit=100")
-    if len(rows) >= 100:
-        sys.exit("100+ routes: list_routes() needs to follow the cursor")
+    rows, page = [], call("GET", API + "?limit=100")
+    while page:
+        rows += page
+        if len(page) < 100:
+            break
+        page = call("GET", API + "?limit=100&cursor=" + urllib.parse.quote(page[-1]["cursor"]))
     routes = sorted((r["route"] for r in rows), key=lambda r: r["priority"])
     if not any(r["source"] == "/*" for r in routes):
         sys.exit("No /* route in the list, so it looks incomplete. Nothing changed.")

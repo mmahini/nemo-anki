@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأفعال القابلة للفصل: السابقة اتجاه (كل شيء عن trennbare Verben)</title>
+<link rel="stylesheet" href="/topics/topic.css">
+<style>
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .pics { grid-template-columns: 1fr; } }
+.pic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pic svg { width: 100%; max-width: 150px; height: auto; display: block; direction: ltr; margin: 0 auto; }
+.scene { font-size: 1.5rem; line-height: 1.3; white-space: nowrap; }
+.scene i { font-style: normal; font-size: 1rem; color: var(--sep); }
+.vlist .eq { margin-bottom: 8px; }
+.pic p { font-size: .9rem; }
+.pic .de { font-size: .92rem; }
+.why { font-size: .92rem; line-height: 1.75; background: color-mix(in srgb, var(--sep) 7%, var(--surface)); border-radius: 10px; padding: 8px 10px; }
+.fig svg text { font-family: var(--de); text-anchor: middle; dominant-baseline: middle; }
+#labBox, #verbBox { display: flex; flex-direction: column; gap: 12px; }
+#labOut { display: flex; flex-direction: column; gap: 10px; }
+#labPre button { font-family: var(--de); }
+.eq { display: flex; align-items: stretch; justify-content: center; gap: 4px; direction: ltr; flex-wrap: wrap; }
+.eqbox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--bg); border-radius: 12px; padding: 6px 8px; min-width: 0; text-align: center; }
+.eqbox svg { width: 46px; height: auto; }
+.eqbox small { font-family: var(--ui); color: var(--muted); font-size: .76rem; }
+.eqbase b { font-size: 1.05rem; }
+.eqres { background: color-mix(in srgb, var(--sep) 10%, var(--surface)); }
+.eqres .de { font-size: 1.15rem; font-weight: 700; }
+.eqop { align-self: center; font-weight: 700; color: var(--muted); font-size: 1.2rem; }
+#labOut .ex, .vlist .ex { font-family: var(--de); direction: ltr; text-align: left; }
+.qopts { flex-direction: column; align-items: stretch; direction: ltr; }
+.qopts button { font-family: var(--de); text-align: left; }
+.pairs td { font-family: var(--de); }
+.pairs td .muted { font-family: var(--ui); }
+.pairs td.de { direction: ltr; text-align: left; }
+.pairs td.m { font-family: var(--ui); }
+:root[dir="rtl"] .pairs td.m { direction: rtl; text-align: right; }
+:root[dir="rtl"] #labBase, :root[dir="rtl"] #labPre, :root[dir="rtl"] #vfilter { direction: ltr; }
+a.topic-link { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="topic-head">
+<p class="kicker">قواعد الألمانية · الأفعال القابلة للفصل (trennbare Verben)</p>
+<h1><span class="de">anmachen, aufmachen, ausmachen</span>: السابقة اتجاه</h1>
+<p class="lead"><span class="de">anmachen, aufmachen, ausmachen, zumachen, mitmachen…</span> كلها تشبه <span class="de">machen</span>، فيحفظها معظم المتعلّمين كخمس كلمات لا علاقة بينها. وبعد أسبوع يقول أحدهم <span class="de">Mach bitte das Fenster an</span>، أي «شغّل النافذة من فضلك». لكن الجزء الأول ليس عشوائيًا. <strong>كل سابقة صورة صغيرة لاتجاه</strong>: نحو الشيء، إلى الخارج، إلى الأعلى، إغلاق، إلى الداخل، بعيدًا. احفظ أربع عشرة صورة، وستبدأ مئات الأفعال بشرح نفسها. وبعدها تأتي كل الأجزاء الأولى الأخرى التي تصادفها في الألمانية اليومية، من <span class="de">raus</span> إلى <span class="de">kennenlernen</span>.</p>
+</header>
+
+<section>
+<h2>الفكرة كلها في صورة واحدة</h2>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<g style="stroke:var(--line);stroke-width:2">
+<path d="M160 100L66 34M160 100L254 34M160 100L54 100M160 100L266 100M160 100L66 166M160 100L254 166"/>
+</g>
+<rect x="118" y="80" width="84" height="40" rx="12" style="fill:var(--ink)"/>
+<text x="160" y="100" style="fill:var(--surface);font-weight:700;font-size:16px">machen</text>
+<g style="font-size:15px;font-weight:700;fill:var(--sep)">
+<text x="66" y="24">an</text><text x="254" y="24">aus</text><text x="44" y="92">auf</text><text x="276" y="92">zu</text><text x="66" y="156">mit</text><text x="254" y="156">nach</text>
+</g>
+<g style="font-size:11px;fill:var(--muted);font-family:var(--ui)">
+<text x="66" y="42">يشغّل</text><text x="254" y="42">يطفئ</text><text x="44" y="110">يفتح</text><text x="276" y="110">يغلق</text><text x="66" y="174">يشارك</text><text x="254" y="174">يقلّد</text>
+</g>
+</svg>
+<figcaption>فعل واحد وستة اتجاهات. <span class="de">machen</span> هو العمل، والسابقة البنفسجية تقول <strong>إلى أي اتجاه</strong> يذهب: <span class="de">an</span> = تلامس (تشغيل)، <span class="de">aus</span> = إلى الخارج (إطفاء)، <span class="de">auf</span> = إلى الأعلى وفتح، <span class="de">zu</span> = إغلاق، <span class="de">mit</span> = مع الآخرين، <span class="de">nach</span> = وراء شخص.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>1. المعادلة</h2>
+<div class="note">
+<p><strong><span class="ppP">السابقة</span> (إلى أي اتجاه؟) + الفعل (ماذا تفعل؟) = المعنى</strong></p>
+</div>
+<div class="pair"><b class="ppP">aus</b> + steigen (يخطو صعودًا أو نزولًا) = <b>aussteigen</b> <span class="muted tr">تخطو إلى الخارج: تنزل من الحافلة</span><br><b class="ppP">ein</b> + steigen = <b>einsteigen</b> <span class="muted tr">تخطو إلى الداخل: تركب الحافلة</span><br><b class="ppP">um</b> + steigen = <b>umsteigen</b> <span class="muted tr">تخطو من قطار إلى آخر: تبدّل القطار</span></div>
+<p>السوابق ليست مقاطع غريبة. كلها تقريبًا <strong>كلمات صغيرة تعرفها من قبل</strong>: حروف جر (<span class="de">an, auf, aus, mit, nach, vor, zu</span>) أو ظروف (<span class="de">zurück</span> إلى الوراء، <span class="de">weg</span> بعيدًا، <span class="de">los</span> انطلاق). ولهذا تستطيع أن تنفصل عن الفعل: فهي كلمات قائمة بنفسها.</p>
+<p>وفي العربية شيء قريب: حرف صغير يقلب المعنى. «رغب <em>في</em> الشيء» أراده، و«رغب <em>عن</em> الشيء» تركه. أما الألمانية فتكتب الجزأين كلمة واحدة في القاموس، <span class="de">anmachen</span>، ثم تفصلهما في الجملة: <span class="de">Mach das Licht <b class="ppP">an</b>.</span> = «شغّل الضوء.» وإن كنت تعرف الإنجليزية فهي فكرة <span class="de">turn on</span> و<span class="de">turn off</span> نفسها.</p>
+</section>
+
+<section>
+<h2>2. أربع عشرة صورة</h2>
+<p>في كل صورة: النقطة الداكنة هي الشيء الذي يتحرّك، و<span class="ppP">السهم البنفسجي</span> هو السابقة، والرمادي هو المكان. اقرأ الصورة أولًا، ثم الأفعال التي تحتها.</p>
+<div class="pics" id="pics"></div>
+</section>
+
+<section>
+<h2>3. ثلاث طبقات: إلى أي حدّ تستطيع التخمين؟</h2>
+<p>ليست كل الأفعال سهلة القراءة بالقدر نفسه. تخيّل ثلاث طبقات. وستجد نقاطها بجانب كل فعل في هذا الموضوع.</p>
+<ul class="rules">
+<li><h3><span class="lvl">●●●</span> الطبقة 1: الاتجاه الحرفي</h3>
+<p>تعني السابقة بالضبط ما تُظهره الصورة. <span class="de">aussteigen</span> (ينزل من الحافلة)، <span class="de">zurückgeben</span> (يعيد الشيء)، <span class="de">mitnehmen</span> (يأخذ معه). هذه تخمّنها من أول نظرة.</p></li>
+<li><h3><span class="lvl">●●○</span> الطبقة 2: الصورة تمتدّ</h3>
+<p>يتحوّل الاتجاه إلى حالة. وما إن ترى الخطوة حتى يصير الأمر واضحًا:</p>
+<div class="pair"><b class="ppP">an</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">تلامس ← شيء يعمل أو يبدأ</span> · <span class="de">anmachen, anfangen</span><br><b class="ppP">aus</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">إلى الخارج ← مطفأ، فارغ، حتى النهاية</span> · <span class="de">ausmachen, austrinken, ausfüllen</span><br><b class="ppP">auf</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">إلى الأعلى ← مفتوح؛ وأيضًا: انتهى كله</span> · <span class="de">aufmachen, aufessen</span><br><b class="ppP">zu</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">إغلاق، ونحو شخص</span> · <span class="de">zumachen, zuhören</span><br><b class="ppP">ein</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">إلى داخل مكان ← إلى داخل حالة</span> · <span class="de">einschlafen</span><br><b class="ppP">ab</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">بعيدًا عن ← ملغى، أقلّ</span> · <span class="de">absagen, abnehmen</span><br><b class="ppP">vor</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">أمام، قبل الموعد</span> · <span class="de">vorstellen, vorbereiten</span><br><b class="ppP">nach</b> <span class="muted" dir="rtl" style="unicode-bidi:isolate;font-family:var(--ui)">وراء، بعد ← تقليد، متابعة</span> · <span class="de">nachmachen, nachdenken</span></div></li>
+<li><h3><span class="lvl">●○○</span> الطبقة 3: معانٍ اصطلاحية</h3>
+<p>الصورة موجودة في تاريخ الكلمة، لكنك لا تستطيع اليوم أن تخمّن منها المعنى: <span class="de">aufhören</span> (يتوقّف)، <span class="de">aussehen</span> (يبدو). احفظها كقطعة واحدة مع مثال (القسم 14).</p></li>
+</ul>
+<p>والخبر السارّ: معظم الأفعال اليومية القابلة للفصل من الطبقة 1 أو 2.</p>
+</section>
+
+<section>
+<h2>4. المختبر: ركّب فعلًا</h2>
+<p>اختر فعلًا بسيطًا ثم سابقة. ترى المعادلة، وسبب المعنى، وجملة.</p>
+<div class="card" id="labBox">
+<div class="seg" id="labBase" role="group" aria-label="Verb"></div>
+<div class="seg" id="labPre" role="group" aria-label="Prefix"></div>
+<div id="labOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<h2>5. مشهد حقيقي: استمارة واحدة وفعلان</h2>
+<p>جرّب المعادلة على فعلين ستصادفهما في كل دائرة رسمية وفي كل امتحان ألمانية: <span class="de">ausfüllen</span> و<span class="de">ankreuzen</span>.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 128" aria-hidden="true" style="direction:ltr">
+<rect x="8" y="8" width="190" height="112" rx="10" style="fill:var(--bg);stroke:var(--line);stroke-width:1.5"/>
+<g style="font-size:12px;fill:var(--muted)">
+<text x="22" y="30" style="text-anchor:start;font-weight:700;fill:var(--ink)">Anmeldung</text>
+<text x="22" y="60" style="text-anchor:start">Name:</text>
+<text x="22" y="98" style="text-anchor:start">Kurs:</text>
+<text x="92" y="98" style="text-anchor:start">A1</text><text x="150" y="98" style="text-anchor:start">A2</text>
+</g>
+<path d="M66 69H184" style="stroke:var(--muted);stroke-width:1"/>
+<text x="70" y="59" style="text-anchor:start;font-size:14px;font-style:italic;font-weight:600;fill:var(--sep)">Sara Berger</text>
+<g style="fill:none;stroke:var(--ink);stroke-width:1.5"><rect x="70" y="89" width="16" height="16" rx="3"/><rect x="128" y="89" width="16" height="16" rx="3"/></g>
+<path d="M131 92L141 102M141 92L131 102" style="stroke:var(--sep);stroke-width:3;stroke-linecap:round"/>
+<path d="M206 60H222M206 98H222" style="stroke:var(--sep);stroke-width:1.5;stroke-dasharray:3 3"/>
+<g style="font-size:14px;font-weight:700;fill:var(--ink)">
+<text x="228" y="60" style="text-anchor:start"><tspan style="fill:var(--sep)">aus</tspan>füllen</text>
+<text x="228" y="98" style="text-anchor:start"><tspan style="fill:var(--sep)">an</tspan>kreuzen</text>
+</g>
+</svg>
+<figcaption><strong>تكتب داخل</strong> الفراغات حتى لا يبقى منها شيء: <span class="de">ausfüllen</span>. و<strong>تضع علامة على</strong> المربّع: <span class="de">ankreuzen</span>.</figcaption>
+</figure>
+<div class="card">
+<h3><span><span class="de"><b class="ppP">aus</b>füllen</span>: املأ حتى النهاية</span></h3>
+<p>لماذا «إلى الخارج» وأنت تكتب شيئًا <em>في الداخل</em>؟ بسبب الخطوة الثانية للسابقة <span class="de">aus</span>: تستمرّ في الشيء حتى تخرج من طرفه الآخر ويكتمل. إنها <span class="de">aus</span> نفسها في <span class="de">austrinken</span> (يشرب حتى آخر قطرة) و<span class="de">ausschlafen</span> (ينام حتى يشبع نومًا).</p>
+<p>غيّر الاتجاه، فيصير معنى <span class="de">füllen</span> (يملأ) شيئًا آخر:</p>
+<div class="scroll"><table class="pairs" style="min-width:280px">
+<tbody>
+<tr><td><b class="ppP">aus</b>füllen</td><td class="m">يملأ كل الفراغات حتى النهاية: استمارة، استبيان</td></tr>
+<tr><td><b class="ppP">ein</b>füllen</td><td class="m">يصبّ في وعاء: ماء، بنزين</td></tr>
+<tr><td><b class="ppP">auf</b>füllen</td><td class="m">يملأ من جديد حتى الأعلى: كأس، رفّ</td></tr>
+</tbody></table></div>
+</div>
+<div class="card">
+<h3><span><span class="de"><b class="ppP">an</b>kreuzen</span>: علامة × على المربّع</span></h3>
+<p>في داخل الفعل اسم: <span class="de">das Kreuz</span>، أي الصليب أو علامة ×. و<span class="de">an</span> = تلامس: القلم يلمس المربّع وتبقى العلامة عليه. والكلمة نفسها تجدها في <span class="de">die Kreuzung</span> (تقاطع الطرق) و<span class="de">das Kreuzworträtsel</span> (الكلمات المتقاطعة) و<span class="de">das Rote Kreuz</span> (الصليب الأحمر).</p>
+</div>
+<p><strong>حيلة تستحق الحفظ:</strong> إذا بدا لك الفعل جديدًا فانزع السابقة، وابحث فيما يبقى عن كلمة تعرفها: <span class="de">Kreuz</span> في <span class="de">ankreuzen</span>، و<span class="de">voll</span> (ممتلئ) في <span class="de">füllen</span>. ثم أعد الاتجاه إلى مكانه.</p>
+</section>
+
+<section>
+<h2>6. اتجاه معاكس، معنى معاكس</h2>
+<p>لأن السابقة اتجاه، فالاتجاه المعاكس يعطي الفعل المعاكس. احفظها أزواجًا: صورة واحدة وطريقان.</p>
+<div class="scroll"><table class="pairs" style="min-width:300px">
+<tbody>
+<tr><td><b class="ppP">an</b>machen</td><td><b class="ppP">aus</b>machen</td><td class="m">يشغّل / يطفئ</td></tr>
+<tr><td><b class="ppP">an</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">يلبس / يخلع (الملابس)</td></tr>
+<tr><td><b class="ppP">ein</b>steigen</td><td><b class="ppP">aus</b>steigen</td><td class="m">يركب / ينزل</td></tr>
+<tr><td><b class="ppP">ein</b>ziehen</td><td><b class="ppP">aus</b>ziehen</td><td class="m">ينتقل إلى مسكن / يترك المسكن</td></tr>
+<tr><td><b class="ppP">auf</b>machen</td><td><b class="ppP">zu</b>machen</td><td class="m">يفتح / يغلق</td></tr>
+<tr><td><b class="ppP">an</b>kommen</td><td><b class="ppP">ab</b>fahren</td><td class="m">يصل / يغادر</td></tr>
+<tr><td><b class="ppP">zu</b>nehmen</td><td><b class="ppP">ab</b>nehmen</td><td class="m">يزيد وزنه / ينقص وزنه</td></tr>
+</tbody></table></div>
+<p class="muted">لاحظ أن <span class="de">ausziehen</span> وردت مرتين: تُخرج نفسك من ملابسك، أو تُخرج نفسك من مسكن. الصورة نفسها، والوعاء مختلف.</p>
+</section>
+
+<section>
+<h2>7. أين تقف السابقة؟</h2>
+<p>في الجملة العادية يقف الفعل في الموقع 2، وتقفز السابقة إلى آخر الجملة تمامًا. ومعًا يشكّلان قوسين حول الباقي، أي الإطار نفسه الذي تعرفه من <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">موضوع إطار الجملة</a>.</p>
+<figure class="fig" style="margin:0">
+<svg viewBox="0 0 320 84" aria-hidden="true">
+<rect x="8" y="14" width="40" height="32" rx="8" style="fill:var(--bg)"/><text x="28" y="31" style="fill:var(--ink);font-size:14px">Ich</text>
+<rect x="56" y="14" width="64" height="32" rx="8" style="fill:color-mix(in srgb, var(--kl) 14%, var(--surface))"/><text x="88" y="31" style="fill:var(--kl);font-size:14px;font-weight:700">mache</text>
+<rect x="128" y="14" width="120" height="32" rx="8" style="fill:var(--bg)"/><text x="188" y="31" style="fill:var(--ink);font-size:14px">das Licht</text>
+<rect x="256" y="14" width="52" height="32" rx="8" style="fill:color-mix(in srgb, var(--sep) 16%, var(--surface))"/><text x="282" y="31" style="fill:var(--sep);font-size:14px;font-weight:700">an</text>
+<path d="M88 50V64H282V50" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<text x="185" y="76" style="fill:var(--muted);font-size:10px;font-family:var(--ui);direction:rtl;unicode-bidi:embed">فعل واحد، نصفان</text>
+</svg>
+</figure>
+<p>وكلما ذهب الفعل نفسه إلى آخر الجملة عاد النصفان والتصقا. أما الإضافات الصغيرة في البرفكت وصيغة المصدر فتدخل <strong>في الوسط</strong>:</p>
+<div class="pair">Ich mache das Licht <b class="ppP">an</b>. <span class="muted tr">جملة رئيسية: منفصلة</span><br>Wann kommt der Zug <b class="ppP">an</b>? <span class="muted tr">سؤال: منفصلة</span><br>…, weil ich das Licht <b class="ppP">an</b>mache. <span class="muted tr">جملة فرعية: ملتصقة</span><br>Ich will das Licht <b class="ppP">an</b>machen. <span class="muted tr">بعد فعل ناقص: ملتصقة</span><br>Ich habe das Licht <b class="ppP">an</b><b class="ppG">ge</b>macht. <span class="muted tr">البرفكت: <span class="de">ge</span> في الوسط</span><br>Vergiss nicht, das Licht <b class="ppP">an</b><b class="ppG">zu</b>machen. <span class="muted tr"><span class="de">zu</span> في الوسط</span></div>
+<p class="muted">في القوائم والقواميس قد ترى مكان الفصل معلَّمًا: <span class="de">an|machen, an·machen</span>. والمزيد عن اسم المفعول في <a class="topic-link" href="/app/learn/de/perfekt" target="_top">موضوع البرفكت</a>.</p>
+<p>مع <span class="de">zu</span> تبقى السابقة في الأمام وتدخل <span class="de">zu</span> في الوسط: <span class="de">an<b>zu</b>machen</span>. أما متى يحتاج الفعل الثاني إلى <span class="de">zu</span> أصلًا، فهذا موضوع <a class="topic-link" href="/app/learn/de/infinitive-zu" target="_top"><span class="de">zu</span> + صيغة المصدر</a>.</p>
+</section>
+
+<section>
+<h2>8. <span class="de">her</span> و<span class="de">hin</span>: أين يقف المتكلّم؟</h2>
+<p>لهاتين السابقتين زاوية نظر. <b class="ppP">her</b> = <strong>نحوي</strong>، أي نحو المتكلّم. <b class="ppP">hin</b> = <strong>بعيدًا عني</strong>، إلى مكان آخر. إنه الزوج نفسه في <span class="de">Woher?</span> (من أين؟) و<span class="de">Wohin?</span> (إلى أين؟). والعربية تقول ذلك بالفعل نفسه: «تعال» و«اذهب».</p>
+<div class="pair">Komm bitte <b class="ppP">her</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">تعال إلى هنا من فضلك! (نحوي)</span>Geh doch <b class="ppP">hin</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">اذهب إلى هناك! (بعيدًا عني)</span></div>
+<div class="pics" id="picsHer"></div>
+<p>وتتركّبان مع اتجاهات أخرى. في الكتابة تختار بحسب زاوية النظر. أما في الكلام فتنكمش الاثنتان إلى صيغة قصيرة واحدة تبدأ بـ <span class="de">r-</span>، ولا حاجة إلى التفكير:</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>في الكلام</th><th>في الكتابة: نحوي / بعيدًا عني</th></tr></thead><tbody><tr><td class="de"><b class="ppP">raus</b></td><td class="de">heraus / hinaus</td></tr><tr><td class="de"><b class="ppP">rein</b></td><td class="de">herein / hinein</td></tr><tr><td class="de"><b class="ppP">rauf</b></td><td class="de">herauf / hinauf</td></tr><tr><td class="de"><b class="ppP">runter</b></td><td class="de">herunter / hinunter</td></tr><tr><td class="de"><b class="ppP">rüber</b></td><td class="de">herüber / hinüber</td></tr></tbody></table></div>
+<p class="muted">المعاني الثابتة تحتفظ بصيغة <span class="de">her-</span>: <span class="de">herausfinden</span> (يكتشف)، <span class="de">herunterladen</span> (ينزّل من الإنترنت).</p>
+</section>
+
+<section>
+<h2>9. عشر صور أخرى</h2>
+<p>المعادلة نفسها، لكنها أقل استعمالًا.</p>
+<div class="pics" id="picsMore"></div>
+<p>وست سوابق أندر، صرت الآن تقرؤها من أول نظرة:</p>
+<div class="scroll"><table class="pairs"><thead><tr><th>السابقة</th><th>مثال</th><th>المعنى</th></tr></thead><tbody><tr><td class="de"><b class="ppP">auseinander</b></td><td class="de">auseinandernehmen</td><td class="m">يفكّك</td></tr><tr><td class="de"><b class="ppP">dazu</b></td><td class="de">dazukommen</td><td class="m">ينضمّ، يُضاف</td></tr><tr><td class="de"><b class="ppP">gegenüber</b></td><td class="de">gegenüberstehen</td><td class="m">يقف مقابل</td></tr><tr><td class="de"><b class="ppP">hinzu</b></td><td class="de">hinzufügen</td><td class="m">يضيف</td></tr><tr><td class="de"><b class="ppP">nieder</b></td><td class="de">sich niederlassen</td><td class="m">يستقرّ في مكان</td></tr><tr><td class="de"><b class="ppP">voraus</b></td><td class="de">voraussagen</td><td class="m">يتنبّأ</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>10. حين يكون الجزء الأول اسمًا أو صفة أو فعلًا</h2>
+<p>قد يكون النصف الأول كلمة كاملة. والقاعدة لا تتغيّر: يذهب إلى آخر الجملة، وتدخل <span class="de">ge</span> و<span class="de">zu</span> في الوسط.</p>
+<div class="card"><h3>اسم + فعل</h3><div class="pair">Ich nehme an dem Kurs <b class="ppP">teil</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">أشارك في الدورة. (<span class="de">teilnehmen</span>)</span>Das Konzert findet heute <b class="ppP">statt</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">الحفلة الموسيقية اليوم. (<span class="de">stattfinden</span>)</span></div></div>
+<div class="card"><h3>صفة + فعل: النتيجة</h3><div class="pair">Mach das nicht <b class="ppP">kaputt</b>!<span class="muted tr" style="display:block;font-family:var(--ui)">لا تكسر هذا! (لا تجعله مكسورًا)</span>Der Arzt schreibt mich <b class="ppP">krank</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">الطبيب يعطيني إجازة مرضية.</span></div></div>
+<div class="card"><h3>فعل + فعل</h3><div class="pair">Ich lerne sie morgen <b class="ppP">kennen</b>.<span class="muted tr" style="display:block;font-family:var(--ui)">سأتعرّف إليها غدًا. (<span class="de">kennenlernen</span>)</span></div><p>معظم هذه الأفعال يُكتب كلمتين، لكنه يتصرّف بالطريقة نفسها: <span class="de">spazieren gehen, einkaufen gehen</span>. وكذلك <span class="de">Rad fahren</span> و<span class="de">Auto fahren</span>.</p></div>
+<div class="note"><p>هذه المجموعة <strong>مفتوحة</strong>: الألمانية تصنع منها أفعالًا جديدة باستمرار، فلا توجد قائمة كاملة. احفظ النمط: الجزء الأول = النتيجة أو الموضوع، وستقرأ الفعل التالي وحدك.</p></div>
+</section>
+
+<section>
+<h2>11. قابلة للفصل أم لا؟ اختباران</h2>
+<div class="card">
+<h3>الاختبار 1: هل تستطيع السابقة أن تقف وحدها ككلمة؟</h3>
+<p><span class="de">an, auf, aus, mit, zurück…</span> كلمات، لذلك تنفصل. أما <span class="de">be-, ver-, er-, ent-, ge-, zer-, emp-, miss-</span> فليست كلمات، لذلك لا تنفصل أبدًا ولا تأخذ <span class="de">ge-</span> أبدًا:</p>
+<p class="ok">Ich stehe um sieben <b class="ppP">auf</b>. &nbsp; Ich verstehe dich.</p>
+<p class="no">Ich stehe dich ver.</p>
+</div>
+<div class="card">
+<h3>الاختبار 2: استمع إلى النبر</h3>
+<p>السابقة القابلة للفصل تحمل النبر: <span class="de"><b>AN</b>-machen, <b>AUF</b>-stehen</span>. وغير القابلة للفصل لا تحمله أبدًا: <span class="de">ver-<b>STEH</b>-en, be-<b>ZAHL</b>-en</span>.</p>
+</div>
+<div class="card">
+<h3>خريطة كل السوابق</h3>
+<div class="scroll"><table class="pairs"><thead><tr><th>تنفصل دائمًا</th><th>الوجهان</th><th>لا تنفصل أبدًا</th></tr></thead><tbody><tr><td class="de">ab, an, auf, aus, bei, da, dar, ein, entgegen, fern, fest, fort, her, hin, raus, rein, rauf, runter, rüber, herum, hoch, los, mit, nach, vor, vorbei, weg, weiter, zu, zurück, zusammen</td><td class="de">durch, über, um, unter, voll, wider, wieder</td><td class="de">be-, emp-, ent-, er-, ge-, hinter-, miss-, ver-, zer-</td></tr></tbody></table></div>
+<p class="muted">الأسماء والصفات والأفعال تنفصل أيضًا حين تكون جزءًا أول. أما <span class="de">hinter-</span> فتبدو كلمة، لكنها لا تنفصل في الألمانية الفصحى: <span class="de">hinterlassen</span> (يترك وراءه).</p>
+</div>
+</section>
+
+<section>
+<h2>12. سبع سوابق بوجهين</h2>
+<p><span class="de">über, um, durch, unter, wieder, wider, voll</span> تقبل الوجهين. والميل العام: <strong>الحركة الحقيقية تنفصل ويقع النبر على السابقة؛ والمعنى المجازي يبقى ملتصقًا ويقع النبر على الفعل</strong>.</p>
+<div class="scroll"><table class="pairs"><thead><tr><th></th><th>تنفصل</th><th>تبقى ملتصقة</th></tr></thead><tbody><tr><td class="de"><b>über</b></td><td class=""><span class="de">Der Fährmann setzt uns <b class="ppP">über</b>.</span><br><span class="muted">ينقلنا إلى الضفة الأخرى</span></td><td class=""><span class="de">Sie übersetzt den Text.</span><br><span class="muted">تترجم</span></td></tr><tr><td class="de"><b>um</b></td><td class=""><span class="de">Er fährt den Baum <b class="ppP">um</b>.</span><br><span class="muted">يصدمها فيُسقطها</span></td><td class=""><span class="de">Er umfährt den Stau.</span><br><span class="muted">يلتفّ حوله</span></td></tr><tr><td class="de"><b>durch</b></td><td class=""><span class="de">Der Stock bricht <b class="ppP">durch</b>.</span><br><span class="muted">تنكسر نصفين</span></td><td class=""><span class="de">Das Flugzeug durchbricht die Schallmauer.</span><br><span class="muted">تخترق حاجز الصوت</span></td></tr><tr><td class="de"><b>unter</b></td><td class=""><span class="de">Ich stelle das Fahrrad <b class="ppP">unter</b>.</span><br><span class="muted">أضعها تحت سقف</span></td><td class=""><span class="de">Sie unterstellt mir eine Lüge.</span><br><span class="muted">تتّهمني بالكذب</span></td></tr><tr><td class="de"><b>wieder</b></td><td class=""><span class="de">Ich hole den Ball <b class="ppP">wieder</b>.</span><br><span class="muted">أستعيدها</span></td><td class=""><span class="de">Ich wiederhole den Satz.</span><br><span class="muted">أكرّر</span></td></tr><tr><td class="de"><b>wider</b></td><td class=""><span class="de">Der See spiegelt den Himmel <b class="ppP">wider</b>.</span><br><span class="muted">تعكس</span></td><td class=""><span class="de">Ich widerspreche dir.</span><br><span class="muted">أعارضك</span></td></tr><tr><td class="de"><b>voll</b></td><td class=""><span class="de">Ich tanke <b class="ppP">voll</b>.</span><br><span class="muted">أملأ الخزّان</span></td><td class=""><span class="de">Er vollendet sein Werk.</span><br><span class="muted">يُتمّ</span></td></tr></tbody></table></div>
+<p>الفرق تسمعه بأذنك، وتراه في البرفكت: <span class="de"><b>Ü</b>bersetzen → <b class="ppP">über</b><b class="ppG">ge</b>setzt</span> (نقل إلى الضفة الأخرى)، لكن <span class="de">über<b>SET</b>zen → übersetzt</span> (ترجم).</p>
+<ul class="rules">
+<li><p><span class="de">über, unter, wider</span>: غالبًا ملتصقة (<span class="de">überlegen, unterschreiben, widersprechen</span>).</p></li>
+<li><p><span class="de">wieder, voll</span>: غالبًا تنفصلان. والاستثناء الكبير هو <span class="de">wiederholen</span> (يكرّر).</p></li>
+<li><p><span class="de">um, durch</span>: الوجهان فعلًا، فاحفظ كل فعل مع جملة.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>13. أخطاء يقع فيها الناطقون بالعربية</h2>
+<p>العربية تضع الاتجاه داخل الفعل نفسه: <strong>خرج، دخل، صعد، نزل</strong>. والألمانية تأخذ فعلًا بسيطًا وتضيف الاتجاه: <span class="de">rausgehen, reingehen, raufgehen, runtergehen</span>. لذلك يقع الناطقون بالعربية في أخطاء متشابهة:</p>
+<ul class="rules">
+<li><h3>نسيان النصف الثاني من الفعل</h3><p>«أنهض» كلمة واحدة، فيقول المتعلّم <span class="de">Ich stehe um sieben</span> ويتوقّف. والسامع ينتظر البقية: <span class="de">Ich stehe um sieben <b class="ppP">auf</b>.</span> قبل أن تنهي الجملة اسأل نفسك: هل بقيت سابقة؟</p></li>
+<li><h3>«افتح النور» هو <span class="de">an</span>، لا <span class="de">auf</span></h3><p>في لهجات كثيرة «نفتح» الضوء والتلفاز. في الألمانية النافذة تُفتح: <span class="de">Mach das Fenster <b class="ppP">auf</b>.</span> أما الضوء والتلفاز والتدفئة فـ <span class="de">an</span>: <span class="de">Mach das Licht <b class="ppP">an</b>.</span></p></li>
+<li><h3>«أتّصل بك»: بلا حرف جر</h3><p>لا تقل <span class="de">Ich rufe mit dir an</span>، بل <span class="de">Ich rufe dich <b class="ppP">an</b>.</span> فـ <span class="de">an</span> هنا سابقة، والشخص أكوزاتيف عادي.</p></li>
+<li><h3>«أستمع إليك»: <span class="de">zu</span> ليست «إلى»</h3><p>لا تقل <span class="de">Ich höre zu dir</span>، بل <span class="de">Ich höre dir <b class="ppP">zu</b>.</span> تذهب <span class="de">zu</span> إلى آخر الجملة لأنها سابقة، والشخص في الداتيف.</p></li>
+<li><h3>«عبّئ الاستمارة» هو <span class="de">ausfüllen</span>، لا <span class="de">einfüllen</span></h3><p>في العربية «نعبّئ» الزجاجة و«نعبّئ» الاستمارة. في الألمانية هما فعلان: <span class="de">Füllen Sie das Formular <b class="ppP">aus</b>.</span> أما <span class="de">einfüllen</span> فهو صبّ شيء في وعاء.</p></li>
+<li><h3>«سآخذك من المحطة» هو <span class="de">abholen</span></h3><p>الفعل <span class="de">nehmen</span> وحده لا يكفي هنا. أنت تُحضر الشخص <em>بعيدًا عن</em> مكان: <span class="de">Ich hole dich am Bahnhof <b class="ppP">ab</b>.</span></p></li>
+<li><h3>السابقة ليست حرف جر</h3><p>في بعض الجمل يأتي الاثنان معًا: <span class="de">Ich passe auf das Kind <b class="ppP">auf</b>.</span> الأولى <span class="de">auf</span> تابعة لـ <span class="de">das Kind</span>، والأخيرة هي السابقة، في آخر الإطار.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>14. أين تنتهي حدود الصورة؟</h2>
+<div class="note">
+<p>الصور مفتاح، لا قانون. إنها تفتح لك معظم الأفعال اليومية، وتساعدك على تخمين الجديد منها. لكن بعض الأفعال ابتعد كثيرًا عن صورته، ولبعضها معنى ثانٍ اصطلاحي. احفظ هذه <strong>كقطعة واحدة مع جملة</strong>.</p>
+</div>
+<div class="pair"><span class="lvl">●○○</span> aufhören <span class="muted tr">يتوقّف عن (قديمًا: توقّف ليستمع)</span><br><span class="lvl">●○○</span> aufpassen <span class="muted tr">ينتبه، يعتني بـ</span><br><span class="lvl">●○○</span> aussehen <span class="muted tr">يبدو</span><br><span class="lvl">●○○</span> zugeben <span class="muted tr">يعترف</span><br><span class="lvl">●○○</span> umbringen <span class="muted tr">يقتل (حرفيًا: «يُحضر حول»!)</span></div>
+<p>ومعانٍ ثانية لأفعال تعرفها من قبل:</p>
+<div class="pair">Wir machen einen Termin <b class="ppP">aus</b>. <span class="muted tr">نتّفق على موعد.</span><br>Das macht mir nichts <b class="ppP">aus</b>. <span class="muted tr">لا مانع عندي.</span><br>Er hat sie in der Bar <b class="ppP">an</b>gemacht. <span class="muted tr">حاول التقرّب منها في الحانة.</span><br>Ich gebe das Paket bei der Post <b class="ppP">auf</b>. <span class="muted tr">أرسل الطرد من مكتب البريد. (وأيضًا: <span class="de">aufgeben</span> = يستسلم)</span></div>
+</section>
+
+<section>
+<h2>15. كل الأفعال، ولكل واحد سببه</h2>
+<p class="muted">ابحث، أو اختر سابقة. اضغط على فعل لترى لماذا يعني ما يعنيه، مع مثال.</p>
+<div class="card" id="verbBox">
+<input class="vsearch" id="vsearch" type="search" dir="auto" placeholder="anmachen، يشغّل…" aria-label="ابحث عن فعل" autocomplete="off">
+<div class="seg" id="vfilter" role="group" aria-label="Prefix"></div>
+<p class="muted" id="vcount"></p>
+<div class="vlist" id="vlist"></div>
+</div>
+</section>
+
+<section>
+<h2>كل شيء في صفحة واحدة للطباعة</h2>
+<p>خلاصة هذا الموضوع في ورقة A4 واحدة للمراجعة: صور السوابق مع أفعالها الشائعة، ومكان السابقة في الجملة. الألوان هي نفسها المستعملة في الصفحة.</p>
+<div class="card sheet">
+<a href="/topics/de/separable-verbs-sheet.ar.pdf" target="_blank" rel="noopener"><img src="/topics/de/separable-verbs-sheet.ar.png" width="1000" height="1414" loading="lazy" alt="ورقة ملوّنة من صفحة واحدة: صور السوابق مع أفعالها الشائعة، ومكان السابقة في الجملة"></a>
+<div class="sheet__row"><a class="pub-btn pub-btn--primary" href="/topics/de/separable-verbs-sheet.ar.pdf" target="_blank" rel="noopener">افتح واطبع (PDF)</a>
+<a class="pub-btn" href="/topics/de/separable-verbs-sheet.ar.pdf" download="Trennbare-Verben-ar.pdf">تنزيل</a></div>
+</div>
+</section>
+
+<section>
+<h2>16. تمرين: أي سابقة؟</h2>
+<p>لا تبحث في قائمة. تخيّل المشهد: إلى أي اتجاه يذهب الشيء؟ تشغيل أم إطفاء، دخول أم خروج، فتح أم إغلاق؟</p>
+<div class="card drill" id="drill"></div>
+</section>
+
+<section>
+<h2>17. اختبر نفسك: أين تذهب السابقة؟</h2>
+<p>اسأل: هل الفعل في الموقع 2 (منفصل) أم في الآخر (ملتصق)؟ وهل هذه السابقة قابلة للفصل أصلًا؟</p>
+<div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section>
+<div class="note">
+<p><strong>الخريطة الكاملة:</strong> <a class="topic-link" href="/app/learn/de/sentence-frame" target="_top">إطار الجملة</a> يقول لك أين يذهب النصفان، و<a class="topic-link" href="/app/learn/de/perfekt" target="_top">البرفكت</a> يضع <span class="de">ge</span> في الوسط، والسابقة تقول إلى أي اتجاه يذهب العمل. صور، لا مئات الكلمات.</p>
+</div>
+</section>
+
+</main>
+<script>
+window.TOPIC = {
+  prefixes: {
+    an: { pic: "نحو الشيء، تلامس", core: "تلامس: تصل إلى شيء. ثم: شيء يعمل أو يبدأ." },
+    aus: { pic: "إلى الخارج", core: "من داخل وعاء إلى خارجه. ثم: مطفأ، فارغ، حتى النهاية." },
+    auf: { pic: "إلى الأعلى", core: "إلى الأعلى. ثم: مفتوح، وأيضًا: انتهى كله." },
+    zu: { pic: "إغلاق، نحو", core: "ينزل الغطاء: مغلق. وأيضًا: متّجه نحو شخص." },
+    ein: { pic: "إلى الداخل", core: "إلى داخل مكان. ثم: إلى داخل حالة." },
+    ab: { pic: "بعيدًا عن", core: "عن سطح أو بعيدًا عن مكان. ثم: ملغى، أقلّ." },
+    mit: { pic: "مع", core: "مع الآخرين." },
+    vor: { pic: "أمام، قبل", core: "أمام شخص، أو قبل الموعد." },
+    nach: { pic: "وراء، بعد", core: "وراء شخص: تقليد، متابعة، تحقّق." },
+    "zurück": { pic: "إلى الوراء", core: "عودة إلى حيث كان." },
+    weg: { pic: "بعيدًا", core: "ذهب ولم يعد هنا." },
+    los: { pic: "انطلاق، تحرّر", core: "بداية الحركة." },
+    um: { pic: "حول، تبديل", core: "دوران، أو انتقال من شيء إلى آخر." },
+    fern: { pic: "عن بُعد", core: "بعيد. لا تكاد تراها إلا في <span class=\"de\">fernsehen</span>." },
+    "her": {"pic": "إلى هنا، نحوي", "core": "نحو المتكلّم. ثم: شيء يُخرَج إلى الوجود."},
+    "hin": {"pic": "إلى هناك، بعيدًا عني", "core": "بعيدًا عن المتكلّم، نحو هدف. ثم: إلى الأسفل."},
+    "raus": {"pic": "إلى الخارج", "core": "اختصار <span class=\"de\">heraus</span> و<span class=\"de\">hinaus</span>: إلى خارج غرفة أو بيت."},
+    "rein": {"pic": "إلى الداخل", "core": "اختصار <span class=\"de\">herein</span> و<span class=\"de\">hinein</span>: إلى داخل غرفة أو بيت."},
+    "rauf": {"pic": "إلى الأعلى", "core": "اختصار <span class=\"de\">herauf</span> و<span class=\"de\">hinauf</span>: صعودًا على الدرج مثلًا."},
+    "runter": {"pic": "إلى الأسفل", "core": "اختصار <span class=\"de\">herunter</span> و<span class=\"de\">hinunter</span>: نزولًا."},
+    "rüber": {"pic": "إلى الجهة الأخرى", "core": "اختصار <span class=\"de\">herüber</span> و<span class=\"de\">hinüber</span>: عبورًا إلى الجهة الأخرى."},
+    "herum": {"pic": "حول، هنا وهناك", "core": "في دوائر، بلا هدف. في الكلام: <span class=\"de\">rum</span>."},
+    "zusammen": {"pic": "معًا", "core": "أشياء كثيرة تصير واحدًا."},
+    "weiter": {"pic": "إلى الأمام، استمرار", "core": "لا تتوقّف: العمل مستمرّ."},
+    "vorbei": {"pic": "مرورًا بـ", "core": "مرورًا بمكان. ثم: انتهى؛ أو زيارة سريعة."},
+    "bei": {"pic": "إلى جانب شخص", "core": "تضع شيئًا إلى جانب شخص: مساهمة، مهارة."},
+    "fest": {"pic": "ثابت", "core": "لا يستطيع أن يتحرّك. ثم: مؤكَّد."},
+    "hoch": {"pic": "عاليًا", "core": "إلى الأعلى. قريبة من <span class=\"de\">auf</span>، لكن بالمعنى الحرفي فقط."},
+    "fort": {"pic": "بعيدًا، استمرار", "core": "بعيدًا، أو متابعة. أكثر رسمية من <span class=\"de\">weg</span> و<span class=\"de\">weiter</span>."},
+    "da": {"pic": "هناك، حاضر", "core": "البقاء في المكان."},
+    "dar": {"pic": "أمام العينين", "core": "يوضع أمام عيني شخص: يُعرَض."},
+    "entgegen": {"pic": "نحو، لملاقاة", "core": "طرفان يتحرّكان أحدهما نحو الآخر."}
+  },
+  families: {"herhin": "her / hin / raus …", "more": "zusammen, weiter …", "dual": "über, um, durch …", "word": "teil, kennen, frei …"},
+  bases: {"arbeiten": "يعمل", "bauen": "يبني", "bieten": "يعرض", "bleiben": "يبقى", "brechen": "يكسر", "brennen": "يحترق", "bringen": "يُحضر", "denken": "يفكّر", "drehen": "يدير", "drucken": "يطبع", "drücken": "يضغط", "essen": "يأكل", "fahren": "يقود، يذهب", "fallen": "يسقط", "fangen": "يمسك", "fassen": "يقبض", "finden": "يجد", "fliegen": "يطير", "fragen": "يسأل", "führen": "يقود، يوجّه", "füllen": "يملأ", "geben": "يعطي", "gehen": "يذهب", "haben": "يملك", "halten": "يمسك، يتوقّف", "hängen": "يعلّق", "heben": "يرفع", "holen": "يُحضر، يجلب", "hören": "يسمع", "kaufen": "يشتري", "klappen": "يطوي", "kleben": "يلصق", "klicken": "ينقر", "kochen": "يطبخ، يغلي", "kommen": "يأتي", "kreuzen": "يقاطع", "laden": "يحمّل", "lassen": "يترك", "laufen": "يجري، يمشي", "legen": "يضع (ممدّدًا)", "leihen": "يُعير", "lernen": "يتعلّم", "lesen": "يقرأ", "machen": "يفعل، يصنع", "melden": "يبلّغ", "nehmen": "يأخذ", "ordnen": "يرتّب", "packen": "يحزم", "passen": "يناسب", "probieren": "يجرّب", "räumen": "يُخلي", "rechnen": "يحسب", "reisen": "يسافر", "reißen": "يمزّق", "richten": "يوجّه، يُعدّ", "rufen": "ينادي", "ruhen": "يرتاح", "sagen": "يقول", "schalten": "يحوّل، يبدّل", "schauen": "ينظر", "schicken": "يرسل", "schlafen": "ينام", "schlagen": "يضرب", "schließen": "يغلق، يقفل", "schneiden": "يقطع", "schreiben": "يكتب", "sehen": "يرى", "setzen": "يُجلس، يضع", "spielen": "يلعب", "sprechen": "يتكلّم", "springen": "يقفز", "stecken": "يُدخل، يضع", "stehen": "يقف", "steigen": "يصعد، يخطو", "stellen": "يضع (واقفًا)", "suchen": "يبحث", "tanken": "يعبّئ الوقود", "tauschen": "يبادل", "teilen": "يقسم، يشارك", "tragen": "يحمل", "treffen": "يلتقي", "treten": "يخطو", "trinken": "يشرب", "trocknen": "يجفّف", "tun": "يفعل", "wachen": "يكون مستيقظًا", "warten": "ينتظر", "waschen": "يغسل", "wechseln": "يغيّر", "weisen": "يشير", "werfen": "يرمي", "zahlen": "يدفع", "ziehen": "يسحب، ينتقل", "gucken": "ينظر", "klären": "يوضّح", "lehnen": "يستند", "leiten": "يوجّه", "schaffen": "يُنجز", "stimmen": "يكون صحيحًا؛ يصوّت", "wählen": "يختار", "zeigen": "يُري", "bereiten": "يُعدّ", "spiegeln": "يعكس"},
+  vmean: {
+    ankreuzen: "يضع علامة ×",
+    ausfuellen: "يملأ (استمارة)",
+    auffuellen: "يعيد الملء",
+    einfuellen: "يصبّ في وعاء",
+    anmachen: "يشغّل", ankommen: "يصل", anrufen: "يتّصل هاتفيًا بـ", anziehen: "يلبس", anfangen: "يبدأ",
+    ansehen: "ينظر إلى", annehmen: "يقبل",
+    ausmachen: "يطفئ", aussteigen: "ينزل (من حافلة، قطار)", ausgehen: "يخرج للسهر", ausziehen: "يخلع؛ يترك المسكن",
+    austrinken: "يشرب كل ما في الكأس", ausschlafen: "ينام حتى يشبع", ausgeben: "ينفق (مالًا)", aussehen: "يبدو",
+    aufstehen: "ينهض", aufmachen: "يفتح", aufwachen: "يستيقظ", aufraeumen: "يرتّب", aufessen: "يأكل كل ما في الطبق",
+    aufschreiben: "يدوّن", aufhoeren: "يتوقّف عن", aufpassen: "ينتبه، يعتني بـ",
+    zumachen: "يغلق", zuhoeren: "يستمع إلى", zuschauen: "يتفرّج على", zunehmen: "يزيد وزنه", zugeben: "يعترف",
+    einsteigen: "يركب", einkaufen: "يتسوّق", einladen: "يدعو", einschlafen: "يغفو", einpacken: "يضع في الحقيبة",
+    einziehen: "ينتقل إلى مسكن",
+    abfahren: "يغادر، ينطلق", abholen: "يأخذ من مكان (شخصًا أو شيئًا)", abnehmen: "ينقص وزنه؛ ينزع", absagen: "يُلغي",
+    abschreiben: "ينسخ (من غيره)", abwaschen: "يغسل الأطباق", abgeben: "يسلّم",
+    mitkommen: "يأتي مع غيره", mitbringen: "يُحضر معه", mitnehmen: "يأخذ معه", mitmachen: "يشارك",
+    vorstellen: "يعرّف بنفسه", "vorstellen-bild": "يتخيّل", vorbereiten: "يُعدّ، يحضّر", vorlesen: "يقرأ بصوت عالٍ",
+    vorschlagen: "يقترح", vorhaben: "ينوي، يخطّط",
+    nachmachen: "يقلّد", nachdenken: "يفكّر مليًّا", nachsehen: "يتحقّق، يراجع", nachfragen: "يسأل مرة أخرى",
+    zurueckkommen: "يعود", zurueckgeben: "يعيد (شيئًا)", zurueckrufen: "يعاود الاتصال",
+    weggehen: "يذهب بعيدًا", wegwerfen: "يرمي", wegnehmen: "ينتزع (من شخص)",
+    losfahren: "ينطلق (بوسيلة نقل)", losgehen: "يبدأ، ينطلق",
+    umsteigen: "يبدّل (القطار أو الحافلة)", umziehen: "ينتقل إلى مسكن آخر", umdrehen: "يستدير",
+    fernsehen: "يشاهد التلفاز",
+    "herkommen": "يأتي إلى هنا",
+    "herstellen": "يُنتج، يصنع",
+    "hingehen": "يذهب إلى هناك",
+    "hinsetzen": "يجلس",
+    "hinfallen": "يقع على الأرض",
+    "rausgehen": "يخرج",
+    "herausfinden": "يكتشف",
+    "reinkommen": "يدخل",
+    "raufgehen": "يصعد",
+    "runterfallen": "يسقط إلى الأسفل",
+    "herunterladen": "ينزّل (من الإنترنت)",
+    "rueberkommen": "يأتي إلى جهتنا",
+    "herumlaufen": "يجري هنا وهناك",
+    "zusammenarbeiten": "يعملان معًا",
+    "zusammenfassen": "يلخّص",
+    "weitermachen": "يواصل",
+    "weiterfahren": "يواصل السير (بوسيلة نقل)",
+    "vorbeikommen": "يمرّ على شخص (زيارة)",
+    "vorbeigehen": "يمرّ، ينقضي",
+    "beibringen": "يعلّم (شخصًا شيئًا)",
+    "beitragen": "يساهم",
+    "festhalten": "يتمسّك جيدًا",
+    "feststellen": "يلاحظ، يتبيّن",
+    "hochheben": "يرفع",
+    "hochladen": "يرفع (على الإنترنت)",
+    "fortsetzen": "يتابع (شيئًا)",
+    "dableiben": "يبقى هنا",
+    "darstellen": "يصوّر، يمثّل",
+    "entgegenkommen": "يأتي لملاقاة",
+    "durchlesen": "يقرأ من البداية إلى النهاية",
+    "durchfallen": "يرسب (في امتحان)",
+    "ueberkochen": "يفور (الحليب)",
+    "untergehen": "يغرب، يغرق",
+    "unterbringen": "يؤوي، يجد مكانًا لـ",
+    "wiedersehen": "يرى من جديد",
+    "widerspiegeln": "يعكس",
+    "volltanken": "يملأ خزّان الوقود",
+    "teilnehmen": "يشارك",
+    "stattfinden": "يُقام، يحدث",
+    "heimgehen": "يذهب إلى البيت",
+    "freihaben": "يكون في إجازة",
+    "kennenlernen": "يتعرّف إلى",
+    "leidtun": "يُؤسف",
+    "fertigmachen": "يُنهي",
+    "kaputtmachen": "يُفسد، يكسر",
+    "krankschreiben": "يعطي إجازة مرضية",
+    "anbieten": "يعرض على، يقدّم",
+    "anmelden": "يسجّل",
+    "anschauen": "ينظر إلى",
+    "anhoeren": "يستمع إلى",
+    "anhalten": "يتوقّف",
+    "anprobieren": "يقيس (ملابس)",
+    "ansprechen": "يخاطب، يتوجّه إلى",
+    "anklicken": "ينقر على",
+    "einschalten": "يشغّل",
+    "ausschalten": "يطفئ",
+    "ausprobieren": "يجرّب",
+    "ausdrucken": "يطبع (على ورق)",
+    "auspacken": "يفتح (طردًا، حقيبة)",
+    "aussuchen": "يختار",
+    "ausruhen": "يستريح",
+    "aussprechen": "ينطق",
+    "ausfallen": "يُلغى",
+    "ausrechnen": "يحسب النتيجة",
+    "aufgeben": "يستسلم",
+    "aufheben": "يلتقط؛ يحتفظ بـ",
+    "aufladen": "يشحن",
+    "aufbauen": "ينصب، يبني",
+    "aufhaengen": "يعلّق",
+    "aufnehmen": "يسجّل (صوتًا)",
+    "auflegen": "يُنهي المكالمة",
+    "aufschliessen": "يفتح بالمفتاح",
+    "auffallen": "يلفت النظر",
+    "abschliessen": "يقفل؛ يُتمّ",
+    "abfliegen": "يقلع، يسافر جوًا",
+    "ablehnen": "يرفض",
+    "abbrechen": "يقطع، يترك",
+    "abtrocknen": "يجفّف",
+    "abheben": "يسحب (مالًا)؛ يقلع",
+    "abstellen": "يضع، يركن؛ يوقف",
+    "abhaengen": "يتوقّف على",
+    "abreisen": "يرحل",
+    "eingeben": "يُدخل (بيانات)",
+    "einzahlen": "يودع (مالًا)",
+    "einstellen": "يوظّف؛ يضبط",
+    "einrichten": "يؤثّث، يجهّز",
+    "einfallen": "يخطر على البال",
+    "mitteilen": "يُبلغ",
+    "mitspielen": "يلعب مع غيره",
+    "vorkommen": "يحدث أحيانًا",
+    "vorziehen": "يفضّل",
+    "nachholen": "يعوّض ما فات",
+    "nachschlagen": "يبحث في القاموس",
+    "zurueckgehen": "يرجع",
+    "zurueckzahlen": "يعيد (مالًا)",
+    "weglaufen": "يهرب",
+    "wegfahren": "يسافر بعيدًا",
+    "loslassen": "يُفلت",
+    "umtauschen": "يستبدل",
+    "umsehen": "يتلفّت حوله",
+    "umfallen": "ينقلب، يسقط",
+    "zusammenpassen": "يتناسبان",
+    "zulassen": "يسمح؛ يتركه مغلقًا",
+    "zusagen": "يقبل الدعوة",
+    "weitergehen": "يواصل السير",
+    "hinlegen": "يستلقي",
+    "rausbringen": "يُخرج",
+    "festlegen": "يحدّد",
+    "durchfuehren": "ينفّذ"
+  },
+  vwhy: {
+    ankreuzen: "<span class=\"de\">das Kreuz</span> (علامة ×) + <span class=\"de\"><b class=\"ppP\">an</b></span> = تلامس: تضع علامة على المربّع فتبقى هناك.",
+    ausfuellen: "<span class=\"de\">füllen</span> (يملأ) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = حتى النهاية: تملأ الفراغات حتى لا يبقى منها شيء.",
+    auffuellen: "<span class=\"de\">füllen</span> (يملأ) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = إلى الأعلى: تملؤه من جديد حتى حافته.",
+    einfuellen: "<span class=\"de\">füllen</span> (يملأ) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: تصبّه داخل الوعاء.",
+    anmachen: "<span class=\"de\"><b class=\"ppP\">an</b></span> = تلامس: يتّصل المفتاح بالتيّار فيشتعل الضوء.",
+    ankommen: "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">an</b></span>: تأتي وتلمس المكان الذي كنت تقصده.",
+    anrufen: "<span class=\"de\">rufen</span> (ينادي) + <span class=\"de\"><b class=\"ppP\">an</b></span>: نداؤك يصل إلى شخص. بلا حرف جر: الشخص أكوزاتيف، <span class=\"de\">ich rufe dich an</span>.",
+    anziehen: "<span class=\"de\">ziehen</span> (يسحب) + <span class=\"de\"><b class=\"ppP\">an</b></span>: تسحب الملابس على جسمك.",
+    anfangen: "<span class=\"de\">fangen</span> (يمسك) + <span class=\"de\"><b class=\"ppP\">an</b></span>: تمسك بطرف البداية. فالتلامس يصير «بداية».",
+    ansehen: "<span class=\"de\">sehen</span> + <span class=\"de\"><b class=\"ppP\">an</b></span>: تقع نظرتك على شيء وتبقى عليه.",
+    annehmen: "<span class=\"de\">nehmen</span> + <span class=\"de\"><b class=\"ppP\">an</b></span>: تأخذ الشيء وتدعه يلتصق بك: تقبله.",
+    ausmachen: "<span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج: يخرج الضوء فيصير مطفأ. عكس <span class=\"de\">anmachen</span>.",
+    aussteigen: "<span class=\"de\">steigen</span> (يخطو صعودًا أو نزولًا) + <span class=\"de\"><b class=\"ppP\">aus</b></span>: تخطو إلى خارج الحافلة أو القطار.",
+    ausgehen: "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">aus</b></span>: تخرج من البيت لقضاء السهرة.",
+    ausziehen: "<span class=\"de\">ziehen</span> (يسحب) + <span class=\"de\"><b class=\"ppP\">aus</b></span>: تسحب نفسك من ملابسك، أو تخرج من مسكن. صورة واحدة ووعاءان.",
+    austrinken: "<span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج حتى الفراغ: تشرب حتى تفرغ الكأس.",
+    ausschlafen: "<span class=\"de\"><b class=\"ppP\">aus</b></span> = حتى النهاية: تنام حتى ينتهي النوم وحده.",
+    ausgeben: "<span class=\"de\">geben</span> + <span class=\"de\"><b class=\"ppP\">aus</b></span>: يخرج المال من جيبك.",
+    aussehen: "حرفيًا «ينظر إلى الخارج»: كيف تظهر لمن يراك من الخارج. الصلة ضعيفة، فاحفظه كقطعة واحدة: <span class=\"de\">Du siehst gut aus.</span>",
+    aufstehen: "<span class=\"de\">stehen</span> + <span class=\"de\"><b class=\"ppP\">auf</b></span> = إلى الأعلى: تقف وتترك السرير.",
+    aufmachen: "<span class=\"de\"><b class=\"ppP\">auf</b></span> = إلى الأعلى، مفتوح: يرتفع الغطاء وتنفتح النافذة. عكس <span class=\"de\">zumachen</span>.",
+    aufwachen: "<span class=\"de\">wachen</span> (يكون مستيقظًا) + <span class=\"de\"><b class=\"ppP\">auf</b></span>: تصعد من النوم إلى اليقظة.",
+    aufraeumen: "<span class=\"de\">räumen</span> (يُخلي) + <span class=\"de\"><b class=\"ppP\">auf</b></span>: تُخلي كل شيء حتى ينتهي العمل.",
+    aufessen: "<span class=\"de\"><b class=\"ppP\">auf</b></span> = انتهى كله: تأكل حتى لا يبقى شيء.",
+    aufschreiben: "<span class=\"de\">schreiben</span> + <span class=\"de\"><b class=\"ppP\">auf</b></span>: تضع الكلام على الورق فيبقى.",
+    aufhoeren: "قديمًا «أصغى إلى الأعلى»: تتوقّف عمّا تفعله لتستمع. واليوم يعني «يتوقّف» فقط. احفظه كقطعة واحدة.",
+    aufpassen: "تخيّل: «كن مرفوع الرأس ويقظًا». يُحفظ كقطعة واحدة؛ ومع الشخص أو الشيء: <span class=\"de\">auf + Akk</span>.",
+    zumachen: "<span class=\"de\"><b class=\"ppP\">zu</b></span> = إغلاق: ينزل الغطاء وينغلق الباب. عكس <span class=\"de\">aufmachen</span>.",
+    zuhoeren: "<span class=\"de\">hören</span> + <span class=\"de\"><b class=\"ppP\">zu</b></span> = نحو: أذناك متّجهتان نحو شخص.",
+    zuschauen: "<span class=\"de\">schauen</span> + <span class=\"de\"><b class=\"ppP\">zu</b></span>: عيناك متّجهتان نحو ما يفعله شخص.",
+    zunehmen: "<span class=\"de\">nehmen</span> + <span class=\"de\"><b class=\"ppP\">zu</b></span>: تأخذ المزيد على جسمك. عكس <span class=\"de\">abnehmen</span>.",
+    zugeben: "حرفيًا «يعطي نحو»: تسلّم الحقيقة للآخر. الصلة ضعيفة، فاحفظه.",
+    einsteigen: "<span class=\"de\">steigen</span> (يخطو صعودًا أو نزولًا) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: تخطو إلى داخل الحافلة. عكس <span class=\"de\">aussteigen</span>.",
+    einkaufen: "<span class=\"de\">kaufen</span> + <span class=\"de\"><b class=\"ppP\">ein</b></span>: تشتري الأشياء وتُدخلها إلى بيتك وثلّاجتك.",
+    einladen: "<span class=\"de\">laden</span> (يحمّل) + <span class=\"de\"><b class=\"ppP\">ein</b></span>: كأنك «تحمّل» شخصًا إلى داخل بيتك أو إلى مائدتك.",
+    einschlafen: "<span class=\"de\">schlafen</span> + <span class=\"de\"><b class=\"ppP\">ein</b></span>: تدخل في النوم. <span class=\"de\">ein</span> تنقلك إلى حالة.",
+    einpacken: "<span class=\"de\">packen</span> (يحزم) + <span class=\"de\"><b class=\"ppP\">ein</b></span>: تضعه داخل الحقيبة.",
+    einziehen: "<span class=\"de\">ziehen</span> (ينتقل) + <span class=\"de\"><b class=\"ppP\">ein</b></span>: تدخل للسكن في شقة. عكس <span class=\"de\">ausziehen</span>.",
+    abfahren: "<span class=\"de\">fahren</span> + <span class=\"de\"><b class=\"ppP\">ab</b></span> = بعيدًا عن: يترك القطار الرصيف. عكس <span class=\"de\">ankommen</span>.",
+    abholen: "<span class=\"de\">holen</span> (يجلب) + <span class=\"de\"><b class=\"ppP\">ab</b></span>: تأخذ شخصًا من المكان الذي هو فيه.",
+    abnehmen: "<span class=\"de\">nehmen</span> + <span class=\"de\"><b class=\"ppP\">ab</b></span> = نزع: تنزع القبّعة، أو تنزع كيلوغرامات عن جسمك. عكس <span class=\"de\">zunehmen</span>.",
+    absagen: "<span class=\"de\">sagen</span> + <span class=\"de\"><b class=\"ppP\">ab</b></span> = إبعاد: تقول كلمة تُبعد بها الموعد: تُلغيه.",
+    abschreiben: "<span class=\"de\">schreiben</span> + <span class=\"de\"><b class=\"ppP\">ab</b></span> = عن: تكتب نقلًا عن ورقة غيرك.",
+    abwaschen: "<span class=\"de\">waschen</span> + <span class=\"de\"><b class=\"ppP\">ab</b></span> = إزالة: تغسل الوسخ عن الأطباق.",
+    abgeben: "<span class=\"de\">geben</span> + <span class=\"de\"><b class=\"ppP\">ab</b></span>: تعطيه بعيدًا عنك إلى المسؤول.",
+    mitkommen: "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">mit</b></span> = مع: تأتي مع الآخرين.",
+    mitbringen: "<span class=\"de\">bringen</span> + <span class=\"de\"><b class=\"ppP\">mit</b></span>: تُحضر شيئًا معك.",
+    mitnehmen: "<span class=\"de\">nehmen</span> + <span class=\"de\"><b class=\"ppP\">mit</b></span>: تأخذ شيئًا معك.",
+    mitmachen: "<span class=\"de\">machen</span> + <span class=\"de\"><b class=\"ppP\">mit</b></span>: تفعله مع الآخرين: تشارك.",
+    vorstellen: "<span class=\"de\">stellen</span> (يضع) + <span class=\"de\"><b class=\"ppP\">vor</b></span> = أمام: تضع نفسك أمام شخص.",
+    "vorstellen-bild": "تضع صورة أمام عين خيالك. ومعه داتيف: <span class=\"de\">Stell dir vor!</span>",
+    vorbereiten: "<span class=\"de\">bereiten</span> (يُعدّ) + <span class=\"de\"><b class=\"ppP\">vor</b></span> = قبل: تُعدّه قبل الموعد.",
+    vorlesen: "<span class=\"de\">lesen</span> + <span class=\"de\"><b class=\"ppP\">vor</b></span> = أمام: تقرأ أمام شخص، أي بصوت عالٍ.",
+    vorschlagen: "<span class=\"de\">schlagen</span> (يضرب) + <span class=\"de\"><b class=\"ppP\">vor</b></span> = إلى الأمام: تدفع فكرة إلى الأمام.",
+    vorhaben: "<span class=\"de\">haben</span> + <span class=\"de\"><b class=\"ppP\">vor</b></span> = أمام: شيء ما أمامك في خططك.",
+    nachmachen: "<span class=\"de\">machen</span> + <span class=\"de\"><b class=\"ppP\">nach</b></span> = بعد: تفعله بعد شخص وبالطريقة نفسها.",
+    nachdenken: "<span class=\"de\">denken</span> + <span class=\"de\"><b class=\"ppP\">nach</b></span>: تسير أفكارك وراء السؤال وتتبعه.",
+    nachsehen: "<span class=\"de\">sehen</span> + <span class=\"de\"><b class=\"ppP\">nach</b></span>: تذهب وراء الأمر وتنظر: تتحقّق.",
+    nachfragen: "<span class=\"de\">fragen</span> + <span class=\"de\"><b class=\"ppP\">nach</b></span>: تسأل بعد ذلك: سؤال متابعة.",
+    zurueckkommen: "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">zurück</b></span> = إلى الوراء. الطبقة 1: المعنى كما هو مكتوب.",
+    zurueckgeben: "<span class=\"de\">geben</span> + <span class=\"de\"><b class=\"ppP\">zurück</b></span>: تعيد الشيء إلى صاحبه.",
+    zurueckrufen: "<span class=\"de\">rufen</span> + <span class=\"de\"><b class=\"ppP\">zurück</b></span>: تردّ على الاتصال باتصال.",
+    weggehen: "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">weg</b></span> = بعيدًا: تبتعد.",
+    wegwerfen: "<span class=\"de\">werfen</span> (يرمي) + <span class=\"de\"><b class=\"ppP\">weg</b></span>: ترميه بعيدًا.",
+    wegnehmen: "<span class=\"de\">nehmen</span> + <span class=\"de\"><b class=\"ppP\">weg</b></span>: تأخذه بعيدًا عن شخص.",
+    losfahren: "<span class=\"de\">fahren</span> + <span class=\"de\"><b class=\"ppP\">los</b></span> = انطلاق، تحرّر: تنطلق مثل كلب فُكّ رباطه.",
+    losgehen: "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">los</b></span>: ينطلق الأمر: يبدأ. <span class=\"de\">Es geht los!</span> = هيّا نبدأ!",
+    umsteigen: "<span class=\"de\">steigen</span> + <span class=\"de\"><b class=\"ppP\">um</b></span> = تبديل: تخطو من قطار إلى آخر.",
+    umziehen: "<span class=\"de\">ziehen</span> (ينتقل) + <span class=\"de\"><b class=\"ppP\">um</b></span> = تبديل: تبدّل مسكنك. (<span class=\"de\">sich umziehen</span> = يبدّل ملابسه.)",
+    umdrehen: "<span class=\"de\">drehen</span> (يدير) + <span class=\"de\"><b class=\"ppP\">um</b></span> = حول: تدور إلى الجهة الأخرى.",
+    fernsehen: "<span class=\"de\">sehen</span> + <span class=\"de\"><b class=\"ppP\">fern</b></span> = بعيد: «الرؤية عن بُعد»، وهو المعنى الحرفي لكلمة «تلفزيون».",
+    "herkommen": "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">her</b></span> = نحوي: المتكلّم هو الهدف.",
+    "herstellen": "<span class=\"de\">stellen</span> (يضع) + <span class=\"de\"><b class=\"ppP\">her</b></span>: تضع هنا شيئًا لم يكن موجودًا: تصنعه.",
+    "hingehen": "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">hin</b></span> = بعيدًا عني، نحو هدف.",
+    "hinsetzen": "<span class=\"de\">setzen</span> (يُجلس) + <span class=\"de\"><b class=\"ppP\">hin</b></span>: تنقل نفسك إلى المكان الذي ستجلس فيه.",
+    "hinfallen": "<span class=\"de\">fallen</span> + <span class=\"de\"><b class=\"ppP\">hin</b></span>: تسقط إلى حيث ينتهي بك الأمر، أي الأرض.",
+    "rausgehen": "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">raus</b></span> = إلى الخارج.",
+    "herausfinden": "<span class=\"de\">finden</span> + <span class=\"de\"><b class=\"ppP\">heraus</b></span> = إلى الخارج: تجد الشيء المخفيّ وتُخرجه إلى الضوء.",
+    "reinkommen": "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">rein</b></span> = إلى الداخل.",
+    "raufgehen": "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">rauf</b></span> = إلى الأعلى.",
+    "runterfallen": "<span class=\"de\">fallen</span> + <span class=\"de\"><b class=\"ppP\">runter</b></span> = إلى الأسفل: من طاولة أو رفّ أو درج.",
+    "herunterladen": "<span class=\"de\">laden</span> (يحمّل) + <span class=\"de\"><b class=\"ppP\">herunter</b></span> = إلى الأسفل: تمامًا مثل «تنزيل» في العربية.",
+    "rueberkommen": "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">rüber</b></span> = إلى الجهة الأخرى: من عندك إلى عندنا.",
+    "herumlaufen": "<span class=\"de\">laufen</span> + <span class=\"de\"><b class=\"ppP\">herum</b></span> = هنا وهناك، بلا هدف.",
+    "zusammenarbeiten": "<span class=\"de\">arbeiten</span> + <span class=\"de\"><b class=\"ppP\">zusammen</b></span> = معًا.",
+    "zusammenfassen": "<span class=\"de\">fassen</span> (يقبض) + <span class=\"de\"><b class=\"ppP\">zusammen</b></span>: تجمع كل شيء في قبضة واحدة: النسخة القصيرة.",
+    "weitermachen": "<span class=\"de\">machen</span> + <span class=\"de\"><b class=\"ppP\">weiter</b></span> = استمرار: لا تتوقّف.",
+    "weiterfahren": "<span class=\"de\">fahren</span> + <span class=\"de\"><b class=\"ppP\">weiter</b></span> = إلى الأمام، استمرار.",
+    "vorbeikommen": "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">vorbei</b></span> = مرورًا بـ: تمرّ ببيت شخص وتدخل قليلًا.",
+    "vorbeigehen": "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">vorbei</b></span> = مرورًا بـ: يمرّ بك ثم ينتهي.",
+    "beibringen": "<span class=\"de\">bringen</span> + <span class=\"de\"><b class=\"ppP\">bei</b></span>: تُحضر مهارة إلى جانب شخص. الصلة ضعيفة، فاحفظه: الشخص في الداتيف والشيء في الأكوزاتيف.",
+    "beitragen": "<span class=\"de\">tragen</span> (يحمل) + <span class=\"de\"><b class=\"ppP\">bei</b></span>: تحمل حصّتك إلى الكومة المشتركة. مع <span class=\"de\">zu</span>.",
+    "festhalten": "<span class=\"de\">halten</span> (يمسك) + <span class=\"de\"><b class=\"ppP\">fest</b></span> = ثابت.",
+    "feststellen": "<span class=\"de\">stellen</span> + <span class=\"de\"><b class=\"ppP\">fest</b></span>: تضع الحقيقة في مكان ثابت: صارت مؤكّدة.",
+    "hochheben": "<span class=\"de\">heben</span> (يرفع) + <span class=\"de\"><b class=\"ppP\">hoch</b></span> = إلى الأعلى.",
+    "hochladen": "<span class=\"de\">laden</span> (يحمّل) + <span class=\"de\"><b class=\"ppP\">hoch</b></span> = إلى الأعلى: تمامًا مثل «رفع ملف» في العربية. عكس <span class=\"de\">herunterladen</span>.",
+    "fortsetzen": "<span class=\"de\">setzen</span> + <span class=\"de\"><b class=\"ppP\">fort</b></span> = استمرار: تجعله يسير من جديد. أكثر رسمية من <span class=\"de\">weitermachen</span>.",
+    "dableiben": "<span class=\"de\">bleiben</span> + <span class=\"de\"><b class=\"ppP\">da</b></span> = هناك، حاضر.",
+    "darstellen": "<span class=\"de\">stellen</span> + <span class=\"de\"><b class=\"ppP\">dar</b></span>: تضعه أمام عيني شخص.",
+    "entgegenkommen": "<span class=\"de\">kommen</span> + <span class=\"de\"><b class=\"ppP\">entgegen</b></span>: من الجهة المقابلة نحوك. الشخص في الداتيف.",
+    "durchlesen": "<span class=\"de\">lesen</span> + <span class=\"de\"><b class=\"ppP\">durch</b></span> = عبر الشيء، من البداية إلى النهاية.",
+    "durchfallen": "<span class=\"de\">fallen</span> + <span class=\"de\"><b class=\"ppP\">durch</b></span>: تسقط من ثقوب الغربال.",
+    "ueberkochen": "<span class=\"de\">kochen</span> + <span class=\"de\"><b class=\"ppP\">über</b></span> = فوق: فوق حافة القدر. حركة حقيقية، لذلك تنفصل.",
+    "untergehen": "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">unter</b></span> = تحت: تحت الأفق أو تحت الماء.",
+    "unterbringen": "<span class=\"de\">bringen</span> + <span class=\"de\"><b class=\"ppP\">unter</b></span>: تُحضر شخصًا تحت سقف.",
+    "wiedersehen": "<span class=\"de\">sehen</span> + <span class=\"de\"><b class=\"ppP\">wieder</b></span> = من جديد. تعرفه من <span class=\"de\">Auf Wiedersehen!</span>",
+    "widerspiegeln": "<span class=\"de\">spiegeln</span> (يعكس كالمرآة) + <span class=\"de\"><b class=\"ppP\">wider</b></span> = في الاتجاه المعاكس. ليست <span class=\"de\">wieder</span>: بلا <span class=\"de\">e</span>.",
+    "volltanken": "<span class=\"de\">tanken</span> (يعبّئ الوقود) + <span class=\"de\"><b class=\"ppP\">voll</b></span> = ممتلئ.",
+    "teilnehmen": "<span class=\"de\"><b class=\"ppP\">Teil</b></span> (جزء) + <span class=\"de\">nehmen</span>: حرفيًا «يأخذ جزءًا». مع <span class=\"de\">an</span> + داتيف.",
+    "stattfinden": "<span class=\"de\"><b class=\"ppP\">statt</b></span> من <span class=\"de\">Statt</span>، وهي كلمة قديمة بمعنى «مكان»: الحدث «يجد مكانه».",
+    "heimgehen": "<span class=\"de\"><b class=\"ppP\">heim</b></span> (إلى البيت) + <span class=\"de\">gehen</span>. شائع في الجنوب؛ وفي غيره يقال <span class=\"de\">nach Hause gehen</span>.",
+    "freihaben": "<span class=\"de\"><b class=\"ppP\">frei</b></span> (حرّ) + <span class=\"de\">haben</span>.",
+    "kennenlernen": "<span class=\"de\"><b class=\"ppP\">kennen</b></span> (يعرف) + <span class=\"de\">lernen</span> (يتعلّم): تتعلّم أن تعرف شخصًا.",
+    "leidtun": "<span class=\"de\"><b class=\"ppP\">Leid</b></span> (أسى) + <span class=\"de\">tun</span>: الأمر يسبّب لي أسى. الشخص في الداتيف.",
+    "fertigmachen": "<span class=\"de\"><b class=\"ppP\">fertig</b></span> (منتهٍ) + <span class=\"de\">machen</span>: تجعله منتهيًا.",
+    "kaputtmachen": "<span class=\"de\"><b class=\"ppP\">kaputt</b></span> (مكسور) + <span class=\"de\">machen</span>: تجعله مكسورًا.",
+    "krankschreiben": "<span class=\"de\"><b class=\"ppP\">krank</b></span> (مريض) + <span class=\"de\">schreiben</span>: يكتب الطبيب أنك مريض.",
+    "anbieten": "<span class=\"de\">bieten</span> (يعرض) + <span class=\"de\"><b class=\"ppP\">an</b></span> = تلامس: تمدّ الشيء حتى يصل إلى الآخر.",
+    "anmelden": "<span class=\"de\">melden</span> (يبلّغ) + <span class=\"de\"><b class=\"ppP\">an</b></span> = تلامس: تبلّغ عن نفسك فيلتصق اسمك بالقائمة.",
+    "anschauen": "<span class=\"de\">schauen</span> (ينظر) + <span class=\"de\"><b class=\"ppP\">an</b></span>: تقع نظرتك على شيء وتبقى عليه.",
+    "anhoeren": "<span class=\"de\">hören</span> (يسمع) + <span class=\"de\"><b class=\"ppP\">an</b></span>: يقع سمعك على شيء واحد ويبقى معه حتى النهاية.",
+    "anhalten": "<span class=\"de\">halten</span> (يتوقّف) + <span class=\"de\"><b class=\"ppP\">an</b></span> = تلامس: تثبت السيارة عند نقطة.",
+    "anprobieren": "<span class=\"de\">probieren</span> (يجرّب) + <span class=\"de\"><b class=\"ppP\">an</b></span>: تجرّبه على جسمك.",
+    "ansprechen": "<span class=\"de\">sprechen</span> (يتكلّم) + <span class=\"de\"><b class=\"ppP\">an</b></span>: كلماتك تصل إلى شخص. الشخص أكوزاتيف.",
+    "anklicken": "<span class=\"de\">klicken</span> + <span class=\"de\"><b class=\"ppP\">an</b></span> = تلامس: تلمس الفأرة الرابط.",
+    "einschalten": "<span class=\"de\">schalten</span> (يحوّل) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: تُدخل التيّار إلى الجهاز. مثل <span class=\"de\">anmachen</span>، لكنه أكثر رسمية قليلًا.",
+    "ausschalten": "<span class=\"de\">schalten</span> (يحوّل) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج: يخرج التيّار. عكس <span class=\"de\">einschalten</span>.",
+    "ausprobieren": "<span class=\"de\">probieren</span> (يجرّب) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = حتى النهاية: تجرّبه حتى تعرف كيف يعمل.",
+    "ausdrucken": "<span class=\"de\">drucken</span> (يطبع) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج: تخرج الورقة من الطابعة.",
+    "auspacken": "<span class=\"de\">packen</span> (يحزم) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج: تُخرجه من الغلاف. عكس <span class=\"de\">einpacken</span>.",
+    "aussuchen": "<span class=\"de\">suchen</span> (يبحث) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج: تبحث وتُخرج واحدًا من بين كثير.",
+    "ausruhen": "<span class=\"de\">ruhen</span> (يرتاح) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = حتى النهاية: ترتاح حتى يخرج التعب.",
+    "aussprechen": "<span class=\"de\">sprechen</span> (يتكلّم) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج: تخرج الكلمة من فمك.",
+    "ausfallen": "<span class=\"de\">fallen</span> (يسقط) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = إلى الخارج: تسقط الحصّة من الجدول.",
+    "ausrechnen": "<span class=\"de\">rechnen</span> (يحسب) + <span class=\"de\"><b class=\"ppP\">aus</b></span> = حتى النهاية: إلى أن تخرج النتيجة.",
+    "aufgeben": "<span class=\"de\">geben</span> (يعطي) + <span class=\"de\"><b class=\"ppP\">auf</b></span>: تسلّم الأمر وتتركه. الصلة ضعيفة، فاحفظه كقطعة واحدة.",
+    "aufheben": "<span class=\"de\">heben</span> (يرفع) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = إلى الأعلى: ترفعه عن الأرض. ثم أيضًا: تحتفظ به.",
+    "aufladen": "<span class=\"de\">laden</span> (يحمّل) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = إلى الأعلى: تشحنه حتى يمتلئ.",
+    "aufbauen": "<span class=\"de\">bauen</span> (يبني) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = إلى الأعلى: يرتفع شيئًا فشيئًا.",
+    "aufhaengen": "<span class=\"de\">hängen</span> (يعلّق) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = إلى الأعلى: على العلّاقة.",
+    "aufnehmen": "<span class=\"de\">nehmen</span> (يأخذ) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = التقاط: يلتقط الجهاز الصوت ويحتفظ به.",
+    "auflegen": "<span class=\"de\">legen</span> (يضع) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = على: قديمًا كنت تضع السمّاعة على الهاتف.",
+    "aufschliessen": "<span class=\"de\">schließen</span> (يقفل) + <span class=\"de\"><b class=\"ppP\">auf</b></span> = مفتوح: بالمفتاح تحوّل «مقفل» إلى «مفتوح». عكس <span class=\"de\">abschließen</span>.",
+    "auffallen": "<span class=\"de\">fallen</span> (يسقط) + <span class=\"de\"><b class=\"ppP\">auf</b></span>: يقع الشيء على عينك. والشخص الذي يلاحظ في الداتيف.",
+    "abschliessen": "<span class=\"de\">schließen</span> (يغلق) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = عزل: ينعزل الباب عن الخارج. وأيضًا: تغلق مرحلة دراسية فتنتهي.",
+    "abfliegen": "<span class=\"de\">fliegen</span> (يطير) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = بعيدًا عن: تترك الطائرة الأرض والمكان.",
+    "ablehnen": "<span class=\"de\">lehnen</span> (يستند) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = بعيدًا عن: تميل بعيدًا عنه. عكس <span class=\"de\">annehmen</span>.",
+    "abbrechen": "<span class=\"de\">brechen</span> (يكسر) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = قطع: ينكسر قبل النهاية.",
+    "abtrocknen": "<span class=\"de\">trocknen</span> (يجفّف) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = إزالة: تمسح الماء عنه.",
+    "abheben": "<span class=\"de\">heben</span> (يرفع) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = عن، بعيدًا: ترفع المال من حسابك؛ وترتفع الطائرة عن الأرض.",
+    "abstellen": "<span class=\"de\">stellen</span> (يضع) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = بعيدًا عنك: تضعه وتتركه.",
+    "abhaengen": "<span class=\"de\">hängen</span> (يتعلّق) + <span class=\"de\"><b class=\"ppP\">ab</b></span>: يتعلّق بشيء آخر، فذلك الشيء هو الذي يقرّر. مع <span class=\"de\">von</span> + داتيف.",
+    "abreisen": "<span class=\"de\">reisen</span> (يسافر) + <span class=\"de\"><b class=\"ppP\">ab</b></span> = بعيدًا عن: رحلتك تأخذك بعيدًا عن هنا.",
+    "eingeben": "<span class=\"de\">geben</span> (يعطي) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: تعطيه إلى داخل الحاسوب.",
+    "einzahlen": "<span class=\"de\">zahlen</span> (يدفع) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: يدخل المال إلى الحساب. عكس <span class=\"de\">abheben</span>.",
+    "einstellen": "<span class=\"de\">stellen</span> (يضع) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: تضع شخصًا داخل الشركة، أو جهازًا في الوضع الصحيح.",
+    "einrichten": "<span class=\"de\">richten</span> (يُعدّ) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: تضع كل شيء في مكانه في الداخل.",
+    "einfallen": "<span class=\"de\">fallen</span> (يسقط) + <span class=\"de\"><b class=\"ppP\">ein</b></span> = إلى الداخل: تسقط الفكرة في رأسك. الشخص في الداتيف.",
+    "mitteilen": "<span class=\"de\">teilen</span> (يشارك) + <span class=\"de\"><b class=\"ppP\">mit</b></span> = مع: تشارك الخبر مع شخص.",
+    "mitspielen": "<span class=\"de\">spielen</span> (يلعب) + <span class=\"de\"><b class=\"ppP\">mit</b></span> = مع: تلعب مع الآخرين.",
+    "vorkommen": "<span class=\"de\">kommen</span> (يأتي) + <span class=\"de\"><b class=\"ppP\">vor</b></span> = أمام: يظهر أمامك من حين إلى آخر.",
+    "vorziehen": "<span class=\"de\">ziehen</span> (يسحب) + <span class=\"de\"><b class=\"ppP\">vor</b></span> = إلى الأمام: تسحب شيئًا إلى أمام غيره.",
+    "nachholen": "<span class=\"de\">holen</span> (يجلب) + <span class=\"de\"><b class=\"ppP\">nach</b></span> = بعد: تجلب لاحقًا ما فاتك.",
+    "nachschlagen": "<span class=\"de\">schlagen</span> (يضرب، يقلّب) + <span class=\"de\"><b class=\"ppP\">nach</b></span> = وراء: تذهب وراء كلمة وتفتح الكتاب.",
+    "zurueckgehen": "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">zurück</b></span> = إلى الوراء.",
+    "zurueckzahlen": "<span class=\"de\">zahlen</span> (يدفع) + <span class=\"de\"><b class=\"ppP\">zurück</b></span> = إلى الوراء: يعود المال إلى صاحبه.",
+    "weglaufen": "<span class=\"de\">laufen</span> (يجري) + <span class=\"de\"><b class=\"ppP\">weg</b></span> = بعيدًا.",
+    "wegfahren": "<span class=\"de\">fahren</span> (يذهب بوسيلة نقل) + <span class=\"de\"><b class=\"ppP\">weg</b></span> = بعيدًا.",
+    "loslassen": "<span class=\"de\">lassen</span> (يترك) + <span class=\"de\"><b class=\"ppP\">los</b></span> = تحرّر: تدعه حرًّا.",
+    "umtauschen": "<span class=\"de\">tauschen</span> (يبادل) + <span class=\"de\"><b class=\"ppP\">um</b></span> = تبديل: شيء مقابل شيء آخر.",
+    "umsehen": "<span class=\"de\">sehen</span> (يرى) + <span class=\"de\"><b class=\"ppP\">um</b></span> = حول: تدور عيناك في أرجاء الغرفة.",
+    "umfallen": "<span class=\"de\">fallen</span> (يسقط) + <span class=\"de\"><b class=\"ppP\">um</b></span> = انقلاب: ما كان واقفًا يميل ويسقط.",
+    "zusammenpassen": "<span class=\"de\">passen</span> (يناسب) + <span class=\"de\"><b class=\"ppP\">zusammen</b></span> = معًا.",
+    "zulassen": "<span class=\"de\">lassen</span> (يترك) + <span class=\"de\"><b class=\"ppP\">zu</b></span> = نحو: تدعه يأتي إليك. أو مع <span class=\"de\">zu</span> = إغلاق: تتركه مغلقًا.",
+    "zusagen": "<span class=\"de\">sagen</span> (يقول) + <span class=\"de\"><b class=\"ppP\">zu</b></span> = نحو: تقول «نعم» لشخص. عكس <span class=\"de\">absagen</span>.",
+    "weitergehen": "<span class=\"de\">gehen</span> + <span class=\"de\"><b class=\"ppP\">weiter</b></span> = إلى الأمام، استمرار.",
+    "hinlegen": "<span class=\"de\">legen</span> (يضع ممدّدًا) + <span class=\"de\"><b class=\"ppP\">hin</b></span>: تمدّد نفسك في مكان.",
+    "rausbringen": "<span class=\"de\">bringen</span> (يُحضر) + <span class=\"de\"><b class=\"ppP\">raus</b></span> = إلى الخارج.",
+    "festlegen": "<span class=\"de\">legen</span> (يضع) + <span class=\"de\"><b class=\"ppP\">fest</b></span> = ثابت: تثبّته حتى لا يتحرّك.",
+    "durchfuehren": "<span class=\"de\">führen</span> (يقود) + <span class=\"de\"><b class=\"ppP\">durch</b></span> = عبر: تقوده من البداية إلى النهاية."
+  },
+  vtr: {
+    ankreuzen: "ضع علامة على الإجابة الصحيحة من فضلك.",
+    ausfuellen: "املأ الاستمارة من فضلك.",
+    auffuellen: "املأ كأسي من جديد من فضلك.",
+    einfuellen: "أصبّ الماء في الزجاجة.",
+    anmachen: "المكان مظلم. شغّل الضوء من فضلك.", ankommen: "يصل القطار في الثامنة.", anrufen: "سأتّصل بك غدًا.",
+    anziehen: "البس سترة!", anfangen: "يبدأ الفيلم في الثامنة.", ansehen: "انظر إلى الصورة!", annehmen: "أقبل العرض.",
+    ausmachen: "أطفئ التلفاز من فضلك.", aussteigen: "ننزل عند محطة القطار.", ausgehen: "هل نخرج هذا المساء؟",
+    ausziehen: "اخلع حذاءك من فضلك.", austrinken: "اشرب شايك كله، فهو يبرد.", ausschlafen: "أيام الأحد أنام حتى أشبع.",
+    ausgeben: "أنفق مالًا كثيرًا على الملابس.", aussehen: "تبدو متعبًا.",
+    aufstehen: "أنهض كل يوم في السابعة.", aufmachen: "افتح النافذة من فضلك.", aufwachen: "كثيرًا ما أستيقظ في الخامسة.",
+    aufraeumen: "أرتّب غرفتي اليوم.", aufessen: "كُل كل ما في طبقك من فضلك!", aufschreiben: "دوّن الرقم.",
+    aufhoeren: "توقّف عن إزعاجي!", aufpassen: "انتبه، سيارة قادمة!",
+    zumachen: "أغلق الباب، الجو بارد.", zuhoeren: "استمع إليّ من فضلك.", zuschauen: "أتفرّج على الأطفال وهم يلعبون.",
+    zunehmen: "يزيد وزني دائمًا في الشتاء.", zugeben: "اعترف: أنت أكلت الكعكة!",
+    einsteigen: "اركب بسرعة، الحافلة ستنطلق!", einkaufen: "أتسوّق بعد العمل.", einladen: "أدعوك إلى الطعام.",
+    einschlafen: "كثيرًا ما أغفو أمام التلفاز.", einpacken: "ضع كنزة دافئة في الحقيبة!", einziehen: "ننتقل إلى الشقة الجديدة الشهر القادم.",
+    abfahren: "يغادر القطار في التاسعة.", abholen: "سآخذك من محطة القطار.", abnehmen: "نقص وزني ثلاثة كيلوغرامات.",
+    absagen: "للأسف عليّ أن ألغي الموعد.", abschreiben: "نسخ واجبي المدرسي.", abwaschen: "من يغسل الأطباق اليوم؟",
+    abgeben: "سلّموا أوراق الاختبار من فضلكم.",
+    mitkommen: "سنذهب إلى السينما. هل تأتي معنا؟", mitbringen: "أحضر معك خبزًا من فضلك.", mitnehmen: "خذ معك مظلّة، إنها تمطر.",
+    mitmachen: "نلعب كرة القدم. هل تريد أن تشارك؟",
+    vorstellen: "اسمح لي أن أعرّف بنفسي: اسمي سارة.", "vorstellen-bild": "تخيّل، سنسافر إلى اليابان!", vorbereiten: "أحضّر الطعام من الآن.",
+    vorlesen: "أقرأ للأطفال قصة.", vorschlagen: "أقترح أن نتنزّه.", vorhaben: "ما خططك لعطلة نهاية الأسبوع؟",
+    nachmachen: "الطفل يقلّد كل شيء.", nachdenken: "ما زلت أفكّر في الأمر.", nachsehen: "سأتحقّق في التقويم.",
+    nachfragen: "سأسأل الطبيب مرة أخرى.",
+    zurueckkommen: "متى تعود؟", zurueckgeben: "أعد إليّ كتابي من فضلك.", zurueckrufen: "سأعاود الاتصال بك حالًا.",
+    weggehen: "لا تذهب بعيدًا، سآتي حالًا.", wegwerfen: "لا ترمِ هذا!", wegnehmen: "خذ منه السكين!",
+    losfahren: "متى ننطلق؟", losgehen: "سيبدأ الفيلم حالًا.",
+    umsteigen: "علينا أن نبدّل القطار في كولونيا.", umziehen: "سننتقل إلى برلين.", umdrehen: "استدر!",
+    fernsehen: "كثيرًا ما نشاهد التلفاز في المساء.",
+    "herkommen": "تعال إلى هنا لحظة!",
+    "herstellen": "الشركة تصنع الأثاث.",
+    "hingehen": "لن أذهب إلى هناك.",
+    "hinsetzen": "اجلس من فضلك!",
+    "hinfallen": "وقع الطفل على الأرض.",
+    "rausgehen": "هل نخرج قليلًا؟",
+    "herausfinden": "سأكتشف ذلك.",
+    "reinkommen": "ادخل، الباب مفتوح!",
+    "raufgehen": "اصعد أنت، وأنا قادم.",
+    "runterfallen": "سقطت الكأس.",
+    "herunterladen": "أنزّل التطبيق.",
+    "rueberkommen": "هل تأتي إلينا قليلًا؟",
+    "herumlaufen": "الأطفال يجرون هنا وهناك في الحديقة.",
+    "zusammenarbeiten": "نعمل معًا جيدًا.",
+    "zusammenfassen": "لخّص النص باختصار من فضلك.",
+    "weitermachen": "واصل، هذا جيد!",
+    "weiterfahren": "ستواصل الحافلة السير حالًا.",
+    "vorbeikommen": "مرّ علينا هذا المساء!",
+    "vorbeigehen": "لا تقلق، سيمرّ الأمر.",
+    "beibringen": "جدّتي علّمتني الطبخ.",
+    "beitragen": "كل شخص يستطيع أن يساهم بشيء.",
+    "festhalten": "تمسّك جيدًا!",
+    "feststellen": "ألاحظ أن شيئًا ينقص.",
+    "hochheben": "هل يمكنك أن ترفع الطفل؟",
+    "hochladen": "أرفع الصورة على الإنترنت.",
+    "fortsetzen": "سنتابع الحديث غدًا.",
+    "dableiben": "ابقَ هنا قليلًا!",
+    "darstellen": "الصورة تمثّل مدينة.",
+    "entgegenkommen": "إنها تأتي نحوي في الشارع.",
+    "durchlesen": "اقرأ النص كله من فضلك.",
+    "durchfallen": "رسب في الامتحان.",
+    "ueberkochen": "أسرع، الحليب يفور!",
+    "untergehen": "تغرب الشمس في الثامنة.",
+    "unterbringen": "سنجد لكم مكانًا عند أصدقاء.",
+    "wiedersehen": "متى نلتقي من جديد؟",
+    "widerspiegeln": "تعكس البحيرة السماء.",
+    "volltanken": "ما زال عليّ أن أملأ خزّان الوقود.",
+    "teilnehmen": "أشارك في دورة.",
+    "stattfinden": "تُقام الحفلة الموسيقية في الحديقة العامة.",
+    "heimgehen": "سأذهب إلى البيت الآن.",
+    "freihaben": "أنا في إجازة غدًا.",
+    "kennenlernen": "تعارفنا في فيينا.",
+    "leidtun": "أنا آسف.",
+    "fertigmachen": "سأُنهي هذا بسرعة.",
+    "kaputtmachen": "لا تكسر هذا!",
+    "krankschreiben": "أعطاني الطبيب إجازة مرضية.",
+    "anbieten": "هل أقدّم لك شايًا؟",
+    "anmelden": "أسجّل في الدورة.",
+    "anschauen": "انظر إلى الصورة!",
+    "anhoeren": "استمع إلى الأغنية!",
+    "anhalten": "الحافلة لا تتوقّف هنا.",
+    "anprobieren": "هل يمكنني أن أقيس البنطلون؟",
+    "ansprechen": "خاطبني في الشارع.",
+    "anklicken": "انقر على الرابط!",
+    "einschalten": "شغّل الراديو من فضلك.",
+    "ausschalten": "أطفئ هاتفك!",
+    "ausprobieren": "أجرّب وصفة جديدة.",
+    "ausdrucken": "اطبع التذكرة من فضلك.",
+    "auspacken": "افتح الهدية!",
+    "aussuchen": "اختر لنفسك مثلّجات!",
+    "ausruhen": "عليّ أن أستريح قليلًا.",
+    "aussprechen": "كيف تُنطق هذه الكلمة؟",
+    "ausfallen": "الحصّة ملغاة اليوم.",
+    "ausrechnen": "احسب السعر من فضلك.",
+    "aufgeben": "لا تستسلم!",
+    "aufheben": "التقط الورقة من فضلك.",
+    "aufladen": "عليّ أن أشحن هاتفي.",
+    "aufbauen": "ننصب الخيمة.",
+    "aufhaengen": "علّق سترتك من فضلك.",
+    "aufnehmen": "أسجّل الحديث.",
+    "auflegen": "لقد أنهت المكالمة.",
+    "aufschliessen": "افتح الباب بالمفتاح من فضلك.",
+    "auffallen": "لم ألاحظ الخطأ.",
+    "abschliessen": "أقفل الباب من فضلك!",
+    "abfliegen": "تقلع الطائرة في العاشرة.",
+    "ablehnen": "يرفض العرض.",
+    "abbrechen": "تترك دراستها الجامعية.",
+    "abtrocknen": "جفّف الأطباق من فضلك.",
+    "abheben": "أسحب مئة يورو.",
+    "abstellen": "ضع الدرّاجة هنا.",
+    "abhaengen": "هذا يتوقّف على الطقس.",
+    "abreisen": "نرحل غدًا.",
+    "eingeben": "أدخل كلمة المرور من فضلك.",
+    "einzahlen": "أودع مالًا في حسابي.",
+    "einstellen": "الشركة توظّف أشخاصًا جددًا.",
+    "einrichten": "نؤثّث الشقة.",
+    "einfallen": "لا يخطر اسمه على بالي.",
+    "mitteilen": "أبلغني بعنوانك من فضلك.",
+    "mitspielen": "هل يمكنني أن ألعب معكم؟",
+    "vorkommen": "هذا يحدث أحيانًا.",
+    "vorziehen": "أفضّل الشاي.",
+    "nachholen": "سأعوّض الامتحان في مايو.",
+    "nachschlagen": "أبحث عن الكلمة في القاموس.",
+    "zurueckgehen": "ارجع من فضلك!",
+    "zurueckzahlen": "سأعيد إليك المال غدًا.",
+    "weglaufen": "هرب الكلب.",
+    "wegfahren": "سنسافر في عطلة نهاية الأسبوع.",
+    "loslassen": "اتركني!",
+    "umtauschen": "أريد أن أستبدل القميص.",
+    "umsehen": "أنا أتفرّج فقط.",
+    "umfallen": "سقطت المزهرية.",
+    "zusammenpassen": "الألوان متناسقة معًا.",
+    "zulassen": "لن أسمح بذلك.",
+    "zusagen": "قبلت الدعوة ليوم السبت.",
+    "weitergehen": "هيّا نواصل السير!",
+    "hinlegen": "استلقِ قليلًا!",
+    "rausbringen": "أخرج القمامة من فضلك!",
+    "festlegen": "نحدّد الموعد اليوم.",
+    "durchfuehren": "ننفّذ المشروع معًا."
+  },
+  drillWhy: [
+    "المكان مظلم، فتريد التلامس: <span class=\"de\"><b class=\"ppP\">an</b></span> = تشغيل.",
+    "عكس <span class=\"de\">an</span>: ينطفئ الضوء ← <span class=\"de\"><b class=\"ppP\">aus</b></span>.",
+    "النوافذ والأبواب تُفتح: <span class=\"de\"><b class=\"ppP\">auf</b></span>. أما مع <span class=\"de\">an</span> فأنت تشغّل النافذة!",
+    "تيّار هواء: أغلق الباب. <span class=\"de\"><b class=\"ppP\">zu</b></span> عكس <span class=\"de\">auf</span>.",
+    "إلى داخل الحافلة: <span class=\"de\"><b class=\"ppP\">ein</b></span>.",
+    "إلى خارج الحافلة: <span class=\"de\"><b class=\"ppP\">aus</b></span>.",
+    "الملابس على جسمك: <span class=\"de\"><b class=\"ppP\">an</b></span>.",
+    "القطار يترك الرصيف: <span class=\"de\"><b class=\"ppP\">ab</b></span>، بعيدًا عنه.",
+    "يأتي معنا: <span class=\"de\"><b class=\"ppP\">mit</b></span>.",
+    "اتصال يردّ على اتصال: <span class=\"de\"><b class=\"ppP\">zurück</b></span>.",
+    "القمامة تذهب ولا تعود: <span class=\"de\"><b class=\"ppP\">weg</b></span>.",
+    "تضع أخاك أمام شخص: <span class=\"de\"><b class=\"ppP\">vor</b></span>.",
+    "كُل كل شيء: <span class=\"de\"><b class=\"ppP\">auf</b></span> = انتهى كله.",
+    "البنطلون ضيّق، إذن أخذتَ كيلوغرامات على جسمك: <span class=\"de\"><b class=\"ppP\">zu</b></span>. أما <span class=\"de\">ab</span> فتعني أنك فقدتها.",
+    "كل الفراغات حتى النهاية: <span class=\"de\"><b class=\"ppP\">aus</b></span>. أما مع <span class=\"de\">ein</span> فأنت تصبّ شيئًا في الاستمارة!",
+    "العلامة توضع على المربّع، تلامس: <span class=\"de\"><b class=\"ppP\">an</b></span>.", "إلى داخل البيت: <span class=\"de\"><b class=\"ppP\">rein</b></span>.", "بعيدًا عن المتكلّم، نحو الكرسي: <span class=\"de\"><b class=\"ppP\">hin</b></span>.", "من الطاولة إلى الأرض: <span class=\"de\"><b class=\"ppP\">runter</b></span>.", "لا تتوقّف: <span class=\"de\"><b class=\"ppP\">weiter</b></span> = استمرار.", "ثابت، حتى لا تقع: <span class=\"de\"><b class=\"ppP\">fest</b></span>.", "الحدث «يجد مكانه»: <span class=\"de\"><b class=\"ppP\">statt</b>finden</span>."],
+  drillTr: ["المكان مظلم. شغّل الضوء من فضلك.", "سأذهب إلى النوم. أطفئ التلفاز من فضلك.", "الجو حارّ هنا. افتح النافذة من فضلك.",
+    "هناك تيّار هواء! أغلق الباب من فضلك.", "وصلت الحافلة. اركب بسرعة!", "هذه محطتي. سأنزل هنا.",
+    "الجو بارد. البس سترة!", "أسرع! القطار سيغادر حالًا.", "سنذهب إلى السينما. هل تأتي معنا؟",
+    "أنا مشغول الآن. سأعاود الاتصال بك لاحقًا.", "هذه قمامة قديمة. ارمها!", "هذا أخي. اسمح لي أن أعرّفك به.",
+    "ما زال طبقك ممتلئًا. كُل كل ما فيه من فضلك!", "زاد وزني ثلاثة كيلوغرامات في العطلة. بنطلوني ضيّق جدًا.",
+    "املأ الاستمارة من فضلك.",
+    "ضع علامة على الإجابة الصحيحة من فضلك.", "ادخل! الباب مفتوح.", "اجلس من فضلك!", "سقطت الكأس عن الطاولة.", "لا تتوقّف! واصل!", "تمسّك جيدًا! الحافلة تنطلق.", "الدورة يوم الاثنين."],
+  quizWhy: [
+    "في الجملة الرئيسية تذهب السابقة إلى آخر الجملة تمامًا، فهي النصف الثاني من القوس.",
+    "في البرفكت تقف <span class=\"de\">ge</span> بين السابقة والفعل: <span class=\"de\">an-ge-rufen</span>.",
+    "في الجملة الفرعية يذهب الفعل إلى الآخر، وهناك تلتصق به السابقة من جديد.",
+    "بعد الفعل الناقص تذهب صيغة المصدر إلى الآخر قطعة واحدة.",
+    "و<span class=\"de\">zu</span> أيضًا تدخل في الوسط: <span class=\"de\">auf-zu-räumen</span>، كلمة واحدة.",
+    "كلمة السؤال، ثم الفعل في الموقع 2، وتبقى السابقة في الآخر.",
+    "في الأمر يأتي الفعل أولًا، وتذهب السابقة إلى الآخر كالعادة.",
+    "<span class=\"de\">ge</span> في الوسط: <span class=\"de\">ein-ge-kauft</span>.",
+    "<span class=\"de\">ver-</span> ليست كلمة قائمة بنفسها ولا تحمل النبر، لذلك لا تنفصل أبدًا.",
+    "<span class=\"de\">übersetzen</span> = يترجم، وهو غير قابل للفصل (النبر على <span class=\"de\">-setz-</span>)، لذلك بلا <span class=\"de\">ge-</span>: <span class=\"de\">übersetzt</span>.",
+    "<span class=\"de\">ge</span> في الوسط: <span class=\"de\">aus-ge-füllt</span>.", "الأسماء تنفصل مثل غيرها حين تكون جزءًا أول: <span class=\"de\"><b class=\"ppP\">statt</b></span> تذهب إلى الآخر.", "<span class=\"de\">wiederholen</span> = يكرّر، وهو غير قابل للفصل. ولو انفصل لكان معناه «يستعيد».", "<span class=\"de\">ge</span> بين الجزأين: <span class=\"de\">kennen-ge-lernt</span>."],
+  quizTr: ["سأتّصل بك غدًا.", "اتّصلتُ بك أمس.", "… لأنني أنهض مبكّرًا كل يوم.", "يجب أن أنهض غدًا مبكّرًا.",
+    "لا رغبة لي في الترتيب.", "متى يصل القطار؟", "أغلق الباب من فضلك!", "لقد تسوّقتُ.",
+    "لا أفهمك.", "ترجمت النص إلى الألمانية.",
+    "ملأتُ الاستمارة.", "الدورة يوم الاثنين.", "أكرّر الجملة.", "تعرّفتُ إليها في فيينا."],
+  ui: {
+    all: "الكل", count: "عدد الأفعال: {n}", next: "التالي", again: "من البداية", drillCount: "{i} من {n} · الصحيح: {s}",
+    final: "النتيجة: {s} من {n}", pick: "اختر إجابة.", which: "أي جملة هي الصحيحة؟",
+    tryAgain: "ليس تمامًا. هل الفعل في الموقع 2 أم في الآخر؟"
+  }
+};
+</script>
+<script src="/topics/de/separable-verbs.js"></script>
+</body>
+</html>

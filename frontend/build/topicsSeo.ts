@@ -6,8 +6,8 @@
  * public page needs, so a new topic gets it all just by being registered:
  *
  *   - clean URLs:   /learn/<lang>/<slug>       (Persian, the default)
- *                   /learn/<lang>/<slug>/en    (English)
- *                   /learn/<lang>[/en]         (the topic list)
+ *                   /learn/<lang>/<slug>/<ui>  (en, de, ar, tr)
+ *                   /learn/<lang>[/<ui>]       (the topic list)
  *     The build writes each one as a real file (dist/learn/.../index.html);
  *     Render rewrites each address to its file with an exact rule
  *     (scripts/sync_render_routes.py) and any other /learn address to
@@ -26,31 +26,47 @@ import path from "node:path";
 import type { Plugin } from "vite";
 
 import { CANONICAL_ORIGIN, LEGACY_HOST } from "../src/lib/site";
-import { TOPICS, type Topic, type UiLang } from "../src/lib/topics";
+import { uiLanguage } from "../src/i18n/languages";
+import { TOPIC_UIS, TOPICS, uiSuffix, type Topic, type UiLang } from "../src/lib/topics";
 
 export const SITE_URL = (process.env.VITE_SITE_URL || "https://anki.nemowise.com").replace(/\/$/, "");
-const UIS: UiLang[] = ["fa", "en"];
+const UIS = TOPIC_UIS;
 const LANG_NAME: Record<string, Record<UiLang, string>> = {
-  de: { en: "German", fa: "آلمانی" },
-  en: { en: "English", fa: "انگلیسی" },
+  de: { en: "German", fa: "آلمانی", de: "Deutsche", ar: "الألمانية", tr: "Almanca" },
+  en: { en: "English", fa: "انگلیسی", de: "Englische", ar: "الإنجليزية", tr: "İngilizce" },
 };
 const HUB_TITLE: Record<UiLang, (lang: string) => string> = {
   en: (l) => `${LANG_NAME[l]?.en ?? l} grammar, explained properly`,
   fa: (l) => `گرامر ${LANG_NAME[l]?.fa ?? l}، درست و کامل`,
+  de: (l) => `${LANG_NAME[l]?.de ?? l} Grammatik, richtig erklärt`,
+  ar: (l) => `قواعد ${LANG_NAME[l]?.ar ?? l} بشرح وافٍ`,
+  tr: (l) => `${LANG_NAME[l]?.tr ?? l} dilbilgisi, adamakıllı anlatım`,
 };
 const HUB_DESC: Record<UiLang, (lang: string) => string> = {
   en: (l) =>
-    `Free, interactive ${LANG_NAME[l]?.en ?? l} grammar topics: one clear model instead of lists to memorise, with pictures, drills and self-checks. In English and Persian.`,
+    `Free, interactive ${LANG_NAME[l]?.en ?? l} grammar topics: one clear model instead of lists to memorise, with pictures, drills and self-checks. In English, Persian, German, Arabic and Turkish.`,
   fa: (l) =>
-    `درس‌های رایگان و تعاملی گرامر ${LANG_NAME[l]?.fa ?? l}: به‌جای فهرست‌های حفظی، یک مدل روشن، با تصویر، تمرین و خودآزمایی. به فارسی و انگلیسی.`,
+    `درس‌های رایگان و تعاملی گرامر ${LANG_NAME[l]?.fa ?? l}: به‌جای فهرست‌های حفظی، یک مدل روشن، با تصویر، تمرین و خودآزمایی. به فارسی، انگلیسی، آلمانی، عربی و ترکی.`,
+  de: (l) =>
+    `Kostenlose, interaktive Themen: ${LANG_NAME[l]?.de ?? l} Grammatik mit einem klaren Modell statt Listen zum Auswendiglernen, mit Bildern, Übungen und Selbsttests. Auch auf Englisch, Persisch, Arabisch und Türkisch.`,
+  ar: (l) =>
+    `دروس مجانية وتفاعلية في قواعد ${LANG_NAME[l]?.ar ?? l}: نموذج واضح واحد بدل قوائم للحفظ، مع صور وتمارين واختبار ذاتي. بالعربية والإنجليزية والفارسية والألمانية والتركية.`,
+  tr: (l) =>
+    `Ücretsiz, etkileşimli ${LANG_NAME[l]?.tr ?? l} dilbilgisi konuları: ezberlenecek listeler yerine tek bir net model; resimler, alıştırmalar ve kendini sınama bölümleriyle. Türkçe, İngilizce, Farsça, Almanca ve Arapça.`,
 };
 
 export function topicPath(lang: string, slug: string, ui: UiLang): string {
-  return `/learn/${lang}/${slug}${ui === "en" ? "/en" : ""}`;
+  return `/learn/${lang}/${slug}${uiSuffix(ui)}`;
 }
 export function hubPath(lang: string, ui: UiLang): string {
-  return `/learn/${lang}${ui === "en" ? "/en" : ""}`;
+  return `/learn/${lang}${uiSuffix(ui)}`;
 }
+/** The same page in every language. */
+function everyUi(at: (ui: UiLang) => string): Record<UiLang, string> {
+  return Object.fromEntries(UIS.map((u) => [u, SITE_URL + at(u)])) as Record<UiLang, string>;
+}
+const langLinks = (alts: Record<UiLang, string>) => UIS.map((u) => ({ code: u, name: uiLanguage(u).name, url: alts[u].slice(SITE_URL.length) }));
+const OG_LOCALE: Record<UiLang, string> = { fa: "fa_IR", en: "en_GB", de: "de_DE", ar: "ar_AR", tr: "tr_TR" };
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -82,8 +98,7 @@ function headBlock(opts: {
     LEAVE_LEGACY,
     `<meta name="description" content="${esc(description)}">`,
     `<link rel="canonical" href="${url}">`,
-    `<link rel="alternate" hreflang="fa" href="${alternates.fa}">`,
-    `<link rel="alternate" hreflang="en" href="${alternates.en}">`,
+    ...UIS.map((u) => `<link rel="alternate" hreflang="${u}" href="${alternates[u]}">`),
     `<link rel="alternate" hreflang="x-default" href="${alternates.fa}">`,
     `<meta name="theme-color" content="#4c6ef5">`,
     `<link rel="icon" href="/favicon.ico" sizes="48x48">`,
@@ -96,8 +111,8 @@ function headBlock(opts: {
     `<meta property="og:image" content="${image}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:locale" content="${ui === "fa" ? "fa_IR" : "en_GB"}">`,
-    `<meta property="og:locale:alternate" content="${ui === "fa" ? "en_GB" : "fa_IR"}">`,
+    `<meta property="og:locale" content="${OG_LOCALE[ui]}">`,
+    ...UIS.filter((u) => u !== ui).map((u) => `<meta property="og:locale:alternate" content="${OG_LOCALE[u]}">`),
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(description)}">`,
@@ -135,6 +150,7 @@ export function transformTopicPage(html: string, topic: Topic, ui: UiLang, publi
   const title = topic.title[ui];
   const description = topic.summary[ui];
   const image = ogImage(publicDir, topic);
+  const alternates = everyUi((u) => topicPath(topic.language, topic.slug, u));
   const block = headBlock({
     ui,
     title,
@@ -142,10 +158,7 @@ export function transformTopicPage(html: string, topic: Topic, ui: UiLang, publi
     url,
     image,
     type: "article",
-    alternates: {
-      fa: SITE_URL + topicPath(topic.language, topic.slug, "fa"),
-      en: SITE_URL + topicPath(topic.language, topic.slug, "en"),
-    },
+    alternates,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -170,7 +183,7 @@ export function transformTopicPage(html: string, topic: Topic, ui: UiLang, publi
       title,
       summary: description,
       url,
-      alt: SITE_URL + topicPath(topic.language, topic.slug, ui === "fa" ? "en" : "fa"),
+      langs: langLinks(alternates),
       hub: hubPath(topic.language, ui),
     },
   });
@@ -179,12 +192,36 @@ export function transformTopicPage(html: string, topic: Topic, ui: UiLang, publi
     .replace("</head>", block + "\n</head>");
 }
 
+const HUB_TEXT: Record<UiLang, { kicker: string; lead: string }> = {
+  fa: {
+    kicker: "درس‌های گرامر · Nemo Anki",
+    lead: "هر درس یک ایده‌ی روشن است، نه یک فهرست برای حفظ کردن: با تصویر، مثال، تمرین و خودآزمایی. رایگان، و بدون نیاز به ثبت‌نام.",
+  },
+  en: {
+    kicker: "Grammar topics · Nemo Anki",
+    lead: "Each topic is one clear idea, not a list to memorise: with pictures, examples, drills and a self-check. Free, no sign-up needed.",
+  },
+  de: {
+    kicker: "Grammatikthemen · Nemo Anki",
+    lead: "Jedes Thema ist eine klare Idee und keine Liste zum Auswendiglernen: mit Bildern, Beispielen, Übungen und Selbsttest. Kostenlos und ohne Anmeldung.",
+  },
+  ar: {
+    kicker: "دروس القواعد · Nemo Anki",
+    lead: "كل درس فكرة واحدة واضحة، لا قائمة للحفظ: مع صور وأمثلة وتمارين واختبار ذاتي. مجانًا وبلا تسجيل.",
+  },
+  tr: {
+    kicker: "Dilbilgisi konuları · Nemo Anki",
+    lead: "Her konu tek bir net fikir, ezberlenecek bir liste değil: resimler, örnekler, alıştırmalar ve kendini sınama ile. Ücretsiz, kayıt gerekmez.",
+  },
+};
+
 /** The public topic list for one taught language. */
 export function hubPage(lang: string, ui: UiLang, publicDir: string): string {
   const topics = TOPICS.filter((t) => t.language === lang);
   const title = HUB_TITLE[ui](lang);
   const description = HUB_DESC[ui](lang);
   const url = SITE_URL + hubPath(lang, ui);
+  const alternates = everyUi((u) => hubPath(lang, u));
   const block = headBlock({
     ui,
     title,
@@ -192,7 +229,7 @@ export function hubPage(lang: string, ui: UiLang, publicDir: string): string {
     url,
     image: ogImage(publicDir),
     type: "website",
-    alternates: { fa: SITE_URL + hubPath(lang, "fa"), en: SITE_URL + hubPath(lang, "en") },
+    alternates,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -207,23 +244,19 @@ export function hubPage(lang: string, ui: UiLang, publicDir: string): string {
       },
       breadcrumbs(ui, lang),
     ],
-    meta: { ui, kind: "hub", title, summary: description, url, alt: SITE_URL + hubPath(lang, ui === "fa" ? "en" : "fa"), hub: hubPath(lang, ui) },
+    meta: { ui, kind: "hub", title, summary: description, url, langs: langLinks(alternates), hub: hubPath(lang, ui) },
   });
-  const kicker = ui === "fa" ? "درس‌های گرامر · Nemo Anki" : "Grammar topics · Nemo Anki";
-  const lead =
-    ui === "fa"
-      ? "هر درس یک ایده‌ی روشن است، نه یک فهرست برای حفظ کردن: با تصویر، مثال، تمرین و خودآزمایی. رایگان، و بدون نیاز به ثبت‌نام."
-      : "Each topic is one clear idea, not a list to memorise: with pictures, examples, drills and a self-check. Free, no sign-up needed.";
+  const { kicker, lead } = HUB_TEXT[ui];
   const items = topics
     .map(
       (t, i) => `<li><a class="hub-item" href="${topicPath(lang, t.slug, ui)}">
-<span class="hub-num">${(i + 1).toLocaleString(ui === "fa" ? "fa" : "en")}</span>
+<span class="hub-num">${(i + 1).toLocaleString(uiLanguage(ui).locale)}</span>
 <span class="hub-text"><strong>${esc(t.title[ui])}</strong><span class="muted">${esc(t.summary[ui])}</span><span class="hub-level">${esc(t.level)}</span></span>
 </a></li>`,
     )
     .join("\n");
   return `<!DOCTYPE html>
-<html lang="${ui}" dir="${ui === "fa" ? "rtl" : "ltr"}">
+<html lang="${ui}" dir="${uiLanguage(ui).dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -247,8 +280,8 @@ ${items}
 `;
 }
 
-/** The page for a /learn address that doesn't exist: both languages, since
- * we can't tell which one the visitor wanted. Not indexed. */
+/** The page for a /learn address that doesn't exist, in Persian and English:
+ * we can't tell which language the visitor wanted. Not indexed. */
 export function notFoundPage(): string {
   const hubs = [...new Set(TOPICS.map((t) => t.language))];
   const links = (ui: UiLang) =>
@@ -297,11 +330,11 @@ export function sitemap(): string {
   urls.push(`<url><loc>${SITE_URL}/</loc></url>`);
   urls.push(`<url><loc>${SITE_URL}/privacy</loc></url>`);
   for (const lang of [...new Set(TOPICS.map((t) => t.language))]) {
-    const alts = { fa: SITE_URL + hubPath(lang, "fa"), en: SITE_URL + hubPath(lang, "en") };
+    const alts = everyUi((u) => hubPath(lang, u));
     for (const ui of UIS) urls.push(entry(alts[ui], alts));
   }
   for (const t of TOPICS) {
-    const alts = { fa: SITE_URL + topicPath(t.language, t.slug, "fa"), en: SITE_URL + topicPath(t.language, t.slug, "en") };
+    const alts = everyUi((u) => topicPath(t.language, t.slug, u));
     for (const ui of UIS) urls.push(entry(alts[ui], alts));
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -311,18 +344,19 @@ ${urls.join("\n")}
 `;
 }
 
+/** The page language at the end of an address ("/en"); Persian has none. */
+const SUFFIXES = UIS.filter((u) => uiSuffix(u)).join("|");
+
 /** Which file a clean /learn URL serves, mirroring the Render rewrites. */
 export function resolveLearnPath(p: string): string | null {
-  const m = p.replace(/\/$/, "").match(/^\/learn\/([a-z]{2})(?:\/([a-z0-9-]+))?(?:\/(en))?$/);
-  if (!m) return null;
-  const [, lang, a, b] = m;
-  if (!a) return `/topics/${lang}/index.fa.html`;
-  if (a === "en" && !b) return `/topics/${lang}/index.en.html`;
-  return `/topics/${lang}/${a}.${b ? "en" : "fa"}.html`;
+  const m = p.replace(/\/$/, "").match(new RegExp(`^/learn/([a-z]{2})(?:/(?!(?:${SUFFIXES})(?:/|$))([a-z0-9-]+))?(?:/(${SUFFIXES}))?$`));
+  return m && `/topics/${m[1]}/${m[2] ?? "index"}.${m[3] ?? "fa"}.html`;
 }
 
+const PAGE_FILE = new RegExp(`^/topics/([a-z]{2})/([a-z0-9-]+)\\.(${UIS.join("|")})\\.html$`);
+
 function findTopic(file: string): { topic: Topic; ui: UiLang } | null {
-  const m = file.match(/^\/topics\/([a-z]{2})\/([a-z0-9-]+)\.(fa|en)\.html$/);
+  const m = file.match(PAGE_FILE);
   if (!m) return null;
   const topic = TOPICS.find((t) => t.language === m[1] && t.slug === m[2]);
   return topic ? { topic, ui: m[3] as UiLang } : null;
@@ -340,9 +374,9 @@ export default function topicsSeo(): Plugin {
     }
     const file = resolveLearnPath(p) ?? (p.startsWith("/topics/") && p.endsWith(".html") ? p : null);
     if (!file) return /^\/learn\/./.test(p) ? notFound(res) : next();
-    const hub = file.match(/^\/topics\/([a-z]{2})\/index\.(fa|en)\.html$/);
+    const page = file.match(PAGE_FILE);
     let html: string | null = null;
-    if (hub) html = hubPage(hub[1], hub[2] as UiLang, root);
+    if (page?.[2] === "index") html = hubPage(page[1], page[3] as UiLang, root);
     else {
       const found = findTopic(file);
       const abs = path.join(root, file);
@@ -386,8 +420,7 @@ export default function topicsSeo(): Plugin {
           for (const ui of UIS) {
             const file = path.join(outDir, "topics", t.language, `${t.slug}.${ui}.html`);
             if (!fs.existsSync(file)) {
-              this.warn(`Learn topic ${t.language}/${t.slug} has no ${ui} page at ${file}`);
-              continue;
+              this.error(`Learn topic ${t.language}/${t.slug} has no ${ui} page at ${file}`);
             }
             const html = transformTopicPage(fs.readFileSync(file, "utf8"), t, ui, publicDir);
             fs.writeFileSync(file, html);

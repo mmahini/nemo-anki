@@ -60,12 +60,24 @@ export default defineConfig(({ mode }) => {
           // sitemap/robots are for crawlers.
           navigateFallbackDenylist: [/^\/api\//, /^\/media\//, /^\/topics\//, /^\/learn(\/|$)/, /^\/sitemap\.xml$/, /^\/robots\.txt$/],
           // The /learn copies are for visitors from outside; the app reads
-          // the same pages from /topics, which stay precached.
-          globIgnores: ["learn/**"],
+          // the same pages from /topics. Those exist in every interface
+          // language, so they're cached when read (below), not all up front.
+          globIgnores: ["learn/**", "topics/**/*.html"],
           // Adds push/notificationclick handlers to the generated SW without
           // switching off generateSW mode (see public/push-sw.js).
           importScripts: ["push-sw.js"],
           runtimeCaching: [
+            {
+              // Network first: a page and its precached script belong together.
+              urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/topics\/.*\.html$/.test(url.pathname),
+              handler: "NetworkFirst",
+              options: {
+                cacheName: "topics-cache",
+                networkTimeoutSeconds: 4,
+                expiration: { maxEntries: 60 },
+                cacheableResponse: { statuses: [200] },
+              },
+            },
             {
               // Podcasts are left out on purpose. Audio/PDFs: the endpoint
               // redirects to a short-lived storage URL and the player sends

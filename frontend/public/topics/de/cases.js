@@ -220,12 +220,12 @@
     ["merken", "for", "Ich merke {mir} [deine] Nummer."],
     ["mieten", "for", "Wir mieten {uns} [ein] Boot."],
     ["nehmen", "for", "Ich nehme {mir} [einen] Tag frei."],
-    ["verraten", "for", "Verrat {mir} [das] Geheimnis!"],
-    ["überweisen", "for", "Ich überweise {dir} [das] Geld."],
+    ["verraten", "give", "Verrat {mir} [das] Geheimnis!"],
+    ["überweisen", "give", "Ich überweise {dir} [das] Geld."],
     ["beantworten", "for", "Beantworte {mir} [eine] Frage."],
-    ["mitteilen", "for", "Teilen Sie {mir} [Ihre] Adresse mit."],
-    ["liefern", "for", "Können Sie {mir} [das] Sofa liefern?"],
-    ["bieten", "for", "Die Firma bietet {mir} [eine] Stelle."]
+    ["mitteilen", "give", "Teilen Sie {mir} [Ihre] Adresse mit."],
+    ["liefern", "give", "Können Sie {mir} [das] Sofa liefern?"],
+    ["bieten", "give", "Die Firma bietet {mir} [eine] Stelle."]
   ].filter(function (v) { return v[2] !== null; });
   var vList = document.getElementById("vlist"), vSearch = document.getElementById("vsearch"), vFilter = document.getElementById("vfilter"), vCount = document.getElementById("vcount");
   var vGroup = "all";
