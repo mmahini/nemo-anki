@@ -748,7 +748,21 @@ kbd {
 .forms__note { color: var(--ink-soft); font-size: 0.82rem; }
 .formseditor__row { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 6px; margin-bottom: 6px; }
 @media (max-width: 560px) { .formseditor__row { grid-template-columns: 1fr auto; } .formseditor__row .input { grid-column: 1; } .formseditor__row .conjeditor__del { grid-column: 2; grid-row: 1; } }
-.import__example { margin: 0; padding: 8px 12px; width: fit-content; border: 1px solid var(--line); border-radius: 8px; font-size: 0.82rem; color: var(--ink-soft); }
+/* Import features guide: one feature per step, as text -> card. */
+.import__textbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.iguide { display: flex; flex-direction: column; gap: 10px; }
+.iguide__dots { display: flex; justify-content: center; }
+.iguide__dot { padding: 8px 4px; border: none; background: none; cursor: pointer; }
+.iguide__dot::before { content: ""; display: block; width: 18px; height: 5px; border-radius: 999px; background: var(--line); }
+.iguide__dot.is-current::before { background: var(--brand); }
+.iguide__heading { margin: 0 0 4px; font-size: 1.1rem; }
+.iguide__text { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.7; }
+.iguide__label { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); }
+.iguide__sample { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--line-soft); font-size: 0.88rem; line-height: 1.6; white-space: pre-wrap; text-align: left; }
+.iguide__card { padding: 16px 12px; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.iguide__card .reviewcard__rule { margin: 14px 0; }
+.iguide__card .face__term { font-size: 1.5rem; }
+.iguide__next { min-width: 7rem; justify-content: center; }
 /* Separable verbs: prefix picture + plain verb = the scene before and after.
  * The purple arrow and the purple prefix are the same thing. */
 .sepverb { --sep: #8a63d2; --muted: var(--ink-soft); flex: 1 0 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0; }
@@ -1155,7 +1169,6 @@ kbd {
 .import__samplefront { font-weight: 600; }
 .import__samplesep { color: var(--line); }
 .import__sampleback { color: var(--ink-soft); }
-.import__hint { margin: -6px 0 0; font-size: 0.8rem; color: var(--ink-faint); }
 .import__intodeck { font-weight: 600; color: var(--ink-soft); }
 .import__textarea { width: 100%; font: inherit; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); resize: vertical; line-height: 1.5; }
 .import__input { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }

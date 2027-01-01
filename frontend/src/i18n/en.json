@@ -271,6 +271,46 @@
     "adding": "Adding…",
     "addedBtn": "Added ✓"
   },
+  "importGuide": {
+    "title": "Import features",
+    "youWrite": "You write",
+    "youGet": "You get",
+    "try": "Try it",
+    "done": "Got it",
+    "words": {
+      "title": "Words and sentences",
+      "text": "Write one word or sentence per line. The meaning, article, plural and an example are added for you. To use your own meaning, write it after a dash.",
+      "meaning": "table"
+    },
+    "synonyms": {
+      "title": "Synonyms on one card",
+      "text": "Put = between words that mean the same. They share one card instead of getting one each.",
+      "meaning": "to begin"
+    },
+    "hints": {
+      "title": "A grammar hint on the back",
+      "text": "Write the grammar point in parentheses after the sentence. It moves to the back of the card with a short explanation.",
+      "meaning": "I'm coming to you.",
+      "rule": "For going to a person you use zu, always with the Dativ."
+    },
+    "forms": {
+      "title": "Several forms on one card",
+      "text": "Start with -- and the name of the rule, write one form per line, and end with --. The card asks for all the forms together.",
+      "meaning": "the door of the classroom",
+      "meaning2": "the door of the house",
+      "rule": "The owner is in the Genitiv: die → der, das → des."
+    },
+    "perfekt": {
+      "title": "The Perfekt of a verb",
+      "text": "Write the verb, a dash and its Perfekt form. The card shows the verb and asks for the Perfekt.",
+      "meaning": "to buy"
+    },
+    "connector": {
+      "title": "Connectors and word order",
+      "text": "Write where the connector and the verb stand in parentheses. The card asks you to join the two sentences and shows each word's position.",
+      "meaning": "I'm tired, so I'm going to bed early."
+    }
+  },
   "import": {
     "title": "Import",
     "tabs": {
@@ -312,7 +352,6 @@
     "deckSamples": "Cards in this deck look like:",
     "deckCount": "{{count}} cards",
     "chooseDeckFirst": "Choose a deck first, so your cards have somewhere to go.",
-    "synonymHint": "Tip: put = between synonyms — one card is made with the rest shown as synonyms.",
     "into": "→ {{deck}}",
     "viewCards": "Review cards",
     "viewList": "Edit as list",
@@ -330,13 +369,9 @@
     "previewEmpty": "No cards left.",
     "confirmBtn": "✓ Confirm — add {{count}} cards to {{deck}}",
     "aiFallback": "⚠️ The AI translator isn't available right now, so cards were made without it: only lines where you wrote a meaning got a back ({{missing}} cards have an empty back). You can fill them with Translate on each card, or try again later.",
-    "perfektHint": "Perfekt cards: write the verb and its Perfekt form — kaufen — habe…gekauft. The card asks for the Perfekt form and adds an example sentence.",
-    "grammarHint": "Grammar hints: put them in parentheses — Ich komme zu dir. (zu + Person). They move to the back of the card with a one-line explanation.",
     "addedNotice": "✓ {{count}} cards added to {{deck}}. Paste the next batch below.",
     "repeatedNotice": "Already in \"{{deck}}\", so review starts over: {{n}}.",
     "openDeck": "Open deck →",
-    "connectorHint": "Connector cards: add the word order in parentheses — Ich bin müde. Deshalb gehe ich früh schlafen. (deshalb = Position 1, Verb gehe = Position 2) or (weil = Nebensatz, Verb bin am Ende). The card asks you to join the two clauses and shows where the verb goes.",
-    "formsHint": "Several forms on one card: put them between a line that starts with -- and the rule's name, and a closing --. The AI adds each form's meaning and the rule.",
     "createDeckFirst": "Create a deck first, so your cards have somewhere to go.",
     "textLabel": "Paste your words or text",
     "textMissing": "Paste some words or text first.",
